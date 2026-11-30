@@ -309,7 +309,7 @@
     "number": "2.8.4",
     "title": "Removing messages or message constituents",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading54",
-    "available": false
+    "available": true
   },
   {
     "number": "2.8.5",
