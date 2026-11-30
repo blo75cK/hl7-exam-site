@@ -1,124 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HL7 v2.8 – Section 2.9.1 Message Initiation</title>
-<style>
-  body{font-family:Segoe UI,Arial,sans-serif;background:#f4f6fa;color:#1f2933;line-height:1.65;margin:0;padding:32px 16px}
-  .wrap{max-width:900px;margin:auto}
-  header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-radius:12px;padding:28px 32px;margin-bottom:24px}
-  header h1{margin:0 0 6px;font-size:1.8em}
-  header p{margin:0;opacity:.9}
-  section{background:#fff;border-radius:12px;padding:22px 28px;margin-bottom:20px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-  h2{color:#1e3a8a;border-left:5px solid #2563eb;padding-left:12px;margin-top:0}
-  ol.steps{counter-reset:s;list-style:none;padding:0}
-  ol.steps li{counter-increment:s;padding:10px 14px 10px 52px;margin:8px 0;border-radius:8px;position:relative;background:#eef2ff}
-  ol.steps li::before{content:counter(s);position:absolute;left:12px;top:8px;width:28px;height:28px;border-radius:50%;background:#2563eb;color:#fff;text-align:center;font-weight:bold;line-height:28px}
-  ol.steps li.focus{background:#fef3c7;border:2px solid #f59e0b}
-  ol.steps li.focus::before{background:#f59e0b}
-  .tag{display:inline-block;background:#f59e0b;color:#fff;font-size:.75em;padding:2px 8px;border-radius:10px;margin-left:6px}
-  .point{border-left:4px solid #10b981;background:#ecfdf5;padding:12px 16px;border-radius:6px;margin:14px 0}
-  .point h3{margin:0 0 6px;color:#047857;font-size:1.05em}
-  .key{border-left-color:#dc2626;background:#fef2f2}
-  .key h3{color:#b91c1c}
-  table{width:100%;border-collapse:collapse;margin-top:8px}
-  th{background:#1e3a8a;color:#fff;text-align:left;padding:10px}
-  td{padding:9px 10px;border-bottom:1px solid #e5e7eb}
-  tr:nth-child(even) td{background:#f8fafc}
-  tr.hl td{background:#fef2f2;font-weight:600}
-  code{background:#e0e7ff;color:#3730a3;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace}
-  pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:8px;overflow-x:auto;font-family:Consolas,monospace;font-size:.92em}
-  .seg{color:#60a5fa;font-weight:bold}
-  .id{background:#dc2626;color:#fff;padding:0 4px;border-radius:3px}
-  .label{font-weight:bold;color:#374151;margin:14px 0 4px}
-  .match{background:#fef2f2;border:2px dashed #dc2626;padding:10px 14px;border-radius:8px;color:#991b1b}
-  ul.why li{margin:8px 0}
-  ul.why li::marker{color:#2563eb}
-  footer{text-align:center;color:#6b7280;font-size:.85em;margin-top:24px}
-  .sitenav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:16px;font-size:.92em}
-  .sitenav a{color:#1e3a8a;text-decoration:none;background:#fff;padding:6px 12px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-  .sitenav a:hover{background:#eef2ff}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.9.1: Message initiation.">
+<title>2.9.1 · Message initiation · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
 <div class="wrap">
-<nav class="sitenav" aria-label="Site"><a href="../index.html#group-2.9">&larr; Chapter 2 contents</a><span><a href="2.9.html">Previous: 2.9</a> <a href="2.9.2.html">Next: 2.9.2</a></span></nav>
-
-<header>
-  <h1>Section 2.9.1 – Message Initiation</h1>
-  <p>HL7 Version 2.8 · Chapter 2 (Control) · Explained</p>
-</header>
-
-<section>
-  <h2>Where it sits</h2>
-  <p>Section 2.9, <b>Message Processing Rules</b>, describes an exchange between two systems. The <b>initiator</b> sends first and then receives; the <b>responder</b> receives first and then sends.</p>
-  <ol class="steps">
-    <li class="focus">The initiator builds a message from application data and sends it. <span class="tag">2.9.1</span></li>
-    <li>The responder processes the message under the rules for its acknowledgment mode.</li>
-    <li>The responder sends a response message.</li>
-    <li>The initiator processes the response.</li>
-  </ol>
-  <p>2.9.2 covers responses under the <b>original</b> acknowledgment rules; 2.9.3 covers the <b>enhanced</b> rules.</p>
-</section>
-
-<section>
-  <h2>What 2.9.1 says</h2>
-
-  <div class="point"><h3>1. Build the message from the standard's definitions</h3>
-  The application creates the message using the data defined in the relevant chapter – e.g. ADT (Chapter 3) for an admission, Chapter 4 for a lab order.</div>
-
-  <div class="point"><h3>2. Fill in the required MSH header fields</h3>
-  <table>
-    <tr><th>Field</th><th>Meaning</th></tr>
-    <tr><td><code>MSH-3 / MSH-4</code></td><td>Sending application / facility</td></tr>
-    <tr><td><code>MSH-5 / MSH-6</code></td><td>Receiving application / facility</td></tr>
-    <tr><td><code>MSH-7</code></td><td>Date/time of message</td></tr>
-    <tr><td><code>MSH-9</code></td><td>Message type (e.g. <code>ADT^A01^ADT_A01</code>)</td></tr>
-    <tr class="hl"><td><code>MSH-10</code></td><td>Message control ID ★</td></tr>
-    <tr><td><code>MSH-11</code></td><td>Processing ID (P = production, T = training, D = debugging)</td></tr>
-    <tr><td><code>MSH-12</code></td><td>Version ID (<code>2.8</code>)</td></tr>
-    <tr><td><code>MSH-13</code></td><td>Sequence number (only with the sequence number protocol)</td></tr>
-    <tr><td><code>MSH-14</code></td><td>Continuation pointer (only when a long message is split)</td></tr>
-  </table></div>
-
-  <div class="point key"><h3>3. MSH-10 is the most important field</h3>
-  The message control ID uniquely identifies the message. The receiver echoes it in <code>MSA-2</code> of its ACK, so the sender knows which message is being acknowledged.</div>
-
-  <div class="point"><h3>4. Encode and hand off</h3>
-  The message is encoded and passed to lower-level protocols for delivery – usually MLLP over TCP/IP. HL7 itself does not define the transport.</div>
-
-  <div class="point"><h3>5. Some fields matter only for HL7 encoding</h3>
-  Fields like <code>MSH-1</code> (field separator) and <code>MSH-2</code> (encoding characters) are needed only by HL7's own encoding rules and may be irrelevant under other encodings.</div>
-
-  <div class="point"><h3>6. Where the event code belongs</h3>
-  The event code (2nd component of <code>MSH-9</code>) is sometimes repeated elsewhere, e.g. the EVN segment in ADT messages – kept for backward compatibility. Newly defined messages should carry it <b>only in MSH-9</b>.</div>
-</section>
-
-<section>
-  <h2>Example</h2>
-  <div class="label">Original message (sender)</div>
-<pre><span class="seg">MSH</span>|^~\&amp;|HIS|KFSH|LIS|KFSH_LAB|20261130191000||ADT^A01^ADT_A01|<span class="id">MSG00001</span>|P|2.8
-<span class="seg">EVN</span>||20261130191000
-<span class="seg">PID</span>|1||123456^^^KFSH^MR||ALI^AHMED</pre>
-
-  <div class="label">Acknowledgment (receiver)</div>
-<pre><span class="seg">MSH</span>|^~\&amp;|LIS|KFSH_LAB|HIS|KFSH|20261130191001||ACK^A01^ACK|ACK00001|P|2.8
-<span class="seg">MSA</span>|AA|<span class="id">MSG00001</span></pre>
-
-  <div class="match">🔗 <b>MSG00001</b> in MSA-2 matches the original MSH-10 – that's how the two systems pair a message with its acknowledgment.</div>
-</section>
-
-<section>
-  <h2>Why it matters in practice</h2>
-  <ul class="why">
-    <li>If <b>MSH-10 isn't unique</b>, the sender can't tell which message an ACK belongs to – breaking retries and duplicate detection.</li>
-    <li>The <b>routing fields</b> (MSH-3 to MSH-6) and <b>MSH-11</b> let interface engines route traffic correctly and keep test messages out of production.</li>
-    <li>An <b>MSH-12</b> that doesn't match what the receiver expects is a common reason for rejection.</li>
-  </ul>
-</section>
-
-<footer>Explanation based on the HL7 v2.8 Chapter 2 text (hl7.eu), paraphrased.</footer>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.9">Chapter 2 contents</a> / <a href="2.9.html">Message processing</a> / 2.9.1</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.9 pages"><strong>Message processing rules</strong><a href="2.9.html">2.9 · Message processing rules</a><a href="2.9.1.html" aria-current="page">2.9.1 · Message initiation</a><a href="2.9.2.html">2.9.2 · Message response using the original processing rules</a><a href="2.9.2.1.html">2.9.2.1 · Accept and validate the message in responding system</a><a href="2.9.2.2.html">2.9.2.2 · Accept and validate/process the message in the receiving application</a><a href="2.9.2.3.html">2.9.2.3 · Transmit the response message</a><a href="2.9.3.html">2.9.3 · Response using enhanced acknowledgement</a><a href="2.9.3.1.html">2.9.3.1 · Accept and validate the message in responding system</a><a href="2.9.3.2.html">2.9.3.2 · Transmit general acknowledgement message</a><a href="2.9.3.3.html">2.9.3.3 · Transmit application acknowledgement</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.9.1 · Detailed explanation</div>
+<h1>Message initiation</h1>
+<p class="lead">Step 1 of every exchange: the initiating application builds the message, fills the header and hands it to the transport.</p>
+<div class="summary">The initiating application creates a message using the data defined in the relevant chapter, values a defined set of <b>MSH</b> fields, encodes the message and passes it to the lower-level protocols for delivery. <b>MSH-10 Message Control ID</b> is the field that later ties the response back to this message.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#what">What 2.9.1 requires</a></li><li><a href="#fields">The MSH fields, one by one</a></li><li><a href="#msh10">Why MSH-10 is the key field</a></li><li><a href="#example">Annotated example</a></li><li><a href="#encoding">Encoding-only fields</a></li><li><a href="#event">Where the event code belongs</a></li><li><a href="#practice">Practical checklist</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav><h2 id="what"><span class="n">1 · The rule</span>What 2.9.1 requires</h2><div class="std"><span class="label">What the standard says</span><p>The initiating application creates a message with data values as defined in the appropriate chapter of the standard. The listed MSH fields should be valued. The message is encoded according to the applicable rules and sent to the lower level protocols, which will attempt to deliver it to the responding application.</p></div>
+<p>Break that into four actions:</p>
+<ol class="flow"><li><strong>Choose the message definition.</strong> The content comes from the domain chapter: an admission uses the ADT definitions of Chapter 3, a lab order uses Chapter 4, results use Chapter 7, and so on.</li>
+<li><strong>Fill in the header.</strong> The MSH segment carries routing, identification and control information (the fields listed below).</li>
+<li><strong>Encode.</strong> Turn the abstract message into bytes using the applicable encoding rules (usually ER7 pipe-and-hat; XML is the alternative).</li>
+<li><strong>Hand off to the lower-level protocols.</strong> HL7 itself does not move the bytes; MLLP over TCP/IP, a file transfer or a web service does. Note the wording “<i>will attempt</i> to deliver” — delivery is not guaranteed, which is exactly why acknowledgments exist.</li></ol><h2 id="fields"><span class="n">2 · The header</span>The MSH fields, one by one</h2><p>Section 2.9.1 lists these fields as the ones to value (full definitions are in §2.14.9, MSH segment). The “Example” column uses the running REG → LAB admission.</p>
+<div class="table-scroll"><table><thead><tr><th>Field</th><th>Name</th><th>Example</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td><code>MSH-3</code></td><td>Sending Application</td><td><code>REG</code></td><td>Identifies who sent the message; the responder copies it into MSH-5 of its answer.</td></tr>
+<tr><td><code>MSH-4</code></td><td>Sending Facility</td><td><code>CITYHOSP</code></td><td>The organisation/site of the sender; copied into MSH-6 of the answer.</td></tr>
+<tr><td><code>MSH-5</code></td><td>Receiving Application</td><td><code>LAB</code></td><td>The intended target application; lets interface engines route the message.</td></tr>
+<tr><td><code>MSH-6</code></td><td>Receiving Facility</td><td><code>CITYLAB</code></td><td>The target organisation/site.</td></tr>
+<tr><td><code>MSH-7</code></td><td>Date/Time of Message</td><td><code>20261201093000</code></td><td>When <i>this message</i> was created (not when the clinical event happened).</td></tr>
+<tr><td><code>MSH-9</code></td><td>Message Type</td><td><code>ADT^A01^ADT_A01</code></td><td>Message code ^ trigger event ^ message structure. The responder checks it is acceptable.</td></tr>
+<tr class="hl"><td><code>MSH-10</code></td><td>Message Control ID</td><td><code>ADM-1042</code></td><td><b>Unique identifier used to relate the response to the initial message.</b></td></tr>
+<tr><td><code>MSH-11</code></td><td>Processing ID</td><td><code>P</code></td><td>P = production, T = training, D = debugging. Keeps test traffic out of live systems.</td></tr>
+<tr><td><code>MSH-12</code></td><td>Version ID</td><td><code>2.8</code></td><td>The HL7 version the message follows; the responder checks it is acceptable.</td></tr>
+<tr><td><code>MSH-13</code></td><td>Sequence Number</td><td><i>(empty)</i></td><td>Only used with the optional sequence number protocol (§2.10.1).</td></tr>
+<tr><td><code>MSH-14</code></td><td>Continuation Pointer</td><td><i>(empty)</i></td><td>Only used by the continuation protocol for long messages (§2.10.2) and in queries (Chapter 5).</td></tr>
+</tbody></table></div>
+<div class="callout"><strong>Not in the 2.9.1 list, but decided here: MSH-15 and MSH-16.</strong><p>The initiator also chooses the acknowledgment mode at this point. Leaving MSH-15 (Accept Acknowledgment Type) and MSH-16 (Application Acknowledgment Type) empty selects the <a href="2.9.2.html">original rules</a>; valuing at least one selects the <a href="2.9.3.html">enhanced rules</a>.</p></div><h2 id="msh10"><span class="n">3 · The key field</span>Why MSH-10 is the key field</h2><p>The initiator may have hundreds of messages in flight. When an acknowledgment arrives, the only reliable way to know which message it answers is the control ID: the responder copies the original <code>MSH-10</code> into <code>MSA-2</code> of its response.</p>
+<div class="cards"><div class="card green"><h3>Unique</h3><p>Never reuse an ID within the sender's scope — otherwise an ACK could be matched to the wrong message.</p></div>
+<div class="card"><h3>Stable on resend</h3><p>A common practice (not a 2.9 rule) is to resend an unacknowledged message with the same MSH-10 so the receiver can recognise a duplicate.</p></div>
+<div class="card purple"><h3>Not echoed in MSH</h3><p>The response gets its <b>own</b> new MSH-10. The original ID appears in MSA-2, not in the response's MSH.</p></div></div><h2 id="example"><span class="n">4 · Example</span>Annotated example</h2><div class="msg"><div class="cap">Original message sent by REG (MSH-10 highlighted)</div><pre><code><span class="s">MSH</span>|^~\&amp;|REG|CITYHOSP|LAB|CITYLAB|20261201093000||ADT^A01^ADT_A01|<span class="k">ADM-1042</span>|P|2.8
+<span class="s">EVN</span>||20261201093000
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">PV1</span>|1|I|W3^301^1</code></pre></div><div class="msg"><div class="cap">Response returned by LAB — its own MSH-10 is LAB-77001; MSA-2 echoes ADM-1042</div><pre><code><span class="s">MSH</span>|^~\&amp;|LAB|CITYLAB|REG|CITYHOSP|20261201093001||ACK^A01^ACK|LAB-77001|P|2.8
+<span class="s">MSA</span>|AA|<span class="k">ADM-1042</span></code></pre></div><div class="table-scroll"><table><thead><tr><th>Position in the MSH above</th><th>Value</th></tr></thead><tbody>
+<tr><td>MSH-1 (field separator)</td><td><code>|</code></td></tr><tr><td>MSH-2 (encoding characters)</td><td><code>^~\&amp;</code></td></tr>
+<tr><td>MSH-3 / MSH-4</td><td><code>REG</code> / <code>CITYHOSP</code></td></tr><tr><td>MSH-5 / MSH-6</td><td><code>LAB</code> / <code>CITYLAB</code></td></tr>
+<tr><td>MSH-7</td><td><code>20261201093000</code></td></tr><tr><td>MSH-8 (security)</td><td><i>empty</i></td></tr>
+<tr><td>MSH-9</td><td><code>ADT^A01^ADT_A01</code></td></tr><tr class="hl"><td>MSH-10</td><td><code>ADM-1042</code></td></tr>
+<tr><td>MSH-11 / MSH-12</td><td><code>P</code> / <code>2.8</code></td></tr></tbody></table></div>
+<p class="small">Tip for counting: MSH-1 <i>is</i> the first <code>|</code>, so the text after it starts at MSH-2. That is why MSH field numbers are one higher than you might expect when you split the line on <code>|</code>.</p><h2 id="encoding"><span class="n">5 · Encoding</span>Encoding-only fields</h2><div class="std"><span class="label">What the standard says</span><p>Certain other MSH fields are required for the operation of the HL7 encoding rules; they will not be relevant if other encoding rules are employed.</p></div>
+<p>The obvious examples are <code>MSH-1</code> Field Separator and <code>MSH-2</code> Encoding Characters. They tell an ER7 parser how to split the message. In an XML encoding the structure is expressed by tags, so these characters no longer drive parsing. This fits the principle from 2.9: the processing rules are about <i>meaning</i>, not about a particular encoding.</p><h2 id="event"><span class="n">6 · Event code</span>Where the event code belongs</h2><p>The trigger event (the second component of MSH-9, e.g. <code>A01</code>) is repeated in some older message structures — for example in <code>EVN-1</code> of ADT messages. This duplication exists only for <b>compatibility with earlier HL7 versions</b>.</p>
+<div class="callout amber"><strong>Rule for new messages</strong><p>Newly defined messages should carry the event code <b>only in MSH-9</b>. If a receiver sees conflicting values, MSH-9 is the authoritative place.</p></div><h2 id="practice"><span class="n">7 · In practice</span>Practical checklist for the initiator</h2><ul><li>Generate MSH-10 from a unique source (sequence, UUID, or system prefix + counter) and log it with the message.</li>
+<li>Set MSH-11 correctly per environment — a <code>T</code> message reaching a production receiver should be rejected, which protects live data.</li>
+<li>Agree MSH-12 and the accepted MSH-9 values with the receiver; these are the first things it checks (<a href="2.9.2.1.html">§2.9.2.1</a>).</li>
+<li>Decide on the acknowledgment mode (MSH-15/16) before go-live and document it in the interface specification.</li>
+<li>Keep MSH-13/MSH-14 empty unless you deliberately use the sequence-number or continuation protocols.</li></ul><h2 id="traps"><span class="n">8 · Watch out</span>Common exam traps</h2><ul class="traps"><li><strong>MSH-7 is the event time.</strong> No — it is the date/time the <i>message</i> was created. Event times live in segments such as EVN.</li><li><strong>The ACK repeats the original MSH-10 in its own MSH-10.</strong> No — the ACK has a new MSH-10; the original goes in MSA-2.</li><li><strong>HL7 defines how the message is transported.</strong> No — 2.9.1 hands the message to “lower level protocols”; MLLP and others are separate.</li><li><strong>MSH-13 and MSH-14 must always be filled.</strong> No — they apply only to the sequence number and continuation protocols.</li></ul><h2 id="quiz"><span class="n">9 · Practice</span>Check yourself</h2><div class="quiz"><details><summary>Which MSH field relates the response to the initial message, and where does it reappear?</summary><p>MSH-10 Message Control ID. The responder copies it into MSA-2 of the response.</p></details><details><summary>A training message (MSH-11 = T) is sent to a production LAB system. Which later step should catch it?</summary><p>The responder's header validation: MSH-11 must be appropriate for the receiving application process (§2.9.2.1 c; §2.9.3.1 d).</p></details><details><summary>Why might MSH-1 and MSH-2 be irrelevant?</summary><p>They are needed only by the HL7 (ER7) encoding rules; with another encoding such as XML they do not drive parsing.</p></details><details><summary>Where should a newly defined message carry its trigger event code?</summary><p>Only in the second component of MSH-9.</p></details></div><section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Build</strong> from the domain chapter, <strong>fill</strong> MSH, <strong>encode</strong>, <strong>hand off</strong> to lower-level protocols.</li><li><strong>MSH-10</strong> is unique and comes back in <strong>MSA-2</strong>.</li><li><strong>MSH-11</strong> P/T/D and <strong>MSH-12</strong> version are checked by the receiver.</li><li><strong>MSH-13/14</strong> only for sequence numbers / continuation.</li><li>Event code belongs in <strong>MSH-9</strong>; EVN repeats it only for backward compatibility.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading58">HL7 v2.8 §2.9.1</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. The fictional REG → LAB admission, message IDs and operational advice are teaching illustrations; the applicable message definition and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.9.html">Previous: 2.9</a><a class="button" href="2.9.2.html">Next: 2.9.2</a></nav>
+</main>
 </div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.9.1</div></footer>
 </body>
 </html>

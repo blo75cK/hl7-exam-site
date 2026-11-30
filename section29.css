@@ -1,0 +1,60 @@
+/* Extra components for the detailed section 2.9 lessons (used with catalog.css + processing.css) */
+:root{--amber:#855000;--amber-bg:#fff6df;--red:#a33241;--red-bg:#fceef0;--green-bg:#eaf7ef;--blue-bg:#edf5ff;--purple-bg:#f4effc}
+.lesson h2{scroll-margin-top:20px}
+.lesson h2 .n{display:block;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:650}
+.lesson h3{font-size:18px;margin:24px 0 8px}
+.toc{border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:22px 0;background:#f9fbfd}
+.toc strong{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.toc ol{margin:8px 0 0;padding-left:22px;columns:2;column-gap:28px}
+.toc li{padding:2px 0!important;font-size:15px;break-inside:avoid}
+.callout{padding:16px 20px;border-radius:0 8px 8px 0;margin:22px 0;border-left:4px solid var(--blue);background:var(--blue-bg)}
+.callout>strong:first-child{display:block;margin-bottom:4px}
+.callout p{margin:6px 0}
+.callout.green{border-color:#26855e;background:var(--green-bg)}
+.callout.amber{border-color:#c98400;background:var(--amber-bg)}
+.callout.red{border-color:var(--red);background:var(--red-bg)}
+.callout.purple{border-color:var(--purple);background:var(--purple-bg)}
+.std{border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:22px 0;background:#fbfcfe}
+.std .label{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--muted);display:block;margin-bottom:6px}
+.std p{margin:6px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}
+.card{border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:10px;padding:16px 18px;background:white}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{margin:4px 0;font-size:15px;line-height:1.6!important}
+.card.green{border-top-color:#26855e}.card.amber{border-top-color:#c98400}.card.red{border-top-color:var(--red)}.card.purple{border-top-color:var(--purple)}
+.code{display:inline-block;font:700 13px/1.5 ui-monospace,Consolas,monospace;padding:2px 7px;border-radius:5px;white-space:nowrap;background:#eef1f5;color:#425267}
+.code.ok{background:var(--green-bg);color:var(--green)}
+.code.err{background:var(--amber-bg);color:var(--amber)}
+.code.rej{background:var(--red-bg);color:var(--red)}
+.code.commit{background:var(--blue-bg);color:var(--blue)}
+.lesson code{font:.9em ui-monospace,SFMono-Regular,Consolas,monospace;background:#eef2f7;padding:1px 5px;border-radius:4px}
+.lesson pre code{background:none;padding:0}
+.msg{margin:18px 0}
+.msg .cap{font-size:13px;font-weight:650;color:var(--muted);margin-bottom:-4px}
+.msg pre{white-space:pre;font-size:13.5px}
+pre .s{color:#9acbff;font-weight:700}
+pre .k{background:#c98400;color:#12273e;border-radius:3px;padding:0 3px}
+pre .m{color:#9be5bd}
+pre .c{color:#d8b9ff}
+.lesson table{font-size:15px}
+.lesson td code,.lesson th code{white-space:nowrap}
+tr.hl td{background:#fff9e8}
+figure.diagram{margin:24px 0}
+figure.diagram svg{display:block;width:100%;height:auto;max-width:760px;background:#f8fafc;border:1px solid var(--line);border-radius:10px}
+figure.diagram figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.diagram-scroll{overflow-x:auto}
+.diagram-scroll svg{min-width:560px}
+.traps{list-style:none;padding:0;margin:18px 0}
+.traps li{border:1px solid #f0d3d8;background:#fff8f9;border-radius:8px;padding:12px 16px!important;margin:10px 0}
+.traps li strong{color:var(--red)}
+.quiz{margin:18px 0}
+.quiz details{border:1px solid var(--line);border-radius:9px;margin:10px 0;background:white}
+.quiz summary{cursor:pointer;font-weight:600;padding:14px 16px!important;font-size:16px!important;line-height:1.5}
+.quiz details[open] summary{border-bottom:1px solid var(--line)}
+.quiz details p{padding:12px 16px!important;margin:0}
+.recap{background:var(--navy);color:white;border-radius:12px;padding:22px 26px;margin:30px 0 10px}
+.recap h2{color:white;margin-top:0!important}
+.recap li{padding:5px 0}
+.recap strong{color:#b9d8fc}
+@media(max-width:560px){.toc ol{columns:1}.callout,.std{padding:14px 15px}.recap{padding:18px}}
+@media print{.quiz details{break-inside:avoid}.recap{background:white;color:var(--ink);border:1px solid var(--ink)}.recap h2,.recap strong{color:var(--ink)}}
