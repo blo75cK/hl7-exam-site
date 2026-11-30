@@ -159,7 +159,7 @@
     "number": "2.5.5.1",
     "title": "Length & Persistent Data Stores",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading28",
-    "available": false
+    "available": true
   },
   {
     "number": "2.5.5.2",
