@@ -1,1 +1,472 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.5 · Message framework · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.5">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.5</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.5</div><h1>Message framework</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.5">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading11">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.5 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.5</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An illustrated study guide to HL7 v2.8 section 2.5: the message framework — messages, segments and segment groups, fields, delimiters, length and truncation, and acknowledgment choreography.">
+<title>HL7 v2.8 · Message Framework</title>
+<style>
+
+:root{--ink:#182a40;--muted:#516276;--line:#dce4ed;--blue:#145bb0;--blue-bg:#edf5ff;--purple:#6940a5;--purple-bg:#f4effc;--green:#146849;--green-bg:#eaf7ef;--amber:#855000;--amber-bg:#fff6df;--red:#a33241;--paper:#fff;--bg:#f3f6fa}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--blue);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible{outline:3px solid #c97500;outline-offset:4px}.skip{position:absolute;left:12px;top:-100px;background:white;padding:12px;z-index:10}.skip:focus{top:12px}.wrap{max-width:1120px;margin:auto;padding:0 28px}header{background:#12273e;color:#fff;position:relative;overflow:hidden}header:after{content:"";position:absolute;width:360px;height:360px;border:70px solid #ffffff06;border-radius:50%;right:-100px;top:-110px;pointer-events:none}.hero{padding:54px 0 42px;position:relative;z-index:1}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:750;color:#a9cceb}.hero h1{font-size:clamp(32px,5.6vw,58px);line-height:1.08;letter-spacing:-.045em;max-width:800px;margin:20px 0}.hero p{font-size:19px;max-width:700px;color:#d4e1ee}.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.meta span{border:1px solid #536478;border-radius:50px;padding:4px 12px;font-size:12px}.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:34px;padding-top:32px;padding-bottom:48px}aside nav{position:sticky;top:24px}nav strong{font-size:12px;text-transform:uppercase;letter-spacing:.1em}nav a{display:block;margin:4px 0;padding:6px 0;color:var(--muted);font-size:13px;text-decoration:none}nav a:hover{color:var(--blue)}button{font:inherit;border:1px solid #bac9d9;background:white;color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;margin-top:20px}main{min-width:0}.lead{font-size:18px;margin:0 0 24px}.section{background:white;padding:28px;border:1px solid var(--line);border-radius:15px;margin-bottom:22px;box-shadow:0 3px 14px #17355804}h2{font-size:24px;line-height:1.25;letter-spacing:-.025em;margin:0 0 19px}h2 .n{display:block;font-size:11px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase;margin-bottom:9px}h3{font-size:17px;margin:0 0 9px}p{margin:0 0 14px}p:last-child{margin-bottom:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{padding:20px;border-radius:10px;border-top:4px solid}.accept{color:var(--blue);background:var(--blue-bg);border-color:var(--blue)}.application{color:var(--purple);background:var(--purple-bg);border-color:var(--purple)}.card p{color:var(--ink)}.tag{font:700 12px/1.5 ui-monospace,Consolas,monospace;padding:3px 7px;border-radius:5px;white-space:nowrap;display:inline-block}.good{color:var(--green);background:var(--green-bg)}.warn{color:var(--amber);background:var(--amber-bg)}.bad{color:var(--red);background:#fceef0}.neutral{background:#eef1f5;color:#425267}.note{border-left:4px solid var(--amber);background:var(--amber-bg);padding:16px 18px;border-radius:0 8px 8px 0;margin-top:18px}.note.blue{background:var(--blue-bg);border-color:var(--blue)}.note.purple{background:var(--purple-bg);border-color:var(--purple)}.small,figcaption,.source{font-size:13px;color:var(--muted)}.source{margin-top:15px}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px;margin:17px 0}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}caption{text-align:left;padding:12px 14px;font-weight:700;background:#f7f9fc}th,td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}thead th{background:#eef2f7;font-size:12px}tbody tr:last-child>*{border-bottom:0}tbody th{font-weight:650}code{font: .9em ui-monospace,SFMono-Regular,Consolas,monospace}pre{background:#13283f;color:#edf4fc;padding:18px;border-radius:9px;overflow-x:auto;font:13px/1.8 ui-monospace,Consolas,monospace;margin:12px 0}pre .b{color:#9acbff}pre .p{color:#d8b9ff}pre .g{color:#9be5bd}figure{margin:18px 0 0}.diagram{display:block;width:100%;height:auto;background:#f8fafc;border:1px solid var(--line);border-radius:10px}figcaption{padding-top:8px}.steps{padding-left:23px}.steps li{padding-left:5px;margin:9px 0}.takeaways{background:#12273e;color:#fff;border-color:#12273e}.takeaways h2{color:#fff}.takeaways h2 .n{color:#a9cceb}.takeaways li{margin:10px 0}.takeaways strong{color:#b9d8fc}footer{border-top:1px solid var(--line);padding:22px 0 35px;font-size:12px;color:var(--muted)}.sources li{margin:8px 0;overflow-wrap:anywhere}.sources{padding-left:22px}.legend{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 25px}.legend span{border-radius:5px;padding:4px 10px;font-size:12px;font-weight:650}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.trap{border-left:4px solid var(--red);background:#fceef0;padding:16px 18px;border-radius:0 8px 8px 0;margin-top:16px}
+.takeaway{border-left:4px solid var(--green);background:var(--green-bg);padding:14px 16px;border-radius:0 8px 8px 0;margin-top:18px}
+.takeaway strong{color:var(--green)}
+.quiz{margin:14px 0;border:1px solid var(--line);border-radius:10px;background:#f7f9fc;padding:16px 18px 8px}
+.quiz p.q{font-weight:650;margin:0 0 8px}
+.quiz ol{margin:0 0 8px;padding-left:22px}
+.quiz li{margin:4px 0}
+details.answer{margin:6px 0 12px;border-top:1px dashed var(--line);padding-top:8px}
+details.answer summary{cursor:pointer;font-weight:650;color:var(--blue)}
+details.answer .ans{margin:10px 0 6px;padding:12px 14px;background:var(--green-bg);border-radius:8px}
+.weight{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 0}
+.weight article{flex:1;min-width:180px}
+h3{font-size:17px;margin:22px 0 9px}
+h3:first-of-type{margin-top:0}
+@media(max-width:850px){.layout{grid-template-columns:1fr;gap:20px}aside nav{position:static;display:flex;gap:5px 15px;flex-wrap:wrap;align-items:center}nav strong{width:100%}nav a{padding:3px 0}nav button{margin:0 0 0 auto;font-size:13px}.hero{padding:36px 0}.wrap{padding:0 20px}.layout{padding-top:22px}.grid3{grid-template-columns:1fr}}
+@media(max-width:540px){.grid,.grid3{grid-template-columns:1fr}.section{padding:21px 17px;border-radius:11px}.wrap{padding:0 14px}h2{font-size:22px}.hero p{font-size:17px}.legend{gap:6px}th,td{padding:9px 10px}.choreography{min-width:570px}.diagram text{font-family:Arial,sans-serif}.small{font-size:12px}}
+@media print{@page{size:A4;margin:15mm}body{background:white;font-size:10.5pt;line-height:1.5}.wrap{max-width:none;padding:0}header{background:white;color:#182a40;border-bottom:2px solid #182a40}header:after,aside,.skip{display:none}.hero{padding:0 0 18px}.hero h1{font-size:30pt}.hero p,.eyebrow{color:#425267}.meta span{border-color:#bac9d9}.layout{display:block;padding-top:20px}.section{box-shadow:none;border-radius:0;padding:18px;margin-bottom:16px}h2,h3{break-after:avoid}table,figure,.card,.note,.trap,.takeaway,pre,.takeaways,.quiz{break-inside:avoid}thead{display:table-header-group}tr{break-inside:avoid}.table-wrap{overflow:visible}.choreography{min-width:0}.takeaways{background:#eef2f7;color:#182a40}.takeaways h2,.takeaways strong,.takeaways h2 .n{color:#182a40}pre{white-space:pre-wrap;overflow-wrap:anywhere}.hero,.card,.tag,.note,.trap,.takeaway,pre,th,.diagram{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:#145bb0}footer{padding-bottom:0}}
+
+  .sitenav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;max-width:900px;margin:0 auto 16px;font-family:Segoe UI,Arial,sans-serif;font-size:.92em}
+  .sitenav a{color:#1e3a8a;text-decoration:none;background:#fff;padding:6px 12px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .sitenav a:hover{background:#eef2ff}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a href="../index.html#group-2.5">&larr; Chapter 2 contents</a><span><a href="2.4.html">Previous: 2.4</a> <a href="2.5.1.html">Next: 2.5.1</a></span></nav>
+
+<a class="skip" href="#main">Skip to explanation</a>
+<div class="wrap" style="padding-top:16px;padding-bottom:16px;font-size:13px"><a href="../index.html#group-2.5">← Chapter 2 contents</a><span style="color:#56677b"> &nbsp;/&nbsp; 2.5</span></div>
+
+<header><div class="wrap"><div class="hero"><div class="eyebrow">HL7 v2.8 · Control chapter · Section 2.5</div>
+<h1>Message<br>framework</h1>
+<p>The building blocks of a v2.8 message — and the rules that name, delimit, size, and acknowledge them.</p>
+<div class="meta"><span>Illustrated study guide</span><span>Teaching examples</span><span>Technical review · 30 November 2026</span></div>
+</div></div></header>
+
+<div class="wrap layout"><aside>
+<nav aria-label="Document sections"><strong>In this guide</strong>
+<a href="#where">00 · Where it sits</a>
+<a href="#messages">01 · Messages</a>
+<a href="#segments">02 · Segments &amp; groups</a>
+<a href="#fields">03 · Fields</a>
+<a href="#delimiters">04 · Delimiters</a>
+<a href="#length">05 · Length &amp; truncation</a>
+<a href="#choreography">06 · Acknowledgment choreography</a>
+<a href="#example">07 · Worked MSH example</a>
+<a href="#traps">08 · Exam traps</a>
+<a href="#quiz">09 · Self-check</a>
+<a href="#references">Sources &amp; section map</a>
+<button type="button" onclick="window.print()">Print / Save PDF</button>
+</nav>
+</aside>
+<main id="main">
+<p class="lead">Section 2.5 defines the constituents of an abstract message: what a message is, how segments and fields are specified, which delimiter characters hold the encoded form together, how length and truncation work, and — new documentation in this version’s framework — what acknowledgments a trigger event should expect.</p>
+<div class="legend" aria-label="Color key"><span class="accept">Blue · Structure</span><span class="application">Purple · Data</span><span class="good">Green · Takeaway / worked example</span><span class="warn">Amber · Important rule</span><span class="bad">Red · Exam trap</span></div>
+
+<section class="section" id="where">
+<h2><span class="n">00 / Where it sits</span>Context in Chapter 2 and on the exam</h2>
+<p>Section 2.5 is the vocabulary chapter for everything that follows. It explains how abstract messages used later in the Standard are defined. Construction — turning that definition into an encoded character stream — is specified next, in <a href="2.6.html">§2.6</a>. Acknowledgments themselves were introduced conceptually in §2.3; this section adds the choreography that must be documented for a trigger event.</p>
+<div class="weight">
+<article class="card accept"><h3>In the chapter</h3><p>After §2.3 Conceptual approach (trigger events, original and enhanced acknowledgments, queries) and §2.4 Communications environment. Before §2.6 construction, §2.7 escapes, and §2.9 processing rules.</p></article>
+<article class="card application"><h3>Exam weight</h3><p>Together, <strong>§2.3–2.5 is about 20%</strong> of the HL7 v2.8 Control exam — typically <strong>10–15 questions</strong>. Framework details (delimiters, field status, length marks, choreography) are frequent traps.</p></article>
+</div>
+<ul>
+<li><strong>2.5.1</strong> Messages — the atomic unit, message type, and trigger event.</li>
+<li><strong>2.5.2</strong> Segments and segment groups — IDs, optionality, repetition, and the anchor-segment rule.</li>
+<li><strong>2.5.3</strong> Fields — population states and the attribute-table columns (position, length, data type, optionality, repetition, table, ID, name).</li>
+<li><strong>2.5.4</strong> Message delimiters — including the v2.8 truncation character <code>#</code>.</li>
+<li><strong>2.5.5</strong> Length — normative length, conformance length, and the truncation pattern.</li>
+<li><strong>2.5.6</strong> Acknowledgment choreography — expected immediate and application acks from MSH-15 and MSH-16.</li>
+</ul>
+<div class="note"><strong>Official cross-reference slip.</strong> The opening paragraph of §2.5 says message construction rules “can be found in section 2.5.5.” In the published v2.8 text, §2.5.5 is <em>Length</em>; construction rules are in §2.6. Treat this as a typo in the Standard, not as a reason to study construction under 2.5.5.</div>
+<p class="source"><a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading11">§2.5</a></p>
+</section>
+
+<section class="section" id="messages">
+<h2><span class="n">01 / 2.5.1 Messages</span>The atomic unit of an exchange</h2>
+<p>A <strong>message</strong> is the atomic unit of data transferred between systems. It is made of segments in a defined sequence. Each message has a <strong>message type</strong> that states its purpose — for example, ADT carries portions of a patient’s Patient Administration data.</p>
+<ul>
+<li>A <strong>three-character code</strong> in the message identifies its type. Official types are listed in the Message Type list, Appendix A.</li>
+<li>The real-world event that initiates the exchange is a <strong>trigger event</strong> (see §2.3.1). Official event codes are in HL7 Table 0003 – Event type (Chapter 2C). Examples given in the Standard include a patient being admitted, or an order event occurring.</li>
+<li>The relationship between message types and trigger event codes is <strong>one-to-many</strong>: a message type may be associated with more than one trigger event code, but <strong>the same trigger event code may not be associated with more than one message type</strong>.</li>
+<li>All message types and trigger event codes beginning with <strong>Z</strong> are reserved for locally defined messages. <strong>Z codes SHALL NOT be defined within the HL7 Standard.</strong></li>
+</ul>
+<div class="takeaway"><strong>Key takeaway.</strong> Name the pair correctly: message type (purpose, 3 characters) plus trigger event (the real-world cause). One type can have many events; one event code cannot belong to two types. Z is local only.</div>
+<p class="source"><a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading12">§2.5.1</a></p>
+</section>
+
+<section class="section" id="segments">
+<h2><span class="n">02 / 2.5.2 Segments and segment groups</span>Logical groupings — and how to keep them parsable</h2>
+<p>A <strong>segment</strong> is a logical grouping of data fields. In a message a segment may be required or optional, and it may occur once or be allowed to repeat. Each segment has a name — the Standard’s ADT example uses Message Header (MSH), Event Type (EVN), Patient ID (PID), and Patient Visit (PV1).</p>
+<ul>
+<li>Each segment is identified by a unique <strong>three-character Segment ID</strong>. Segment definitions live in various chapters; the assigned ID codes are listed in Appendix A.</li>
+<li>Segment ID codes beginning with <strong>Z</strong> are reserved for locally defined segments. <strong>Z codes SHALL NOT be defined within the HL7 Standard.</strong></li>
+</ul>
+<h3>Segment groups and the anchor segment</h3>
+<p>Two or more segments may be organized as a <strong>segment group</strong>. A group may be required or optional, and it might or might not repeat. A group is assigned a <strong>name that is a permanent identifier and may not be changed</strong>.</p>
+<p>As of v2.5, the <strong>first segment in a newly defined segment group is required</strong>, to help avoid unparsable messages. That required first segment is the <strong>anchor segment</strong>.</p>
+<h3>The same segment name in more than one place</h3>
+<p>A named segment X may appear more than once in an abstract message syntax. That is not the same thing as repetition of a single location. If X appears in two individual or group locations, and either appearance is optional or repeating (in an individual location or in a group), then the occurrences of X <strong>SHALL be separated by at least one required segment of a different name</strong>. Otherwise a message instance can be ambiguous about which location an occurrence belongs to.</p>
+<div class="grid">
+<article class="card accept"><h3>Parsable pattern</h3><p>Two uses of the same segment type that differ in optionality or repetition are separated by a <em>required</em> segment of another name (the Standard’s SEG2 / SEG3 in the proper-grouping examples).</p></article>
+<article class="card application"><h3>Unparsable pattern</h3><p>Two uses of SEG1 sit next to each other — or inside optional/repeating groups — with no required different segment between them. A parser cannot tell which location a SEG1 belongs to.</p></article>
+</div>
+<div class="table-wrap"><table>
+<caption>Abstract-syntax reminders used in §2.5.2 (curly braces = repeating, square brackets = optional)</caption>
+<thead><tr><th scope="col">Proper (idea)</th><th scope="col">Unparsable (idea)</th></tr></thead>
+<tbody>
+<tr><td>Repeating SEG1, then required SEG2, then optional SEG1</td><td>Repeating SEG1 immediately followed by optional SEG1</td></tr>
+<tr><td>Optional SEG1, then a group that starts with required SEG2 before another SEG1</td><td>A group and a neighboring structure both expose SEG1 without a required different segment between them</td></tr>
+<tr><td>Required SEG1, optional SEG2, required SEG3, then repeating SEG1</td><td>Optional or repeating wrappers around two SEG1 appearances with no required separator</td></tr>
+</tbody>
+</table></div>
+<p class="small">The official examples are drawn as abstract message syntax diagrams in §2.5.2. The rule to memorize is the required-separator rule, not the exact layout of every figure.</p>
+<div class="takeaway"><strong>Key takeaway.</strong> Segment IDs are three characters; Z is local only. A newly defined group starts with a required <em>anchor</em> segment. If the same segment name appears in two places and either appearance is optional or repeating, a required segment of a different name must stand between them.</div>
+<p class="source"><a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading13">§2.5.2</a></p>
+</section>
+
+<section class="section" id="fields">
+<h2><span class="n">03 / 2.5.3 Fields</span>A string of characters — with a defined status and a defined row in the table</h2>
+<p>A <strong>field</strong> is a string of characters. Fields used in HL7 segments are defined by HL7; a comprehensive data dictionary is in Appendix A. Version-compatibility rules for fields are in §2.8; local-extension rules are in §2.11. Updating database records from repeating segments is pointed to §2.10.5.</p>
+
+<h3>2.5.3.0 Field or component status — three population states</h3>
+<p>HL7 does not specify how a system stores data inside an application. When fields are transmitted, they are sent as character strings. In a message, a field SHALL exist in one of three population states:</p>
+<div class="grid3">
+<article class="card accept"><h3>Populated</h3><p>Also called valued, non-blank, not empty. The sender sends a value. Example given in the Standard: <code>|1234567^^^MR^KP-CA|</code> for a medical record number. A populated field may still contain a code that means “no information” or “unknown.”</p></article>
+<article class="card application"><h3>Not populated</h3><p>Also called unpopulated, blank, empty, not present, missing. The sender does not supply a value — and might or might not have one. <strong>Without a conformance profile, the receiver can make no inference from the absence.</strong> If a Conformance Message Profile is in effect, §2.B applies.</p></article>
+<article class="card" style="border-color:var(--amber);background:var(--amber-bg);color:var(--amber)"><h3 style="color:var(--amber)">Null</h3><p style="color:var(--ink)">Any existing value for the corresponding database element in the receiving application should be deleted. This is sent as two double quotes between delimiters: <code>|""|</code>. Using consecutive double quotes as the <em>only</em> content of a field for any other purpose is prohibited. Construction details for null fields are in §2.6.</p></article>
+</div>
+
+<h3>What the segment attribute table records</h3>
+<p>Each chapter’s segment attribute tables describe the fields of a segment. For every field the Standard specifies:</p>
+<div class="table-wrap"><table>
+<caption>Field columns in a segment attribute table (§2.5.3)</caption>
+<thead><tr><th scope="col">Column</th><th scope="col">Label</th><th scope="col">What it is</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. Position</th><td>SEQ</td><td>Ordinal position of the field within the segment; used to refer to the field in the comments that follow the table (§2.5.3.1).</td></tr>
+<tr><th scope="row">2. Normative length</th><td>LEN</td><td>If applicable, how many characters one occurrence may occupy if populated. Full rules in §2.5.5 (§2.5.3.2).</td></tr>
+<tr><th scope="row">3. Conformance length</th><td>C.LEN</td><td>If applicable, the conformance length of the field or component. Full rules in §2.5.5 (§2.5.3.3).</td></tr>
+<tr><th scope="row">4. Data type</th><td>DT</td><td>The building block that constructs or restricts the field’s contents. If the type is variable, the tables show <code>varies</code> (§2.5.3.4).</td></tr>
+<tr><th scope="row">5. Optionality</th><td>OPT</td><td>Whether the field is required, optional, or conditional in the segment (§2.5.3.5).</td></tr>
+<tr><th scope="row">6. Repetition</th><td>RP/#</td><td>Whether — and how many times — the field may repeat (§2.5.3.6). Official heading spelling in the table list is “Repitition.”</td></tr>
+<tr><th scope="row">7. Table</th><td>TBL#</td><td>Table identifier. §2.5.3.7 itself only refers the reader to Chapter 2.C, Code Tables.</td></tr>
+<tr><th scope="row">8. ID number</th><td>ITEM#</td><td>A small integer that uniquely identifies the data item throughout the Standard (§2.5.3.8).</td></tr>
+<tr><th scope="row">9. Name</th><td>ELEMENT NAME</td><td>Descriptive name of the data item (§2.5.3.9).</td></tr>
+</tbody>
+</table></div>
+<p>Chapter 2A uses similar tables for data-type components, with columns for position, normative length, conformance length, data type, optionality, table identifier, component name, comments, and a section reference (SEC.REF) to where the data type is defined. Component tables do not include a repetition column — see below.</p>
+
+<h3>2.5.3.4 Data types</h3>
+<p>Each field is assigned a data type that defines its value domain — the values it SHALL take. The type SHALL be taken from the list in Chapter 2A (see also §2.15). Types are either:</p>
+<ul>
+<li><strong>Primitive</strong> — a series of characters as specified by the type; or</li>
+<li><strong>Composite</strong> — a series of components, each of which is itself assigned a data type (primitive or composite). Components of a component are <strong>subcomponents</strong>, and they SHALL only be assigned primitive data types.</li>
+</ul>
+<p>Data types do not specify application storage. In transit, fields are character strings as specified by the data type.</p>
+
+<h3>2.5.3.5 Optionality</h3>
+<div class="table-wrap"><table>
+<caption>Optionality designations (OPT column)</caption>
+<thead><tr><th scope="col">Code</th><th scope="col">Meaning</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>R</code></th><td>Required</td></tr>
+<tr><th scope="row"><code>RE</code></th><td>Required but may be empty. The field or component description SHALL stipulate when it may be empty.</td></tr>
+<tr><th scope="row"><code>O</code></th><td>Optional</td></tr>
+<tr><th scope="row"><code>C(a/b)</code></th><td>Conditional on the trigger event or on some other field(s). The definitions after the segment table should give the algorithm. A conditional element has a condition predicate (see §2.B.7.9). If the predicate is true, follow the rules for <em>a</em>; if false, follow the rules for <em>b</em>. Each of <em>a</em> and <em>b</em> shall be one of <code>R</code>, <code>RE</code>, <code>O</code>, or <code>X</code>, and they may be the same.</td></tr>
+<tr><th scope="row"><code>X</code></th><td>Not used with this trigger event</td></tr>
+<tr><th scope="row"><code>B</code></th><td>Left in for backward compatibility with previous versions. The field definitions should denote optionality for prior versions.</td></tr>
+<tr><th scope="row"><code>W</code></th><td>Withdrawn</td></tr>
+</tbody>
+</table></div>
+<div class="note blue"><strong>Document optionality explicitly.</strong> For Version 2.3 and higher, optionality should be spelled out in the field definitions after each segment table — and also when optionality changes with the trigger event. Conditionality in Chapter 2 is further expanded in Chapter 2.B (the C(a/b) approach). From v2.5 onward, optionality, table references, and lengths of data-type components are supplied in the component tables; the text after those tables elaborates on them.</div>
+
+<h3>2.5.3.6 Repetition</h3>
+<p>The value in the repetition column is the <strong>maximum number of allowed occurrences</strong> (for example, <code>3</code> means three occurrences). If unspecified, there is only one occurrence — the field cannot repeat. <strong>Components and subcomponents may not repeat</strong>, so this column does not apply to them.</p>
+<div class="table-wrap"><table>
+<caption>Repetition designations (RP/# column)</caption>
+<thead><tr><th scope="col">Value</th><th scope="col">Meaning</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>N</code> or blank</th><td>No repetition</td></tr>
+<tr><th scope="row"><code>Y</code></th><td>The field may repeat an indefinite or site-determined number of times</td></tr>
+<tr><th scope="row">(integer)</th><td>The field may repeat up to the number of times specified</td></tr>
+</tbody>
+</table></div>
+<p>Each occurrence may contain the number of characters specified by the field’s maximum length. As of v2.5 the Repetition column is to be left <strong>blank if the field SHALL NOT repeat</strong>. Some work groups leave it blank for readability; a blank SHALL NOT be read as “may optionally repeat.”</p>
+
+<h3>2.5.3.9 Name</h3>
+<p>When the same element name is used in more than one segment, it SHALL have the <strong>same data type, the same semantic meaning, and the same ID number</strong> in each. To avoid ambiguity, whenever a field is referenced, the <strong>segment name and position SHALL always be included</strong> (for example, PID-5, not just “Patient Name”).</p>
+<div class="takeaway"><strong>Key takeaway.</strong> Empty is not null: <code>|""|</code> means delete; a missing value authorizes no inference unless a profile says otherwise. Learn the OPT and RP/# codes, and always name a field as <em>segment plus position</em>.</div>
+<p class="source"><a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading14">§2.5.3</a> · <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading15">§2.5.3.0</a> · <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading19">§2.5.3.4</a> · <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading20">§2.5.3.5</a> · <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading21">§2.5.3.6</a></p>
+</section>
+
+<section class="section" id="delimiters">
+<h2><span class="n">04 / 2.5.4 Message delimiters</span>The characters that make structure visible</h2>
+<p>Encoding a message uses special characters: the segment terminator, field separator, component separator, subcomponent separator, repetition separator, escape character, and truncation character.</p>
+<p>The <strong>segment terminator is always a carriage return</strong> (ASCII hex <code>0D</code>). It cannot be changed by implementers. The other delimiters are defined in the MSH segment: the <strong>field delimiter occupies the 4th character position</strong> of the message, and the remaining delimiters appear in <strong>Encoding Characters (MSH-2)</strong>, which is the first field after the segment ID. The delimiter values in MSH are the delimiter values used throughout that entire message.</p>
+<p>In the absence of other considerations, HL7 recommends the suggested values in Figure 2-1. A site may limit the subset of possible delimiters by negotiation; the receiver parses with the delimiters that actually appear in MSH. The binary representation of delimiter characters will vary with the character set used in the message.</p>
+<div class="table-wrap"><table class="choreography">
+<caption>Figure 2-1. Delimiter values (suggested / recommended)</caption>
+<thead><tr><th scope="col">Delimiter</th><th scope="col">Suggested value</th><th scope="col">Encoding character position</th><th scope="col">Usage</th></tr></thead>
+<tbody>
+<tr><th scope="row">Segment terminator</th><td><code>&lt;cr&gt;</code></td><td>—</td><td>Terminates a segment record. This value cannot be changed by implementers.</td></tr>
+<tr><th scope="row">Field separator</th><td><code>|</code></td><td>—</td><td>Separates two adjacent data fields within a segment. It also separates the segment ID from the first data field in each segment.</td></tr>
+<tr><th scope="row">Component separator</th><td><code>^</code></td><td>1</td><td>Separates adjacent components of data fields where allowed.</td></tr>
+<tr><th scope="row">Repetition separator</th><td><code>~</code></td><td>2</td><td>Separates multiple occurrences of a field where allowed.</td></tr>
+<tr><th scope="row">Escape character</th><td><code>\</code></td><td>3</td><td>Escape character for use with any field, component, or subcomponent represented by an ST, TX, or FT data type.</td></tr>
+<tr><th scope="row">Subcomponent separator</th><td><code>&amp;</code></td><td>4</td><td>Separates adjacent subcomponents of data fields where allowed.</td></tr>
+<tr><th scope="row">Truncation character</th><td><code>#</code></td><td>5</td><td>Character used for the truncation pattern. See §2.5.5.2. This fifth encoding character is the v2.8 addition.</td></tr>
+</tbody>
+</table></div>
+<pre aria-label="Recommended delimiter declaration in MSH">MSH<span class="b">|</span><span class="p">^~\&amp;#</span><span class="b">|</span>HIS...</pre>
+<div class="note"><strong>MSH needs special counting.</strong> The fourth character of the message is MSH-1 (here <code>|</code>). The next field, <code>^~\&amp;#</code>, is MSH-2: component, repetition, escape, subcomponent, and the optional fifth truncation character. <code>HIS</code> in this snippet begins MSH-3.</div>
+<div class="takeaway"><strong>Key takeaway.</strong> Carriage return always ends a segment and cannot be negotiated away. Everything else is declared in MSH and then used for the whole message. In v2.8, MSH-2 may be five characters long, ending in <code>#</code>.</div>
+<p class="source"><a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading25">§2.5.4 · Figure 2-1</a></p>
+</section>
+
+<section class="section" id="length">
+<h2><span class="n">05 / 2.5.5 Length</span>Normative length, conformance length, and truncation</h2>
+<p>Length is not generally of conceptual importance in HL7 messages, but most HL7-aware applications store data in ways that impose length limits. Section 2.5.5 explains how lengths are controlled and how interoperability can be arranged.</p>
+
+<h3>2.5.5.0 Normative length</h3>
+<p>When the value domain has clearly established minimum and/or maximum boundaries, those known limits are specified. <strong>Normative lengths are only specified for primitive data types.</strong> Examples in the Standard include a date/time field, a component limited to values such as ABC, SYL, or IDE, and a component that contains a reference to a field in a message.</p>
+<p>The information is given in one of two forms:</p>
+<ul>
+<li>minimum and maximum length separated by two dots, e.g. <code>m..n</code> (the Standard’s worked example of a legal length is <code>1..2</code>); or</li>
+<li>a list of possible lengths separated by commas, e.g. <code>x,y,z</code>.</li>
+</ul>
+<p>When a normative length is asserted, conformant messages SHALL have a length that lies within the specified boundaries. The boundaries are inclusive: <code>1..2</code> means the length SHALL be either 1 or 2.</p>
+<div class="note blue"><strong>Empty is not length zero.</strong> The minimum length is always 1 or more. If an item is optional and no content is present, it is <em>not populated</em>, not present with length 0. The deletion indicator (<code>""</code>) is treated as having no length and therefore fits all length specifications.</div>
+
+<h3>2.5.5.1 Length and persistent data stores</h3>
+<p>Many value domains have no clearly established min/max — parts of names and addresses, codes from external code systems, descriptive text. Systems often store these in fixed-length stores (for example, relational databases) and must impose a limit. That storage length does not directly set the length of the item in the message instance, but it has great significance for interoperability.</p>
+
+<h3>2.5.5.2 Truncation pattern</h3>
+<p>For technical or architectural reasons many applications must limit what they will store. If a real-world value is longer than that limit, the obvious response is to reject the data — and for some items that is the only clinically safe behavior. For other items, such as names and addresses, a system can still function with truncated data. Silent truncation is dangerous: if a long surname is truncated and later returned to the source, the source may fail to match it.</p>
+<p>Therefore, when a value is truncated because it is too long (whether a specification or the application imposes the limit), the value should be truncated at <strong>N−1</strong>, where N is the length limit, and the <strong>final character replaced with a special truncation character</strong>. Later processing — by a system or a human — can then see that truncation occurred.</p>
+<ul>
+<li>The truncation character is not fixed; applications may use any character. The character used in the message is defined in <strong>MSH-2</strong>.</li>
+<li>The <strong>default truncation character is <code>#</code></strong> (hex <code>23</code>), chosen from the narrow range of characters allowed in an instance. The selection of <code>#</code> is taken from ISO 22220 and 27527.</li>
+<li>The truncation character <strong>only represents truncation when it appears as the last character of a truncatable field</strong>.</li>
+<li>It <strong>SHALL be escaped</strong> if the last character of the data that is the maximum allowable size for the component is the truncation character.</li>
+</ul>
+<div class="note"><strong>Official example.</strong> For a field with a conformance length of 5, the content <code>|1234#|</code> is not using <code>#</code> as a truncation marker — it is the actual data. (See the exam-trap note on how this example sits beside the escape rule.)</div>
+
+<h3>2.5.5.3 Conformance length</h3>
+<p>If populated, the conformance length column specifies the <strong>minimum length that applications must be able to store</strong>. Conformant applications <strong>SHALL NOT truncate a value that is shorter than the length specified</strong>. The conformance length is also the minimum value that may be assigned to maximum length in an implementation profile.</p>
+<p>The conformance length may be followed by <code>=</code> or <code>#</code>:</p>
+<ul>
+<li><code>=</code> — the value may <strong>never</strong> be truncated.</li>
+<li><code>#</code> — the truncation behavior defined for the data type applies.</li>
+</ul>
+<p>Applications are <strong>not required</strong> to implement the truncation pattern, even if it may be applied to an item. Applications SHOULD declare their adoption of the truncation pattern in their conformance profiles.</p>
+
+<h3>2.5.5.4 Type and component/field lengths</h3>
+<p>Normative or conformance lengths may be specified on a primitive data type, and also on the components or fields where that type is used. Lengths specified on a field or component <strong>override</strong> the length specified for the type, but must be consistent with the type’s information. If not specified on the use, the type’s own information — if present — applies.</p>
+<p><strong>Minimum and maximum lengths are not assigned for composite data types</strong> (types with more than one component). Derived lengths are not reported in the Standard, though implementers may derive them if they wish. The Standard notes that reporting a length that includes the separator characters, or associating a single length with a composite that must be split when stored, would be misleading.</p>
+
+<h3>2.5.5.5–2.5.5.6 Implications for implementers</h3>
+<p>§2.5.5.5 is titled “Implications for Implementers” and has no separate body text in the published v2.8 chapter. The explanation and summary table follow immediately under §2.5.5.6, whose official heading is the introductory paragraph itself: in an ideal world the Standard could fix a maximum length and every implementation could handle it; because neither is true, the specification defines a normative maximum length, a conformance length, and whether a value may be truncated. The table shows how those parameters interact. The second data type listed is the underlying type the cited type is based upon.</p>
+<div class="table-wrap"><table>
+<caption>Selected rows from the official implications table (paraphrased)</caption>
+<thead><tr><th scope="col">Item</th><th scope="col">LEN / C.LEN pattern</th><th scope="col">Implication</th></tr></thead>
+<tbody>
+<tr><th scope="row">CX.5</th><td>Normative <code>2..5</code></td><td>Only a set of fixed values, all of length 2–5, are allowed. Truncation is not allowed.</td></tr>
+<tr><th scope="row">ID (child type in several rows)</th><td>LEN <code>1..</code>, C.LEN <code>15=</code></td><td>Applications SHALL be able to handle values across the allowed range; because of <code>=</code>, they may not truncate.</td></tr>
+<tr><th scope="row">ED.3 (IANA MIME types)</th><td>C.LEN <code>32</code> on the field; child ID is <code>15=</code></td><td>Applications SHALL handle MIME types up to length 32 (and may handle more). Because truncation is not allowed, they SHALL respond with an error if a MIME type exceeds the length they can handle without truncation.</td></tr>
+<tr><th scope="row">CWE.1</th><td>C.LEN <code>20=</code> (child ST, LEN <code>1..</code>)</td><td>No upper normative limit (external code systems, including long SNOMED CT expressions). Applications SHALL support identifiers up to 20 characters. The identifier is useless if truncated, so truncation is not allowed. Any application-imposed maximum should be published in the conformance profile.</td></tr>
+<tr><th scope="row">FN.1 (surname)</th><td>C.LEN <code>50#</code> (child ST, LEN <code>1..</code>)</td><td>No upper normative limit on all surnames, but applications SHALL handle values up to 50 without truncation. They may truncate longer values; if they do, the truncation pattern should be followed.</td></tr>
+<tr><th scope="row">XAD.5 (postal/ZIP code)</th><td>C.LEN <code>12=</code></td><td>No imposed normative worldwide limit, but 12 is described as covering currently known postal systems. Because the value is used as an identifier in postal delivery, it is not appropriate to truncate it.</td></tr>
+<tr><th scope="row">XPN.12 (name date)</th><td>DTM LEN <code>4..24</code>, C.LEN <code>8#</code></td><td>By default a highly precise date (including milliseconds and a time zone) is allowed. Applications are not required to implement that precision; they may truncate to the day containing the specified interval.</td></tr>
+<tr><th scope="row">CWE.16 (value-set date)</th><td>Overrides DTM’s <code>8#</code> with C.LEN <code>8=</code></td><td>Applications must handle a date to the day and are <em>not</em> allowed to truncate the publication date, because it identifies a version of the value set. A full date/time is recommended but not required. Base DTM rules may be overridden where DTM is used.</td></tr>
+<tr><th scope="row">NTE.1 (set ID)</th><td>SI LEN <code>1..4</code>, C.LEN <code>4=</code></td><td>The set ID may be any value from 1 to 9999; applications are required to handle all of these values.</td></tr>
+<tr><th scope="row">SN.2 (numeric)</th><td>NM LEN <code>1..16</code>, no C.LEN</td><td>NM defines its own truncation pattern from the semantics of numbers; the truncation character is not used. Those NM rules SHALL always be followed; the application SHALL reject the instance if it cannot conform.</td></tr>
+<tr><th scope="row">ED.5</th><td>TX; no LEN or C.LEN</td><td>Arbitrary-length text. That does <em>not</em> mean applications must handle infinite length; they may define limits in their conformance profiles. The length handled may depend on the type of the data.</td></tr>
+</tbody>
+</table></div>
+<div class="takeaway"><strong>Key takeaway.</strong> LEN is the legal size of a populated primitive value. C.LEN is what an application must be able to store — and it must not truncate anything shorter. Suffix <code>=</code> means never truncate; suffix <code>#</code> means the type’s truncation pattern may apply. If you do truncate, cut at N−1 and end with the MSH-2 truncation character (default <code>#</code>).</div>
+<p class="source"><a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading26">§2.5.5</a> · <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading29">§2.5.5.2</a> · <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading30">§2.5.5.3</a> · <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading33">§2.5.5.6</a></p>
+</section>
+
+<section class="section" id="choreography">
+<h2><span class="n">06 / 2.5.6 Acknowledgment choreography</span>What acks a trigger event should expect</h2>
+<p>The official heading is spelled “Acknowledegment Choreography.” <strong>Acknowledgement choreography</strong> is defined as the definition of the acknowledgements to be expected for a given trigger event. It is required to document the expected acknowledgement based on the values in <strong>MSH-15</strong> and <strong>MSH-16</strong> (written MSH.15 and MSH.16 in this section).</p>
+<div class="note blue"><strong>Flagged as new framework material.</strong> This subsection is the place the v2.8 Control exam expects you to connect MSH-15 / MSH-16 with the immediate (accept) ack versus the application ack. The published v2.8 text also contains the sentence “As of V2.9, all chapters SHALL include in their trigger event definitions the acknowledgement choreography.” That wording appears in the February 2014 v2.8 Final Standard itself; see Exam traps.</div>
+<ul>
+<li>At the <strong>transport level only an ACK should be returned</strong>, never an application response message.</li>
+<li>The combination <strong>MSH-15 valued and MSH-16 blank</strong> disallows a standalone application response associated with a prior request. The Standard’s own wording uses the identifiers WPR / WPP / ORP (see the ambiguity note below): a WPR cannot stand on its own because it is a response to a WPP; some profiles send WPP (or equivalent) with MSH-15 = Always and MSH-16 = Never, but use an ORP (or equivalent).</li>
+</ul>
+<div class="table-wrap"><table class="choreography">
+<caption>Example of Acknowledgment Choreography (official table in §2.5.6)</caption>
+<thead>
+<tr><th scope="col">Field name</th><th scope="col">Field value: Original mode</th><th scope="col" colspan="3">Field value: Enhanced mode</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">MSH.15</th><td>Blank</td><td>Valued</td><td>Blank</td><td>Valued</td></tr>
+<tr><th scope="row">MSH.16</th><td>Blank</td><td>Blank</td><td>Valued</td><td>Valued</td></tr>
+<tr><th scope="row">Immediate Ack</th><td>—</td><td>ACK</td><td>—</td><td>ACK</td></tr>
+<tr><th scope="row">Application Ack</th><td>WPP</td><td>—</td><td>WPP</td><td>WPP</td></tr>
+</tbody>
+</table></div>
+<p>Read the table as four columns of expected behavior:</p>
+<div class="grid">
+<article class="card accept"><h3>Original mode</h3><p>MSH-15 and MSH-16 are both blank. There is no immediate (accept) ack. An application ack is expected (shown in the example as WPP).</p></article>
+<article class="card application"><h3>Enhanced, accept only</h3><p>MSH-15 valued, MSH-16 blank. An immediate ACK is expected, and no application ack. This is the combination the prose says cannot carry a standalone application response.</p></article>
+<article class="card accept"><h3>Enhanced, application only</h3><p>MSH-15 blank, MSH-16 valued. No immediate ACK. An application ack is expected (WPP in the example).</p></article>
+<article class="card application"><h3>Enhanced, both</h3><p>MSH-15 and MSH-16 both valued. Both an immediate ACK and an application ack (WPP) are expected.</p></article>
+</div>
+<div class="note"><strong>WPP, WPR, and ORP are used but not defined in this section.</strong> In the official table, WPP stands in the Application Ack cells wherever an application acknowledgement is expected, and ACK stands in the Immediate Ack cells wherever an accept acknowledgement is expected. The bullet about WPR / WPP / ORP is poorly edited official prose; do not invent expansions for those identifiers. What you can say with confidence is the four-column pattern above, plus the rule that a transport-level response should be an ACK, not an application response message. The Accept and Application Acknowledgment Type fields themselves are defined later (MSH-15 / MSH-16 in §2.14); original and enhanced modes are introduced in §2.3.</div>
+<div class="takeaway"><strong>Key takeaway.</strong> Choreography is the documented pair of expected acks for a trigger event, driven by MSH-15 (immediate / accept) and MSH-16 (application). Blank / blank is original mode (application ack only). An immediate ACK appears only when MSH-15 is valued. Both valued means both acks.</div>
+<p class="source"><a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading34">§2.5.6</a></p>
+</section>
+
+<section class="section" id="example">
+<h2><span class="n">07 / Worked example</span>Read one MSH line from left to right</h2>
+<p>This invented header uses the recommended Figure 2-1 delimiters, including the v2.8 truncation character. It is a teaching illustration, not a Standard example. The sending application is <code>EHR</code>, the receiving application is <code>LAB</code>, and the message control ID is <code>MSG105</code>.</p>
+<pre id="msh-example">MSH<span class="b">|</span><span class="p">^~\&amp;#</span><span class="b">|</span>EHR|HOSP|LAB|HOSP|20261130214500+0300||ADT^A01^ADT_A01|MSG105|P|2.8<span class="g">⟨CR⟩</span></pre>
+<p class="small"><code>⟨CR⟩</code> is a display label for one carriage-return character; it is not literal message text. Trailing MSH fields after the version are omitted, so MSH-15 and MSH-16 are not populated — original-mode choreography in the §2.5.6 table.</p>
+<div class="table-wrap"><table>
+<caption>Annotated reading of the example</caption>
+<thead><tr><th scope="col">Location</th><th scope="col">Example value</th><th scope="col">Why it matters</th></tr></thead>
+<tbody>
+<tr><th scope="row">Segment ID</th><td><code>MSH</code></td><td>Three-character segment ID. The field separator after it is also the first data field’s left delimiter.</td></tr>
+<tr><th scope="row">MSH-1</th><td><code>|</code></td><td>The fourth character of the message. Field separator for every segment that follows.</td></tr>
+<tr><th scope="row">MSH-2</th><td><code>^~\&amp;#</code></td><td>Encoding characters, positions 1–5: component <code>^</code>, repetition <code>~</code>, escape <code>\</code>, subcomponent <code>&amp;</code>, truncation <code>#</code>.</td></tr>
+<tr><th scope="row">MSH-3</th><td><code>EHR</code></td><td>The first application name after the encoding characters. If you mis-count MSH-1 and MSH-2, this value lands in the wrong field.</td></tr>
+<tr><th scope="row">MSH-7</th><td><code>20261130214500+0300</code></td><td>Date/time of the message. A typical case of a value domain with a clearly bounded normative length (see §2.5.5.0).</td></tr>
+<tr><th scope="row">MSH-8</th><td>Empty</td><td>Two adjacent bars. The position is still there; the field is not populated. That is not a null delete.</td></tr>
+<tr><th scope="row">MSH-9</th><td><code>ADT^A01^ADT_A01</code></td><td>One field with three components, held together by the component separator declared in MSH-2. Message type <code>ADT</code> plus trigger event <code>A01</code> — one type may have many events; this event code is not reused on another type.</td></tr>
+<tr><th scope="row">MSH-10</th><td><code>MSG105</code></td><td>Message control ID — the identifier later acks will point back to.</td></tr>
+<tr><th scope="row">MSH-12</th><td><code>2.8</code></td><td>Version ID. After this, MSH-13 and MSH-14 are also omitted in this short example.</td></tr>
+<tr><th scope="row">MSH-15 / MSH-16</th><td>Not populated</td><td>Original mode in the choreography table: no immediate ACK; an application ack is expected.</td></tr>
+</tbody>
+</table></div>
+<p>The same header in enhanced mode with both acknowledgment fields valued would keep every earlier position and then populate MSH-15 and MSH-16. Per the official table, that combination expects an immediate ACK and an application ack. If only MSH-15 were valued and MSH-16 were left blank, only the immediate ACK would be expected.</p>
+<p class="source">Teaching illustration using the delimiter declaration in <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading25">§2.5.4</a> and the choreography table in <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading34">§2.5.6</a>. Field meanings for MSH positions beyond this framework discussion are defined in §2.14.</p>
+</section>
+
+<section class="section" id="traps">
+<h2><span class="n">08 / Exam traps</span>The details that flip an otherwise easy question</h2>
+<div class="trap"><strong>Trap: construction is not in 2.5.5.</strong> The first paragraph of §2.5 points to “section 2.5.5” for message construction rules. In the published book, 2.5.5 is Length and 2.6 is Message Construction Rules. If a question asks where construction is specified, answer 2.6.</div>
+<div class="trap"><strong>Trap: one trigger event, one message type.</strong> The relationship is one-to-many, but the “many” sits on the message-type side. A message type may have several trigger events; a trigger event code may not be reused on a second message type.</div>
+<div class="trap"><strong>Trap: Z means local, never Standard.</strong> This applies to message types, trigger event codes, <em>and</em> segment IDs. Z codes SHALL NOT be defined within the HL7 Standard.</div>
+<div class="trap"><strong>Trap: repetition of a location is not the same as the same segment name in two locations.</strong> Optional or repeating uses of the same segment name in two places need a required segment of a different name between them. A newly defined group also needs a required first <em>anchor</em> segment.</div>
+<div class="trap"><strong>Trap: empty, unknown, and null are three different things.</strong> A populated field may contain a code that means “unknown.” A missing field (not populated) lets the receiver infer nothing unless a profile governs the implementation. Null is only <code>|""|</code> and means delete the existing database value. You may not use <code>""</code> as a field’s sole content for any other purpose.</div>
+<div class="trap"><strong>Trap: a blank RP/# column does not mean “may repeat.”</strong> As of v2.5, blank means the field SHALL NOT repeat. <code>Y</code> is the “indefinite or site-determined” mark. Components and subcomponents never repeat.</div>
+<div class="trap"><strong>Trap: the carriage return is not in MSH-2, and <code>#</code> is.</strong> The segment terminator is fixed (hex 0D) and cannot be changed. The truncation character is the optional fifth encoding character in MSH-2; the default is <code>#</code>. It only means truncation when it is the last character of a truncatable field.</div>
+<div class="trap"><strong>Trap: a trailing <code>#</code> is not always a truncation marker.</strong> It only represents truncation when it is the last character of a <em>truncatable</em> field. The official example for a conformance length of 5, <code>|1234#|</code>, is actual data, not a truncation marker. The Standard also says the character SHALL be escaped if the last character of the data at the maximum allowable size is the truncation character — so the example and the escape rule need to be read together, not as a license to treat every final <code>#</code> as truncation.</div>
+<div class="trap"><strong>Trap: C.LEN <code>=</code> versus C.LEN <code>#</code>.</strong> Applications SHALL NOT truncate a value shorter than the conformance length. <code>=</code> forbids truncation entirely; <code>#</code> allows the type’s truncation pattern. If truncation happens, it is N−1 characters plus the truncation character — not a silent cut to N. Applications are not required to implement the pattern, but SHOULD declare whether they do.</div>
+<div class="trap"><strong>Trap: “As of V2.9” appears in the v2.8 book.</strong> §2.5.6 in the February 2014 Version 2.8 Final Standard says all chapters SHALL include acknowledgment choreography as of V2.9. For this exam, still learn 2.5.6 as part of v2.8 Control. Do not assume the table is absent from v2.8, and do not invent a v2.9-only rule beyond what that sentence actually says.</div>
+<div class="trap"><strong>Trap: MSH-15 valued / MSH-16 blank is not original mode.</strong> Original mode is both blank (application ack only, no immediate ACK). MSH-15 valued and MSH-16 blank is enhanced accept-ack-only. The Standard also says that combination does not permit a standalone application response.</div>
+<p class="source">Traps compiled from the published §2.5 rules; they are study flags, not additional normative requirements.</p>
+</section>
+
+<section class="section" id="quiz">
+<h2><span class="n">09 / Self-check</span>Five questions — answers stay hidden until you open them</h2>
+<p>Try each item before opening the answer. These are study questions written for this page; they are not official exam items.</p>
+
+<div class="quiz">
+<p class="q">1. Which statement about message types and trigger events is correct?</p>
+<ol type="A">
+<li>A trigger event code may be associated with more than one message type.</li>
+<li>A message type may be associated with more than one trigger event code, but the same trigger event code may not be associated with more than one message type.</li>
+<li>The relationship is always one-to-one.</li>
+<li>Trigger event codes beginning with Z may be defined in the Standard if they appear in Table 0003.</li>
+</ol>
+<details class="answer"><summary>Show answer</summary>
+<div class="ans"><strong>B.</strong> Section 2.5.1 states a one-to-many relationship: one message type may have many trigger event codes, but a given trigger event code may not be associated with more than one message type. Z types and Z events are reserved for local use and SHALL NOT be defined within the Standard.</div>
+</details>
+</div>
+
+<div class="quiz">
+<p class="q">2. In the header <code>MSH|^~\&amp;#|HIS...</code>, what is MSH-2, and which character is the recommended v2.8 truncation character?</p>
+<ol type="A">
+<li><code>|</code> is MSH-2; the truncation character is <code>\</code>.</li>
+<li><code>^~\&amp;#</code> is MSH-2; the truncation character is <code>#</code>, the fifth encoding character.</li>
+<li><code>HIS</code> is MSH-2; the truncation character is <code>&amp;</code>.</li>
+<li>The segment terminator is declared in MSH-2 as the first encoding character.</li>
+</ol>
+<details class="answer"><summary>Show answer</summary>
+<div class="ans"><strong>B.</strong> The fourth character of the message is MSH-1 (the field separator <code>|</code>). MSH-2 is Encoding Characters: <code>^</code> component, <code>~</code> repetition, <code>\</code> escape, <code>&amp;</code> subcomponent, and <code>#</code> truncation (Figure 2-1, position 5). The segment terminator is a fixed carriage return (hex 0D) and is not declared in MSH-2. <code>HIS</code> begins MSH-3.</div>
+</details>
+</div>
+
+<div class="quiz">
+<p class="q">3. A sender transmits an empty field for a patient’s middle name, and later transmits <code>|""|</code> for a previous employer. What should the receiver conclude?</p>
+<ol type="A">
+<li>Both mean “delete the existing database value.”</li>
+<li>Empty means “unknown”; <code>""</code> means “not populated.”</li>
+<li>The empty field is not populated, so without a conformance profile the receiver can make no inference; <code>|""|</code> is null and means the existing corresponding database value should be deleted.</li>
+<li>Both encodings are illegal.</li>
+</ol>
+<details class="answer"><summary>Show answer</summary>
+<div class="ans"><strong>C.</strong> Section 2.5.3.0 distinguishes three states. Not populated (empty / missing) authorizes no inference unless a profile is in effect. Null is only the two-double-quote form and means delete. A populated field could carry a code that means “unknown,” but emptiness itself does not mean that. Using <code>""</code> as a field’s only content for any purpose other than null is prohibited.</div>
+</details>
+</div>
+
+<div class="quiz">
+<p class="q">4. A surname component is specified with C.LEN <code>50#</code>. An application can store 50 characters and receives a 70-character surname. Which statement is correct?</p>
+<ol type="A">
+<li>It must reject the message; the <code>#</code> suffix means truncation is never allowed.</li>
+<li>It SHALL NOT truncate, because 50 is a normative maximum length.</li>
+<li>It may truncate values longer than 50; if it does, it should follow the truncation pattern (keep 49 characters and end with the truncation character, default <code>#</code>).</li>
+<li>It may silently truncate to 50 characters with no trailing marker.</li>
+</ol>
+<details class="answer"><summary>Show answer</summary>
+<div class="ans"><strong>C.</strong> In the official implications table, FN.1 (surname) has C.LEN <code>50#</code>: applications SHALL handle values up to 50 without truncation, and may truncate longer values. The <code>#</code> suffix means the type’s truncation behavior applies — not a ban on truncation (that would be <code>=</code>). If truncation is performed, the pattern in §2.5.5.2 is to cut at N−1 and put the truncation character in the last position. Silent truncation to N is exactly what the pattern is designed to avoid. Applications are not required to implement the pattern, but if they truncate they should follow it.</div>
+</details>
+</div>
+
+<div class="quiz">
+<p class="q">5. In the §2.5.6 example table, MSH-15 is valued and MSH-16 is blank. What acknowledgments are expected?</p>
+<ol type="A">
+<li>An immediate ACK and an application ack.</li>
+<li>An immediate ACK only (no application ack). The same combination is the one the section says does not permit a standalone application response.</li>
+<li>Original mode: an application ack only, and no immediate ACK.</li>
+<li>No acknowledgments at all, because enhanced mode requires both fields to be valued.</li>
+</ol>
+<details class="answer"><summary>Show answer</summary>
+<div class="ans"><strong>B.</strong> Enhanced mode with only MSH-15 valued yields Immediate Ack = ACK and Application Ack = — in the official table. Original mode is the first column (both fields blank), which expects an application ack and no immediate ACK. Both fields valued (last column) is the case that expects both acks. The prose also states that MSH-15 valued / MSH-16 blank disallows a standalone application response associated with a prior request.</div>
+</details>
+</div>
+</section>
+
+<section class="section takeaways" id="takeaways">
+<h2><span class="n">Remember before you move on</span>One line per subsection</h2>
+<ul>
+<li><strong>2.5.1:</strong> A message is the atomic unit; type (3 characters) × many trigger events; never the other way around; Z is local only.</li>
+<li><strong>2.5.2:</strong> Segments have 3-character IDs; a new group starts with a required anchor; two uses of the same name need a required different segment between them if either use is optional or repeating.</li>
+<li><strong>2.5.3:</strong> Populated, not populated, and null (<code>|""|</code>) are distinct; cite every field as segment plus position; learn OPT and RP/#.</li>
+<li><strong>2.5.4:</strong> <code>&lt;CR&gt;</code> is fixed; <code>| ^ ~ \ &amp; #</code> are the recommended delimiters, declared in MSH and used for the whole message.</li>
+<li><strong>2.5.5:</strong> LEN bounds a legal populated primitive; C.LEN is what you must store; <code>=</code> never truncate, <code>#</code> may truncate with the N−1 + truncation-character pattern.</li>
+<li><strong>2.5.6:</strong> Document expected acks from MSH-15 and MSH-16; immediate ACK only when MSH-15 is valued; both blank is original mode.</li>
+</ul>
+</section>
+
+<section class="section" id="references">
+<h2>Sources &amp; section map</h2>
+<p class="small">Primary source: official HL7 Version 2.8 Chapter 2 (Control), February 2014 Final Standard, section 2.5 and its subsections, taken from the uploaded chapter PDF (extracted with <code>pdftotext -layout</code>). Cross-checked against the published HTML hosted by HL7 Europe. Teaching examples (the annotated MSH line and the four-column reading of the choreography table) and this study layout were created for this guide; they are not reproductions of Standard examples, other than the official delimiter values, optionality/repetition codes, choreography table, and paraphrased implications-table rows. This page covers §2.5 as a whole.</p>
+<ul class="sources">
+<li><a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading11">2.5 — Message Framework</a></li>
+<li><a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading12">2.5.1 — Messages</a></li>
+<li><a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading13">2.5.2 — Segments and segment groups</a></li>
+<li><a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading14">2.5.3 — Fields</a></li>
+<li><a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading15">2.5.3.0 — Field or Component Status</a></li>
+<li><a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading16">2.5.3.1 — Position</a></li>
+<li><a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading17">2.5.3.2 — Length</a> · <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading18">2.5.3.3 — Conformance Length</a> · <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading19">2.5.3.4 — Data type</a></li>
+<li><a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading20">2.5.3.5 — Optionality</a> · <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading21">2.5.3.6 — Repetition</a> · <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading22">2.5.3.7 — Table</a></li>
+<li><a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading23">2.5.3.8 — ID number</a> · <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading24">2.5.3.9 — Name</a></li>
+<li><a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading25">2.5.4 — Message delimiters (Figure 2-1)</a></li>
+<li><a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading26">2.5.5 — Length</a> · <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading27">2.5.5.0</a> · <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading29">2.5.5.2 Truncation Pattern</a> · <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading30">2.5.5.3 Conformance Length</a></li>
+<li><a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading34">2.5.6 — Acknowledegment Choreography</a></li>
+</ul>
+<p><a href="../index.html#group-2.5">← Return to Chapter 2 contents</a></p>
+</section>
+
+</main>
+</div>
+
+<footer><div class="wrap">HL7 v2.8 / Control / §2.5 · Message Framework · Illustrated study edition</div></footer>
+</body>
+</html>

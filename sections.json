@@ -57,7 +57,7 @@
     "number": "2.5",
     "title": "Message framework",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading11",
-    "available": false
+    "available": true
   },
   {
     "number": "2.5.1",
