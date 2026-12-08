@@ -1,1 +1,140 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.10.2.0 · Segment fragmentation/continuation using the ADD segment · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.10.2.0</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.10.2.0</div><h1>Segment fragmentation/continuation using the ADD segment</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.10">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading72">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.10.2.0 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.2.0</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.10.2.0: Segment fragmentation/continuation using the ADD segment, with diagrams and examples.">
+<title>2.10.2.0 · Segment fragmentation/continuation using the ADD segment · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">Chapter 2 contents</a> / <a href="2.10.html">Special protocols</a> / 2.10.2.0</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.10 pages"><strong>Special HL7 protocols</strong><a href="2.10.html">2.10 · Special HL7 protocols</a><a href="2.10.1.html">2.10.1 · Sequence number protocol</a><a href="2.10.2.html">2.10.2 · Continuation messages and segments</a><a href="2.10.2.0.html" aria-current="page">2.10.2.0 · Segment fragmentation/continuation using the ADD segment</a><a href="2.10.2.1.html">2.10.2.1 · Segment fragmentation/continuation using the DSC segment</a><a href="2.10.2.2.html">2.10.2.2 · Segment fragmentation across messages</a><a href="2.10.3.html">2.10.3 · HL7 batch protocol</a><a href="2.10.3.0.html">2.10.3.0 · HL7 batch file structure</a><a href="2.10.3.1.html">2.10.3.1 · Related segments and data usage</a><a href="2.10.3.2.html">2.10.3.2 · Acknowledging batches</a><a href="2.10.3.3.html">2.10.3.3 · Batch message as a query response</a><a href="2.10.4.html">2.10.4 · Protocol for interpreting repeating segments or segment groups in an update Message</a><a href="2.10.4.1.html">2.10.4.1 · Snapshot mode update definition</a><a href="2.10.4.1.1.html">2.10.4.1.1 · Snapshot Mode and Repeating Segments - Example</a><a href="2.10.4.1.2.html">2.10.4.1.2 · Snapshot Mode and Repeating Segment Groups</a><a href="2.10.4.2.html">2.10.4.2 · Action code/unique identifier mode update definition</a><a href="2.10.5.html">2.10.5 · Protocol for interpreting repeating fields in an update message</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.10.2.0 · Detailed explanation</div>
+<h1>Segment fragmentation/continuation using the ADD segment</h1>
+<p class="lead">Cut a long segment at any character, put the rest into one or more ADD segments that follow it — the receiver simply glues the characters back on.</p>
+<div class="summary">Since <b>v2.4</b> the <code>ADD</code> segment can break a long segment into shorter segments <b>within a single HL7 message</b>. The segment being continued ends at an <b>arbitrary character position</b>; every following <code>ADD|…</code> contributes the characters <b>after</b> <code>ADD|</code> to it, until a non-ADD segment appears. The first <code>|</code> of each ADD is <b>not</b> part of the data; everything after it — including a trailing <code>|</code> — <b>is</b>. An ADD with <b>no field separator at all</b> is a different signal (§2.10.2.2).</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#rules">The three rules</a></li><li><a href="#example">The standard's example, character by character</a></li><li><a href="#algo">How a receiver reassembles</a></li><li><a href="#obx">Worked example: a long report in OBX-5</a></li><li><a href="#trailing">The trailing delimiter matters</a></li><li><a href="#meaning">No meaning in the placement</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="rules"><span class="n">1 · Rules</span>The three rules</h2>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>To break a large segment (call it <code>ANY</code>):</p><p><b>a)</b> ANY is ended at an <b>arbitrary character position</b> and terminated with the normal segment terminator (carriage return).</p><p><b>b)</b> The following segment is ADD. <b>All characters after “ADD” and the field separator</b> are logically part of the preceding segment. All succeeding consecutive ADD segments contribute characters to ANY until a non-ADD segment is found.</p><p><b>c)</b> An ADD segment <b>with no field separator</b> takes on special meaning — see “Segment fragmentation across messages”.</p></div>
+<div class="callout"><strong>A numbering slip in the standard</strong><p>Rule c) points to “Section 2.10.2.3”, but the section it means — <i>Segment fragmentation across messages</i> — is numbered <a href="2.10.2.2.html">2.10.2.2</a> in v2.8. If an exam quotes the cross-reference, the topic is what matters.</p></div>
+
+<h2 id="example"><span class="n">2 · Example</span>The standard's example, character by character</h2>
+<div class="msg"><div class="cap">Physical segments in the message</div><pre><code><span class="s">A</span>|1
+<span class="s">B</span>|2
+<span class="s">C</span>|34
+<span class="s">ADD</span>|5|678|
+<span class="s">ADD</span>|90
+<span class="s">D</span>|1</code></pre></div>
+<div class="msg"><div class="cap">Logical segments after reassembly</div><pre><code><span class="s">A</span>|1
+<span class="s">B</span>|2
+<span class="s">C</span>|<span class="k">345|678|90</span>
+<span class="s">D</span>|1</code></pre></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 330" role="img" aria-label="Character-level reassembly of segment C from C|34, ADD|5|678| and ADD|90" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Consolas,monospace"><defs><marker id="d0a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<text x="20" y="28" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#12273e">Physical segments (each ends with a carriage return)</text>
+<g font-size="17" font-weight="700">
+<rect x="20" y="42" width="78" height="34" rx="5" fill="#edf5ff" stroke="#145bb0"/><text x="32" y="65" fill="#145bb0">C|34</text>
+<rect x="120" y="42" width="45" height="34" rx="5" fill="#eef1f5" stroke="#c7d2de"/><text x="128" y="65" fill="#9aa7b6" text-decoration="line-through">ADD</text><rect x="165" y="42" width="18" height="34" fill="#fceef0" stroke="#a33241"/><text x="169" y="65" fill="#a33241">|</text><rect x="183" y="42" width="86" height="34" rx="0" fill="#eaf7ef" stroke="#26855e"/><text x="189" y="65" fill="#146849">5|678|</text>
+<rect x="300" y="42" width="45" height="34" rx="5" fill="#eef1f5" stroke="#c7d2de"/><text x="308" y="65" fill="#9aa7b6" text-decoration="line-through">ADD</text><rect x="345" y="42" width="18" height="34" fill="#fceef0" stroke="#a33241"/><text x="349" y="65" fill="#a33241">|</text><rect x="363" y="42" width="38" height="34" fill="#fff6df" stroke="#c98400"/><text x="369" y="65" fill="#855000">90</text></g>
+<g font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="11"><text x="142" y="96" fill="#56677b" text-anchor="middle">segment ID:</text><text x="142" y="110" fill="#56677b" text-anchor="middle">dropped</text><text x="174" y="128" fill="#a33241" text-anchor="middle">1st “|”: dropped</text><text x="226" y="96" fill="#146849" text-anchor="middle">kept, incl.</text><text x="226" y="110" fill="#146849" text-anchor="middle">trailing “|”</text><text x="382" y="96" fill="#855000" text-anchor="middle">kept</text></g>
+<g stroke="#56677b" stroke-width="1.6" fill="none"><path d="M59,78 V170 H120" marker-end="url(#d0a)"/><path d="M226,136 V170 H200" /><path d="M382,116 V170 H300"/></g>
+<text x="20" y="160" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#12273e">Logical segment</text>
+<g font-size="19" font-weight="700"><rect x="120" y="176" width="34" height="38" fill="#edf5ff" stroke="#145bb0"/><text x="128" y="201" fill="#145bb0">C|</text><rect x="154" y="176" width="24" height="38" fill="#edf5ff" stroke="#145bb0"/><text x="157" y="201" fill="#145bb0">34</text><rect x="178" y="176" width="78" height="38" fill="#eaf7ef" stroke="#26855e"/><text x="182" y="201" fill="#146849">5|678|</text><rect x="256" y="176" width="30" height="38" fill="#fff6df" stroke="#c98400"/><text x="260" y="201" fill="#855000">90</text></g>
+<g font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="12"><text x="20" y="252" font-weight="700" fill="#12273e">Resulting fields of C</text>
+<rect x="20" y="264" width="150" height="50" rx="8" fill="#fff" stroke="#9fb1c4"/><text x="95" y="285" text-anchor="middle" fill="#12273e" font-weight="700">C-1 = 345</text><text x="95" y="303" text-anchor="middle" fill="#56677b" font-size="11">“34” + “5”</text>
+<rect x="190" y="264" width="150" height="50" rx="8" fill="#fff" stroke="#9fb1c4"/><text x="265" y="285" text-anchor="middle" fill="#12273e" font-weight="700">C-2 = 678</text><text x="265" y="303" text-anchor="middle" fill="#56677b" font-size="11">from the first ADD</text>
+<rect x="360" y="264" width="150" height="50" rx="8" fill="#fff" stroke="#9fb1c4"/><text x="435" y="285" text-anchor="middle" fill="#12273e" font-weight="700">C-3 = 90</text><text x="435" y="303" text-anchor="middle" fill="#56677b" font-size="11">from the second ADD</text>
+<text x="540" y="280" fill="#56677b">The cut fell in the middle</text><text x="540" y="296" fill="#56677b">of C-1 — and that is fine:</text><text x="540" y="312" fill="#56677b">ADD works on characters.</text></g>
+</svg></div><figcaption>Figure 1 · Reassembly is pure string concatenation: drop “ADD” and its first field separator, append everything else. The trailing “|” of the first ADD is data — it closes C-2.</figcaption></figure>
+<div class="callout amber"><strong>Think in characters, not fields</strong><p>The field numbers of an ADD segment do not line up with the fields of the segment being continued. In the example, ADD-1 of the first ADD (“5”) is the <i>end</i> of C-1, and ADD-1 of the second ADD (“90”) is C-3. Only the concatenated string has meaning.</p></div>
+
+<h2 id="algo"><span class="n">3 · Algorithm</span>How a receiver reassembles</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 330" role="img" aria-label="Receiver flowchart for ADD segments inside one message" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="d0b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<rect x="280" y="10" width="200" height="40" rx="8" fill="#12273e"/><text x="380" y="35" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Read next segment</text>
+<line x1="380" y1="50" x2="380" y2="72" stroke="#56677b" stroke-width="2" marker-end="url(#d0b)"/>
+<polygon points="250,115 380,75 510,115 380,155" fill="#fff" stroke="#145bb0" stroke-width="1.5"/><text x="380" y="112" font-size="12.5" font-weight="700" fill="#145bb0" text-anchor="middle">Segment ID = ADD?</text><text x="380" y="129" font-size="11" fill="#145bb0" text-anchor="middle">(after a non-ADD segment)</text>
+<line x1="250" y1="115" x2="150" y2="115" stroke="#56677b" stroke-width="2" marker-end="url(#d0b)"/><text x="200" y="107" font-size="11.5" font-weight="700" fill="#56677b" text-anchor="middle">No</text>
+<rect x="10" y="88" width="136" height="64" rx="8" fill="#eaf7ef" stroke="#26855e"/><text x="78" y="112" font-size="12" font-weight="700" fill="#146849" text-anchor="middle">Previous segment</text><text x="78" y="128" font-size="12" font-weight="700" fill="#146849" text-anchor="middle">is complete</text><text x="78" y="144" font-size="10.5" fill="#146849" text-anchor="middle">parse it normally</text>
+<line x1="380" y1="155" x2="380" y2="180" stroke="#56677b" stroke-width="2" marker-end="url(#d0b)"/><text x="392" y="173" font-size="11.5" font-weight="700" fill="#56677b">Yes</text>
+<polygon points="240,225 380,183 520,225 380,267" fill="#fff" stroke="#c98400" stroke-width="1.5"/><text x="380" y="222" font-size="12.5" font-weight="700" fill="#855000" text-anchor="middle">Field separator</text><text x="380" y="239" font-size="12.5" font-weight="700" fill="#855000" text-anchor="middle">after “ADD”?</text>
+<line x1="520" y1="225" x2="560" y2="225" stroke="#56677b" stroke-width="2" marker-end="url(#d0b)"/><text x="540" y="217" font-size="11.5" font-weight="700" fill="#56677b" text-anchor="middle">No</text>
+<rect x="564" y="190" width="186" height="72" rx="8" fill="#f4effc" stroke="#6940a5"/><text x="657" y="213" font-size="12" font-weight="700" fill="#6940a5" text-anchor="middle">Empty ADD: segment</text><text x="657" y="229" font-size="12" font-weight="700" fill="#6940a5" text-anchor="middle">continues in the next</text><text x="657" y="245" font-size="12" font-weight="700" fill="#6940a5" text-anchor="middle">message → §2.10.2.2</text>
+<line x1="380" y1="267" x2="380" y2="284" stroke="#56677b" stroke-width="2" marker-end="url(#d0b)"/><text x="392" y="280" font-size="11.5" font-weight="700" fill="#56677b">Yes</text>
+<rect x="230" y="288" width="300" height="36" rx="8" fill="#edf5ff" stroke="#145bb0"/><text x="380" y="311" font-size="12" font-weight="700" fill="#145bb0" text-anchor="middle">Append characters after “ADD|” to previous</text>
+<path d="M530,306 H740 V30 H484" fill="none" stroke="#56677b" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#d0b)"/><text x="735" y="168" font-size="11" fill="#56677b" text-anchor="end">loop</text>
+</svg></div><figcaption>Figure 2 · The receiver keeps the previous segment “open” while ADD segments follow, and parses it only when a different segment arrives.</figcaption></figure>
+<div class="msg"><div class="cap">The same logic as pseudo-code</div><pre><code><span class="c">// segments = physical segments of one message, in order</span>
+logical = []
+for seg in segments:
+    if seg starts with "ADD" + fieldSeparator:
+        logical[last] = logical[last] + seg.substring(4)   <span class="c">// drop "ADD|"</span>
+    else if seg == "ADD":
+        markContinuedInNextMessage(logical[last])          <span class="c">// §2.10.2.2</span>
+    else:
+        logical.append(seg)
+parse(logical)                                             <span class="c">// split fields only now</span></code></pre></div>
+
+<h2 id="obx"><span class="n">4 · Worked example</span>A long report in OBX-5</h2>
+<p>A radiology system may only accept segments of up to, say, 60 characters (the limit is negotiated — see <a href="2.10.2.html">§2.10.2</a>). The report text in OBX-5 is longer, so the sender cuts the OBX and continues it in ADD segments within the same message.</p>
+<div class="msg"><div class="cap">Physical message (each line ≤ 60 characters)</div><pre><code><span class="s">MSH</span>|^~\&amp;|RIS|CITYHOSP|EHR|CITYHOSP|20261209113000||ORU^R01^ORU_R01|RIS-8812|P|2.8
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">OBR</span>|1||XR-55120^RIS|CHEST2V^Chest X-ray 2 views^L
+<span class="s">OBX</span>|1|TX|IMPRESSION^Impression^L||No focal consolidat
+<span class="s">ADD</span>|ion. No pleural effusion. Heart size within normal l
+<span class="s">ADD</span>|imits.||||||F
+<span class="s">NTE</span>|1||Compared with prior study of 20261102.</code></pre></div>
+<div class="msg"><div class="cap">Logical OBX the receiver processes</div><pre><code><span class="s">OBX</span>|1|TX|IMPRESSION^Impression^L||<span class="k">No focal consolidation. No pleural effusion. Heart size within normal limits.</span>||||||<span class="m">F</span></code></pre></div>
+<p>Count the fields of the logical OBX: OBX-5 is the report text and the <code>F</code> after six more separators is OBX-11 Observation Result Status (final). The NTE is a different segment, so it ends the continuation.</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 200" role="img" aria-label="Three physical lines forming one logical OBX segment" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Consolas,monospace"><defs><marker id="d0c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<g font-size="12"><rect x="20" y="16" width="430" height="28" rx="5" fill="#edf5ff" stroke="#145bb0"/><text x="30" y="35" fill="#145bb0">OBX|1|TX|IMPRESSION^Impression^L||No focal consolidat</text>
+<rect x="20" y="52" width="430" height="28" rx="5" fill="#eaf7ef" stroke="#26855e"/><text x="30" y="71" fill="#146849"><tspan fill="#9aa7b6">ADD|</tspan>ion. No pleural effusion. Heart size within normal l</text>
+<rect x="20" y="88" width="430" height="28" rx="5" fill="#eaf7ef" stroke="#26855e"/><text x="30" y="107" fill="#146849"><tspan fill="#9aa7b6">ADD|</tspan>imits.||||||F</text>
+<rect x="20" y="124" width="430" height="28" rx="5" fill="#fff" stroke="#c7d2de"/><text x="30" y="143" fill="#56677b">NTE|1||Compared with prior study of 20261102.</text></g>
+<g font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="12"><path d="M455,30 H480 V102 H455" fill="none" stroke="#145bb0" stroke-width="2"/><line x1="480" y1="66" x2="510" y2="66" stroke="#56677b" stroke-width="1.6" marker-end="url(#d0c)"/><text x="518" y="60" fill="#145bb0" font-weight="700">one logical OBX</text><text x="518" y="77" fill="#56677b">cut twice, mid-word</text>
+<line x1="455" y1="138" x2="510" y2="138" stroke="#56677b" stroke-width="1.6" marker-end="url(#d0c)"/><text x="518" y="135" fill="#56677b">non-ADD segment:</text><text x="518" y="151" fill="#56677b">continuation ends</text>
+<text x="20" y="182" fill="#56677b" font-size="11.5">Grey “ADD|” is removed by the receiver; everything else on the green lines is appended to the OBX.</text></g>
+</svg></div><figcaption>Figure 3 · Cuts can fall mid-word. The receiver must not add spaces or line breaks when joining.</figcaption></figure>
+
+<h2 id="trailing"><span class="n">5 · Detail</span>The trailing delimiter matters</h2>
+<p>Because every character after <code>ADD|</code> is data, a <code>|</code> at the end of an ADD segment <b>ends a field</b> of the segment being continued. Section 2.17.4 turns this into a sender rule:</p>
+<div class="std"><span class="label">Sending application note (§2.17.4)</span><p>In the ADD segment, a trailing field delimiter after the final field has <b>explicit meaning</b>. The sender should <b>not</b> include a trailing field delimiter for the last field in the ADD segment unless it has <b>completely valued</b> that field from the message being continued.</p></div>
+<div class="table-scroll"><table><thead><tr><th>Physical lines</th><th>Logical result</th><th>What the trailing “|” did</th></tr></thead><tbody>
+<tr><td><code>NTE|1||Fasting since</code><br><code>ADD| midnight|</code><br><code>ADD|RE</code></td><td><code>NTE|1||Fasting since midnight|RE</code></td><td>Closed NTE-3; “RE” became NTE-4 (comment type)</td></tr>
+<tr class="hl"><td><code>NTE|1||Fasting since</code><br><code>ADD| midnight</code><br><code>ADD|RE</code></td><td><code>NTE|1||Fasting since midnightRE</code></td><td>Missing “|” — “RE” was glued onto the comment text</td></tr></tbody></table></div>
+<p>Note also the <b>leading space</b> in <code>ADD| midnight</code>: it is data. Dropping it would produce “sincemidnight”.</p>
+
+<h2 id="meaning"><span class="n">6 · Semantics</span>No meaning in the placement</h2>
+<div class="callout red"><strong>The cut is not a message</strong><p>Unless an explicit agreement exists between the systems, a receiving application <b>should not infer semantic meaning from where the ADD segment is placed</b>. A cut after “consolidat” does not mean a paragraph, sentence or section boundary. The sender is free to cut wherever its buffer fills up.</p></div>
+
+<h2 id="traps"><span class="n">7 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“The first | of each ADD is part of the value.”</strong> No — “ADD” and its first field separator are dropped; the rest is kept.</li>
+<li><strong>“The trailing | of an ADD is ignored.”</strong> No — it is part of the value and closes a field.</li>
+<li><strong>“A segment can only be split at a field boundary.”</strong> No — at an arbitrary character position.</li>
+<li><strong>“Only one ADD may follow a segment.”</strong> No — all consecutive ADD segments contribute characters until a non-ADD segment.</li>
+<li><strong>“ADD placement marks a paragraph or section.”</strong> No — no semantic meaning unless explicitly agreed.</li>
+<li><strong>“An ADD with nothing after it is an empty continuation.”</strong> No — an ADD <i>without a field separator</i> means “continued in the next message” (§2.10.2.2).</li></ul>
+
+<h2 id="quiz"><span class="n">8 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Reassemble: <code>PID|1||12345^^^HOSP^MR||DO</code> · <code>ADD|E^JANE||1980</code> · <code>ADD|0214|F</code></summary><p><code>PID|1||12345^^^HOSP^MR||<wbr>DOE^JANE||<wbr>19800214|F</code> — PID-5 = DOE^JANE, PID-7 = 19800214, PID-8 = F.</p></details>
+<details><summary>In <code>C|34</code> · <code>ADD|5|678|</code> · <code>ADD|90</code>, what is C-2?</summary><p>678. C-1 = 345, C-3 = 90.</p></details>
+<details><summary>Since which version can ADD break a segment within a single message?</summary><p>Version 2.4.</p></details>
+<details><summary>When does the receiver know the continued segment is complete?</summary><p>When it reads a segment that is not an ADD (or the message ends).</p></details>
+<details><summary>What does an ADD segment with no field separator mean?</summary><p>That the preceding segment continues in a later message — the cross-message idiom of §2.10.2.2.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Purpose:</strong> split one long segment inside one message (since v2.4).</li><li><strong>Cut:</strong> any character position; end with a normal segment terminator.</li><li><strong>Glue:</strong> drop “ADD|”, append the rest; repeat for consecutive ADDs.</li><li><strong>Delimiters:</strong> first “|” of ADD is syntax; a trailing “|” is data.</li><li><strong>No semantics</strong> in the placement of ADD.</li><li><strong>ADD without “|”</strong> → continued in the next message (§2.10.2.2).</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading72">HL7 v2.8 §2.10.2.0</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.10.2.html">Previous: 2.10.2</a><a class="button" href="2.10.2.1.html">Next: 2.10.2.1</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.2.0</div></footer>
+</body>
+</html>

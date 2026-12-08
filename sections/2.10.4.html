@@ -1,1 +1,114 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.10.4 · Protocol for interpreting repeating segments or segment groups in an update Message · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.10.4</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.10.4</div><h1>Protocol for interpreting repeating segments or segment groups in an update Message</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.10">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading80">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.10.4 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.4</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.10.4: Protocol for interpreting repeating segments or segment groups in an update Message, with diagrams and examples.">
+<title>2.10.4 · Protocol for interpreting repeating segments or segment groups in an update Message · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">Chapter 2 contents</a> / <a href="2.10.html">Special protocols</a> / 2.10.4</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.10 pages"><strong>Special HL7 protocols</strong><a href="2.10.html">2.10 · Special HL7 protocols</a><a href="2.10.1.html">2.10.1 · Sequence number protocol</a><a href="2.10.2.html">2.10.2 · Continuation messages and segments</a><a href="2.10.2.0.html">2.10.2.0 · Segment fragmentation/continuation using the ADD segment</a><a href="2.10.2.1.html">2.10.2.1 · Segment fragmentation/continuation using the DSC segment</a><a href="2.10.2.2.html">2.10.2.2 · Segment fragmentation across messages</a><a href="2.10.3.html">2.10.3 · HL7 batch protocol</a><a href="2.10.3.0.html">2.10.3.0 · HL7 batch file structure</a><a href="2.10.3.1.html">2.10.3.1 · Related segments and data usage</a><a href="2.10.3.2.html">2.10.3.2 · Acknowledging batches</a><a href="2.10.3.3.html">2.10.3.3 · Batch message as a query response</a><a href="2.10.4.html" aria-current="page">2.10.4 · Protocol for interpreting repeating segments or segment groups in an update Message</a><a href="2.10.4.1.html">2.10.4.1 · Snapshot mode update definition</a><a href="2.10.4.1.1.html">2.10.4.1.1 · Snapshot Mode and Repeating Segments - Example</a><a href="2.10.4.1.2.html">2.10.4.1.2 · Snapshot Mode and Repeating Segment Groups</a><a href="2.10.4.2.html">2.10.4.2 · Action code/unique identifier mode update definition</a><a href="2.10.5.html">2.10.5 · Protocol for interpreting repeating fields in an update message</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.10.4 · Detailed explanation</div>
+<h1>Protocol for interpreting repeating segments or segment groups in an update Message</h1>
+<p class="lead">An update message arrives with two NK1 segments. The receiver already has three next of kin. Does it now have two, five, or three with two changed? This section makes the answer predictable.</p>
+<div class="summary">Repeating segments (e.g. <code>[{NK1}]</code>, <code>[{OBX}]</code>) and repeating segment groups (e.g. <code>{ORC RXO [{RXC}]}</code>, <code>[{IN1 [IN2] [{IN3}]}]</code>) in an <b>update</b> message can be interpreted in one of two ways: <b>snapshot</b> mode — the set received <b>replaces</b> the whole set held — or <b>action code / unique identifier</b> mode — each member carries its own instruction (add, update, delete) and a <b>stable identifier</b>. Where both are possible, the <b>messaging partners agree</b> which one an interface uses, and both sides must document predictable rules (ideally in the <b>conformance profile</b>), including who is the <b>system of record</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#problem">The problem</a></li><li><a href="#what">Repeating segments and segment groups</a></li><li><a href="#two">The two update modes</a></li><li><a href="#which">Which mode applies?</a></li><li><a href="#agree">Agreement, profiles and the system of record</a></li><li><a href="#pages">The subsection pages</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="problem"><span class="n">1 · Problem</span>The problem</h2>
+<p>An <b>update</b> message changes information the receiver already stores. For single-occurrence segments this is easy: the new PID replaces the old PID. For <b>repeating</b> segments it is ambiguous:</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 300" role="img" aria-label="The ambiguity: receiver holds three NK1 rows, update brings two NK1; possible results are replace, append or merge" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="u1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<rect x="20" y="20" width="200" height="130" rx="10" fill="#f8fafc" stroke="#9fb1c4"/><text x="120" y="42" font-size="12.5" font-weight="700" fill="#12273e" text-anchor="middle">Receiver holds</text>
+<g font-size="12" font-family="ui-monospace,Consolas,monospace"><rect x="36" y="54" width="168" height="24" rx="4" fill="#fff" stroke="#c7d2de"/><text x="44" y="71" fill="#12273e">NK1 Nancy (sister)</text><rect x="36" y="84" width="168" height="24" rx="4" fill="#fff" stroke="#c7d2de"/><text x="44" y="101" fill="#12273e">NK1 Nelda (sister)</text><rect x="36" y="114" width="168" height="24" rx="4" fill="#fff" stroke="#c7d2de"/><text x="44" y="131" fill="#12273e">NK1 Neville (brother)</text></g>
+<rect x="20" y="170" width="200" height="100" rx="10" fill="#edf5ff" stroke="#145bb0"/><text x="120" y="192" font-size="12.5" font-weight="700" fill="#145bb0" text-anchor="middle">Update A31 brings</text>
+<g font-size="12" font-family="ui-monospace,Consolas,monospace"><rect x="36" y="204" width="168" height="24" rx="4" fill="#fff" stroke="#145bb0"/><text x="44" y="221" fill="#145bb0">NK1 Nancy (sister)</text><rect x="36" y="234" width="168" height="24" rx="4" fill="#fff" stroke="#145bb0"/><text x="44" y="251" fill="#145bb0">NK1 Neville (brother)</text></g>
+<g stroke="#56677b" stroke-width="1.6" fill="none"><path d="M222,145 C280,145 280,60 318,60" marker-end="url(#u1a)"/><path d="M222,160 H318" marker-end="url(#u1a)"/><path d="M222,175 C280,175 280,250 318,250" marker-end="url(#u1a)"/></g>
+<rect x="322" y="24" width="418" height="72" rx="10" fill="#eaf7ef" stroke="#26855e"/><text x="336" y="46" font-size="12.5" font-weight="700" fill="#146849">Replace? → 2 next of kin (Nelda removed)</text><text x="336" y="66" font-size="11.5" fill="#12273e">“the message is the complete current list”</text><text x="336" y="84" font-size="11.5" fill="#146849" font-weight="700">= snapshot mode</text>
+<rect x="322" y="124" width="418" height="72" rx="10" fill="#fceef0" stroke="#a33241"/><text x="336" y="146" font-size="12.5" font-weight="700" fill="#a33241">Append? → 5 next of kin (duplicates)</text><text x="336" y="166" font-size="11.5" fill="#12273e">“the message adds to what you have”</text><text x="336" y="184" font-size="11.5" fill="#a33241" font-weight="700">= a misinterpretation without action codes</text>
+<rect x="322" y="214" width="418" height="72" rx="10" fill="#fff6df" stroke="#c98400"/><text x="336" y="236" font-size="12.5" font-weight="700" fill="#855000">Merge? → 3 next of kin, two “touched”</text><text x="336" y="256" font-size="11.5" fill="#12273e">“the message changes only the members it names”</text><text x="336" y="274" font-size="11.5" fill="#855000" font-weight="700">= needs action codes + unique identifiers</text>
+</svg></div><figcaption>Figure 1 · Without an agreed rule, the same message can lead to three different databases. HL7's answer is: snapshot mode, or action-code/unique-identifier mode — never guesswork.</figcaption></figure>
+
+<h2 id="what"><span class="n">2 · Terms</span>Repeating segments and segment groups</h2>
+<div class="table-scroll"><table><thead><tr><th>Kind</th><th>Abstract syntax</th><th>Example in plain words</th></tr></thead><tbody>
+<tr><td>Repeating segment</td><td><code>[{NK1}]</code></td><td>Zero or more next-of-kin segments</td></tr>
+<tr><td>Repeating segment</td><td><code>[{OBX}]</code></td><td>Zero or more observations</td></tr>
+<tr><td>Repeating segment group</td><td><code>{ORC RXO [{RXC}]}</code></td><td>One or more pharmacy orders, each with optional components</td></tr>
+<tr><td>Repeating segment group</td><td><code>[{IN1 [IN2] [{IN3}]}]</code></td><td>Zero or more insurance plans, each with optional additional info and certifications</td></tr></tbody></table></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 220" role="img" aria-label="A repeating segment versus a repeating segment group with its anchoring segment" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Consolas,monospace">
+<rect x="20" y="20" width="300" height="180" rx="12" fill="#f8fafc" stroke="#9fb1c4"/><text x="170" y="42" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#12273e" text-anchor="middle">Repeating segment [{NK1}]</text>
+<g font-size="13"><rect x="50" y="60" width="240" height="30" rx="5" fill="#edf5ff" stroke="#145bb0"/><text x="62" y="80" fill="#145bb0">NK1|1|…</text><rect x="50" y="98" width="240" height="30" rx="5" fill="#edf5ff" stroke="#145bb0"/><text x="62" y="118" fill="#145bb0">NK1|2|…</text><rect x="50" y="136" width="240" height="30" rx="5" fill="#edf5ff" stroke="#145bb0"/><text x="62" y="156" fill="#145bb0">NK1|3|…</text></g>
+<text x="170" y="188" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="11" fill="#56677b" text-anchor="middle">each repetition is one segment</text>
+<rect x="340" y="20" width="400" height="180" rx="12" fill="#f8fafc" stroke="#9fb1c4"/><text x="540" y="42" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#12273e" text-anchor="middle">Repeating group [{IN1 [IN2] [{IN3}]}]</text>
+<g font-size="13"><rect x="360" y="56" width="175" height="124" rx="8" fill="#fff" stroke="#6940a5" stroke-dasharray="5 3"/><rect x="372" y="66" width="150" height="28" rx="5" fill="#f4effc" stroke="#6940a5" stroke-width="2"/><text x="382" y="85" fill="#6940a5" font-weight="700">IN1|1|A357…</text><rect x="372" y="100" width="150" height="26" rx="5" fill="#fff" stroke="#c7d2de"/><text x="382" y="118" fill="#56677b">IN2|…</text><rect x="372" y="132" width="150" height="26" rx="5" fill="#fff" stroke="#c7d2de"/><text x="382" y="150" fill="#56677b">IN3|…</text>
+<rect x="550" y="56" width="175" height="124" rx="8" fill="#fff" stroke="#6940a5" stroke-dasharray="5 3"/><rect x="562" y="66" width="150" height="28" rx="5" fill="#f4effc" stroke="#6940a5" stroke-width="2"/><text x="572" y="85" fill="#6940a5" font-weight="700">IN1|2|A789…</text><rect x="562" y="100" width="150" height="26" rx="5" fill="#fff" stroke="#c7d2de"/><text x="572" y="118" fill="#56677b">IN2|…</text><rect x="562" y="132" width="150" height="26" rx="5" fill="#fff" stroke="#c7d2de"/><text x="572" y="150" fill="#56677b">IN3|…</text></g>
+<text x="540" y="194" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="11" fill="#6940a5" text-anchor="middle">bold = anchoring segment (the first segment of each repetition)</text>
+</svg></div><figcaption>Figure 2 · A segment group repeats as a unit. Its first segment — here IN1 — is the anchoring segment that identifies the repetition and, in snapshot mode, deleting it deletes the whole group (§2.10.4.1.2).</figcaption></figure>
+
+<h2 id="two"><span class="n">3 · Modes</span>The two update modes</h2>
+<div class="cards"><div class="card green"><h3>Snapshot mode</h3><p>The repeating set in the message <b>replaces</b> the corresponding set in the receiver — equivalent to <b>delete all, then add</b> the new ones. Every update must therefore contain the <b>complete</b> set.</p><p><b>Section:</b> <a href="2.10.4.1.html">2.10.4.1</a></p></div>
+<div class="card purple"><h3>Action code / unique identifier mode</h3><p>Each member is acted on <b>independently</b>. An <b>action code</b> (Table 0206, or an equivalent such as an order control code) says add/update/delete; a <b>unique identifier</b> says which member.</p><p><b>Section:</b> <a href="2.10.4.2.html">2.10.4.2</a></p></div></div>
+<div class="table-scroll"><table><thead><tr><th></th><th>Snapshot</th><th>Action code / unique identifier</th></tr></thead><tbody>
+<tr><td>Unit of change</td><td>The whole set</td><td>One member</td></tr>
+<tr><td>What must be sent</td><td>All members, every time</td><td>Only the members that change</td></tr>
+<tr><td>How to delete one member</td><td>Leave it out of the full set</td><td>Send it with action code D (or equivalent)</td></tr>
+<tr><td>How to delete all</td><td>One segment with <code>""</code> (see 2.10.4.1)</td><td>Delete each member (or a domain-specific code)</td></tr>
+<tr><td>Needs a stable ID per member?</td><td>No</td><td>Yes — the unique identifier</td></tr>
+<tr><td>Typical segments</td><td>NTE, patient administration segments (NK1, IN1 …)</td><td>IAM (allergies), ORC (orders), MFE (master files), OBX via result status</td></tr></tbody></table></div>
+<div class="msg"><div class="cap">The same change — “drop shellfish allergy” — in both styles</div><pre><code><span class="c">Snapshot (AL1 has no action code field): send the complete remaining list</span>
+<span class="s">AL1</span>|1|DA|PENI^Penicillin^L
+
+<span class="c">Action code mode (IAM): send only the member to delete, identified by IAM-7</span>
+<span class="s">IAM</span>|1|FA|SHELL^Shellfish^L|||<span class="k">D</span>|<span class="m">ALG-502</span></code></pre></div>
+
+<h2 id="which"><span class="n">4 · Decision</span>Which mode applies?</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 270" role="img" aria-label="Decision: if the segment has no action code and unique identifier, snapshot is the only option; if it supports both, the partners agree" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="u2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<rect x="20" y="105" width="170" height="60" rx="10" fill="#12273e"/><text x="105" y="130" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Repeating segment</text><text x="105" y="148" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">or group in update</text>
+<line x1="190" y1="135" x2="226" y2="135" stroke="#56677b" stroke-width="2" marker-end="url(#u2a)"/>
+<polygon points="230,135 360,70 490,135 360,200" fill="#fff6df" stroke="#c98400" stroke-width="1.5"/><text x="360" y="125" font-size="12.5" font-weight="700" fill="#855000" text-anchor="middle">Has action code +</text><text x="360" y="143" font-size="12.5" font-weight="700" fill="#855000" text-anchor="middle">unique identifier?</text>
+<path d="M490,135 H520 V60 H546" fill="none" stroke="#146849" stroke-width="2" marker-end="url(#u2a)"/><text x="528" y="100" font-size="11.5" font-weight="700" fill="#146849">No</text>
+<rect x="550" y="30" width="190" height="64" rx="10" fill="#eaf7ef" stroke="#26855e"/><text x="645" y="56" font-size="13" font-weight="700" fill="#146849" text-anchor="middle">Snapshot only</text><text x="645" y="76" font-size="11" fill="#146849" text-anchor="middle">e.g. NTE, NK1, IN1 groups</text>
+<path d="M520,135 V210 H546" fill="none" stroke="#6940a5" stroke-width="2" marker-end="url(#u2a)"/><text x="528" y="180" font-size="11.5" font-weight="700" fill="#6940a5">Yes</text>
+<rect x="550" y="176" width="190" height="72" rx="10" fill="#f4effc" stroke="#6940a5"/><text x="645" y="200" font-size="13" font-weight="700" fill="#6940a5" text-anchor="middle">Partners agree:</text><text x="645" y="218" font-size="11.5" fill="#6940a5" text-anchor="middle">snapshot or action code</text><text x="645" y="235" font-size="11" fill="#6940a5" text-anchor="middle">→ document in the profile</text>
+</svg></div><figcaption>Figure 3 · Segments without identifiers and action codes leave no choice. Where both modes are possible, HL7 does not choose — the interface partners do.</figcaption></figure>
+
+<h2 id="agree"><span class="n">5 · Governance</span>Agreement, profiles and the system of record</h2>
+<div class="std"><span class="label">What the standard says</span><p>If a repeating segment can be updated by either mode, the parties determine <b>by agreement among messaging partners</b> which mode an interface uses. Both sender and receiver must have <b>predictable rules</b> for processing repeating segments or groups, regardless of mode. This should be documented in the <b>Conformance Profile</b>. It is critical to know, for instance, if the <b>Sender is the System of Record</b>.</p></div>
+<div class="callout amber"><strong>Why “system of record” matters</strong><p>In snapshot mode the receiver <b>throws away</b> whatever the message does not contain. That is safe only if the sender is the authoritative source (the system of record) for that list. If the receiver also lets its own users add next of kin, a snapshot from the registration system would silently delete them. Knowing who owns the data decides whether snapshot replacement is acceptable.</p></div>
+
+<h2 id="pages"><span class="n">6 · Reading order</span>The subsection pages</h2>
+<div class="table-scroll"><table><thead><tr><th>Page</th><th>Content</th></tr></thead><tbody>
+<tr><td><a href="2.10.4.1.html">2.10.4.1 Snapshot mode update definition</a></td><td>Replacement semantics, deleting all with <code>""</code>, the v2.6 extended deletion signals</td></tr>
+<tr><td><a href="2.10.4.1.1.html">2.10.4.1.1 Snapshot mode and repeating segments — example</a></td><td>NK1 next of kin: add three, drop one, drop all</td></tr>
+<tr><td><a href="2.10.4.1.2.html">2.10.4.1.2 Snapshot mode and repeating segment groups</a></td><td>IN1/IN2/IN3 insurance: change a plan, drop all, drop one</td></tr>
+<tr><td><a href="2.10.4.2.html">2.10.4.2 Action code / unique identifier mode</a></td><td>Table 0206, IAM allergies, ORC order control, MFN master files</td></tr>
+<tr><td><a href="2.10.5.html">2.10.5 Repeating fields</a></td><td>The same question for <code>~</code>-repetitions inside one field</td></tr></tbody></table></div>
+
+<h2 id="traps"><span class="n">7 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“HL7 specifies snapshot mode for NK1 and action code mode for everything else.”</strong> No — where both are possible, partners decide by agreement.</li>
+<li><strong>“In snapshot mode, send only the changed segment.”</strong> No — the complete set, every time.</li>
+<li><strong>“The order or set ID of a repeating segment identifies it across messages.”</strong> No — that requires a unique identifier (action code mode).</li>
+<li><strong>“The processing rules are a private matter of the receiver.”</strong> No — both sides need predictable rules, documented in the conformance profile.</li></ul>
+
+<h2 id="quiz"><span class="n">8 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Name the two update modes for repeating segments and groups.</summary><p>Snapshot mode and action code / unique identifier mode.</p></details>
+<details><summary>Give two examples of repeating segments and two of repeating segment groups from the standard.</summary><p>Segments: NK1, OBX. Groups: {ORC RXO [{RXC}]}, [{IN1 [IN2] [{IN3}]}].</p></details>
+<details><summary>Who decides which mode an interface uses when both are possible?</summary><p>The messaging partners, by agreement; documented in the conformance profile.</p></details>
+<details><summary>Why is it critical to know whether the sender is the system of record?</summary><p>Because snapshot replacement discards anything not in the message; that is only safe if the sender is authoritative for the data.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Scope:</strong> repeating segments and segment groups in <strong>update</strong> messages.</li><li><strong>Snapshot:</strong> set replaces set (delete all + add); always send everything.</li><li><strong>Action code / unique ID:</strong> one member at a time (Table 0206 or equivalent) + stable identifier.</li><li><strong>Choice:</strong> partner agreement where both are possible; document in the conformance profile.</li><li><strong>System of record</strong> must be known.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading80">HL7 v2.8 §2.10.4</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.10.3.3.html">Previous: 2.10.3.3</a><a class="button" href="2.10.4.1.html">Next: 2.10.4.1</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.4</div></footer>
+</body>
+</html>

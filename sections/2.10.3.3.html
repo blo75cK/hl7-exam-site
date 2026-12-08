@@ -1,1 +1,127 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.10.3.3 · Batch message as a query response · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.10.3.3</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.10.3.3</div><h1>Batch message as a query response</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.10">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading79">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.10.3.3 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.3.3</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.10.3.3: Batch message as a query response, with diagrams and examples.">
+<title>2.10.3.3 · Batch message as a query response · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">Chapter 2 contents</a> / <a href="2.10.html">Special protocols</a> / 2.10.3.3</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.10 pages"><strong>Special HL7 protocols</strong><a href="2.10.html">2.10 · Special HL7 protocols</a><a href="2.10.1.html">2.10.1 · Sequence number protocol</a><a href="2.10.2.html">2.10.2 · Continuation messages and segments</a><a href="2.10.2.0.html">2.10.2.0 · Segment fragmentation/continuation using the ADD segment</a><a href="2.10.2.1.html">2.10.2.1 · Segment fragmentation/continuation using the DSC segment</a><a href="2.10.2.2.html">2.10.2.2 · Segment fragmentation across messages</a><a href="2.10.3.html">2.10.3 · HL7 batch protocol</a><a href="2.10.3.0.html">2.10.3.0 · HL7 batch file structure</a><a href="2.10.3.1.html">2.10.3.1 · Related segments and data usage</a><a href="2.10.3.2.html">2.10.3.2 · Acknowledging batches</a><a href="2.10.3.3.html" aria-current="page">2.10.3.3 · Batch message as a query response</a><a href="2.10.4.html">2.10.4 · Protocol for interpreting repeating segments or segment groups in an update Message</a><a href="2.10.4.1.html">2.10.4.1 · Snapshot mode update definition</a><a href="2.10.4.1.1.html">2.10.4.1.1 · Snapshot Mode and Repeating Segments - Example</a><a href="2.10.4.1.2.html">2.10.4.1.2 · Snapshot Mode and Repeating Segment Groups</a><a href="2.10.4.2.html">2.10.4.2 · Action code/unique identifier mode update definition</a><a href="2.10.5.html">2.10.5 · Protocol for interpreting repeating fields in an update message</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.10.3.3 · Detailed explanation</div>
+<h1>Batch message as a query response</h1>
+<p class="lead">Ask now, receive later, as a file: a query can request that its answer be delivered as an HL7 batch, with the query itself copied into the batch so the two can be matched.</p>
+<div class="summary">To query for a batch: <b>(a)</b> put <code>B</code> (batch) in the <b>Response Modality</b> field of the <code>RCP</code> segment — the query is then answered at once with only a <b>general acknowledgment</b>, as in Chapter 5's deferred examples; <b>(b)</b> the batch that later carries the answer includes the <b>QPD and RCP</b> segments right after BHS, identifying the query it answers; <b>(c)</b> that batch is acknowledged like any other batch (§2.10.3.2). The older QRD/QRF query segments are kept for backward compatibility only (since v2.4); Chapter 5, section 5.4 defines the current query structure.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#legacy">QRD/QRF versus QPD/RCP</a></li><li><a href="#flow">The three steps</a></li><li><a href="#query">Step a: asking for a batch</a></li><li><a href="#structure">Step b: the batch structure</a></li><li><a href="#example">Worked example</a></li><li><a href="#ack">Step c: acknowledging the batch</a></li><li><a href="#slips">Two slips in the text</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="legacy"><span class="n">1 · Background</span>QRD/QRF versus QPD/RCP</h2>
+<div class="std"><span class="label">What the standard says</span><p>The <b>QRD and QRF</b> segments were retained for <b>backward compatibility only as of v2.4</b>. The reader is referred to <b>Chapter 5, section 5.4</b>, for the current query/response message structure.</p></div>
+<div class="table-scroll"><table><thead><tr><th>Generation</th><th>Segments that define the query</th><th>Status in v2.8</th></tr></thead><tbody>
+<tr><td>Original query (≤ v2.3)</td><td><code>QRD</code> Original-style query definition, <code>QRF</code> Original-style query filter</td><td>Backward compatibility only</td></tr>
+<tr class="hl"><td>Conformance-based query (v2.4+)</td><td><code>QPD</code> Query Parameter Definition, <code>RCP</code> Response Control Parameter</td><td>Current — used in this section</td></tr></tbody></table></div>
+
+<h2 id="flow"><span class="n">2 · Overview</span>The three steps</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 400" role="img" aria-label="Sequence: a query with response modality B is answered by a general acknowledgment; later a batch file containing QPD, RCP and the result messages is delivered and acknowledged as a batch" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="q1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="q1g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker><marker id="q1o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c98400"/></marker></defs>
+<g font-size="13" font-weight="700" fill="#fff" text-anchor="middle"><rect x="50" y="12" width="180" height="40" rx="8" fill="#12273e"/><text x="140" y="37">REGISTRY (asks)</text><rect x="530" y="12" width="180" height="40" rx="8" fill="#12273e"/><text x="620" y="37">LAB (answers)</text></g>
+<line x1="140" y1="52" x2="140" y2="390" stroke="#9fb1c4" stroke-dasharray="5 5"/><line x1="620" y1="52" x2="620" y2="390" stroke="#9fb1c4" stroke-dasharray="5 5"/>
+<line x1="146" y1="88" x2="614" y2="88" stroke="#145bb0" stroke-width="2.4" marker-end="url(#q1b)"/><text x="380" y="80" font-size="12.5" font-weight="700" fill="#145bb0" text-anchor="middle">a · QBP query · RCP Response Modality = B</text><text x="380" y="105" font-size="11" fill="#56677b" text-anchor="middle">“give me yesterday's reportable results — as a batch”</text>
+<line x1="614" y1="140" x2="146" y2="140" stroke="#146849" stroke-width="2.2" marker-end="url(#q1g)"/><text x="380" y="132" font-size="12.5" font-weight="700" fill="#146849" text-anchor="middle">general acknowledgment · MSA|AA</text><text x="380" y="157" font-size="11" fill="#56677b" text-anchor="middle">only “query received” — no data yet</text>
+<rect x="530" y="174" width="220" height="40" rx="6" fill="#edf5ff" stroke="#145bb0"/><text x="640" y="191" font-size="11.5" font-weight="700" fill="#145bb0" text-anchor="middle">overnight: run query,</text><text x="640" y="206" font-size="11" fill="#145bb0" text-anchor="middle">build the batch file</text>
+<line x1="614" y1="250" x2="146" y2="250" stroke="#c98400" stroke-width="2.6" marker-end="url(#q1o)"/><text x="380" y="242" font-size="12.5" font-weight="700" fill="#855000" text-anchor="middle">b · batch file: FHS · BHS · QPD · RCP · MSH… · BTS · FTS</text><text x="380" y="267" font-size="11" fill="#56677b" text-anchor="middle">QPD/RCP identify the query this batch answers</text>
+<line x1="146" y1="318" x2="614" y2="318" stroke="#146849" stroke-width="2.2" stroke-dasharray="7 4" marker-end="url(#q1g)"/><text x="380" y="310" font-size="12.5" font-weight="700" fill="#146849" text-anchor="middle">c · batch acknowledgment as agreed (§2.10.3.2)</text><text x="380" y="335" font-size="11" fill="#56677b" text-anchor="middle">all · control report · exceptions only</text>
+</svg></div><figcaption>Figure 1 · A deferred, batch-delivered query. Note the direction: the batch flows from the system that was <i>queried</i>; its acknowledgment flows back from the system that asked.</figcaption></figure>
+
+<h2 id="query"><span class="n">3 · Step a</span>Asking for a batch</h2>
+<p>The query is an ordinary Chapter 5 query message. What makes it a batch request is one value in the <code>RCP</code> (Response Control Parameter) segment: the <b>Response Modality</b> field, <code>RCP-3</code>, set to <code>B</code>.</p>
+<div class="table-scroll"><table><thead><tr><th>RCP-3 Response Modality (HL7 Table 0394)</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>R</code> Real time</td><td>The response comes back online as a normal response message</td></tr>
+<tr><td><code>T</code> Bolus</td><td>A series of responses sent together, without batch envelopes</td></tr>
+<tr class="hl"><td><code>B</code> Batch</td><td>The response is delivered as an HL7 batch — this section</td></tr></tbody></table></div>
+<div class="msg"><div class="cap">The query (Chapter 5 style) and its immediate general acknowledgment</div><pre><code><span class="s">MSH</span>|^~\&amp;|REGISTRY|STATEHD|LAB|CITYLAB|20261209020000||QBP^Q11^QBP_Q11|<span class="m">RQ-0451</span>|P|2.8
+<span class="s">QPD</span>|Z55^Daily reportable results^L|<span class="k">QT-20261209-01</span>|20261208
+<span class="s">RCP</span>|D||<span class="k">B^Batch^HL70394</span>
+
+<span class="s">MSH</span>|^~\&amp;|LAB|CITYLAB|REGISTRY|STATEHD|20261209020001||ACK^Q11^ACK|LAB-A-311|P|2.8
+<span class="s">MSA</span>|AA|<span class="m">RQ-0451</span></code></pre></div>
+<p>QPD-1 names a locally defined query (<code>Z55</code>), QPD-2 is the <b>query tag</b> that will identify the answer, and QPD-3 is the parameter (the date). RCP-1 = <code>D</code> asks for deferred priority; RCP-3 = <code>B</code> asks for batch delivery. The ACK says only “received”: the data comes later.</p>
+
+<h2 id="structure"><span class="n">4 · Step b</span>The batch structure</h2>
+<div class="msg"><div class="cap">Batch file answering a query (as given in §2.10.3.3)</div><pre><code><span class="s">[FHS]</span>              <span class="c">(file header segment)</span>
+{ <span class="s">[BHS]</span>            <span class="c">(batch header segment)</span>
+  <span class="s">[QPD]</span>            <span class="c">(QPD and RCP define the query</span>
+  <span class="s">[RCP]</span>            <span class="c"> that this batch is a response to)</span>
+  { <span class="s">MSH</span>            <span class="c">(one or more HL7 messages)</span>
+    ....
+  }
+  <span class="s">[BTS]</span>            <span class="c">(batch trailer segment)</span>
+}
+<span class="s">[FTS]</span>              <span class="c">(file trailer segment)</span></code></pre></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 290" role="img" aria-label="Comparison of a normal batch and a query-response batch: the query-response batch adds QPD and RCP after BHS" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Consolas,monospace">
+<text x="190" y="24" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#12273e" text-anchor="middle">Normal batch (§2.10.3.0)</text><text x="570" y="24" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#12273e" text-anchor="middle">Query-response batch (§2.10.3.3)</text>
+<g font-size="13"><rect x="60" y="40" width="260" height="28" rx="4" fill="#fff6df" stroke="#c98400"/><text x="72" y="59" fill="#855000">[FHS]</text>
+<rect x="80" y="74" width="240" height="28" rx="4" fill="#fff6df" stroke="#c98400"/><text x="92" y="93" fill="#855000">[BHS]</text>
+<rect x="100" y="142" width="220" height="44" rx="4" fill="#edf5ff" stroke="#145bb0"/><text x="112" y="161" fill="#145bb0">{[ MSH … ]}</text><text x="112" y="178" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="11" fill="#145bb0">zero or more</text>
+<rect x="80" y="192" width="240" height="28" rx="4" fill="#fff6df" stroke="#c98400"/><text x="92" y="211" fill="#855000">[BTS]</text>
+<rect x="60" y="226" width="260" height="28" rx="4" fill="#fff6df" stroke="#c98400"/><text x="72" y="245" fill="#855000">[FTS]</text>
+<rect x="440" y="40" width="260" height="28" rx="4" fill="#fff6df" stroke="#c98400"/><text x="452" y="59" fill="#855000">[FHS]</text>
+<rect x="460" y="74" width="240" height="28" rx="4" fill="#fff6df" stroke="#c98400"/><text x="472" y="93" fill="#855000">[BHS]</text>
+<rect x="460" y="106" width="240" height="32" rx="4" fill="#f4effc" stroke="#6940a5" stroke-width="2"/><text x="472" y="127" fill="#6940a5" font-weight="700">[QPD] [RCP]  ← added</text>
+<rect x="480" y="142" width="220" height="44" rx="4" fill="#edf5ff" stroke="#145bb0"/><text x="492" y="161" fill="#145bb0">{ MSH … }</text><text x="492" y="178" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="11" fill="#145bb0">one or more</text>
+<rect x="460" y="192" width="240" height="28" rx="4" fill="#fff6df" stroke="#c98400"/><text x="472" y="211" fill="#855000">[BTS]</text>
+<rect x="440" y="226" width="260" height="28" rx="4" fill="#fff6df" stroke="#c98400"/><text x="452" y="245" fill="#855000">[FTS]</text></g>
+<text x="380" y="278" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="11" fill="#56677b" text-anchor="middle">QPD/RCP sit inside each batch, between BHS and the first MSH — they are not inside a message</text>
+</svg></div><figcaption>Figure 2 · The only structural addition is the pair of query segments after BHS. As printed, the query-response structure also shows the messages as “one or more” rather than “zero or more”.</figcaption></figure>
+
+<h2 id="example"><span class="n">5 · Example</span>Worked example</h2>
+<div class="msg"><div class="cap">reportable_20261208.hl7 — the batch that answers query QT-20261209-01</div><pre><code><span class="s">FHS</span>|^~\&amp;|LAB|CITYLAB|REGISTRY|STATEHD|20261209030000||reportable_20261208.hl7||F-R-1208
+<span class="s">BHS</span>|^~\&amp;|LAB|CITYLAB|REGISTRY|STATEHD|20261209030000||QUERY-RESPONSE||B-R-1208
+<span class="s">QPD</span>|Z55^Daily reportable results^L|<span class="k">QT-20261209-01</span>|20261208
+<span class="s">RCP</span>|D||B^Batch^HL70394
+<span class="s">MSH</span>|^~\&amp;|LAB|CITYLAB|REGISTRY|STATEHD|20261209030000||ORU^R01^ORU_R01|LAB-R-5001|P|2.8
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">OBR</span>|1||S26-1301^LIS|STOOLCX^Stool culture^L
+<span class="s">OBX</span>|1|CWE|ORG^Organism identified^L||SALM^Salmonella species^L||||||F
+<span class="s">MSH</span>|^~\&amp;|LAB|CITYLAB|REGISTRY|STATEHD|20261209030000||ORU^R01^ORU_R01|LAB-R-5002|P|2.8
+<span class="s">PID</span>|1||778899^^^CITYHOSP^MR||ROE^MARK||19650330|M
+<span class="s">OBR</span>|1||S26-1307^LIS|STOOLCX^Stool culture^L
+<span class="s">OBX</span>|1|CWE|ORG^Organism identified^L||CAMPY^Campylobacter species^L||||||F
+<span class="s">BTS</span>|2
+<span class="s">FTS</span>|1</code></pre></div>
+<p>The registry matches the batch to its request by the <b>query tag</b> in QPD-2 (<code>QT-20261209-01</code>) — the same value it sent in step a. The ORU messages inside are ordinary result messages with their own control IDs.</p>
+
+<h2 id="ack"><span class="n">6 · Step c</span>Acknowledging the batch</h2>
+<p>Rule c) says simply that acknowledging such a batch follows the batch acknowledgment rules of this chapter — any of the three options in <a href="2.10.3.2.html">§2.10.3.2</a>. With option c and no errors, the registry would answer with an empty acknowledgment batch whose BHS-12 is <code>B-R-1208</code>.</p>
+
+<h2 id="slips"><span class="n">7 · Reading the text</span>Two slips in the text</h2>
+<div class="callout"><strong>Know the intent, not the typo</strong><p><b>1.</b> The comment in the printed structure still says “the QRD and QRF define the query”, while the segments listed are <b>QPD and RCP</b> — a leftover from the older version. <b>2.</b> Rule c) refers to “Section 2.10.3.3, Acknowledging batches”; acknowledging batches is <a href="2.10.3.2.html">§2.10.3.2</a>.</p></div>
+
+<h2 id="traps"><span class="n">8 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“QRD/QRF are the current way to query for a batch.”</strong> No — retained for backward compatibility only as of v2.4; use QPD/RCP (Chapter 5, 5.4).</li>
+<li><strong>“The batch is returned as the response to the query message.”</strong> No — the query gets only a general acknowledgment; the batch is delivered separately later.</li>
+<li><strong>“QPD and RCP go inside each message of the batch.”</strong> No — they come once per batch, after BHS and before the first MSH.</li>
+<li><strong>“Batch delivery is requested in MSH.”</strong> No — in RCP's Response Modality field (value B).</li></ul>
+
+<h2 id="quiz"><span class="n">9 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which field and value request a batch response?</summary><p>RCP-3 Response Modality = B (batch).</p></details>
+<details><summary>What does the querying system receive immediately?</summary><p>A general acknowledgment only, as in Chapter 5's deferred query examples.</p></details>
+<details><summary>Where in the batch file do QPD and RCP appear, and why?</summary><p>Right after BHS, before the messages, to identify the query that the batch answers.</p></details>
+<details><summary>Since which version are QRD/QRF kept only for backward compatibility?</summary><p>Version 2.4.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Request:</strong> RCP Response Modality = <strong>B</strong>.</li><li><strong>Immediate answer:</strong> general acknowledgment only.</li><li><strong>Batch:</strong> [FHS] { [BHS] [QPD] [RCP] { MSH… } [BTS] } [FTS].</li><li><strong>Acknowledge</strong> the batch per §2.10.3.2.</li><li><strong>QRD/QRF:</strong> backward compatibility only since v2.4 → Chapter 5.4.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading79">HL7 v2.8 §2.10.3.3</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.10.3.2.html">Previous: 2.10.3.2</a><a class="button" href="2.10.4.html">Next: 2.10.4</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.3.3</div></footer>
+</body>
+</html>

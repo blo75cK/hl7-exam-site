@@ -1,1 +1,149 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.10 · Special HL7 protocols · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.10</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.10</div><h1>Special HL7 protocols</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.10">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading69">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.10 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.10</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.10: Special HL7 protocols, with diagrams and examples.">
+<title>2.10 · Special HL7 protocols · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">Chapter 2 contents</a> / <a href="2.10.html">Special protocols</a> / 2.10</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.10 pages"><strong>Special HL7 protocols</strong><a href="2.10.html" aria-current="page">2.10 · Special HL7 protocols</a><a href="2.10.1.html">2.10.1 · Sequence number protocol</a><a href="2.10.2.html">2.10.2 · Continuation messages and segments</a><a href="2.10.2.0.html">2.10.2.0 · Segment fragmentation/continuation using the ADD segment</a><a href="2.10.2.1.html">2.10.2.1 · Segment fragmentation/continuation using the DSC segment</a><a href="2.10.2.2.html">2.10.2.2 · Segment fragmentation across messages</a><a href="2.10.3.html">2.10.3 · HL7 batch protocol</a><a href="2.10.3.0.html">2.10.3.0 · HL7 batch file structure</a><a href="2.10.3.1.html">2.10.3.1 · Related segments and data usage</a><a href="2.10.3.2.html">2.10.3.2 · Acknowledging batches</a><a href="2.10.3.3.html">2.10.3.3 · Batch message as a query response</a><a href="2.10.4.html">2.10.4 · Protocol for interpreting repeating segments or segment groups in an update Message</a><a href="2.10.4.1.html">2.10.4.1 · Snapshot mode update definition</a><a href="2.10.4.1.1.html">2.10.4.1.1 · Snapshot Mode and Repeating Segments - Example</a><a href="2.10.4.1.2.html">2.10.4.1.2 · Snapshot Mode and Repeating Segment Groups</a><a href="2.10.4.2.html">2.10.4.2 · Action code/unique identifier mode update definition</a><a href="2.10.5.html">2.10.5 · Protocol for interpreting repeating fields in an update message</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.10 · Detailed explanation</div>
+<h1>Special HL7 protocols</h1>
+<p class="lead">Five optional add-ons to the basic message/acknowledgment exchange — for keeping two databases in step, for sending things that are too big, for sending many messages at once, and for interpreting repeats in update messages.</p>
+<div class="summary">Section 2.10 collects <b>extensions to the basic HL7 protocol</b> of §2.9. None of them is mandatory: they are <b>implementation choices</b>, switched on <b>site by site and application by application</b> when a link needs them. The first three (sequence numbers, continuation, batches) change <b>how messages travel</b>; the last two (repeating segments and repeating fields in updates) define <b>how a receiver interprets repeated data</b> in an update.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#what">What “special protocol” means</a></li><li><a href="#map">The five protocols at a glance</a></li><li><a href="#wire">Where each one shows up in a message</a></li><li><a href="#choose">Which protocol solves which problem?</a></li><li><a href="#combine">Protocols can be combined</a></li><li><a href="#pages">How the subsection pages fit together</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="what"><span class="n">1 · Scope</span>What “special protocol” means</h2>
+<div class="std"><span class="label">What the standard says</span><p>The section contains several <b>extensions to the basic HL7 message protocol</b>. These extensions represent <b>implementation choices</b> and are to be used on a <b>site-specific and application-specific basis</b> as needed.</p></div>
+<p>Section 2.9 defined the basic exchange: an initiating system sends one message, a responding system returns an acknowledgment. That is enough for most interfaces. Section 2.10 answers the questions that come up once real systems are connected for years:</p>
+<ul><li>What if an acknowledgment is lost and the sender resends — will the receiver process the same admission <b>twice</b>?</li>
+<li>What if a pathology report is longer than the interface engine accepts in one segment or one message?</li>
+<li>What if a billing system wants yesterday's 4 000 charges as <b>one file</b> rather than 4 000 online exchanges?</li>
+<li>When an update message carries three NK1 segments, does that <b>add</b> three next of kin or <b>replace</b> the list?</li></ul>
+<div class="callout"><strong>Think of them as optional modules</strong><p>Two partners agree, in their interface specification or conformance profile, which of these modules their link uses. A link may use none of them, one, or several together.</p></div>
+
+<h2 id="map"><span class="n">2 · Overview</span>The five protocols at a glance</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 420" role="img" aria-label="Map of the five special protocols around the basic exchange, grouped into transport protocols and update-interpretation protocols" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="o1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<rect x="10" y="10" width="740" height="190" rx="12" fill="#f1f6fd"/><text x="26" y="32" font-size="11" font-weight="700" fill="#145bb0" letter-spacing="1.2">HOW MESSAGES TRAVEL</text>
+<rect x="10" y="220" width="740" height="190" rx="12" fill="#f4effc"/><text x="26" y="242" font-size="11" font-weight="700" fill="#6940a5" letter-spacing="1.2">HOW UPDATES ARE INTERPRETED</text>
+<rect x="290" y="168" width="180" height="84" rx="12" fill="#12273e"/><text x="380" y="200" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">Basic exchange</text><text x="380" y="218" fill="#a9cceb" font-size="11.5" text-anchor="middle">§2.9 · message → ACK</text><text x="380" y="236" fill="#a9cceb" font-size="11" text-anchor="middle">extended by §2.10</text>
+<rect x="30" y="50" width="220" height="100" rx="10" fill="#fff" stroke="#145bb0" stroke-width="1.5"/><text x="140" y="74" font-size="13.5" font-weight="700" fill="#145bb0" text-anchor="middle">2.10.1 Sequence numbers</text><text x="140" y="95" font-size="11.5" fill="#12273e" text-anchor="middle">keep order, stop duplicates</text><text x="140" y="116" font-size="11.5" fill="#56677b" text-anchor="middle">MSH-13 · MSA-4</text><text x="140" y="136" font-size="11" fill="#56677b" text-anchor="middle">reserved values 0 and −1</text>
+<rect x="270" y="40" width="220" height="100" rx="10" fill="#fff" stroke="#145bb0" stroke-width="1.5"/><text x="380" y="64" font-size="13.5" font-weight="700" fill="#145bb0" text-anchor="middle">2.10.2 Continuation</text><text x="380" y="85" font-size="11.5" fill="#12273e" text-anchor="middle">split what is too large</text><text x="380" y="106" font-size="11.5" fill="#56677b" text-anchor="middle">ADD · DSC · MSH-14</text><text x="380" y="126" font-size="11" fill="#56677b" text-anchor="middle">segment or message level</text>
+<rect x="510" y="50" width="220" height="100" rx="10" fill="#fff" stroke="#145bb0" stroke-width="1.5"/><text x="620" y="74" font-size="13.5" font-weight="700" fill="#145bb0" text-anchor="middle">2.10.3 Batch protocol</text><text x="620" y="95" font-size="11.5" fill="#12273e" text-anchor="middle">send many messages at once</text><text x="620" y="116" font-size="11.5" fill="#56677b" text-anchor="middle">FHS · BHS · BTS · FTS</text><text x="620" y="136" font-size="11" fill="#56677b" text-anchor="middle">file → batches → messages</text>
+<rect x="60" y="280" width="260" height="104" rx="10" fill="#fff" stroke="#6940a5" stroke-width="1.5"/><text x="190" y="304" font-size="13.5" font-weight="700" fill="#6940a5" text-anchor="middle">2.10.4 Repeating segments/groups</text><text x="190" y="325" font-size="11.5" fill="#12273e" text-anchor="middle">NK1, OBX, IN1 group … in updates</text><text x="190" y="346" font-size="11.5" fill="#56677b" text-anchor="middle">snapshot mode  or</text><text x="190" y="364" font-size="11.5" fill="#56677b" text-anchor="middle">action code / unique identifier mode</text>
+<rect x="440" y="280" width="260" height="104" rx="10" fill="#fff" stroke="#6940a5" stroke-width="1.5"/><text x="570" y="304" font-size="13.5" font-weight="700" fill="#6940a5" text-anchor="middle">2.10.5 Repeating fields</text><text x="570" y="325" font-size="11.5" fill="#12273e" text-anchor="middle">field~repetitions in updates</text><text x="570" y="346" font-size="11.5" fill="#56677b" text-anchor="middle">always send the full list</text><text x="570" y="364" font-size="11.5" fill="#56677b" text-anchor="middle">"" in 1st component = delete all</text>
+<g stroke="#56677b" stroke-width="1.6" fill="none"><path d="M250,120 C290,140 300,160 300,170" marker-end="url(#o1a)"/><path d="M380,140 V164" marker-end="url(#o1a)"/><path d="M510,120 C470,140 460,160 460,170" marker-end="url(#o1a)"/><path d="M320,320 C340,300 350,270 350,256" marker-end="url(#o1a)"/><path d="M440,320 C420,300 410,270 410,256" marker-end="url(#o1a)"/></g>
+</svg></div><figcaption>Figure 1 · The five special protocols. The upper three change the way messages are packaged and delivered; the lower two tell the receiver how to apply repeating data it receives in update messages.</figcaption></figure>
+<div class="table-scroll"><table><thead><tr><th>Section</th><th>Protocol</th><th>Problem it solves</th><th>Key segments / fields</th></tr></thead><tbody>
+<tr><td><a href="2.10.1.html">2.10.1</a></td><td>Sequence number protocol</td><td>Keeps two databases synchronized; detects lost acknowledgments and <b>prevents duplicate transactions</b></td><td><code>MSH-13</code> Sequence Number, <code>MSA-4</code> Expected Sequence Number</td></tr>
+<tr><td><a href="2.10.2.html">2.10.2</a></td><td>Continuation messages and segments</td><td>A segment or a whole message is “too large” for one of the systems</td><td><code>ADD</code>, <code>DSC</code>, <code>MSH-14</code> Continuation Pointer</td></tr>
+<tr><td><a href="2.10.3.html">2.10.3</a></td><td>HL7 batch protocol</td><td>Many messages should travel together (file transfer, periodic submission)</td><td><code>FHS</code>, <code>BHS</code>, <code>BTS</code>, <code>FTS</code></td></tr>
+<tr><td><a href="2.10.4.html">2.10.4</a></td><td>Repeating segments or segment groups in an update</td><td>Does a set of NK1/IN1/OBX… replace, add to, or delete what the receiver already has?</td><td>Snapshot mode or action code (Table 0206) + unique identifier</td></tr>
+<tr><td><a href="2.10.5.html">2.10.5</a></td><td>Repeating fields in an update</td><td>How to change one repetition of a <code>~</code>-repeating field</td><td>Full list every time; <code>""</code> to delete the list</td></tr></tbody></table></div>
+
+<h2 id="wire"><span class="n">3 · Anatomy</span>Where each one shows up in a message</h2>
+<p>A useful way to remember the transport protocols is to look at <b>where they put their data</b>. Everything lives in a segment or field you already know from §2.14:</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 430" role="img" aria-label="A batch file layout annotated with the protocol each segment or field belongs to" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Consolas,monospace"><defs><marker id="o2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<g font-size="13"><rect x="20" y="20" width="430" height="30" rx="5" fill="#fff6df" stroke="#c98400"/><text x="32" y="40" fill="#855000" font-weight="700">FHS|^~\&amp;|BILLING|…</text>
+<rect x="40" y="58" width="410" height="30" rx="5" fill="#fff6df" stroke="#c98400"/><text x="52" y="78" fill="#855000" font-weight="700">BHS|^~\&amp;|BILLING|…|B-0412</text>
+<rect x="60" y="96" width="390" height="30" rx="5" fill="#edf5ff" stroke="#145bb0"/><text x="72" y="116" fill="#145bb0" font-weight="700">MSH|…|DFT^P03|M1|P|2.8|<tspan fill="#a33241">101</tspan>|</text>
+<rect x="60" y="130" width="390" height="26" rx="5" fill="#fff" stroke="#c7d2de"/><text x="72" y="148" fill="#56677b">EVN|… PID|… FT1|…</text>
+<rect x="60" y="164" width="390" height="30" rx="5" fill="#edf5ff" stroke="#145bb0"/><text x="72" y="184" fill="#145bb0" font-weight="700">MSH|…|ORU^R01|M2|P|2.8|<tspan fill="#a33241">102</tspan>|</text>
+<rect x="60" y="198" width="390" height="26" rx="5" fill="#fff" stroke="#c7d2de"/><text x="72" y="216" fill="#56677b">PID|… OBR|… OBX|1|FT|…|long te</text>
+<rect x="60" y="228" width="390" height="26" rx="5" fill="#eaf7ef" stroke="#26855e"/><text x="72" y="246" fill="#146849" font-weight="700">ADD</text>
+<rect x="60" y="258" width="390" height="26" rx="5" fill="#eaf7ef" stroke="#26855e"/><text x="72" y="276" fill="#146849" font-weight="700">DSC|PTR-77|F</text>
+<rect x="60" y="292" width="390" height="30" rx="5" fill="#edf5ff" stroke="#145bb0"/><text x="72" y="312" fill="#145bb0" font-weight="700">MSH|…|M3|P|2.8|<tspan fill="#a33241">103</tspan>|<tspan fill="#146849">PTR-77</tspan></text>
+<rect x="60" y="326" width="390" height="26" rx="5" fill="#eaf7ef" stroke="#26855e"/><text x="72" y="344" fill="#146849" font-weight="700">ADD|xt continues here…</text>
+<rect x="40" y="360" width="410" height="26" rx="5" fill="#fff6df" stroke="#c98400"/><text x="52" y="378" fill="#855000" font-weight="700">BTS|3</text>
+<rect x="20" y="392" width="430" height="26" rx="5" fill="#fff6df" stroke="#c98400"/><text x="32" y="410" fill="#855000" font-weight="700">FTS|1</text></g>
+<g font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="12"><path d="M458,35 H520" stroke="#c98400" stroke-width="1.5" fill="none" marker-end="url(#o2a)"/><path d="M458,73 H520" stroke="#c98400" stroke-width="1.5" fill="none" marker-end="url(#o2a)"/><text x="528" y="47" fill="#855000" font-weight="700">2.10.3 batch protocol</text><text x="528" y="64" fill="#855000">file and batch envelopes</text><text x="528" y="82" fill="#855000">(also BTS / FTS at the end)</text>
+<path d="M458,111 H520" stroke="#a33241" stroke-width="1.5" fill="none" marker-end="url(#o2a)"/><text x="528" y="108" fill="#a33241" font-weight="700">2.10.1 sequence numbers</text><text x="528" y="124" fill="#a33241">MSH-13 = 101, 102, 103 …</text>
+<path d="M458,243 H520" stroke="#26855e" stroke-width="1.5" fill="none" marker-end="url(#o2a)"/><path d="M458,271 H520" stroke="#26855e" stroke-width="1.5" fill="none" marker-end="url(#o2a)"/><text x="528" y="240" fill="#146849" font-weight="700">2.10.2 continuation</text><text x="528" y="257" fill="#146849">empty ADD: segment continues</text><text x="528" y="274" fill="#146849">DSC: message continues</text>
+<path d="M458,307 H520" stroke="#26855e" stroke-width="1.5" fill="none" marker-end="url(#o2a)"/><text x="528" y="304" fill="#146849" font-weight="700">MSH-14 = DSC-1 of the</text><text x="528" y="320" fill="#146849">fragment it continues</text>
+<path d="M458,339 H520" stroke="#26855e" stroke-width="1.5" fill="none" marker-end="url(#o2a)"/><text x="528" y="343" fill="#146849">ADD carries the rest of OBX</text></g>
+</svg></div><figcaption>Figure 2 · One file, three transport protocols. Orange envelopes belong to the batch protocol, red values to the sequence number protocol, green segments and fields to the continuation protocol. (M2 and M3 together are one logical ORU message.)</figcaption></figure>
+<p>The two update-interpretation protocols (§2.10.4 and §2.10.5) leave no special marker in the message: they are <b>rules for reading</b> ordinary repeating segments and fields. Their only “wire signals” are values you already know — action codes such as <code>A</code>/<code>D</code>/<code>U</code> in a segment, or the null value <code>""</code>.</p>
+
+<h2 id="choose"><span class="n">4 · Decision</span>Which protocol solves which problem?</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 330" role="img" aria-label="Decision guide from problem to special protocol" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="o3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<rect x="20" y="135" width="170" height="60" rx="10" fill="#12273e"/><text x="105" y="160" fill="#fff" font-size="13.5" font-weight="700" text-anchor="middle">What is the</text><text x="105" y="178" fill="#fff" font-size="13.5" font-weight="700" text-anchor="middle">interface problem?</text>
+<g font-size="12"><rect x="250" y="14" width="250" height="46" rx="8" fill="#fff" stroke="#9fb1c4"/><text x="262" y="34" fill="#12273e">Duplicates / gaps after lost ACKs;</text><text x="262" y="50" fill="#12273e">databases must stay in step</text>
+<rect x="250" y="76" width="250" height="46" rx="8" fill="#fff" stroke="#9fb1c4"/><text x="262" y="96" fill="#12273e">One segment is too long</text><text x="262" y="112" fill="#12273e">(e.g. a huge OBX-5)</text>
+<rect x="250" y="138" width="250" height="46" rx="8" fill="#fff" stroke="#9fb1c4"/><text x="262" y="158" fill="#12273e">The whole message is too long</text><text x="262" y="174" fill="#12273e">for one transmission</text>
+<rect x="250" y="200" width="250" height="46" rx="8" fill="#fff" stroke="#9fb1c4"/><text x="262" y="220" fill="#12273e">Many messages should travel</text><text x="262" y="236" fill="#12273e">together (file, nightly run)</text>
+<rect x="250" y="262" width="250" height="56" rx="8" fill="#fff" stroke="#9fb1c4"/><text x="262" y="282" fill="#12273e">An update repeats segments or</text><text x="262" y="298" fill="#12273e">fields: replace, add or delete?</text></g>
+<g stroke="#56677b" stroke-width="1.5" fill="none"><path d="M190,165 C220,165 220,37 246,37" marker-end="url(#o3a)"/><path d="M190,165 C225,165 225,99 246,99" marker-end="url(#o3a)"/><path d="M190,165 H246" marker-end="url(#o3a)"/><path d="M190,165 C225,165 225,223 246,223" marker-end="url(#o3a)"/><path d="M190,165 C220,165 220,290 246,290" marker-end="url(#o3a)"/>
+<path d="M500,37 H546" marker-end="url(#o3a)"/><path d="M500,99 H546" marker-end="url(#o3a)"/><path d="M500,161 H546" marker-end="url(#o3a)"/><path d="M500,223 H546" marker-end="url(#o3a)"/><path d="M500,290 H546" marker-end="url(#o3a)"/></g>
+<g font-size="12.5" font-weight="700"><rect x="550" y="18" width="190" height="38" rx="8" fill="#edf5ff" stroke="#145bb0"/><text x="645" y="42" fill="#145bb0" text-anchor="middle">2.10.1 Sequence numbers</text>
+<rect x="550" y="80" width="190" height="38" rx="8" fill="#eaf7ef" stroke="#26855e"/><text x="645" y="104" fill="#146849" text-anchor="middle">2.10.2.0 ADD segment</text>
+<rect x="550" y="142" width="190" height="38" rx="8" fill="#eaf7ef" stroke="#26855e"/><text x="645" y="166" fill="#146849" text-anchor="middle">2.10.2.1 DSC + MSH-14</text>
+<rect x="550" y="204" width="190" height="38" rx="8" fill="#fff6df" stroke="#c98400"/><text x="645" y="228" fill="#855000" text-anchor="middle">2.10.3 Batch protocol</text>
+<rect x="550" y="266" width="190" height="48" rx="8" fill="#f4effc" stroke="#6940a5"/><text x="645" y="286" fill="#6940a5" text-anchor="middle">2.10.4 segments</text><text x="645" y="304" fill="#6940a5" text-anchor="middle">2.10.5 fields</text></g>
+</svg></div><figcaption>Figure 3 · Start from the problem, not the segment name. If a segment is too long <i>and</i> falls at the end of a message fragment, use both ADD and DSC — that combination is §2.10.2.2.</figcaption></figure>
+
+<h2 id="combine"><span class="n">5 · Combining</span>Protocols can be combined</h2>
+<p>The modules are independent, so a single link can use several of them at once. The standard itself shows combinations:</p>
+<div class="cards"><div class="card"><h3>Sequence numbers + fragments</h3><p>The DSC example in §2.10.2.1 gives each fragment its own MSH-13 (123, 124, 125) as well as its own MSH-10.</p></div>
+<div class="card amber"><h3>Sequence numbers + batches</h3><p>§2.10.3.0 notes that the sequence numbering protocol has a “natural application” in batch transfers, especially when the receiver acknowledges the batch.</p></div>
+<div class="card green"><h3>Enhanced ACKs + fragments</h3><p>With enhanced acknowledgment, every fragment gets its own accept ACK, but only one application ACK is sent after the last fragment (§2.10.2.1 f–g).</p></div></div>
+<div class="msg"><div class="cap">Example — one message that uses two special protocols (sequence number 58, and the start of a continuation)</div><pre><code><span class="s">MSH</span>|^~\&amp;|PATH|CITYHOSP|EHR|CITYHOSP|20261209101500||ORU^R01^ORU_R01|PATH-5521|P|2.8|<span class="k">58</span>|
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">OBR</span>|1||S26-4410^PATH|SURGPATH^Surgical pathology^L
+<span class="s">OBX</span>|1|FT|PATHRPT^Pathology report^L||FINAL DIAGNOSIS: ... (text continues)
+<span class="s">ADD</span>
+<span class="s">DSC</span>|<span class="m">PATH-20261209-0007</span>|F</code></pre></div>
+<p>The highlighted <code>58</code> is MSH-13 (sequence number protocol). The empty <code>ADD</code> says “the OBX is not finished”, and the <code>DSC</code> says “this message continues in a later message whose MSH-14 is PATH-20261209-0007” (continuation protocol, §2.10.2.2).</p>
+
+<h2 id="pages"><span class="n">6 · Reading order</span>How the subsection pages fit together</h2>
+<div class="table-scroll"><table><thead><tr><th>Page</th><th>What you learn</th></tr></thead><tbody>
+<tr><td><a href="2.10.1.html">2.10.1 Sequence number protocol</a></td><td>Initial conditions, starting the link with 0, normal operation, error handling, forced resynchronization with −1</td></tr>
+<tr><td><a href="2.10.2.html">2.10.2 Continuation messages and segments</a></td><td>The two fragmentation situations and how they relate</td></tr>
+<tr><td><a href="2.10.2.0.html">2.10.2.0 … using the ADD segment</a></td><td>Breaking one long segment inside a single message</td></tr>
+<tr><td><a href="2.10.2.1.html">2.10.2.1 … using the DSC segment</a></td><td>Breaking one logical message into several HL7 messages; acknowledging fragments</td></tr>
+<tr><td><a href="2.10.2.2.html">2.10.2.2 Segment fragmentation across messages</a></td><td>The empty-ADD + DSC idiom when the segment at the break point is itself split</td></tr>
+<tr><td><a href="2.10.3.html">2.10.3 HL7 batch protocol</a></td><td>Why and when to send batches</td></tr>
+<tr><td><a href="2.10.3.0.html">2.10.3.0 Batch file structure</a></td><td>The FHS/BHS/MSH/BTS/FTS nesting and the zero-message cases</td></tr>
+<tr><td><a href="2.10.3.1.html">2.10.3.1 Related segments and data usage</a></td><td>The four envelope segments, field by field; BTS-3 batch totals</td></tr>
+<tr><td><a href="2.10.3.2.html">2.10.3.2 Acknowledging batches</a></td><td>Three acknowledgment options; BHS-12 on retransmission</td></tr>
+<tr><td><a href="2.10.3.3.html">2.10.3.3 Batch message as a query response</a></td><td>Asking for a batch with RCP Response Modality = B</td></tr>
+<tr><td><a href="2.10.4.html">2.10.4 Repeating segments or segment groups in an update</a></td><td>The two update modes and who decides between them</td></tr>
+<tr><td><a href="2.10.4.1.html">2.10.4.1 Snapshot mode</a></td><td>Full replacement; how to signal “delete everything”</td></tr>
+<tr><td><a href="2.10.4.1.1.html">2.10.4.1.1 Snapshot mode — repeating segments example</a></td><td>The NK1 next-of-kin walkthrough</td></tr>
+<tr><td><a href="2.10.4.1.2.html">2.10.4.1.2 Snapshot mode — repeating segment groups</a></td><td>The IN1/IN2/IN3 insurance walkthrough</td></tr>
+<tr><td><a href="2.10.4.2.html">2.10.4.2 Action code / unique identifier mode</a></td><td>Per-member add/update/delete with Table 0206, order control codes and MFN events</td></tr>
+<tr><td><a href="2.10.5.html">2.10.5 Repeating fields in an update</a></td><td>Full-list rule for field repetitions; deleting a list</td></tr></tbody></table></div>
+
+<h2 id="traps"><span class="n">7 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“Every HL7 interface must use the special protocols.”</strong> No — they are implementation choices used on a site-specific and application-specific basis.</li>
+<li><strong>“One-to-one acknowledgment already prevents duplicates.”</strong> No — acknowledgments prevent <i>out-of-sequence</i> delivery; only <b>sequence numbers</b> prevent <b>duplicate</b> transactions.</li>
+<li><strong>“ADD splits a message, DSC splits a segment.”</strong> Reversed — <b>ADD</b> continues a <b>segment</b>, <b>DSC</b> (with MSH-14) continues a <b>message</b>.</li>
+<li><strong>“A batch may only contain one message type.”</strong> No — usually it does, but nothing in the definition restricts it.</li>
+<li><strong>“HL7 decides whether an interface uses snapshot or action-code mode.”</strong> No — where a segment supports both, the messaging partners decide by agreement.</li>
+<li><strong>“Action codes can delete one repetition of a repeating field.”</strong> No — repetitions cannot be uniquely identified, so §2.10.5 requires the full list.</li></ul>
+
+<h2 id="quiz"><span class="n">8 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Name the five special protocols of section 2.10.</summary><p>Sequence number protocol (2.10.1), continuation messages and segments (2.10.2), batch protocol (2.10.3), interpreting repeating segments/segment groups in updates (2.10.4), interpreting repeating fields in updates (2.10.5).</p></details>
+<details><summary>Which MSH fields belong to special protocols?</summary><p>MSH-13 Sequence Number (sequence number protocol) and MSH-14 Continuation Pointer (continuation protocol). The matching acknowledgment field is MSA-4 Expected Sequence Number.</p></details>
+<details><summary>Which four segments make up the batch envelope?</summary><p>FHS (file header) and FTS (file trailer) around the file; BHS (batch header) and BTS (batch trailer) around each batch.</p></details>
+<details><summary>A pathology report's OBX-5 is longer than the receiver accepts in one segment, but the message as a whole is fine. Which mechanism applies?</summary><p>The ADD segment within a single message (§2.10.2.0). DSC and MSH-14 are only needed when the <i>message</i> must be split.</p></details>
+<details><summary>Which two protocols do not add any new segment or field to the message?</summary><p>§2.10.4 and §2.10.5 — they are interpretation rules for ordinary repeating segments, segment groups and fields in update messages.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Optional:</strong> implementation choices, site- and application-specific.</li><li><strong>2.10.1:</strong> MSH-13 ↔ MSA-4; 0 = (re)start the link, −1 = force resynchronization; only sequence numbers stop duplicates.</li><li><strong>2.10.2:</strong> ADD continues a segment; DSC + MSH-14 continue a message.</li><li><strong>2.10.3:</strong> [FHS] { [BHS] { MSH… } [BTS] } [FTS].</li><li><strong>2.10.4:</strong> snapshot (replace the whole set) vs action code + unique identifier (one member at a time), chosen by partner agreement.</li><li><strong>2.10.5:</strong> repeating fields — always the full list; <code>""</code> in the first component deletes the list.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading69">HL7 v2.8 §2.10</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="../index.html#group-2.10">Back to contents</a><a class="button" href="2.10.1.html">Next: 2.10.1</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.10</div></footer>
+</body>
+</html>

@@ -1,1 +1,115 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.10.2 · Continuation messages and segments · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.10.2</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.10.2</div><h1>Continuation messages and segments</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.10">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading71">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.10.2 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.2</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.10.2: Continuation messages and segments, with diagrams and examples.">
+<title>2.10.2 · Continuation messages and segments · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">Chapter 2 contents</a> / <a href="2.10.html">Special protocols</a> / 2.10.2</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.10 pages"><strong>Special HL7 protocols</strong><a href="2.10.html">2.10 · Special HL7 protocols</a><a href="2.10.1.html">2.10.1 · Sequence number protocol</a><a href="2.10.2.html" aria-current="page">2.10.2 · Continuation messages and segments</a><a href="2.10.2.0.html">2.10.2.0 · Segment fragmentation/continuation using the ADD segment</a><a href="2.10.2.1.html">2.10.2.1 · Segment fragmentation/continuation using the DSC segment</a><a href="2.10.2.2.html">2.10.2.2 · Segment fragmentation across messages</a><a href="2.10.3.html">2.10.3 · HL7 batch protocol</a><a href="2.10.3.0.html">2.10.3.0 · HL7 batch file structure</a><a href="2.10.3.1.html">2.10.3.1 · Related segments and data usage</a><a href="2.10.3.2.html">2.10.3.2 · Acknowledging batches</a><a href="2.10.3.3.html">2.10.3.3 · Batch message as a query response</a><a href="2.10.4.html">2.10.4 · Protocol for interpreting repeating segments or segment groups in an update Message</a><a href="2.10.4.1.html">2.10.4.1 · Snapshot mode update definition</a><a href="2.10.4.1.1.html">2.10.4.1.1 · Snapshot Mode and Repeating Segments - Example</a><a href="2.10.4.1.2.html">2.10.4.1.2 · Snapshot Mode and Repeating Segment Groups</a><a href="2.10.4.2.html">2.10.4.2 · Action code/unique identifier mode update definition</a><a href="2.10.5.html">2.10.5 · Protocol for interpreting repeating fields in an update message</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.10.2 · Detailed explanation</div>
+<h1>Continuation messages and segments</h1>
+<p class="lead">When something is too big to send in one piece, HL7 cuts it up — and gives the receiver exactly enough markers to glue it back together.</p>
+<div class="summary">“<b>Fragmentation</b>” is how one <b>logical</b> message is carried as one or more <b>physical</b> HL7 messages. HL7 recognises two situations: a <b>single segment</b> that is too large (handled with the <code>ADD</code> segment) and a <b>single message</b> that is too large (handled with the <code>DSC</code> segment and <code>MSH-14</code> Continuation Pointer). HL7 does <b>not</b> define what “too large” means — that is negotiated per site.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#why">Why fragmentation exists</a></li><li><a href="#two">The two situations</a></li><li><a href="#tools">The toolkit: ADD, DSC, MSH-14</a></li><li><a href="#three">Three techniques compared</a></li><li><a href="#large">What counts as “too large”?</a></li><li><a href="#ch5">Continuation elsewhere (Chapter 5)</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="why"><span class="n">1 · Motivation</span>Why fragmentation exists</h2>
+<div class="std"><span class="label">What the standard says</span><p>Sometimes <b>implementation limitations</b> require that large messages or segments be broken into manageable chunks. “Fragmentation” describes how a logical message is broken into one or more separate HL7 messages. HL7 consciously identifies <b>two situations</b> where this may happen.</p></div>
+<p>The limits are practical, not clinical: a legacy interface engine with a fixed 32 KB buffer, a receiving database column limited in size, a network component that drops long frames. The typical content that hits these limits is free text — discharge summaries, pathology and radiology reports in <code>OBX-5</code> — or very long result lists.</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 230" role="img" aria-label="One logical message carried as three physical messages and reassembled by the receiver" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="c1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<rect x="20" y="40" width="150" height="150" rx="10" fill="#12273e"/><text x="95" y="80" fill="#fff" font-size="13.5" font-weight="700" text-anchor="middle">Logical</text><text x="95" y="98" fill="#fff" font-size="13.5" font-weight="700" text-anchor="middle">message</text><text x="95" y="124" fill="#a9cceb" font-size="11" text-anchor="middle">ORU^R01 with a</text><text x="95" y="139" fill="#a9cceb" font-size="11" text-anchor="middle">900 KB report</text>
+<line x1="172" y1="115" x2="222" y2="115" stroke="#56677b" stroke-width="2" marker-end="url(#c1a)"/><text x="197" y="104" font-size="10.5" fill="#56677b" text-anchor="middle">sender</text><text x="197" y="134" font-size="10.5" fill="#56677b" text-anchor="middle">splits</text>
+<g font-size="12" text-anchor="middle"><rect x="230" y="24" width="140" height="52" rx="8" fill="#edf5ff" stroke="#145bb0"/><text x="300" y="46" fill="#145bb0" font-weight="700">physical msg 1</text><text x="300" y="63" fill="#56677b" font-size="10.5">ends with DSC</text>
+<rect x="230" y="89" width="140" height="52" rx="8" fill="#edf5ff" stroke="#145bb0"/><text x="300" y="111" fill="#145bb0" font-weight="700">physical msg 2</text><text x="300" y="128" fill="#56677b" font-size="10.5">MSH-14 + DSC</text>
+<rect x="230" y="154" width="140" height="52" rx="8" fill="#edf5ff" stroke="#145bb0"/><text x="300" y="176" fill="#145bb0" font-weight="700">physical msg 3</text><text x="300" y="193" fill="#56677b" font-size="10.5">MSH-14, no DSC</text></g>
+<g stroke="#56677b" stroke-width="2" fill="none"><path d="M372,50 C420,50 420,115 450,115" marker-end="url(#c1a)"/><path d="M372,115 H450" marker-end="url(#c1a)"/><path d="M372,180 C420,180 420,115 450,115" marker-end="url(#c1a)"/></g>
+<text x="410" y="210" font-size="10.5" fill="#56677b" text-anchor="middle">network / engine</text>
+<rect x="456" y="70" width="120" height="90" rx="10" fill="#fff6df" stroke="#c98400"/><text x="516" y="105" font-size="12.5" font-weight="700" fill="#855000" text-anchor="middle">receiver</text><text x="516" y="122" font-size="12.5" font-weight="700" fill="#855000" text-anchor="middle">reassembles</text><text x="516" y="140" font-size="10.5" fill="#855000" text-anchor="middle">DSC-1 ↔ MSH-14</text>
+<line x1="578" y1="115" x2="608" y2="115" stroke="#56677b" stroke-width="2" marker-end="url(#c1a)"/>
+<rect x="612" y="40" width="130" height="150" rx="10" fill="#12273e"/><text x="677" y="105" fill="#fff" font-size="13.5" font-weight="700" text-anchor="middle">Same logical</text><text x="677" y="123" fill="#fff" font-size="13.5" font-weight="700" text-anchor="middle">message</text>
+</svg></div><figcaption>Figure 1 · Fragmentation is invisible to the applications at either end: the sending application produces one logical message, the receiving application processes one logical message.</figcaption></figure>
+
+<h2 id="two"><span class="n">2 · Situations</span>The two situations</h2>
+<div class="cards"><div class="card green"><h3>1 · A single segment is too large</h3><p>Use the <b><code>ADD</code></b> segment to break one segment into several smaller ones <b>inside the same message</b>.</p><p><b>Section:</b> <a href="2.10.2.0.html">2.10.2.0</a></p></div>
+<div class="card"><h3>2 · A single message is too large</h3><p>Use the <b><code>DSC</code></b> segment and the continuation protocol (<code>MSH-14</code>) to carry the message as <b>several HL7 messages</b>.</p><p><b>Section:</b> <a href="2.10.2.1.html">2.10.2.1</a></p></div>
+<div class="card purple"><h3>Both at once</h3><p>The segment at the break point itself must be split across two messages: an <b>empty ADD</b> followed by <b>DSC</b>, then an ADD at the start of the next fragment.</p><p><b>Section:</b> <a href="2.10.2.2.html">2.10.2.2</a></p></div></div>
+
+<h2 id="tools"><span class="n">3 · Toolkit</span>The toolkit: ADD, DSC and MSH-14</h2>
+<div class="table-scroll"><table><thead><tr><th>Element</th><th>Definition (§2.14)</th><th>Role in continuation</th></tr></thead><tbody>
+<tr><td><code>ADD</code> Addendum segment</td><td>ADD-1…n Addendum Continuation Pointer (ST); “1-n” means “the remainder of the fields of the segment being continued”.</td><td>With content: carries more characters of the preceding segment. <b>Empty</b> (no field separator): a marker that the preceding segment continues in the next message.</td></tr>
+<tr><td><code>DSC</code> Continuation Pointer segment</td><td>DSC-1 Continuation Pointer (ST); DSC-2 Continuation Style (ID, Table 0398).</td><td>Ends a fragment. DSC-1 holds a <b>unique value</b> that the next fragment repeats in MSH-14. DSC-2 = <code>F</code> (fragmentation) vs <code>I</code> (interactive continuation of a query response).</td></tr>
+<tr><td><code>MSH-14</code> Continuation Pointer (ST)</td><td>Used to define continuations; only the <b>sender of a fragmented message</b> values it.</td><td>Valued = “I am a fragment of an earlier message”; must match DSC-1 of the fragment it continues.</td></tr></tbody></table></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 250" role="img" aria-label="How DSC-1 values chain physical messages through MSH-14" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Consolas,monospace"><defs><marker id="c2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker></defs>
+<g font-size="12"><rect x="20" y="20" width="220" height="210" rx="10" fill="#f8fafc" stroke="#9fb1c4"/><text x="130" y="42" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#12273e" text-anchor="middle">Message 1</text>
+<rect x="34" y="54" width="192" height="26" rx="4" fill="#edf5ff"/><text x="42" y="72" fill="#145bb0">MSH|…|MSH-14 empty</text><text x="42" y="102" fill="#56677b">PID|…</text><text x="42" y="124" fill="#56677b">OBR|…</text><text x="42" y="146" fill="#56677b">OBX|1|…</text>
+<rect x="34" y="190" width="192" height="26" rx="4" fill="#eaf7ef" stroke="#26855e"/><text x="42" y="208" fill="#146849" font-weight="700">DSC|PTR-A|F</text>
+<rect x="270" y="20" width="220" height="210" rx="10" fill="#f8fafc" stroke="#9fb1c4"/><text x="380" y="42" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#12273e" text-anchor="middle">Message 2</text>
+<rect x="284" y="54" width="192" height="26" rx="4" fill="#eaf7ef" stroke="#26855e"/><text x="292" y="72" fill="#146849" font-weight="700">MSH|…|PTR-A</text><text x="292" y="102" fill="#56677b">OBX|2|…</text><text x="292" y="124" fill="#56677b">OBX|3|…</text>
+<rect x="284" y="190" width="192" height="26" rx="4" fill="#eaf7ef" stroke="#26855e"/><text x="292" y="208" fill="#146849" font-weight="700">DSC|PTR-B|F</text>
+<rect x="520" y="20" width="220" height="210" rx="10" fill="#f8fafc" stroke="#9fb1c4"/><text x="630" y="42" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#12273e" text-anchor="middle">Message 3 (final)</text>
+<rect x="534" y="54" width="192" height="26" rx="4" fill="#eaf7ef" stroke="#26855e"/><text x="542" y="72" fill="#146849" font-weight="700">MSH|…|PTR-B</text><text x="542" y="102" fill="#56677b">OBX|4|…</text><text x="542" y="124" fill="#56677b">NTE|…</text><text x="542" y="208" font-family="system-ui,Segoe UI,Arial,sans-serif" fill="#56677b" font-size="11">no DSC → last fragment</text></g>
+<g stroke="#146849" stroke-width="2" fill="none"><path d="M226,203 C250,203 250,67 280,67" marker-end="url(#c2a)"/><path d="M476,203 C500,203 500,67 530,67" marker-end="url(#c2a)"/></g>
+</svg></div><figcaption>Figure 2 · The chain. Each DSC-1 value is a hook; the next fragment hangs on it through MSH-14. The first message has no MSH-14; the last message has no DSC.</figcaption></figure>
+
+<h2 id="three"><span class="n">4 · Compare</span>Three techniques compared</h2>
+<div class="table-scroll"><table><thead><tr><th></th><th>ADD within a message</th><th>DSC across messages</th><th>Empty ADD + DSC</th></tr></thead><tbody>
+<tr><td>Section</td><td><a href="2.10.2.0.html">2.10.2.0</a></td><td><a href="2.10.2.1.html">2.10.2.1</a></td><td><a href="2.10.2.2.html">2.10.2.2</a></td></tr>
+<tr><td>What is too large</td><td>One segment</td><td>The message</td><td>The message, and the segment at the cut</td></tr>
+<tr><td>Physical messages</td><td>1</td><td>2 or more</td><td>2 or more</td></tr>
+<tr><td>Where the cut is</td><td>Any character position inside a segment</td><td>After an arbitrary <b>segment</b></td><td>Inside the last segment of a fragment</td></tr>
+<tr><td>Markers</td><td><code>ADD|…</code> after the segment</td><td><code>DSC|ptr</code> at the end; <code>MSH-14 = ptr</code> in the next</td><td><code>ADD</code> (nothing else) + <code>DSC|ptr</code>; next starts <code>MSH…|ptr</code> + <code>ADD|rest</code></td></tr>
+<tr><td>Version note</td><td>“Beginning with v2.4” for ADD inside a single message</td><td>No version stated in §2.10.2.1</td><td>No version stated</td></tr></tbody></table></div>
+<div class="msg"><div class="cap">Same content, three ways — the logical segment is OBX|1|TX|RPT^Report^L||ABCDEF</div><pre><code><span class="c">① ADD within one message</span>
+<span class="s">OBX</span>|1|TX|RPT^Report^L||ABC
+<span class="s">ADD</span>|DEF
+
+<span class="c">② DSC across messages — cut between segments, so OBX is whole in message 2</span>
+<span class="s">MSH</span>|…|2.8||               <span class="c">(message 1: PID, OBR …)</span>
+<span class="s">DSC</span>|<span class="m">P-1</span>|F
+<span class="s">MSH</span>|…|2.8||<span class="m">P-1</span>           <span class="c">(message 2)</span>
+<span class="s">OBX</span>|1|TX|RPT^Report^L||ABCDEF
+
+<span class="c">③ Empty ADD + DSC — the OBX itself is cut between the two messages</span>
+<span class="s">OBX</span>|1|TX|RPT^Report^L||ABC
+<span class="s">ADD</span>
+<span class="s">DSC</span>|<span class="m">P-2</span>|F
+<span class="s">MSH</span>|…|2.8||<span class="m">P-2</span>
+<span class="s">ADD</span>|DEF</code></pre></div>
+
+<h2 id="large"><span class="n">5 · Negotiation</span>What counts as “too large”?</h2>
+<div class="callout amber"><strong>HL7 does not define “too large”</strong><p>Acceptable values are subject to <b>site negotiation</b>. Your interface specification should state the maximum segment length and maximum message length each partner accepts, which partner fragments, and how continuation pointers are generated. Section 2.17.4 suggests two unique formats, e.g. <code>BWH-LDS-19990331-27</code> (site – interface – date – counter) or <code>MGH-PCIS-1234567-19980331121314</code> (site – interface – MRN – timestamp).</p></div>
+
+<h2 id="ch5"><span class="n">6 · Related</span>Continuation elsewhere (Chapter 5)</h2>
+<p>The same DSC segment and continuation pointer field are also used in <b>Chapter 5</b> for continuation of <b>query responses</b> (the receiver asks for “the next page”) and of unsolicited update messages. That is why DSC-2 Continuation Style exists: <code>F</code> marks fragmentation as described in §2.10.2; <code>I</code> marks interactive continuation of a query response.</p>
+
+<h2 id="traps"><span class="n">7 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“HL7 limits segments to a fixed number of characters.”</strong> No — “too large” is not defined by HL7; it is negotiated by sites.</li>
+<li><strong>“ADD is used to continue a message.”</strong> No — ADD continues a <b>segment</b>. DSC + MSH-14 continue a <b>message</b>.</li>
+<li><strong>“The receiver values MSH-14 in its ACK.”</strong> No — only the sender of a fragmented message values MSH-14.</li>
+<li><strong>“Fragments share one message control ID.”</strong> No — every physical message has its own MSH-10; the chain is built with DSC-1 / MSH-14.</li></ul>
+
+<h2 id="quiz"><span class="n">8 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>What is the difference between a logical and a physical message here?</summary><p>The logical message is what the applications mean to exchange; the physical messages are the separate HL7 messages (each with its own MSH) that carry its fragments.</p></details>
+<details><summary>Which segment handles an oversized segment, and which an oversized message?</summary><p>ADD for a segment (§2.10.2.0); DSC with MSH-14 for a message (§2.10.2.1).</p></details>
+<details><summary>Which field links a fragment to the one before it?</summary><p>MSH-14 Continuation Pointer of the later message, matching DSC-1 of the earlier one.</p></details>
+<details><summary>Who decides the maximum size before fragmentation kicks in?</summary><p>The sites, by negotiation. HL7 deliberately does not define “too large”.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Fragmentation:</strong> one logical message → one or more physical HL7 messages.</li><li><strong>Segment too large:</strong> ADD (within one message, since v2.4).</li><li><strong>Message too large:</strong> DSC at the end of a fragment; DSC-1 = MSH-14 of the next.</li><li><strong>Both:</strong> empty ADD + DSC, then MSH-14 + ADD in the next fragment.</li><li><strong>“Too large”</strong> is site-negotiated; Chapter 5 uses DSC for query continuation too.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading71">HL7 v2.8 §2.10.2</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.10.1.html">Previous: 2.10.1</a><a class="button" href="2.10.2.0.html">Next: 2.10.2.0</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.2</div></footer>
+</body>
+</html>

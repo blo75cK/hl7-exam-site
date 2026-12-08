@@ -1,1 +1,175 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.10.2.1 · Segment fragmentation/continuation using the DSC segment · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.10.2.1</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.10.2.1</div><h1>Segment fragmentation/continuation using the DSC segment</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.10">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading73">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.10.2.1 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.2.1</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.10.2.1: Segment fragmentation/continuation using the DSC segment, with diagrams and examples.">
+<title>2.10.2.1 · Segment fragmentation/continuation using the DSC segment · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">Chapter 2 contents</a> / <a href="2.10.html">Special protocols</a> / 2.10.2.1</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.10 pages"><strong>Special HL7 protocols</strong><a href="2.10.html">2.10 · Special HL7 protocols</a><a href="2.10.1.html">2.10.1 · Sequence number protocol</a><a href="2.10.2.html">2.10.2 · Continuation messages and segments</a><a href="2.10.2.0.html">2.10.2.0 · Segment fragmentation/continuation using the ADD segment</a><a href="2.10.2.1.html" aria-current="page">2.10.2.1 · Segment fragmentation/continuation using the DSC segment</a><a href="2.10.2.2.html">2.10.2.2 · Segment fragmentation across messages</a><a href="2.10.3.html">2.10.3 · HL7 batch protocol</a><a href="2.10.3.0.html">2.10.3.0 · HL7 batch file structure</a><a href="2.10.3.1.html">2.10.3.1 · Related segments and data usage</a><a href="2.10.3.2.html">2.10.3.2 · Acknowledging batches</a><a href="2.10.3.3.html">2.10.3.3 · Batch message as a query response</a><a href="2.10.4.html">2.10.4 · Protocol for interpreting repeating segments or segment groups in an update Message</a><a href="2.10.4.1.html">2.10.4.1 · Snapshot mode update definition</a><a href="2.10.4.1.1.html">2.10.4.1.1 · Snapshot Mode and Repeating Segments - Example</a><a href="2.10.4.1.2.html">2.10.4.1.2 · Snapshot Mode and Repeating Segment Groups</a><a href="2.10.4.2.html">2.10.4.2 · Action code/unique identifier mode update definition</a><a href="2.10.5.html">2.10.5 · Protocol for interpreting repeating fields in an update message</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.10.2.1 · Detailed explanation</div>
+<h1>Segment fragmentation/continuation using the DSC segment</h1>
+<p class="lead">When the message itself is too big, end each piece with a DSC “to be continued” marker, and start the next piece with the same pointer in MSH-14.</p>
+<div class="summary">The logical message is broken <b>after an arbitrary segment</b>. A <code>DSC</code> segment ends the fragment; <code>DSC-1</code> holds a <b>unique continuation pointer</b>. The next physical message carries the same value in <code>MSH-14</code> Continuation Pointer and has its <b>own MSH-10</b>. The logical message = first fragment + all fragments chained by MSH-14. With enhanced acknowledgment, <b>every fragment</b> gets its own accept ACK, but the <b>application ACK</b> comes once, after the final fragment, and refers to the <b>first fragment's</b> control ID.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#steps">The procedure, step by step</a></li><li><a href="#std">The standard's three-fragment example</a></li><li><a href="#recognise">How the receiver recognises fragments</a></li><li><a href="#ack">Acknowledging fragments</a></li><li><a href="#modern">Worked example: a split lab result</a></li><li><a href="#order">Matching pointers, not arrival order</a></li><li><a href="#pointer">Choosing continuation pointer values</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="steps"><span class="n">1 · Procedure</span>The procedure, step by step</h2>
+<div class="table-scroll"><table><thead><tr><th>Step</th><th>What the standard requires</th><th>In plain words</th></tr></thead><tbody>
+<tr><td>a</td><td>The logical message is broken <b>after an arbitrary segment</b>.</td><td>Cut between segments — any segment boundary will do.</td></tr>
+<tr><td>b</td><td>A <code>DSC</code> segment is sent; <code>DSC-1</code> Continuation Pointer contains a <b>unique value</b> used to match a subsequent message.</td><td>Leave a hook with a unique label.</td></tr>
+<tr><td>c</td><td>The DSC <b>terminates</b> the first fragment.</td><td>DSC is the last segment of the physical message.</td></tr>
+<tr><td>d</td><td>A subsequent message contains in <code>MSH-14</code> a value matching DSC-1. A value in MSH-14 means the message is a fragment of an earlier message. Each subsequent message has its <b>own unique MSH-10</b>. DSC-1 ↔ MSH-14 link the fragments in their proper order.</td><td>The next piece hangs on the hook. Control IDs stay unique per physical message.</td></tr>
+<tr><td>e</td><td>The logical message is the <b>concatenation</b> of the first message (no MSH-14, but ending with DSC — so actually a fragment) plus all subsequent fragments (identified by MSH-14).</td><td>Drop the DSC segments and the later MSH segments; join the rest.</td></tr>
+<tr><td>f</td><td>If enhanced mode requests an <b>accept ACK</b>, the receiver acknowledges <b>each fragment</b>, using that fragment's own Message Control ID.</td><td>One CA per physical message.</td></tr>
+<tr><td>g</td><td>If enhanced mode requests an <b>application ACK</b>, it is sent <b>after the final fragment</b> and refers to the message by the control ID of the <b>first</b> fragment.</td><td>One application answer per logical message.</td></tr></tbody></table></div>
+
+<h2 id="std"><span class="n">2 · Example</span>The standard's three-fragment example</h2>
+<div class="msg"><div class="cap">As printed in §2.10.2.1 (v2.4-era abbreviated headers)</div><pre><code><span class="c">---- fragment 1 (no MSH-14, ends with DSC) ----</span>
+<span class="s">MSH</span>|||||||||<span class="m">1001</span>||2.4|123||..
+<span class="s">A</span>|...
+<span class="s">B</span>|...
+<span class="s">DSC</span>|<span class="k">W4xy</span>
+<span class="c">---- fragment 2 ----</span>
+<span class="s">MSH</span>|||||||||<span class="m">2106</span>||2.4|124|<span class="k">W4xy</span>|
+<span class="s">C</span>|...
+<span class="s">D</span>|...
+<span class="s">DSC</span>|<span class="k">V292</span>
+<span class="c">---- fragment 3 (final: no DSC) ----</span>
+<span class="s">MSH</span>|||||||||<span class="m">2401</span>||2.4|125|<span class="k">V292</span>
+<span class="s">E</span>|...</code></pre></div>
+<div class="table-scroll"><table><thead><tr><th>Fragment</th><th>MSH-10 Control ID</th><th>MSH-13 Sequence No.</th><th>MSH-14 Continuation Pointer</th><th>Ends with DSC-1</th></tr></thead><tbody>
+<tr><td>1 (first)</td><td>1001</td><td>123</td><td><i>empty</i></td><td>W4xy</td></tr>
+<tr><td>2 (middle)</td><td>2106</td><td>124</td><td>W4xy</td><td>V292</td></tr>
+<tr><td>3 (final)</td><td>2401</td><td>125</td><td>V292</td><td><i>no DSC</i></td></tr></tbody></table></div>
+<p>Count the fields of the first header: the first <code>|</code> is MSH-1 itself and MSH-2 to MSH-9 are empty, so <code>1001</code> is MSH-10; then come MSH-11 (empty), MSH-12 = 2.4, MSH-13 = 123 and MSH-14 (empty). The example also shows the sequence number protocol (<a href="2.10.1.html">§2.10.1</a>) running at the same time: each physical message gets the next sequence number.</p>
+<div class="msg"><div class="cap">The single logical message the receiver rebuilds</div><pre><code><span class="s">MSH</span>|...|2.4|123||..   <span class="c">← header of the first fragment</span>
+<span class="s">A</span>|...
+<span class="s">B</span>|...
+<span class="s">C</span>|...
+<span class="s">D</span>|...
+<span class="s">E</span>|...</code></pre></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 330" role="img" aria-label="Three physical fragments reassembled into one logical message: DSC segments and later MSH segments are discarded" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Consolas,monospace"><defs><marker id="f1g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker><marker id="f1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<g font-size="12.5"><text x="20" y="22" font-family="system-ui,Segoe UI,Arial,sans-serif" font-weight="700" fill="#12273e">Physical messages</text>
+<rect x="20" y="32" width="260" height="26" rx="4" fill="#edf5ff" stroke="#145bb0"/><text x="28" y="50" fill="#145bb0" font-weight="700">MSH …1001…123|</text>
+<rect x="20" y="60" width="260" height="22" rx="4" fill="#fff" stroke="#c7d2de"/><text x="28" y="76" fill="#12273e">A|…</text>
+<rect x="20" y="84" width="260" height="22" rx="4" fill="#fff" stroke="#c7d2de"/><text x="28" y="100" fill="#12273e">B|…</text>
+<rect x="20" y="108" width="260" height="22" rx="4" fill="#eef1f5" stroke="#c7d2de"/><text x="28" y="124" fill="#9aa7b6" text-decoration="line-through">DSC|W4xy</text>
+<rect x="20" y="142" width="260" height="26" rx="4" fill="#eef1f5" stroke="#c7d2de"/><text x="28" y="160" fill="#9aa7b6" text-decoration="line-through">MSH …2106…124|W4xy|</text>
+<rect x="20" y="170" width="260" height="22" rx="4" fill="#fff" stroke="#c7d2de"/><text x="28" y="186" fill="#12273e">C|…</text>
+<rect x="20" y="194" width="260" height="22" rx="4" fill="#fff" stroke="#c7d2de"/><text x="28" y="210" fill="#12273e">D|…</text>
+<rect x="20" y="218" width="260" height="22" rx="4" fill="#eef1f5" stroke="#c7d2de"/><text x="28" y="234" fill="#9aa7b6" text-decoration="line-through">DSC|V292</text>
+<rect x="20" y="252" width="260" height="26" rx="4" fill="#eef1f5" stroke="#c7d2de"/><text x="28" y="270" fill="#9aa7b6" text-decoration="line-through">MSH …2401…125|V292</text>
+<rect x="20" y="280" width="260" height="22" rx="4" fill="#fff" stroke="#c7d2de"/><text x="28" y="296" fill="#12273e">E|…</text></g>
+<g stroke="#146849" stroke-width="1.8" fill="none"><path d="M282,119 C320,119 320,155 282,155" marker-end="url(#f1g)"/><path d="M282,229 C320,229 320,265 282,265" marker-end="url(#f1g)"/></g>
+<g font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="11" fill="#146849"><text x="326" y="141">W4xy = W4xy</text><text x="326" y="251">V292 = V292</text></g>
+<line x1="420" y1="170" x2="470" y2="170" stroke="#56677b" stroke-width="2" marker-end="url(#f1a)"/>
+<g font-size="12.5"><text x="480" y="92" font-family="system-ui,Segoe UI,Arial,sans-serif" font-weight="700" fill="#12273e">Logical message</text>
+<rect x="480" y="102" width="250" height="26" rx="4" fill="#edf5ff" stroke="#145bb0"/><text x="488" y="120" fill="#145bb0" font-weight="700">MSH …1001…123|</text>
+<rect x="480" y="130" width="250" height="22" rx="4" fill="#fff" stroke="#9fb1c4"/><text x="488" y="146" fill="#12273e">A|…</text>
+<rect x="480" y="154" width="250" height="22" rx="4" fill="#fff" stroke="#9fb1c4"/><text x="488" y="170" fill="#12273e">B|…</text>
+<rect x="480" y="178" width="250" height="22" rx="4" fill="#fff" stroke="#9fb1c4"/><text x="488" y="194" fill="#12273e">C|…</text>
+<rect x="480" y="202" width="250" height="22" rx="4" fill="#fff" stroke="#9fb1c4"/><text x="488" y="218" fill="#12273e">D|…</text>
+<rect x="480" y="226" width="250" height="22" rx="4" fill="#fff" stroke="#9fb1c4"/><text x="488" y="242" fill="#12273e">E|…</text></g>
+<text x="480" y="276" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="11" fill="#56677b">grey = transport markers, removed</text>
+</svg></div><figcaption>Figure 1 · Reassembly. The pointers only steer the join; the logical message is the first header plus all content segments, in chain order.</figcaption></figure>
+
+<h2 id="recognise"><span class="n">3 · Detection</span>How the receiver recognises fragments</h2>
+<div class="std"><span class="label">What the standard says</span><p>The receiver can tell that an incoming message is a fragment by the presence of the <b>trailing DSC</b>. Subsequent messages are identified as fragments by the presence of an <b>MSH-14</b> value. A DSC in a fragment indicates that <b>more fragments are to follow</b>. It is a <b>protocol error</b> to end a message with DSC and then never send a fragment.</p></div>
+<div class="table-scroll"><table><thead><tr><th>MSH-14 valued?</th><th>Ends with DSC?</th><th>The physical message is …</th><th>Receiver action</th></tr></thead><tbody>
+<tr><td>No</td><td>No</td><td>An ordinary, complete message</td><td>Process it</td></tr>
+<tr><td>No</td><td>Yes</td><td><b>First</b> fragment</td><td>Hold it; wait for MSH-14 = its DSC-1</td></tr>
+<tr><td>Yes</td><td>Yes</td><td><b>Middle</b> fragment</td><td>Append; wait for the next pointer</td></tr>
+<tr class="hl"><td>Yes</td><td>No</td><td><b>Final</b> fragment</td><td>Append; the logical message is now complete — process it</td></tr></tbody></table></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 200" role="img" aria-label="State machine of a receiver handling fragments" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="f2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<rect x="20" y="70" width="150" height="60" rx="30" fill="#12273e"/><text x="95" y="96" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Idle</text><text x="95" y="113" fill="#a9cceb" font-size="11" text-anchor="middle">no open message</text>
+<rect x="300" y="70" width="170" height="60" rx="30" fill="#fff6df" stroke="#c98400" stroke-width="1.5"/><text x="385" y="96" fill="#855000" font-size="13" font-weight="700" text-anchor="middle">Collecting</text><text x="385" y="113" fill="#855000" font-size="11" text-anchor="middle">waiting for pointer P</text>
+<rect x="590" y="70" width="150" height="60" rx="30" fill="#eaf7ef" stroke="#26855e" stroke-width="1.5"/><text x="665" y="96" fill="#146849" font-size="13" font-weight="700" text-anchor="middle">Complete</text><text x="665" y="113" fill="#146849" font-size="11" text-anchor="middle">process logical msg</text>
+<path d="M170,90 H296" stroke="#56677b" stroke-width="1.8" marker-end="url(#f2a)"/><text x="233" y="82" font-size="11" fill="#12273e" text-anchor="middle">msg ends with DSC|P</text>
+<path d="M470,100 H586" stroke="#56677b" stroke-width="1.8" marker-end="url(#f2a)"/><text x="528" y="92" font-size="11" fill="#12273e" text-anchor="middle">MSH-14 = P,</text><text x="528" y="120" font-size="11" fill="#12273e" text-anchor="middle">no DSC</text>
+<path d="M360,70 C330,20 440,20 410,66" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#f2a)"/><text x="385" y="20" font-size="11" fill="#12273e" text-anchor="middle">MSH-14 = P and DSC|P′ → wait for P′</text>
+<path d="M95,130 C95,185 665,185 665,134" fill="none" stroke="#56677b" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#f2a)"/><text x="380" y="176" font-size="11" fill="#56677b" text-anchor="middle">msg with no MSH-14 and no DSC → complete at once</text>
+</svg></div><figcaption>Figure 2 · A receiver's view. A message that opens a chain and never closes it is a protocol error — the receiver is stuck in “Collecting”.</figcaption></figure>
+
+<h2 id="ack"><span class="n">4 · Acknowledgment</span>Acknowledging fragments</h2>
+<p>Each physical fragment is a real HL7 message, so it can be acknowledged on its own. The rules (f) and (g) define what happens under the <b>enhanced</b> acknowledgment mode (<a href="2.9.3.html">§2.9.3</a>):</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 420" role="img" aria-label="Sequence diagram: three fragments each receive an accept acknowledgment with their own control ID; a single application acknowledgment after the final fragment refers to the first fragment" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="f3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="f3g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker><marker id="f3p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6940a5"/></marker></defs>
+<g font-size="13" font-weight="700" fill="#fff" text-anchor="middle"><rect x="60" y="12" width="160" height="40" rx="8" fill="#12273e"/><text x="140" y="37">LIS (sender)</text><rect x="520" y="12" width="160" height="40" rx="8" fill="#12273e"/><text x="600" y="37">EHR (receiver)</text></g>
+<line x1="140" y1="52" x2="140" y2="410" stroke="#9fb1c4" stroke-dasharray="5 5"/><line x1="600" y1="52" x2="600" y2="410" stroke="#9fb1c4" stroke-dasharray="5 5"/>
+<line x1="146" y1="84" x2="594" y2="84" stroke="#145bb0" stroke-width="2.2" marker-end="url(#f3b)"/><text x="370" y="77" font-size="12" font-weight="700" fill="#145bb0" text-anchor="middle">fragment 1 · MSH-10 = LIS-7001 · DSC|…0042</text>
+<line x1="594" y1="118" x2="146" y2="118" stroke="#146849" stroke-width="2" marker-end="url(#f3g)"/><text x="370" y="111" font-size="12" font-weight="700" fill="#146849" text-anchor="middle">accept ACK · MSA|CA|LIS-7001</text>
+<line x1="146" y1="166" x2="594" y2="166" stroke="#145bb0" stroke-width="2.2" marker-end="url(#f3b)"/><text x="370" y="159" font-size="12" font-weight="700" fill="#145bb0" text-anchor="middle">fragment 2 · LIS-7002 · MSH-14 = …0042 · DSC|…0043</text>
+<line x1="594" y1="200" x2="146" y2="200" stroke="#146849" stroke-width="2" marker-end="url(#f3g)"/><text x="370" y="193" font-size="12" font-weight="700" fill="#146849" text-anchor="middle">accept ACK · MSA|CA|LIS-7002</text>
+<line x1="146" y1="248" x2="594" y2="248" stroke="#145bb0" stroke-width="2.2" marker-end="url(#f3b)"/><text x="370" y="241" font-size="12" font-weight="700" fill="#145bb0" text-anchor="middle">fragment 3 (final) · LIS-7003 · MSH-14 = …0043</text>
+<line x1="594" y1="282" x2="146" y2="282" stroke="#146849" stroke-width="2" marker-end="url(#f3g)"/><text x="370" y="275" font-size="12" font-weight="700" fill="#146849" text-anchor="middle">accept ACK · MSA|CA|LIS-7003</text>
+<rect x="520" y="300" width="230" height="40" rx="6" fill="#edf5ff" stroke="#145bb0"/><text x="635" y="317" font-size="11.5" font-weight="700" fill="#145bb0" text-anchor="middle">reassemble + process</text><text x="635" y="332" font-size="11" fill="#145bb0" text-anchor="middle">the logical ORU</text>
+<line x1="594" y1="376" x2="146" y2="376" stroke="#6940a5" stroke-width="2.4" marker-end="url(#f3p)"/><text x="370" y="369" font-size="12.5" font-weight="700" fill="#6940a5" text-anchor="middle">application ACK · MSA|AA|LIS-7001</text><text x="370" y="394" font-size="11" fill="#6940a5" text-anchor="middle">once, after the final fragment, using the FIRST fragment's control ID</text>
+</svg></div><figcaption>Figure 3 · Enhanced mode with MSH-15 = AL and MSH-16 = AL on every fragment: three receipts, one business answer.</figcaption></figure>
+<div class="callout amber"><strong>Why the first fragment's ID?</strong><p>The logical message carries the <b>first fragment's header</b> (rule e), so its MSH-10 is the logical message's control ID. The application answer is about the logical message, so MSA-2 points there. The accept ACKs are about the physical transfer, so each uses its own fragment's MSH-10.</p></div>
+<p>§2.10.2.1 states these rules only for enhanced mode. If a link fragments messages under the original rules (MSH-15/16 empty), agree in the interface specification how fragments are answered.</p>
+
+<h2 id="modern"><span class="n">5 · Worked example</span>A split lab result</h2>
+<p>A chemistry panel exceeds the negotiated maximum message size. The laboratory system (LIS) sends it to the EHR in three physical messages, cutting <b>between OBX segments</b>. DSC-2 = <code>F</code> (fragmentation, Table 0398) marks this as fragmentation rather than interactive query continuation.</p>
+<div class="msg"><div class="cap">Fragment 1 — no MSH-14, ends with DSC</div><pre><code><span class="s">MSH</span>|^~\&amp;|LIS|CITYLAB|EHR|CITYHOSP|20261209140000||ORU^R01^ORU_R01|<span class="m">LIS-7001</span>|P|2.8|||AL|AL
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">OBR</span>|1|ORD-889^EHR|S26-1201^LIS|PANEL^Extended chemistry panel^L
+<span class="s">OBX</span>|1|NM|NA^Sodium^L||140|mmol/L|136-145||||F
+<span class="s">OBX</span>|2|NM|K^Potassium^L||4.1|mmol/L|3.5-5.1||||F
+<span class="s">DSC</span>|<span class="k">LIS-20261209-0042</span>|F</code></pre></div>
+<div class="msg"><div class="cap">Fragment 2 — MSH-14 matches the previous DSC-1, ends with a new DSC</div><pre><code><span class="s">MSH</span>|^~\&amp;|LIS|CITYLAB|EHR|CITYHOSP|20261209140001||ORU^R01^ORU_R01|<span class="m">LIS-7002</span>|P|2.8||<span class="k">LIS-20261209-0042</span>|AL|AL
+<span class="s">OBX</span>|3|NM|CL^Chloride^L||102|mmol/L|98-107||||F
+<span class="s">OBX</span>|4|NM|CO2^Carbon dioxide^L||25|mmol/L|22-29||||F
+<span class="s">DSC</span>|<span class="k">LIS-20261209-0043</span>|F</code></pre></div>
+<div class="msg"><div class="cap">Fragment 3 — final: MSH-14 valued, no DSC</div><pre><code><span class="s">MSH</span>|^~\&amp;|LIS|CITYLAB|EHR|CITYHOSP|20261209140002||ORU^R01^ORU_R01|<span class="m">LIS-7003</span>|P|2.8||<span class="k">LIS-20261209-0043</span>|AL|AL
+<span class="s">OBX</span>|5|NM|GLU^Glucose^L||5.4|mmol/L|3.9-5.5||||F</code></pre></div>
+<div class="msg"><div class="cap">The EHR's acknowledgments (three accept ACKs, then one application ACK)</div><pre><code><span class="s">MSH</span>|^~\&amp;|EHR|CITYHOSP|LIS|CITYLAB|20261209140000||ACK^R01^ACK|EHR-501|P|2.8
+<span class="s">MSA</span>|CA|<span class="m">LIS-7001</span>
+<span class="c">… MSA|CA|LIS-7002 … MSA|CA|LIS-7003 …</span>
+<span class="s">MSH</span>|^~\&amp;|EHR|CITYHOSP|LIS|CITYLAB|20261209140005||ACK^R01^ACK|EHR-504|P|2.8
+<span class="s">MSA</span>|AA|<span class="m">LIS-7001</span></code></pre></div>
+<p>Check the header fields of fragment 2: after MSH-12 = 2.8 comes MSH-13 (empty — sequence numbers are not used on this link), then MSH-14 = <code>LIS-20261209-0042</code>, MSH-15 = AL, MSH-16 = AL.</p>
+
+<h2 id="order"><span class="n">6 · Robustness</span>Matching pointers, not arrival order</h2>
+<div class="std"><span class="label">Receiving application note (§2.17.4)</span><p>The continuing message <b>may not be the next one received</b>. The receiver must match the continuation pointer in MSH-14 of later messages to the DSC-1 value of the prior message.</p></div>
+<p>An interface engine may interleave other traffic — say an ADT^A08 for another patient — between fragment 1 and fragment 2. The receiver therefore keeps open chains in a lookup table keyed by the awaited pointer and processes unrelated messages normally in the meantime.</p>
+
+<h2 id="pointer"><span class="n">7 · Design</span>Choosing continuation pointer values</h2>
+<p>The only absolute requirement is that the receiver can reconstruct the message — the pointer must be <b>unique</b>. Section 2.17.4 suggests two patterns:</p>
+<div class="table-scroll"><table><thead><tr><th>Pattern</th><th>Example</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Site – interface – date – counter within date</td><td><code>BWH-LDS-19990331-27</code></td><td>27th large message on 31 March in the discharge-summary interface at BWH</td></tr>
+<tr><td>Site – interface – MRN – date/time</td><td><code>MGH-PCIS-1234567-19980331121314</code></td><td>Created 31 March 12:13:14 for patient 1234567 in the PCIS interface at MGH</td></tr></tbody></table></div>
+<p>Note that each <b>pair</b> of physical messages uses its own pointer value (…0042 links 1→2, …0043 links 2→3).</p>
+
+<h2 id="traps"><span class="n">8 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“All fragments share the first fragment's MSH-10.”</strong> No — each physical message has its own unique MSH-10.</li>
+<li><strong>“The first fragment has MSH-14 valued.”</strong> No — the first has an empty MSH-14 and is recognised by its trailing DSC.</li>
+<li><strong>“The final fragment ends with an empty DSC.”</strong> No — the final fragment has no DSC at all.</li>
+<li><strong>“One accept ACK covers the whole logical message.”</strong> No — with enhanced accept ACKs, each fragment is acknowledged with its own control ID.</li>
+<li><strong>“The application ACK refers to the last fragment.”</strong> No — it comes after the last fragment but refers to the <b>first</b> fragment's control ID.</li>
+<li><strong>“DSC with no follow-up is just ignored.”</strong> No — ending with DSC and never sending a fragment is a protocol error.</li></ul>
+
+<h2 id="quiz"><span class="n">9 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Where may the sender cut the logical message when using DSC?</summary><p>After an arbitrary segment (between segments). To cut inside a segment as well, combine with ADD (§2.10.2.2).</p></details>
+<details><summary>Fragment 2 has DSC-1 = Q77. What must fragment 3 contain?</summary><p>MSH-14 = Q77, its own new MSH-10, and either a new DSC (if more follow) or no DSC (if it is the last).</p></details>
+<details><summary>Three fragments with MSH-10 = 1001, 2106, 2401; MSH-15 = AL and MSH-16 = AL. List the MSA-2 values the receiver sends.</summary><p>Accept ACKs: 1001, 2106, 2401. Application ACK (after 2401 arrives): 1001.</p></details>
+<details><summary>Which header does the reassembled logical message carry?</summary><p>The header of the first fragment.</p></details>
+<details><summary>A message arrives with MSH-14 valued and no DSC. What is it?</summary><p>The final fragment of a logical message.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Cut</strong> after any segment; end the fragment with <strong>DSC</strong>; DSC-1 = unique pointer.</li><li><strong>Next fragment:</strong> MSH-14 = that pointer; own new MSH-10.</li><li><strong>Detect:</strong> trailing DSC = more to follow; MSH-14 valued = continuation; no DSC + MSH-14 = final.</li><li><strong>Logical message</strong> = first fragment (its header) + all chained fragments.</li><li><strong>Enhanced ACKs:</strong> CA per fragment (own ID) · one application ACK after the last, with the first fragment's ID.</li><li>DSC without a follow-up fragment = protocol error.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading73">HL7 v2.8 §2.10.2.1</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.10.2.0.html">Previous: 2.10.2.0</a><a class="button" href="2.10.2.2.html">Next: 2.10.2.2</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.2.1</div></footer>
+</body>
+</html>

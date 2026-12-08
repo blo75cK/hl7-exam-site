@@ -1,1 +1,121 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.10.4.1.1 · Snapshot Mode and Repeating Segments - Example · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.10.4.1.1</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.10.4.1.1</div><h1>Snapshot Mode and Repeating Segments - Example</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.10">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading83">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.10.4.1.1 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.4.1.1</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.10.4.1.1: Snapshot Mode and Repeating Segments - Example, with diagrams and examples.">
+<title>2.10.4.1.1 · Snapshot Mode and Repeating Segments - Example · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">Chapter 2 contents</a> / <a href="2.10.html">Special protocols</a> / 2.10.4.1.1</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.10 pages"><strong>Special HL7 protocols</strong><a href="2.10.html">2.10 · Special HL7 protocols</a><a href="2.10.1.html">2.10.1 · Sequence number protocol</a><a href="2.10.2.html">2.10.2 · Continuation messages and segments</a><a href="2.10.2.0.html">2.10.2.0 · Segment fragmentation/continuation using the ADD segment</a><a href="2.10.2.1.html">2.10.2.1 · Segment fragmentation/continuation using the DSC segment</a><a href="2.10.2.2.html">2.10.2.2 · Segment fragmentation across messages</a><a href="2.10.3.html">2.10.3 · HL7 batch protocol</a><a href="2.10.3.0.html">2.10.3.0 · HL7 batch file structure</a><a href="2.10.3.1.html">2.10.3.1 · Related segments and data usage</a><a href="2.10.3.2.html">2.10.3.2 · Acknowledging batches</a><a href="2.10.3.3.html">2.10.3.3 · Batch message as a query response</a><a href="2.10.4.html">2.10.4 · Protocol for interpreting repeating segments or segment groups in an update Message</a><a href="2.10.4.1.html">2.10.4.1 · Snapshot mode update definition</a><a href="2.10.4.1.1.html" aria-current="page">2.10.4.1.1 · Snapshot Mode and Repeating Segments - Example</a><a href="2.10.4.1.2.html">2.10.4.1.2 · Snapshot Mode and Repeating Segment Groups</a><a href="2.10.4.2.html">2.10.4.2 · Action code/unique identifier mode update definition</a><a href="2.10.5.html">2.10.5 · Protocol for interpreting repeating fields in an update message</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.10.4.1.1 · Detailed explanation</div>
+<h1>Snapshot Mode and Repeating Segments - Example</h1>
+<p class="lead">The standard's own walkthrough: two sisters and a brother as next of kin, then one sister removed, then everyone removed — all in snapshot mode with NK1.</p>
+<div class="summary">NK1 (next of kin) has <b>no action code and no permanent identifier</b>, so updates use snapshot mode. To remove one person, the sender transmits the <b>complete remaining list</b>. To remove everyone, it transmits <b>one NK1 with <code>""</code></b> in its fields; since <b>v2.6</b> it may instead send <code>NK1|""</code> — a null in the <b>first field</b>, which is also NK1's <b>only required field</b>. Set IDs are renumbered in every message; they never identify a person across messages.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#start">Step 1 · Three next of kin (A28)</a></li><li><a href="#drop">Step 2 · One sister delisted (A31)</a></li><li><a href="#setid">Why the set IDs change</a></li><li><a href="#all">Step 3 · All delisted (A31)</a></li><li><a href="#v26">Step 3 alternative · the v2.6 form</a></li><li><a href="#timeline">The whole story in one picture</a></li><li><a href="#variants">Variations to practise</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="start"><span class="n">1 · Step 1</span>Three next of kin — add person information (A28)</h2>
+<p>A master patient index (MPI) adds a person and lists two sisters and a brother as next of kin. ADT^A28 (add person information) uses the ADT_A05 message structure, in which <code>[{NK1}]</code> is a repeating segment.</p>
+<div class="msg"><div class="cap">ADT^A28 — initial set of three NK1 segments</div><pre><code><span class="s">MSH</span>|^~\&amp;|MPI|CITYHOSP|EHR|CITYHOSP|20261201100000||ADT^A28^ADT_A05|MPI-2001|P|2.8
+<span class="s">EVN</span>||20261201100000
+<span class="s">PID</span>|1||778800^^^CITYHOSP^MR||NUCLEAR^NORA||19550101|F
+<span class="s">NK1</span>|1|NUCLEAR^NANCY^D|SIS^Sister^HL70063
+<span class="s">NK1</span>|2|NUCLEAR^NELDA^W|SIS^Sister^HL70063
+<span class="s">NK1</span>|3|NUCLEAR^NEVILLE^S|BRO^Brother^HL70063
+<span class="s">PV1</span>|1|N</code></pre></div>
+<div class="table-scroll"><table><thead><tr><th>NK1 field</th><th>Name</th><th>Value in the first NK1</th></tr></thead><tbody>
+<tr><td>NK1-1</td><td>Set ID – NK1 (the only <b>required</b> NK1 field)</td><td><code>1</code></td></tr>
+<tr><td>NK1-2</td><td>Name</td><td><code>NUCLEAR^NANCY^D</code></td></tr>
+<tr><td>NK1-3</td><td>Relationship (HL7 Table 0063)</td><td><code>SIS^Sister^HL70063</code></td></tr></tbody></table></div>
+
+<h2 id="drop"><span class="n">2 · Step 2</span>One sister delisted — update person information (A31)</h2>
+<p>Nelda is no longer a next of kin. In snapshot mode there is no way to say “delete Nelda”; the sender sends a <b>complete replacement set</b> containing the remaining sister and the brother.</p>
+<div class="msg"><div class="cap">ADT^A31 — complete replacement set (Nelda simply absent)</div><pre><code><span class="s">MSH</span>|^~\&amp;|MPI|CITYHOSP|EHR|CITYHOSP|20261205143000||ADT^A31^ADT_A05|MPI-2047|P|2.8
+<span class="s">EVN</span>||20261205143000
+<span class="s">PID</span>|1||778800^^^CITYHOSP^MR||NUCLEAR^NORA||19550101|F
+<span class="s">NK1</span>|1|NUCLEAR^NANCY^D|SIS^Sister^HL70063
+<span class="s">NK1</span>|<span class="k">2</span>|NUCLEAR^NEVILLE^S|BRO^Brother^HL70063
+<span class="s">PV1</span>|1|N</code></pre></div>
+<p>The receiver deletes its three stored next of kin and adds the two received. Net effect: Nelda is gone; Nancy and Neville remain.</p>
+
+<h2 id="setid"><span class="n">3 · Insight</span>Why the set IDs change</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 250" role="img" aria-label="Set ID 2 refers to Nelda in the A28 but to Neville in the A31, showing set IDs are not identifiers" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<text x="170" y="26" font-size="13" font-weight="700" fill="#12273e" text-anchor="middle">A28 (step 1)</text><text x="590" y="26" font-size="13" font-weight="700" fill="#12273e" text-anchor="middle">A31 (step 2)</text>
+<g font-size="12.5"><rect x="40" y="40" width="260" height="40" rx="6" fill="#fff" stroke="#9fb1c4"/><text x="56" y="65" fill="#12273e"><tspan font-weight="700">Set ID 1</tspan> · Nancy (sister)</text>
+<rect x="40" y="90" width="260" height="40" rx="6" fill="#fff6df" stroke="#c98400" stroke-width="2"/><text x="56" y="115" fill="#855000"><tspan font-weight="700">Set ID 2</tspan> · Nelda (sister)</text>
+<rect x="40" y="140" width="260" height="40" rx="6" fill="#fff" stroke="#9fb1c4"/><text x="56" y="165" fill="#12273e"><tspan font-weight="700">Set ID 3</tspan> · Neville (brother)</text>
+<rect x="460" y="40" width="260" height="40" rx="6" fill="#fff" stroke="#9fb1c4"/><text x="476" y="65" fill="#12273e"><tspan font-weight="700">Set ID 1</tspan> · Nancy (sister)</text>
+<rect x="460" y="90" width="260" height="40" rx="6" fill="#fff6df" stroke="#c98400" stroke-width="2"/><text x="476" y="115" fill="#855000"><tspan font-weight="700">Set ID 2</tspan> · Neville (brother)</text></g>
+<g stroke="#26855e" stroke-width="1.6" fill="none"><path d="M302,60 H458"/><path d="M302,160 C380,160 380,110 458,110"/></g>
+<path d="M302,110 H360" stroke="#a33241" stroke-width="1.6" stroke-dasharray="5 4"/><text x="372" y="114" font-size="16" fill="#a33241" font-weight="700">✕</text>
+<rect x="150" y="200" width="460" height="38" rx="8" fill="#fceef0" stroke="#a33241"/><text x="380" y="224" font-size="12" fill="#a33241" text-anchor="middle" font-weight="700">“Set ID 2” meant Nelda, then Neville — it is a position, not an identity</text>
+</svg></div><figcaption>Figure 1 · Set IDs number repetitions within one message only. This is exactly why NK1 cannot use action code mode and must use snapshot mode.</figcaption></figure>
+<div class="callout"><strong>Consequence for receivers</strong><p>A receiver that tried to “update set ID 2” would overwrite Nelda's record with Neville's data and keep a stale Neville as set ID 3. Snapshot receivers never match by set ID — they replace the whole set.</p></div>
+
+<h2 id="all"><span class="n">4 · Step 3</span>All next of kin delisted (A31)</h2>
+<p>Later, all next of kin are delisted. Sending an A31 <b>without</b> NK1 segments would mean “no information” — the receiver would keep Nancy and Neville. Instead the sender transmits <b>a single null-populated NK1</b>:</p>
+<div class="msg"><div class="cap">ADT^A31 — one NK1 with "" (as printed in the standard, the first four fields)</div><pre><code><span class="s">MSH</span>|^~\&amp;|MPI|CITYHOSP|EHR|CITYHOSP|20261208091000||ADT^A31^ADT_A05|MPI-2093|P|2.8
+<span class="s">EVN</span>||20261208091000
+<span class="s">PID</span>|1||778800^^^CITYHOSP^MR||NUCLEAR^NORA||19550101|F
+<span class="s">NK1</span>|<span class="k">""</span>|<span class="k">""</span>|<span class="k">""</span>|<span class="k">""</span>|
+<span class="s">PV1</span>|1|N</code></pre></div>
+<p>The rule in §2.10.4.1 says “delete data in <b>all</b> fields”; the standard's printed example abbreviates this to the first fields. Either way, the receiver deletes the stored NK1 set and stores nothing in its place.</p>
+
+<h2 id="v26"><span class="n">5 · Alternative</span>Step 3 the v2.6 way</h2>
+<div class="std"><span class="label">What the standard says</span><p>Alternatively, as of v2.6, the deletion could be signalled by sending a <b>Null in the first field</b> of the NK1 segment. This is its <b>only required field</b>.</p></div>
+<div class="msg"><div class="cap">ADT^A31 — deletion signalled with NK1-1 only</div><pre><code><span class="s">MSH</span>|^~\&amp;|MPI|CITYHOSP|EHR|CITYHOSP|20261208091000||ADT^A31^ADT_A05|MPI-2093|P|2.8
+<span class="s">EVN</span>||20261208091000
+<span class="s">PID</span>|1||778800^^^CITYHOSP^MR||NUCLEAR^NORA||19550101|F
+<span class="s">NK1</span>|<span class="k">""</span>|
+<span class="s">PV1</span>|1|N</code></pre></div>
+<p>For NK1 two of the four v2.6 options coincide: “null in the first field” and “null in all required fields” both produce <code>NK1|""</code>. As with every v2.6 variant, the partners must have agreed to use it.</p>
+
+<h2 id="timeline"><span class="n">6 · Summary</span>The whole story in one picture</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 250" role="img" aria-label="Receiver's next-of-kin list after the A28, the first A31 and the deleting A31" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="m1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<g text-anchor="middle"><rect x="20" y="20" width="220" height="56" rx="8" fill="#edf5ff" stroke="#145bb0"/><text x="130" y="43" font-size="12.5" font-weight="700" fill="#145bb0">ADT^A28</text><text x="130" y="62" font-size="11" fill="#145bb0" font-family="ui-monospace,Consolas,monospace">3 × NK1</text>
+<rect x="270" y="20" width="220" height="56" rx="8" fill="#edf5ff" stroke="#145bb0"/><text x="380" y="43" font-size="12.5" font-weight="700" fill="#145bb0">ADT^A31</text><text x="380" y="62" font-size="11" fill="#145bb0" font-family="ui-monospace,Consolas,monospace">2 × NK1 (full set)</text>
+<rect x="520" y="20" width="220" height="56" rx="8" fill="#edf5ff" stroke="#145bb0"/><text x="630" y="43" font-size="12.5" font-weight="700" fill="#145bb0">ADT^A31</text><text x="630" y="62" font-size="11" fill="#145bb0" font-family="ui-monospace,Consolas,monospace">NK1|""|""|""|""|  or  NK1|""</text></g>
+<g stroke="#56677b" stroke-width="1.8"><line x1="130" y1="78" x2="130" y2="104" marker-end="url(#m1a)"/><line x1="380" y1="78" x2="380" y2="104" marker-end="url(#m1a)"/><line x1="630" y1="78" x2="630" y2="104" marker-end="url(#m1a)"/></g>
+<g font-size="12.5"><rect x="20" y="108" width="220" height="124" rx="8" fill="#f8fafc" stroke="#9fb1c4"/><text x="36" y="134" fill="#12273e">Nancy · sister</text><text x="36" y="158" fill="#12273e">Nelda · sister</text><text x="36" y="182" fill="#12273e">Neville · brother</text><text x="130" y="220" fill="#146849" font-weight="700" text-anchor="middle">3 stored</text>
+<rect x="270" y="108" width="220" height="124" rx="8" fill="#f8fafc" stroke="#9fb1c4"/><text x="286" y="134" fill="#12273e">Nancy · sister</text><text x="286" y="158" fill="#12273e">Neville · brother</text><text x="380" y="220" fill="#146849" font-weight="700" text-anchor="middle">set replaced → 2</text>
+<rect x="520" y="108" width="220" height="124" rx="8" fill="#fceef0" stroke="#a33241"/><text x="630" y="164" fill="#a33241" text-anchor="middle">(no next of kin)</text><text x="630" y="220" fill="#a33241" font-weight="700" text-anchor="middle">set deleted → 0</text></g>
+</svg></div><figcaption>Figure 2 · Three messages, three states. In every update the message alone fully defines the resulting list.</figcaption></figure>
+
+<h2 id="variants"><span class="n">7 · Practice</span>Variations to practise</h2>
+<div class="table-scroll"><table><thead><tr><th>Change after step 2 (Nancy + Neville stored)</th><th>What the A31 must contain</th></tr></thead><tbody>
+<tr><td>Nancy's phone number changes</td><td>NK1 Nancy (with the new phone) <b>and</b> NK1 Neville</td></tr>
+<tr><td>A nephew, Ned, is added</td><td>NK1 Nancy, NK1 Neville <b>and</b> NK1 Ned</td></tr>
+<tr><td>Only the patient's address changes</td><td>No NK1 at all (no information → next of kin untouched) — or the full NK1 set again</td></tr>
+<tr><td>Neville is removed</td><td>NK1 Nancy only</td></tr>
+<tr><td>Everyone is removed</td><td><code>NK1|""|""|…</code>, or <code>NK1|""</code> by v2.6 agreement</td></tr></tbody></table></div>
+
+<h2 id="traps"><span class="n">8 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“To remove Nelda, send NK1|2 with empty fields.”</strong> No — snapshot mode has no per-member delete; send the remaining set.</li>
+<li><strong>“Neville keeps set ID 3 in the update.”</strong> No — set IDs are renumbered; they are positions within the message.</li>
+<li><strong>“An A31 without NK1 deletes all next of kin.”</strong> No — that is “no information”.</li>
+<li><strong>“<code>NK1|""</code> is always allowed.”</strong> Only as of v2.6 and by agreement; the baseline is nulls in all fields.</li></ul>
+
+<h2 id="quiz"><span class="n">9 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which message type and structure does the standard use for adding and updating person information?</summary><p>ADT^A28 (add person information) and ADT^A31 (update person information), both with the ADT_A05 structure.</p></details>
+<details><summary>The receiver holds Nancy and Neville. An A31 arrives with NK1|1|…Nancy… only. Result?</summary><p>Only Nancy remains; Neville is deleted because the set is replaced.</p></details>
+<details><summary>What is NK1's only required field, and why does it matter here?</summary><p>NK1-1 Set ID. As of v2.6, a null in the first (= only required) field — <code>NK1|""</code> — may signal deletion of all next of kin.</p></details>
+<details><summary>Why can't NK1 updates use action code mode?</summary><p>NK1 has no action code and no unique identifier that is stable across messages.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Remove one:</strong> send the full remaining NK1 set.</li><li><strong>Remove all:</strong> one NK1 with <code>""</code> (baseline) or <code>NK1|""</code> (v2.6, by agreement).</li><li><strong>No NK1</strong> in the update = no information = no change.</li><li><strong>Set IDs</strong> are renumbered; never identities.</li><li>A28 / A31 · ADT_A05 · NK1-3 relationship from Table 0063.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading83">HL7 v2.8 §2.10.4.1.1</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.10.4.1.html">Previous: 2.10.4.1</a><a class="button" href="2.10.4.1.2.html">Next: 2.10.4.1.2</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.4.1.1</div></footer>
+</body>
+</html>

@@ -1,1 +1,138 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.10.3.2 · Acknowledging batches · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.10.3.2</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.10.3.2</div><h1>Acknowledging batches</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.10">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading78">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.10.3.2 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.3.2</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.10.3.2: Acknowledging batches, with diagrams and examples.">
+<title>2.10.3.2 · Acknowledging batches · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">Chapter 2 contents</a> / <a href="2.10.html">Special protocols</a> / 2.10.3.2</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.10 pages"><strong>Special HL7 protocols</strong><a href="2.10.html">2.10 · Special HL7 protocols</a><a href="2.10.1.html">2.10.1 · Sequence number protocol</a><a href="2.10.2.html">2.10.2 · Continuation messages and segments</a><a href="2.10.2.0.html">2.10.2.0 · Segment fragmentation/continuation using the ADD segment</a><a href="2.10.2.1.html">2.10.2.1 · Segment fragmentation/continuation using the DSC segment</a><a href="2.10.2.2.html">2.10.2.2 · Segment fragmentation across messages</a><a href="2.10.3.html">2.10.3 · HL7 batch protocol</a><a href="2.10.3.0.html">2.10.3.0 · HL7 batch file structure</a><a href="2.10.3.1.html">2.10.3.1 · Related segments and data usage</a><a href="2.10.3.2.html" aria-current="page">2.10.3.2 · Acknowledging batches</a><a href="2.10.3.3.html">2.10.3.3 · Batch message as a query response</a><a href="2.10.4.html">2.10.4 · Protocol for interpreting repeating segments or segment groups in an update Message</a><a href="2.10.4.1.html">2.10.4.1 · Snapshot mode update definition</a><a href="2.10.4.1.1.html">2.10.4.1.1 · Snapshot Mode and Repeating Segments - Example</a><a href="2.10.4.1.2.html">2.10.4.1.2 · Snapshot Mode and Repeating Segment Groups</a><a href="2.10.4.2.html">2.10.4.2 · Action code/unique identifier mode update definition</a><a href="2.10.5.html">2.10.5 · Protocol for interpreting repeating fields in an update message</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.10.3.2 · Detailed explanation</div>
+<h1>Acknowledging batches</h1>
+<p class="lead">Batches are meant to be accepted in bulk with errors handled as exceptions — but HL7 lets each application choose how much acknowledgment it wants.</p>
+<div class="summary">The point of a batch is that data is <b>accepted all at once, with errors processed on an exception basis</b>; acknowledging every message is permitted but not the default idea. HL7 offers three options, chosen per application: <b>(a)</b> acknowledge <b>all</b> messages in a response batch; <b>(b)</b> print a <b>batch control report</b> handled manually, with <b>no</b> protocol acknowledgments; <b>(c)</b> an automated response batch with acknowledgments <b>only for messages in error</b> — possibly <b>empty</b>. A response batch is a batch of ordinary <b>online-format responses</b> (for DFT: ACK). A batch resent after correction carries the original batch ID in <code>BHS-12</code>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#idea">The basic idea: exception handling</a></li><li><a href="#options">The three options</a></li><li><a href="#format">Format of a response batch</a></li><li><a href="#a">Option a in practice</a></li><li><a href="#c">Option c in practice</a></li><li><a href="#b">Option b in practice</a></li><li><a href="#resend">Retransmitting a corrected batch</a></li><li><a href="#seq">Why sequence numbers help</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="idea"><span class="n">1 · Principle</span>The basic idea: exception handling</h2>
+<div class="std"><span class="label">What the standard says</span><p>In general, the utility of sending batches is that the data is <b>accepted all at once</b>, with errors processed on an <b>exception basis</b>. However, it is a permissible application of HL7 to acknowledge all messages. Several options are given and are chosen <b>on an application basis</b>. In these cases, the <b>sequence numbering protocol</b> can be useful to the applications processing the batch.</p></div>
+
+<h2 id="options"><span class="n">2 · Options</span>The three options</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 330" role="img" aria-label="Three acknowledgment options for a batch of five messages where message 3 has an error" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="k1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<rect x="250" y="10" width="260" height="66" rx="10" fill="#fff6df" stroke="#c98400" stroke-width="1.5"/><text x="380" y="32" font-size="13" font-weight="700" fill="#855000" text-anchor="middle">Incoming batch B-0412</text>
+<g font-size="11" font-weight="700" text-anchor="middle"><rect x="268" y="42" width="40" height="24" rx="4" fill="#eaf7ef" stroke="#26855e"/><text x="288" y="59" fill="#146849">1</text><rect x="314" y="42" width="40" height="24" rx="4" fill="#eaf7ef" stroke="#26855e"/><text x="334" y="59" fill="#146849">2</text><rect x="360" y="42" width="40" height="24" rx="4" fill="#fceef0" stroke="#a33241"/><text x="380" y="59" fill="#a33241">3 ✕</text><rect x="406" y="42" width="40" height="24" rx="4" fill="#eaf7ef" stroke="#26855e"/><text x="426" y="59" fill="#146849">4</text><rect x="452" y="42" width="40" height="24" rx="4" fill="#eaf7ef" stroke="#26855e"/><text x="472" y="59" fill="#146849">5</text></g>
+<g stroke="#56677b" stroke-width="1.6" fill="none"><path d="M380,76 V92 H130 V112" marker-end="url(#k1a)"/><path d="M380,92 V112" marker-end="url(#k1a)"/><path d="M380,92 H630 V112" marker-end="url(#k1a)"/></g>
+<rect x="20" y="116" width="220" height="200" rx="10" fill="#edf5ff" stroke="#145bb0"/><text x="130" y="140" font-size="13" font-weight="700" fill="#145bb0" text-anchor="middle">a) Acknowledge all</text>
+<g font-size="11.5" font-family="ui-monospace,Consolas,monospace"><text x="40" y="166" fill="#855000">BHS … BHS-12=B-0412</text><text x="48" y="184" fill="#146849">ACK  AA  (1)</text><text x="48" y="200" fill="#146849">ACK  AA  (2)</text><text x="48" y="216" fill="#a33241">ACK  AE  (3)</text><text x="48" y="232" fill="#146849">ACK  AA  (4)</text><text x="48" y="248" fill="#146849">ACK  AA  (5)</text><text x="40" y="266" fill="#855000">BTS|5</text></g>
+<text x="130" y="296" font-size="11" fill="#145bb0" text-anchor="middle">every message answered</text>
+<rect x="270" y="116" width="220" height="200" rx="10" fill="#f8fafc" stroke="#9fb1c4"/><text x="380" y="140" font-size="13" font-weight="700" fill="#12273e" text-anchor="middle">b) Control report</text>
+<rect x="320" y="156" width="120" height="96" rx="4" fill="#fff" stroke="#9fb1c4"/><g font-size="10.5" fill="#56677b"><text x="330" y="174">Batch B-0412</text><text x="330" y="190">received: 5</text><text x="330" y="206">posted: 4</text><text x="330" y="222" fill="#a33241">rejected: 1 (#3)</text><text x="330" y="240">signed: ____</text></g>
+<text x="380" y="276" font-size="11" fill="#12273e" text-anchor="middle">printed, handled manually</text><text x="380" y="296" font-size="11" fill="#12273e" text-anchor="middle">no protocol ACKs at all</text>
+<rect x="520" y="116" width="220" height="200" rx="10" fill="#eaf7ef" stroke="#26855e"/><text x="630" y="140" font-size="13" font-weight="700" fill="#146849" text-anchor="middle">c) Errors only</text>
+<g font-size="11.5" font-family="ui-monospace,Consolas,monospace"><text x="540" y="172" fill="#855000">BHS … BHS-12=B-0412</text><text x="548" y="196" fill="#a33241">ACK  AE  (3)</text><text x="540" y="220" fill="#855000">BTS|1</text></g>
+<text x="630" y="252" font-size="11" fill="#146849" text-anchor="middle">1, 2, 4, 5 implicitly accepted</text><text x="630" y="276" font-size="11" fill="#146849" text-anchor="middle">no errors at all →</text><text x="630" y="292" font-size="11" fill="#146849" text-anchor="middle">empty batch (BTS|0)</text>
+</svg></div><figcaption>Figure 1 · One batch, three ways to answer. Option c) is the purest form of “exceptions only”.</figcaption></figure>
+<div class="table-scroll"><table><thead><tr><th>Option</th><th>What is returned</th><th>Who handles errors</th><th>Response batch?</th></tr></thead><tbody>
+<tr><td>a</td><td>A response batch acknowledging <b>all</b> messages</td><td>Sending application, message by message</td><td>Yes — one response per message</td></tr>
+<tr><td>b</td><td>A <b>batch control report</b> printed by the receiving system</td><td>Personnel at the <b>sending</b> system, manually; the protocol software performs no acknowledgments</td><td>No</td></tr>
+<tr><td>c</td><td>An automated response batch with acknowledgments <b>only for messages containing errors</b></td><td>Sending application, only for the exceptions</td><td>Yes — possibly <b>empty</b></td></tr></tbody></table></div>
+
+<h2 id="format"><span class="n">3 · Format</span>Format of a response batch</h2>
+<div class="std"><span class="label">What the standard says</span><p>Wherever there is a response batch, its format is a <b>batch of individual messages</b>, each in the format defined for an <b>online response</b> in the chapters. Example: a response to a batch of Detailed Financial Transactions (Chapter 6) consists <b>entirely of ACK messages</b>, since ACK is the response defined in Chapter 6.</p></div>
+<p>So nothing new is invented for batch acknowledgments: each response inside is exactly what you would have sent online — a normal MSH, an MSA whose MSA-2 points to the incoming message's MSH-10, and an ERR where needed. The batch envelope around them links the whole response to the incoming batch through <code>BHS-12</code>.</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 270" role="img" aria-label="Field links between an incoming batch and its response batch: BHS-11 to BHS-12, each MSH-10 to the MSA-2 of its ACK" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Consolas,monospace"><defs><marker id="k2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c98400"/></marker><marker id="k2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker></defs>
+<text x="20" y="22" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#12273e">Incoming batch (LAB → BILLING)</text><text x="420" y="22" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#12273e">Response batch (BILLING → LAB)</text>
+<g font-size="12"><rect x="20" y="34" width="320" height="28" rx="4" fill="#fff6df" stroke="#c98400"/><text x="30" y="53" fill="#855000">BHS|…|BHS-11 = <tspan font-weight="700">B-0412</tspan></text>
+<rect x="20" y="72" width="320" height="28" rx="4" fill="#edf5ff" stroke="#145bb0"/><text x="30" y="91" fill="#145bb0">MSH|…|MSH-10 = <tspan font-weight="700">LAB-C-1001</tspan></text>
+<rect x="20" y="108" width="320" height="28" rx="4" fill="#edf5ff" stroke="#145bb0"/><text x="30" y="127" fill="#145bb0">MSH|…|MSH-10 = <tspan font-weight="700">LAB-C-1002</tspan></text>
+<rect x="20" y="144" width="320" height="28" rx="4" fill="#edf5ff" stroke="#145bb0"/><text x="30" y="163" fill="#145bb0">MSH|…|MSH-10 = <tspan font-weight="700">LAB-C-1003</tspan></text>
+<rect x="20" y="182" width="320" height="28" rx="4" fill="#fff6df" stroke="#c98400"/><text x="30" y="201" fill="#855000">BTS|3</text>
+<rect x="420" y="34" width="320" height="28" rx="4" fill="#fff6df" stroke="#c98400"/><text x="430" y="53" fill="#855000">BHS|…|BA-0412|<tspan font-weight="700">B-0412</tspan></text>
+<rect x="420" y="72" width="320" height="28" rx="4" fill="#eaf7ef" stroke="#26855e"/><text x="430" y="91" fill="#146849">MSA|AA|<tspan font-weight="700">LAB-C-1001</tspan></text>
+<rect x="420" y="108" width="320" height="28" rx="4" fill="#fff6df" stroke="#c98400"/><text x="430" y="127" fill="#855000">MSA|AE|<tspan font-weight="700">LAB-C-1002</tspan> + ERR</text>
+<rect x="420" y="144" width="320" height="28" rx="4" fill="#eaf7ef" stroke="#26855e"/><text x="430" y="163" fill="#146849">MSA|AA|<tspan font-weight="700">LAB-C-1003</tspan></text>
+<rect x="420" y="182" width="320" height="28" rx="4" fill="#fff6df" stroke="#c98400"/><text x="430" y="201" fill="#855000">BTS|3</text></g>
+<g stroke-width="1.8" fill="none"><path d="M342,48 H416" stroke="#c98400" marker-end="url(#k2a)"/><path d="M342,86 H416" stroke="#145bb0" marker-end="url(#k2b)"/><path d="M342,122 H416" stroke="#145bb0" marker-end="url(#k2b)"/><path d="M342,158 H416" stroke="#145bb0" marker-end="url(#k2b)"/></g>
+<g font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="11"><text x="380" y="236" text-anchor="middle" fill="#855000">BHS-11 → BHS-12 links the batches</text><text x="380" y="254" text-anchor="middle" fill="#145bb0">MSH-10 → MSA-2 links each message to its ACK (each ACK has its own MSH)</text></g>
+</svg></div><figcaption>Figure 2 · Two levels of linking. The batch header links the response batch to the incoming batch; inside, each ACK links to its message exactly as online.</figcaption></figure>
+
+<h2 id="a"><span class="n">4 · Option a</span>Acknowledge all — example</h2>
+<div class="msg"><div class="cap">Response batch from BILLING for B-0412 (three DFTs, one with a content error)</div><pre><code><span class="s">FHS</span>|^~\&amp;|BILLING|CITYHOSP|LAB|CITYLAB|20261209013000||||FA-20261208|F-20261208
+<span class="s">BHS</span>|^~\&amp;|BILLING|CITYHOSP|LAB|CITYLAB|20261209013000||ACK||BA-0412|<span class="k">B-0412</span>
+<span class="s">MSH</span>|^~\&amp;|BILLING|CITYHOSP|LAB|CITYLAB|20261209013000||ACK^P03^ACK|BIL-9001|P|2.8
+<span class="s">MSA</span>|AA|<span class="m">LAB-C-1001</span>
+<span class="s">MSH</span>|^~\&amp;|BILLING|CITYHOSP|LAB|CITYLAB|20261209013000||ACK^P03^ACK|BIL-9002|P|2.8
+<span class="s">MSA</span>|AE|<span class="m">LAB-C-1002</span>
+<span class="s">ERR</span>||FT1^1^7|103^Table value not found^HL70357|E|||Charge code 85025 not in charge master
+<span class="s">MSH</span>|^~\&amp;|BILLING|CITYHOSP|LAB|CITYLAB|20261209013000||ACK^P03^ACK|BIL-9003|P|2.8
+<span class="s">MSA</span>|AA|<span class="m">LAB-C-1003</span>
+<span class="s">BTS</span>|3
+<span class="s">FTS</span>|1</code></pre></div>
+<p>The ERR segment places the problem in the first FT1 segment, field 7 (FT1-7 Transaction Code) and uses error code 103 from HL7 Table 0357. BTS-1 = 3 counts the three ACK messages in the response batch.</p>
+
+<h2 id="c"><span class="n">5 · Option c</span>Exceptions only — example</h2>
+<div class="msg"><div class="cap">Same situation, option c: only the failing message is acknowledged</div><pre><code><span class="s">BHS</span>|^~\&amp;|BILLING|CITYHOSP|LAB|CITYLAB|20261209013000||ACK||BA-0412|<span class="k">B-0412</span>
+<span class="s">MSH</span>|^~\&amp;|BILLING|CITYHOSP|LAB|CITYLAB|20261209013000||ACK^P03^ACK|BIL-9002|P|2.8
+<span class="s">MSA</span>|AE|<span class="m">LAB-C-1002</span>
+<span class="s">ERR</span>||FT1^1^7|103^Table value not found^HL70357|E|||Charge code 85025 not in charge master
+<span class="s">BTS</span>|1</code></pre></div>
+<div class="msg"><div class="cap">Option c when nothing failed: an empty acknowledgment batch</div><pre><code><span class="s">BHS</span>|^~\&amp;|BILLING|CITYHOSP|LAB|CITYLAB|20261209013000||ACK||BA-0412|<span class="k">B-0412</span>
+<span class="s">BTS</span>|0</code></pre></div>
+<div class="callout green"><strong>Silence means success — inside a response batch</strong><p>In option c, any message of B-0412 not mentioned in the response batch is <b>implicitly acknowledged</b>. That is exactly the second zero-message case of <a href="2.10.3.0.html">§2.10.3.0</a>. The response batch itself must still arrive — no response batch at all is not the same as an empty one.</p></div>
+
+<h2 id="b"><span class="n">6 · Option b</span>Batch control report</h2>
+<p>With option b the <b>protocol software performs no acknowledgments</b>. The receiving system prints (or nowadays produces) a <b>batch control report</b> — counts received, posted and rejected, with reasons — and that report is “dealt with manually by personnel at the sending system”. This is the most traditional, paper-based option and suits low-volume or offline (tape/diskette) transfers.</p>
+
+<h2 id="resend"><span class="n">7 · Retransmission</span>Retransmitting a corrected batch</h2>
+<div class="std"><span class="label">What the standard says</span><p>When batches are retransmitted after the correction of errors, <code>BHS-12</code> Reference Batch Control ID should contain the <b>batch control ID of the original batch</b>.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 300" role="img" aria-label="Timeline: batch B-0412 sent, response batch with AE for one message, corrected batch B-0415 with BHS-12 B-0412, empty acknowledgment batch" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="k3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="k3g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker></defs>
+<g font-size="13" font-weight="700" fill="#fff" text-anchor="middle"><rect x="60" y="12" width="140" height="36" rx="8" fill="#12273e"/><text x="130" y="35">LAB</text><rect x="560" y="12" width="140" height="36" rx="8" fill="#12273e"/><text x="630" y="35">BILLING</text></g>
+<line x1="130" y1="48" x2="130" y2="290" stroke="#9fb1c4" stroke-dasharray="5 5"/><line x1="630" y1="48" x2="630" y2="290" stroke="#9fb1c4" stroke-dasharray="5 5"/>
+<line x1="136" y1="80" x2="624" y2="80" stroke="#145bb0" stroke-width="2.2" marker-end="url(#k3b)"/><text x="380" y="72" font-size="12" font-weight="700" fill="#145bb0" text-anchor="middle">01:00 · batch BHS-11 = B-0412 (3 DFTs) · BHS-12 empty</text>
+<line x1="624" y1="128" x2="136" y2="128" stroke="#146849" stroke-width="2.2" marker-end="url(#k3g)"/><text x="380" y="120" font-size="12" font-weight="700" fill="#146849" text-anchor="middle">01:30 · response batch BHS-12 = B-0412 · AE for LAB-C-1002</text>
+<rect x="10" y="146" width="240" height="44" rx="6" fill="#fff6df" stroke="#c98400"/><text x="130" y="165" font-size="11.5" fill="#855000" text-anchor="middle" font-weight="700">09:00 · staff fix the charge code</text><text x="130" y="181" font-size="11" fill="#855000" text-anchor="middle">85025 mapped in the charge master</text>
+<line x1="136" y1="216" x2="624" y2="216" stroke="#145bb0" stroke-width="2.2" marker-end="url(#k3b)"/><text x="380" y="208" font-size="12" font-weight="700" fill="#145bb0" text-anchor="middle">10:00 · corrected batch BHS-11 = B-0415 · BHS-12 = B-0412</text>
+<line x1="624" y1="262" x2="136" y2="262" stroke="#146849" stroke-width="2.2" marker-end="url(#k3g)"/><text x="380" y="254" font-size="12" font-weight="700" fill="#146849" text-anchor="middle">10:05 · empty response batch BHS-12 = B-0415 (option c: all accepted)</text>
+</svg></div><figcaption>Figure 3 · A full correction cycle. The resend gets a new BHS-11 and points back to the original with BHS-12; its own acknowledgment then points to the resend.</figcaption></figure>
+<div class="msg"><div class="cap">The corrected retransmission</div><pre><code><span class="s">BHS</span>|^~\&amp;|LAB|CITYLAB|BILLING|CITYHOSP|20261209100000||DAILY-CHARGES|Corrected resend|<span class="m">B-0415</span>|<span class="k">B-0412</span>
+<span class="s">MSH</span>|^~\&amp;|LAB|CITYLAB|BILLING|CITYHOSP|20261209100000||DFT^P03^DFT_P03|LAB-C-1002R|P|2.8
+<span class="s">EVN</span>||20261209100000
+<span class="s">PID</span>|1||223344^^^CITYHOSP^MR||ROE^RICHARD||19720505|M
+<span class="s">FT1</span>|1|||20261208||CG|85025^Complete blood count^CPT|||1|30.00
+<span class="s">BTS</span>|1||30.00</code></pre></div>
+<p>Whether the resend contains only the corrected messages (as here) or the whole batch is an application decision; the standard only fixes the use of BHS-12.</p>
+
+<h2 id="seq"><span class="n">8 · Synergy</span>Why sequence numbers help</h2>
+<p>With options b and c, most messages are never individually acknowledged. If every message also carries an <code>MSH-13</code> sequence number (<a href="2.10.1.html">§2.10.1</a>), the receiver can detect <b>gaps</b> (a message missing from the batch) and <b>duplicates</b> (a batch accidentally sent twice), and both sides can talk about “messages 4 711 to 4 760” rather than control IDs. That is why the standard calls sequence numbers useful when processing batches.</p>
+
+<h2 id="traps"><span class="n">9 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“Batch messages must always be acknowledged individually.”</strong> No — acknowledging all is permitted, but the basic idea is exception handling.</li>
+<li><strong>“Option b produces an ACK batch.”</strong> No — option b is a printed control report handled manually; the protocol software sends no acknowledgments.</li>
+<li><strong>“Response batches use a special batch-ACK message.”</strong> No — they contain the normal online responses defined in the chapters (ACK for DFT).</li>
+<li><strong>“An empty acknowledgment batch is invalid.”</strong> No — in option c it means everything was accepted.</li>
+<li><strong>“A corrected resend reuses the original BHS-11.”</strong> No — it gets its own control ID; BHS-12 carries the original one.</li></ul>
+
+<h2 id="quiz"><span class="n">10 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Name the three batch acknowledgment options.</summary><p>(a) acknowledge all messages in a response batch; (b) a batch control report handled manually, no protocol acknowledgments; (c) an automated response batch with acknowledgments only for messages in error (may be empty).</p></details>
+<details><summary>What messages make up the response to a DFT batch?</summary><p>ACK messages — the online response defined for DFT in Chapter 6.</p></details>
+<details><summary>Option c; the response batch contains one ACK with MSA|AE|M-17. What about the other 99 messages?</summary><p>They are implicitly acknowledged (accepted).</p></details>
+<details><summary>Batch B-77 had errors and is resent after correction as B-81. What goes in BHS-12 of B-81?</summary><p>B-77, the batch control ID of the original batch.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Default idea:</strong> accept all at once, handle errors by exception.</li><li><strong>a</strong> all ACKs · <strong>b</strong> printed control report, no protocol ACKs · <strong>c</strong> error ACKs only, maybe an empty batch.</li><li><strong>Response batch</strong> = batch of normal online responses (DFT → ACK).</li><li><strong>Links:</strong> BHS-12 → original BHS-11; MSA-2 → each MSH-10.</li><li><strong>Resend after correction:</strong> BHS-12 = original batch control ID.</li><li>Sequence numbers help applications processing batches.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading78">HL7 v2.8 §2.10.3.2</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.10.3.1.html">Previous: 2.10.3.1</a><a class="button" href="2.10.3.3.html">Next: 2.10.3.3</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.3.2</div></footer>
+</body>
+</html>

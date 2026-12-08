@@ -1,1 +1,140 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.10.4.2 · Action code/unique identifier mode update definition · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.10.4.2</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.10.4.2</div><h1>Action code/unique identifier mode update definition</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.10">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading85">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.10.4.2 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.4.2</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.10.4.2: Action code/unique identifier mode update definition, with diagrams and examples.">
+<title>2.10.4.2 · Action code/unique identifier mode update definition · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">Chapter 2 contents</a> / <a href="2.10.html">Special protocols</a> / 2.10.4.2</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.10 pages"><strong>Special HL7 protocols</strong><a href="2.10.html">2.10 · Special HL7 protocols</a><a href="2.10.1.html">2.10.1 · Sequence number protocol</a><a href="2.10.2.html">2.10.2 · Continuation messages and segments</a><a href="2.10.2.0.html">2.10.2.0 · Segment fragmentation/continuation using the ADD segment</a><a href="2.10.2.1.html">2.10.2.1 · Segment fragmentation/continuation using the DSC segment</a><a href="2.10.2.2.html">2.10.2.2 · Segment fragmentation across messages</a><a href="2.10.3.html">2.10.3 · HL7 batch protocol</a><a href="2.10.3.0.html">2.10.3.0 · HL7 batch file structure</a><a href="2.10.3.1.html">2.10.3.1 · Related segments and data usage</a><a href="2.10.3.2.html">2.10.3.2 · Acknowledging batches</a><a href="2.10.3.3.html">2.10.3.3 · Batch message as a query response</a><a href="2.10.4.html">2.10.4 · Protocol for interpreting repeating segments or segment groups in an update Message</a><a href="2.10.4.1.html">2.10.4.1 · Snapshot mode update definition</a><a href="2.10.4.1.1.html">2.10.4.1.1 · Snapshot Mode and Repeating Segments - Example</a><a href="2.10.4.1.2.html">2.10.4.1.2 · Snapshot Mode and Repeating Segment Groups</a><a href="2.10.4.2.html" aria-current="page">2.10.4.2 · Action code/unique identifier mode update definition</a><a href="2.10.5.html">2.10.5 · Protocol for interpreting repeating fields in an update message</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.10.4.2 · Detailed explanation</div>
+<h1>Action code/unique identifier mode update definition</h1>
+<p class="lead">Give every member of the set a permanent name and an instruction, and you can change one member without resending the others.</p>
+<div class="summary">In <b>action code / unique identifier</b> mode each member of a repeating segment or group is acted on <b>independently</b>: you can delete or update one member without including the others. The <b>action</b> comes from an action code — HL7 <b>Table 0206</b> Segment Action Code (A add/insert, D delete, U update, X no change) — or an equivalent such as an ORU result status or an ORC order control code. The <b>unique identifier</b> unambiguously identifies one repetition, does <b>not change over time</b>, does <b>not</b> depend on MSH fields and works <b>across messages</b>: an explicit field (IAM-7), a combination of fields (IAM-3 within the patient), the anchoring segment's identifier for a group, or MFI-1 + MFE-4 for master files.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#idea">The idea</a></li><li><a href="#action">The action: Table 0206 and equivalents</a></li><li><a href="#uid">The unique identifier</a></li><li><a href="#ex1">Example 1 · Allergies with IAM</a></li><li><a href="#ex2">Example 2 · Orders with ORC</a></li><li><a href="#ex3">Example 3 · Master files with MFN</a></li><li><a href="#compare">Same change, both modes</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="idea"><span class="n">1 · Concept</span>The idea</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 280" role="img" aria-label="Receiver store keyed by unique identifier; an incoming message with one segment and action code D deletes only the matching row" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="a1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6940a5"/></marker></defs>
+<rect x="20" y="40" width="300" height="110" rx="10" fill="#edf5ff" stroke="#145bb0"/><text x="170" y="64" font-size="13" font-weight="700" fill="#145bb0" text-anchor="middle">Incoming update (one segment)</text>
+<g font-family="ui-monospace,Consolas,monospace" font-size="12.5"><text x="36" y="96" fill="#12273e">IAM|1|FA|SHELL…|||<tspan fill="#a33241" font-weight="700">D</tspan>|<tspan fill="#6940a5" font-weight="700">ALG-502</tspan></text></g>
+<g font-size="11"><text x="176" y="122" fill="#a33241" font-weight="700">action code (IAM-6)</text><text x="176" y="138" fill="#6940a5" font-weight="700">unique identifier (IAM-7)</text></g>
+<path d="M322,95 C380,95 380,170 430,170" fill="none" stroke="#6940a5" stroke-width="2" marker-end="url(#a1a)"/><text x="370" y="150" font-size="11" fill="#6940a5" text-anchor="middle">look up</text>
+<rect x="440" y="20" width="300" height="240" rx="10" fill="#f8fafc" stroke="#9fb1c4"/><text x="590" y="44" font-size="13" font-weight="700" fill="#12273e" text-anchor="middle">Receiver's allergy table</text>
+<g font-size="12"><text x="456" y="70" fill="#56677b" font-weight="700">unique ID</text><text x="560" y="70" fill="#56677b" font-weight="700">allergen</text><text x="664" y="70" fill="#56677b" font-weight="700">result</text>
+<rect x="452" y="80" width="276" height="40" rx="6" fill="#fff" stroke="#c7d2de"/><text x="460" y="105" fill="#12273e" font-family="ui-monospace,Consolas,monospace">ALG-501</text><text x="560" y="105" fill="#12273e">Penicillin</text><text x="664" y="105" fill="#146849" font-weight="700">untouched</text>
+<rect x="452" y="130" width="276" height="40" rx="6" fill="#fceef0" stroke="#a33241" stroke-width="2"/><text x="460" y="155" fill="#a33241" font-family="ui-monospace,Consolas,monospace" font-weight="700">ALG-502</text><text x="560" y="155" fill="#a33241" text-decoration="line-through">Shellfish</text><text x="664" y="155" fill="#a33241" font-weight="700">deleted</text>
+<rect x="452" y="180" width="276" height="40" rx="6" fill="#fff" stroke="#c7d2de"/><text x="460" y="205" fill="#12273e" font-family="ui-monospace,Consolas,monospace">ALG-517</text><text x="560" y="205" fill="#12273e">Latex</text><text x="664" y="205" fill="#146849" font-weight="700">untouched</text></g>
+<text x="590" y="246" font-size="11" fill="#56677b" text-anchor="middle">members not mentioned are left alone</text>
+</svg></div><figcaption>Figure 1 · Action code mode in one picture: the identifier finds the row, the action code says what to do with it, and everything else stays as it was.</figcaption></figure>
+<p>Contrast with snapshot mode, where a message that mentions only one member would <b>delete all the others</b>. In action code mode, absence of a member from the message means nothing — exactly like absence of the whole set in snapshot mode.</p>
+
+<h2 id="action"><span class="n">2 · Action</span>The action: Table 0206 and equivalents</h2>
+<div class="table-scroll"><table><thead><tr><th>Code</th><th>Table 0206 Segment Action Code</th><th>Receiver does</th></tr></thead><tbody>
+<tr><td><span class="code ok">A</span></td><td>Add / Insert</td><td>Create a new member with this identifier</td></tr>
+<tr><td><span class="code rej">D</span></td><td>Delete</td><td>Remove the member with this identifier</td></tr>
+<tr><td><span class="code commit">U</span></td><td>Update</td><td>Replace the content of the member with this identifier</td></tr>
+<tr><td><span class="code">X</span></td><td>No change</td><td>Leave the member as it is (sent for context)</td></tr></tbody></table></div>
+<p>Some message families do not use Table 0206 but have an <b>equivalent</b> built into their own fields:</p>
+<div class="cards"><div class="card"><h3>Orders (ORC-1)</h3><p>The <b>order control code</b> (e.g. <code>NW</code> new order, <code>CA</code> cancel order request) specifies the action unambiguously.</p></div>
+<div class="card green"><h3>Results (ORU)</h3><p>The <b>result status</b> plays the role, e.g. a corrected observation (<code>C</code> in OBX-11) replacing a final one.</p></div>
+<div class="card purple"><h3>Master files (MFE-1)</h3><p>The <b>record-level event code</b> (Table 0180: <code>MAD</code> add, <code>MUP</code> update, <code>MDL</code> delete, <code>MDC</code> deactivate, <code>MAC</code> reactivate).</p></div></div>
+
+<h2 id="uid"><span class="n">3 · Identity</span>The unique identifier</h2>
+<div class="std"><span class="label">What the standard says</span><p>The unique identifier <b>unambiguously</b> identifies one of multiple repetitions in a way that <b>does not change over time</b>. It is <b>not dependent on any message-level (MSH) fields</b>; it functions <b>across messages</b>, not just within a message.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 240" role="img" aria-label="Four ways to form a unique identifier: explicit field, combination of fields, anchoring segment identifier, MFI-1 plus MFE-4" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<g text-anchor="middle"><rect x="20" y="20" width="170" height="200" rx="10" fill="#f4effc" stroke="#6940a5"/><text x="105" y="46" font-size="13" font-weight="700" fill="#6940a5">Explicit field</text><text x="105" y="80" font-size="12" fill="#12273e" font-family="ui-monospace,Consolas,monospace">IAM-7</text><text x="105" y="100" font-size="11" fill="#56677b">Allergy Unique</text><text x="105" y="115" font-size="11" fill="#56677b">Identifier</text><text x="105" y="160" font-size="11" fill="#6940a5">one field holds</text><text x="105" y="175" font-size="11" fill="#6940a5">a permanent ID</text>
+<rect x="205" y="20" width="170" height="200" rx="10" fill="#f4effc" stroke="#6940a5"/><text x="290" y="46" font-size="13" font-weight="700" fill="#6940a5">Combination</text><text x="290" y="80" font-size="12" fill="#12273e" font-family="ui-monospace,Consolas,monospace">IAM-3 + patient</text><text x="290" y="100" font-size="11" fill="#56677b">allergen code within</text><text x="290" y="115" font-size="11" fill="#56677b">this patient's record</text><text x="290" y="160" font-size="11" fill="#6940a5">fields that together</text><text x="290" y="175" font-size="11" fill="#6940a5">are unique</text>
+<rect x="390" y="20" width="170" height="200" rx="10" fill="#f4effc" stroke="#6940a5"/><text x="475" y="46" font-size="13" font-weight="700" fill="#6940a5">Group anchor</text><text x="475" y="80" font-size="12" fill="#12273e" font-family="ui-monospace,Consolas,monospace">ORC-2</text><text x="475" y="100" font-size="11" fill="#56677b">placer order number</text><text x="475" y="115" font-size="11" fill="#56677b">for {ORC RXO …}</text><text x="475" y="160" font-size="11" fill="#6940a5">an ID in the anchoring</text><text x="475" y="175" font-size="11" fill="#6940a5">segment names the group</text>
+<rect x="575" y="20" width="165" height="200" rx="10" fill="#f4effc" stroke="#6940a5"/><text x="657" y="46" font-size="13" font-weight="700" fill="#6940a5">Master files</text><text x="657" y="80" font-size="12" fill="#12273e" font-family="ui-monospace,Consolas,monospace">MFI-1 + MFE-4</text><text x="657" y="100" font-size="11" fill="#56677b">which table +</text><text x="657" y="115" font-size="11" fill="#56677b">which record (key)</text><text x="657" y="160" font-size="11" fill="#6940a5">identify the table</text><text x="657" y="175" font-size="11" fill="#6940a5">and the record</text></g>
+</svg></div><figcaption>Figure 2 · The four forms of unique identifier named in §2.10.4.2. Set IDs (IAM-1, NK1-1 …) are never among them.</figcaption></figure>
+
+<h2 id="ex1"><span class="n">4 · Example 1</span>Allergies with IAM</h2>
+<p>A patient is allergic to penicillin and shellfish. The registration system sends both with action code <code>A</code> in <b>IAM-6</b> Allergy Action Code and a permanent ID in <b>IAM-7</b> Allergy Unique Identifier.</p>
+<div class="msg"><div class="cap">ADT^A60 — two allergies added</div><pre><code><span class="s">MSH</span>|^~\&amp;|REG|CITYHOSP|LAB|CITYLAB|20261209083000||ADT^A60^ADT_A60|REG-95001|P|2.8
+<span class="s">EVN</span>||20261209083000
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">IAM</span>|1|DA^Drug allergy^HL70127|PENI^Penicillin^L|||<span class="k">A</span>|<span class="m">ALG-501</span>
+<span class="s">IAM</span>|2|FA^Food allergy^HL70127|SHELL^Shellfish^L|||<span class="k">A</span>|<span class="m">ALG-502</span></code></pre></div>
+<p>It is then learned that the patient is <b>not</b> allergic to shellfish. Only that member is sent, with action code <code>D</code>:</p>
+<div class="msg"><div class="cap">ADT^A60 — one allergy deleted; penicillin is not mentioned and stays</div><pre><code><span class="s">MSH</span>|^~\&amp;|REG|CITYHOSP|LAB|CITYLAB|20261209151000||ADT^A60^ADT_A60|REG-95014|P|2.8
+<span class="s">EVN</span>||20261209151000
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">IAM</span>|<span class="c">1</span>|FA^Food allergy^HL70127|SHELL^Shellfish^L|||<span class="k">D</span>|<span class="m">ALG-502</span></code></pre></div>
+<p>Notice that the set ID is now <code>1</code> — it numbers the IAM segments within <i>this</i> message. The receiver finds the allergy by <code>ALG-502</code> (or, without IAM-7, by the shellfish code within this patient).</p>
+<div class="msg"><div class="cap">And an update: penicillin reaction now recorded as severe (IAM-4 = SV) — action U</div><pre><code><span class="s">IAM</span>|1|DA^Drug allergy^HL70127|PENI^Penicillin^L|SV^Severe^HL70128||<span class="k">U</span>|<span class="m">ALG-501</span></code></pre></div>
+<div class="callout"><strong>About the printed example</strong><p>The standard prints this example in shorthand (<code>IAM|1||peni|||A</code> and <code>IAM|2||shell||A</code>), and its separators do not line up consistently with IAM-6. The examples above show the same story with every field in its proper position: IAM-3 allergen, IAM-6 action code, IAM-7 unique identifier.</p></div>
+
+<h2 id="ex2"><span class="n">5 · Example 2</span>Orders with ORC — order control codes instead of Table 0206</h2>
+<p>Orders and observations do not use Table 0206. The <b>order control code</b> in ORC-1 specifies the action; the <b>order number</b> in ORC-2 identifies the order group.</p>
+<div class="msg"><div class="cap">OML^O21 — three new orders (NW)</div><pre><code><span class="s">MSH</span>|^~\&amp;|CIS|CITYHOSP|LAB|CITYLAB|20261209100000||OML^O21^OML_O21|CIS-6001|P|2.8
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">ORC</span>|<span class="k">NW</span>|<span class="m">987654^CIS</span>
+<span class="s">ORC</span>|<span class="k">NW</span>|<span class="m">876543^CIS</span>
+<span class="s">ORC</span>|<span class="k">NW</span>|<span class="m">765432^CIS</span></code></pre></div>
+<div class="msg"><div class="cap">OML^O21 — cancel order 876543 only (CA); the other two are untouched</div><pre><code><span class="s">MSH</span>|^~\&amp;|CIS|CITYHOSP|LAB|CITYLAB|20261209103000||OML^O21^OML_O21|CIS-6007|P|2.8
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">ORC</span>|<span class="k">CA</span>|<span class="m">876543^CIS</span></code></pre></div>
+<p>(The standard's example abbreviates the orders to ORC segments only; a real OML_O21 also carries the OBR and other segments of each order group.)</p>
+
+<h2 id="ex3"><span class="n">6 · Example 3</span>Master files with MFN — record-level event codes</h2>
+<p>A staff person is added to the practitioner master file, and later the birth date is corrected. MFI-1 identifies the <b>table</b> (practitioner master file); MFE-4 Primary Key Value identifies the <b>record</b>; MFE-1 carries the action.</p>
+<div class="msg"><div class="cap">MFN^M02 — add the record (MFE-1 = MAD)</div><pre><code><span class="s">MSH</span>|^~\&amp;|HL7REG|UH|HL7LAB|CH|200102280700||MFN^M02^MFN_M02|MSGID002|P|2.7|||AL|NE
+<span class="s">MFI</span>|<span class="m">PRA^Practitioner Master File^HL70175</span>||UPD|||AL
+<span class="s">MFE</span>|<span class="k">MAD</span>|U2246|200102280700|<span class="m">PMF98123789182^^PLW</span>|CWE
+<span class="s">STF</span>|PMF98123789182^^PLW|U2246^^^PLW|SEVEN^HENRY^L^JR^DR^M.D.|P|M|<span class="c">19511004</span>|A|^ICU|^MED|…</code></pre></div>
+<div class="msg"><div class="cap">MFN^M02 — update the same record (MFE-1 = MUP); corrected birth date in STF-6</div><pre><code><span class="s">MSH</span>|^~\&amp;|HL7REG|UH|HL7LAB|CH|200102280700||MFN^M02^MFN_M02|MSGID003|P|2.7|||AL|NE
+<span class="s">MFI</span>|<span class="m">PRA^Practitioner Master File^HL70175</span>||UPD|||AL
+<span class="s">MFE</span>|<span class="k">MUP</span>|U2246|200102280700|<span class="m">PMF98123789182^^PLW</span>|CWE
+<span class="s">STF</span>|PMF98123789182^^PLW|U2246^^^PLW|SEVEN^HENRY^L^JR^DR^M.D.|P|M|<span class="k">19521004</span>|A|^ICU|^MED|…</code></pre></div>
+<div class="table-scroll"><table><thead><tr><th>Field</th><th>Value</th><th>Role</th></tr></thead><tbody>
+<tr><td><code>MFI-1</code> Master File Identifier</td><td>PRA (Practitioner Master File)</td><td>Which table</td></tr>
+<tr><td><code>MFI-3</code> File-Level Event Code</td><td>UPD</td><td>Change individual records</td></tr>
+<tr><td><code>MFE-1</code> Record-Level Event Code</td><td>MAD → MUP</td><td>The action (add, then update)</td></tr>
+<tr><td><code>MFE-4</code> Primary Key Value</td><td>PMF98123789182^^PLW</td><td>Which record — the unique identifier</td></tr>
+<tr><td><code>STF-6</code> Date/Time of Birth</td><td>19511004 → 19521004</td><td>The corrected data</td></tr></tbody></table></div>
+<p>The standard's sample reuses MSGID002 in both headers; in a real exchange every message gets its own MSH-10. The example also uses version 2.7 in MSH-12, as printed.</p>
+
+<h2 id="compare"><span class="n">7 · Compare</span>Same change, both modes</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 250" role="img" aria-label="Removing one of three items: snapshot sends the two remaining items; action code mode sends only the deleted item with D" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<text x="380" y="22" font-size="13" font-weight="700" fill="#12273e" text-anchor="middle">Task: remove “shellfish” from penicillin · shellfish · latex</text>
+<rect x="20" y="36" width="350" height="200" rx="10" fill="#eaf7ef" stroke="#26855e"/><text x="195" y="60" font-size="13" font-weight="700" fill="#146849" text-anchor="middle">Snapshot (AL1)</text>
+<g font-family="ui-monospace,Consolas,monospace" font-size="12"><text x="40" y="96" fill="#12273e">AL1|1|DA|PENI^Penicillin^L</text><text x="40" y="120" fill="#12273e">AL1|2|EA|LATEX^Latex^L</text></g>
+<text x="195" y="160" font-size="11.5" fill="#146849" text-anchor="middle">send the 2 that remain</text><text x="195" y="180" font-size="11.5" fill="#146849" text-anchor="middle">receiver: delete all, add these</text><text x="195" y="214" font-size="11" fill="#56677b" text-anchor="middle">grows with the size of the list</text>
+<rect x="390" y="36" width="350" height="200" rx="10" fill="#f4effc" stroke="#6940a5"/><text x="565" y="60" font-size="13" font-weight="700" fill="#6940a5" text-anchor="middle">Action code (IAM)</text>
+<g font-family="ui-monospace,Consolas,monospace" font-size="12"><text x="404" y="96" fill="#12273e">IAM|1|FA|SHELL^Shellfish^L|||<tspan fill="#a33241" font-weight="700">D</tspan>|ALG-502</text></g>
+<text x="565" y="160" font-size="11.5" fill="#6940a5" text-anchor="middle">send only the one that changes</text><text x="565" y="180" font-size="11.5" fill="#6940a5" text-anchor="middle">receiver: find ALG-502, delete it</text><text x="565" y="214" font-size="11" fill="#56677b" text-anchor="middle">needs a stable identifier</text>
+</svg></div><figcaption>Figure 3 · Snapshot sends the result; action code mode sends the difference.</figcaption></figure>
+
+<h2 id="traps"><span class="n">8 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“In action code mode you must still send the full set.”</strong> No — each member can be updated or deleted without the others.</li>
+<li><strong>“The set ID is the unique identifier.”</strong> No — the unique identifier is stable over time and across messages; set IDs are not.</li>
+<li><strong>“The unique identifier can be built from MSH-10.”</strong> No — it must not depend on message-level fields.</li>
+<li><strong>“Orders use Table 0206.”</strong> No — orders and observations use order control codes (ORC-1) or result status as the equivalent.</li>
+<li><strong>“MFE-4 alone identifies a master-file record.”</strong> MFI-1 (which master file) and MFE-4 (which record) together identify it.</li></ul>
+
+<h2 id="quiz"><span class="n">9 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>List the values of HL7 Table 0206.</summary><p>A Add/Insert · D Delete · U Update · X No change.</p></details>
+<details><summary>Which IAM fields carry the action code and the unique identifier?</summary><p>IAM-6 Allergy Action Code and IAM-7 Allergy Unique Identifier (or IAM-3 Allergen within the patient as a combination).</p></details>
+<details><summary>How do you cancel one of three orders without affecting the others?</summary><p>Send an ORC with ORC-1 = CA and ORC-2 = that order's number.</p></details>
+<details><summary>What identifies a record in an MFN message?</summary><p>MFI-1 Master File Identifier (the table) plus MFE-4 Primary Key Value (the record).</p></details>
+<details><summary>For a repeating segment group in action code mode, where is the identifier?</summary><p>In the anchoring segment of the group.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Independent members:</strong> add, update or delete one without the others.</li><li><strong>Action:</strong> Table 0206 (A, D, U, X) or an equivalent (ORC-1 order control, ORU result status, MFE-1 event code).</li><li><strong>Unique ID:</strong> stable over time, independent of MSH, valid across messages — explicit field (IAM-7), combination (IAM-3 + patient), group anchor, or MFI-1 + MFE-4.</li><li><strong>Examples:</strong> IAM A/D · ORC NW/CA · MFE MAD/MUP.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading85">HL7 v2.8 §2.10.4.2</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.10.4.1.2.html">Previous: 2.10.4.1.2</a><a class="button" href="2.10.5.html">Next: 2.10.5</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.4.2</div></footer>
+</body>
+</html>

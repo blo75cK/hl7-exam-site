@@ -1,1 +1,133 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.10.2.2 · Segment fragmentation across messages · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.10.2.2</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.10.2.2</div><h1>Segment fragmentation across messages</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.10">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading74">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.10.2.2 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.2.2</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.10.2.2: Segment fragmentation across messages, with diagrams and examples.">
+<title>2.10.2.2 · Segment fragmentation across messages · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">Chapter 2 contents</a> / <a href="2.10.html">Special protocols</a> / 2.10.2.2</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.10 pages"><strong>Special HL7 protocols</strong><a href="2.10.html">2.10 · Special HL7 protocols</a><a href="2.10.1.html">2.10.1 · Sequence number protocol</a><a href="2.10.2.html">2.10.2 · Continuation messages and segments</a><a href="2.10.2.0.html">2.10.2.0 · Segment fragmentation/continuation using the ADD segment</a><a href="2.10.2.1.html">2.10.2.1 · Segment fragmentation/continuation using the DSC segment</a><a href="2.10.2.2.html" aria-current="page">2.10.2.2 · Segment fragmentation across messages</a><a href="2.10.3.html">2.10.3 · HL7 batch protocol</a><a href="2.10.3.0.html">2.10.3.0 · HL7 batch file structure</a><a href="2.10.3.1.html">2.10.3.1 · Related segments and data usage</a><a href="2.10.3.2.html">2.10.3.2 · Acknowledging batches</a><a href="2.10.3.3.html">2.10.3.3 · Batch message as a query response</a><a href="2.10.4.html">2.10.4 · Protocol for interpreting repeating segments or segment groups in an update Message</a><a href="2.10.4.1.html">2.10.4.1 · Snapshot mode update definition</a><a href="2.10.4.1.1.html">2.10.4.1.1 · Snapshot Mode and Repeating Segments - Example</a><a href="2.10.4.1.2.html">2.10.4.1.2 · Snapshot Mode and Repeating Segment Groups</a><a href="2.10.4.2.html">2.10.4.2 · Action code/unique identifier mode update definition</a><a href="2.10.5.html">2.10.5 · Protocol for interpreting repeating fields in an update message</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.10.2.2 · Detailed explanation</div>
+<h1>Segment fragmentation across messages</h1>
+<p class="lead">The hardest case: the message must be split, and the cut falls in the middle of a segment. An empty ADD says “this segment isn't finished”; the next fragment opens with an ADD that finishes it.</p>
+<div class="summary">If the <b>last segment of a fragment</b> must itself be broken, the sender ends that segment early, adds an <b>ADD segment containing nothing but “ADD”</b> (no field separator), then the <code>DSC</code>. The <b>first segment of the next fragment</b> (after its MSH with MSH-14) is an <code>ADD</code> whose characters belong to the unfinished segment. If the cut is on a <b>segment boundary</b>, no empty ADD is needed.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#rules">The four rules</a></li><li><a href="#example">The standard's example</a></li><li><a href="#empty">Empty ADD versus ADD with data</a></li><li><a href="#worked">Worked example: a discharge summary</a></li><li><a href="#mapping">Field numbering in the continuing ADD</a></li><li><a href="#flow">Rule e: the unsolicited transaction flow</a></li><li><a href="#boundary">When no empty ADD is needed</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="rules"><span class="n">1 · Rules</span>The four rules</h2>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>If the last segment of a fragment needs to be broken, this idiomatic use of ADD applies:</p><p><b>a)</b> The segment being continued (ANY) is ended at an arbitrary character position and terminated with the standard segment terminator.</p><p><b>b)</b> The following segment is ADD and contains <b>no characters other than “ADD”</b>. The lack of characters signals the receiver that ANY will be continued.</p><p><b>c)</b> The second following segment is the <b>DSC</b>, used as described for DSC continuation.</p><p><b>d)</b> The <b>first segment of the following fragment</b> is an ADD segment; its characters are logically part of the ANY segment of the previous fragment.</p></div>
+<div class="callout"><strong>Another numbering slip</strong><p>Rule c) in the v2.8 text refers to “Section 2.10.2.2, Segment fragmentation/continuation using the DSC segment”. The DSC section is <a href="2.10.2.1.html">2.10.2.1</a>; this page is 2.10.2.2.</p></div>
+
+<h2 id="example"><span class="n">2 · Example</span>The standard's example</h2>
+<div class="msg"><div class="cap">Two physical messages</div><pre><code><span class="s">MSH</span>|...|2.4|
+<span class="s">ANY</span>|12
+<span class="s">ADD</span>                  <span class="c">← nothing after “ADD”: ANY continues in the next message</span>
+<span class="s">DSC</span>|<span class="k">JR97</span>
+<span class="c">--------- fragment 2</span>
+<span class="s">MSH</span>|...|2.4|<span class="k">JR97</span>      <span class="c">← MSH-14 = DSC-1 of fragment 1</span>
+<span class="s">ADD</span>|345              <span class="c">← first segment after MSH: the rest of ANY</span></code></pre></div>
+<div class="msg"><div class="cap">The single logical message</div><pre><code><span class="s">MSH</span>|...|2.4
+<span class="s">ANY</span>|<span class="k">12345</span></code></pre></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 300" role="img" aria-label="How ANY|12, an empty ADD, DSC|JR97 and a second message with MSH-14 JR97 and ADD|345 combine to ANY|12345" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Consolas,monospace"><defs><marker id="x1g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker><marker id="x1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<g font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#12273e"><text x="20" y="24">Fragment 1</text><text x="20" y="170">Fragment 2</text><text x="520" y="100">Logical</text></g>
+<g font-size="14"><rect x="20" y="34" width="220" height="28" rx="4" fill="#edf5ff" stroke="#145bb0"/><text x="30" y="53" fill="#145bb0">MSH|…|2.4|</text>
+<rect x="20" y="66" width="220" height="28" rx="4" fill="#fff6df" stroke="#c98400"/><text x="30" y="85" fill="#855000" font-weight="700">ANY|12</text>
+<rect x="20" y="98" width="220" height="28" rx="4" fill="#f4effc" stroke="#6940a5"/><text x="30" y="117" fill="#6940a5" font-weight="700">ADD</text>
+<rect x="20" y="130" width="220" height="28" rx="4" fill="#eaf7ef" stroke="#26855e"/><text x="30" y="149" fill="#146849" font-weight="700">DSC|JR97</text>
+<rect x="20" y="180" width="220" height="28" rx="4" fill="#eaf7ef" stroke="#26855e"/><text x="30" y="199" fill="#146849" font-weight="700">MSH|…|2.4|JR97</text>
+<rect x="20" y="212" width="220" height="28" rx="4" fill="#fff6df" stroke="#c98400"/><text x="30" y="231" fill="#855000" font-weight="700"><tspan fill="#9aa7b6">ADD|</tspan>345</text></g>
+<g font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="11.5"><path d="M244,112 H270" stroke="#6940a5" stroke-width="1.6"/><text x="276" y="109" fill="#6940a5" font-weight="700">“to be continued”</text><text x="276" y="124" fill="#6940a5">no field separator</text>
+<path d="M244,144 C300,144 300,194 244,194" fill="none" stroke="#146849" stroke-width="2" marker-end="url(#x1g)"/><text x="306" y="166" fill="#146849" font-weight="700">DSC-1 = MSH-14</text>
+<path d="M244,226 H270" stroke="#c98400" stroke-width="1.6"/><text x="276" y="223" fill="#855000" font-weight="700">rest of ANY</text><text x="276" y="238" fill="#855000">first segment after MSH</text></g>
+<line x1="440" y1="150" x2="510" y2="150" stroke="#56677b" stroke-width="2" marker-end="url(#x1a)"/>
+<g font-size="15"><rect x="520" y="112" width="220" height="30" rx="4" fill="#edf5ff" stroke="#145bb0"/><text x="530" y="132" fill="#145bb0">MSH|…|2.4</text>
+<rect x="520" y="146" width="220" height="30" rx="4" fill="#fff6df" stroke="#c98400"/><text x="530" y="166" fill="#855000" font-weight="700">ANY|12<tspan fill="#146849">345</tspan></text></g>
+<text x="520" y="200" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="11" fill="#56677b">empty ADD, DSC and second MSH</text><text x="520" y="215" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="11" fill="#56677b">are transport markers only</text>
+</svg></div><figcaption>Figure 1 · The cross-message idiom. Three markers work together: the empty ADD (segment continues), the DSC (message continues), and the leading ADD in the next fragment (here is the rest).</figcaption></figure>
+
+<h2 id="empty"><span class="n">3 · Contrast</span>Empty ADD versus ADD with data</h2>
+<div class="table-scroll"><table><thead><tr><th>Segment</th><th>Where it appears</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>ADD</code> (no separator)</td><td>Just before a DSC, at the end of a fragment</td><td>Marker: the preceding segment is continued in a subsequent message. ADD-1 defines this as “contains no fields … only a marker”.</td></tr>
+<tr><td><code>ADD|…</code> after a segment</td><td>Inside one message (<a href="2.10.2.0.html">§2.10.2.0</a>)</td><td>More characters of the preceding segment, in the same message.</td></tr>
+<tr><td><code>ADD|…</code> right after MSH</td><td>First segment of a continuing fragment</td><td>The remainder of the segment left unfinished in the previous fragment.</td></tr>
+<tr class="hl"><td><code>ADD|</code> (separator, no data)</td><td>Anywhere</td><td>By the rule text this is <b>not</b> the marker — read under §2.10.2.0 it would simply add zero characters. The marker has no field separator at all (but see the note below).</td></tr></tbody></table></div>
+<div class="callout amber"><strong>Watch the 2.17.4 sample</strong><p>The worked sample in §2.17.4 prints the marker as <code>ADD|</code>. By rule b) of this section and the ADD-1 definition, the marker contains no characters other than “ADD”. Expect the exam to follow the rule text.</p></div>
+
+<h2 id="worked"><span class="n">4 · Worked example</span>A discharge summary split mid-sentence</h2>
+<p>A dictation system sends a discharge summary in <code>OBX-5</code> (FT). The negotiated maximum message size is reached in the middle of the text, so both the message and the OBX segment must be broken.</p>
+<div class="msg"><div class="cap">Physical message 1 — OBX cut mid-word, empty ADD, DSC</div><pre><code><span class="s">MSH</span>|^~\&amp;|DICT|CITYHOSP|EHR|CITYHOSP|20261209160000||ORU^R01^ORU_R01|<span class="m">DICT-3301</span>|P|2.8
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">OBR</span>|1||DS-4471^DICT|DISCHSUM^Discharge summary^L
+<span class="s">OBX</span>|1|FT|DISCHSUM^Discharge summary^L||Admitted with community-acquired pneumonia. Treated with IV antibio
+<span class="s">ADD</span>
+<span class="s">DSC</span>|<span class="k">CITYHOSP-DICT-20261209-0003</span>|F</code></pre></div>
+<div class="msg"><div class="cap">Physical message 2 — MSH-14 valued, ADD first, then the remaining segments</div><pre><code><span class="s">MSH</span>|^~\&amp;|DICT|CITYHOSP|EHR|CITYHOSP|20261209160001||ORU^R01^ORU_R01|<span class="m">DICT-3302</span>|P|2.8||<span class="k">CITYHOSP-DICT-20261209-0003</span>
+<span class="s">ADD</span>|tics for five days. Discharged home in stable condition.||||||F
+<span class="s">NTE</span>|1||Dictated by attending physician.</code></pre></div>
+<div class="msg"><div class="cap">Logical OBX after reassembly</div><pre><code><span class="s">OBX</span>|1|FT|DISCHSUM^Discharge summary^L||<span class="k">Admitted with community-acquired pneumonia. Treated with IV antibiotics for five days. Discharged home in stable condition.</span>||||||F</code></pre></div>
+<p>The NTE in message 2 is a normal segment of the logical message, following the completed OBX. No DSC in message 2 → it is the final fragment.</p>
+
+<h2 id="mapping"><span class="n">5 · Detail</span>Field numbering in the continuing ADD</h2>
+<p>Section 2.17.4 adds a receiving-application note: the receiver must handle a <b>single segment and a single field</b> being continued. If OBX-5 is being continued, its remainder appears in <b>ADD-1</b>; the following OBX fields shift into the following ADD fields.</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 210" role="img" aria-label="Mapping of ADD field numbers to OBX field numbers when OBX-5 is continued: ADD-1 is the rest of OBX-5, ADD-7 is OBX-11, ADD-9 is OBX-13" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<text x="20" y="28" font-size="12.5" font-weight="700" fill="#12273e">Continuing ADD</text><text x="20" y="128" font-size="12.5" font-weight="700" fill="#12273e">Logical OBX</text>
+<g font-size="12" font-weight="700" text-anchor="middle"><rect x="120" y="40" width="150" height="40" rx="6" fill="#fff6df" stroke="#c98400"/><text x="195" y="65" fill="#855000">ADD-1</text>
+<rect x="276" y="40" width="54" height="40" rx="6" fill="#fff" stroke="#9fb1c4"/><text x="303" y="65" fill="#12273e">ADD-2</text><rect x="336" y="40" width="54" height="40" rx="6" fill="#fff" stroke="#9fb1c4"/><text x="363" y="65" fill="#12273e">ADD-3</text><rect x="396" y="40" width="54" height="40" rx="6" fill="#fff" stroke="#9fb1c4"/><text x="423" y="65" fill="#12273e">…</text><rect x="456" y="40" width="54" height="40" rx="6" fill="#edf5ff" stroke="#145bb0"/><text x="483" y="65" fill="#145bb0">ADD-7</text><rect x="516" y="40" width="54" height="40" rx="6" fill="#fff" stroke="#9fb1c4"/><text x="543" y="65" fill="#12273e">ADD-8</text><rect x="576" y="40" width="54" height="40" rx="6" fill="#f4effc" stroke="#6940a5"/><text x="603" y="65" fill="#6940a5">ADD-9</text>
+<rect x="120" y="140" width="150" height="40" rx="6" fill="#fff6df" stroke="#c98400"/><text x="195" y="158" fill="#855000">OBX-5</text><text x="195" y="173" fill="#855000" font-size="10.5" font-weight="400">(rest of the text)</text>
+<rect x="276" y="140" width="54" height="40" rx="6" fill="#fff" stroke="#9fb1c4"/><text x="303" y="165" fill="#12273e">OBX-6</text><rect x="336" y="140" width="54" height="40" rx="6" fill="#fff" stroke="#9fb1c4"/><text x="363" y="165" fill="#12273e">OBX-7</text><rect x="396" y="140" width="54" height="40" rx="6" fill="#fff" stroke="#9fb1c4"/><text x="423" y="165" fill="#12273e">…</text><rect x="456" y="140" width="54" height="40" rx="6" fill="#edf5ff" stroke="#145bb0"/><text x="483" y="165" fill="#145bb0">OBX-11</text><rect x="516" y="140" width="54" height="40" rx="6" fill="#fff" stroke="#9fb1c4"/><text x="543" y="165" fill="#12273e">OBX-12</text><rect x="576" y="140" width="54" height="40" rx="6" fill="#f4effc" stroke="#6940a5"/><text x="603" y="165" fill="#6940a5">OBX-13</text></g>
+<g stroke="#9fb1c4" stroke-width="1.4"><line x1="195" y1="80" x2="195" y2="140"/><line x1="303" y1="80" x2="303" y2="140"/><line x1="363" y1="80" x2="363" y2="140"/><line x1="483" y1="80" x2="483" y2="140" stroke="#145bb0"/><line x1="543" y1="80" x2="543" y2="140"/><line x1="603" y1="80" x2="603" y2="140" stroke="#6940a5"/></g>
+<text x="650" y="96" font-size="12" font-weight="700" fill="#12273e">ADD-n</text><text x="650" y="114" font-size="12" font-weight="700" fill="#12273e">= OBX-(n+4)</text>
+</svg></div><figcaption>Figure 2 · When the continued field is OBX-5, the field numbers shift by four. The standard's own illustration: a value for OBX-13 would appear in ADD-9. In the worked example, the final status F sits in ADD-7 = OBX-11.</figcaption></figure>
+<p>This is the same character-level logic as §2.10.2.0: the receiver appends the characters after <code>ADD|</code> to the unfinished segment and only then splits fields.</p>
+
+<h2 id="flow"><span class="n">6 · Rule e</span>The unsolicited transaction flow</h2>
+<p>Rule e) shows the transaction flow for a continued <b>unsolicited</b> message with a continued segment, using the legacy <b>display-oriented</b> segments URD/URS/DSP (Chapter 5). Each physical message gets its own general acknowledgment:</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 400" role="img" aria-label="Transaction flow: first unsolicited message with URD, URS, DSP, empty ADD and DSC is acknowledged; second message with continuation pointer, ADD and DSP is acknowledged" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="x2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="x2g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker></defs>
+<g font-size="13" font-weight="700" fill="#fff" text-anchor="middle"><rect x="70" y="12" width="140" height="36" rx="8" fill="#12273e"/><text x="140" y="35">Sender</text><rect x="550" y="12" width="140" height="36" rx="8" fill="#12273e"/><text x="620" y="35">Receiver</text></g>
+<line x1="140" y1="48" x2="140" y2="390" stroke="#9fb1c4" stroke-dasharray="5 5"/><line x1="620" y1="48" x2="620" y2="390" stroke="#9fb1c4" stroke-dasharray="5 5"/>
+<rect x="10" y="62" width="120" height="132" rx="6" fill="#f8fafc" stroke="#9fb1c4"/><g font-family="ui-monospace,Consolas,monospace" font-size="12"><text x="20" y="82" fill="#145bb0" font-weight="700">MSH</text><text x="20" y="100" fill="#12273e">URD</text><text x="20" y="118" fill="#12273e">[ URS ]</text><text x="20" y="136" fill="#12273e">{ DSP }</text><text x="20" y="160" fill="#6940a5" font-weight="700">ADD</text><text x="20" y="182" fill="#146849" font-weight="700">DSC</text></g>
+<line x1="146" y1="128" x2="614" y2="128" stroke="#145bb0" stroke-width="2.2" marker-end="url(#x2b)"/><text x="380" y="120" font-size="12" font-weight="700" fill="#145bb0" text-anchor="middle">1 · first unsolicited message — last DSP incomplete</text><text x="380" y="145" font-size="11" fill="#56677b" text-anchor="middle">ADD contains no fields; DSC carries the continuation pointer</text>
+<line x1="614" y1="184" x2="146" y2="184" stroke="#146849" stroke-width="2.2" marker-end="url(#x2g)"/><text x="380" y="176" font-size="12" font-weight="700" fill="#146849" text-anchor="middle">2 · general acknowledgment (MSH, MSA, [{ERR}])</text>
+<rect x="10" y="214" width="120" height="76" rx="6" fill="#f8fafc" stroke="#9fb1c4"/><g font-family="ui-monospace,Consolas,monospace" font-size="12"><text x="20" y="234" fill="#146849" font-weight="700">MSH</text><text x="20" y="256" fill="#855000" font-weight="700">ADD</text><text x="20" y="278" fill="#12273e">{ DSP }</text></g>
+<line x1="146" y1="254" x2="614" y2="254" stroke="#145bb0" stroke-width="2.2" marker-end="url(#x2b)"/><text x="380" y="246" font-size="12" font-weight="700" fill="#145bb0" text-anchor="middle">3 · second message — MSH holds the pointer from DSC</text><text x="380" y="271" font-size="11" fill="#56677b" text-anchor="middle">ADD = remainder of the continued DSP, then further DSPs</text>
+<line x1="614" y1="316" x2="146" y2="316" stroke="#146849" stroke-width="2.2" marker-end="url(#x2g)"/><text x="380" y="308" font-size="12" font-weight="700" fill="#146849" text-anchor="middle">4 · general acknowledgment (MSH, [{SFT}], MSA, [{ERR}])</text>
+<rect x="190" y="338" width="380" height="44" rx="6" fill="#fff6df" stroke="#c98400"/><text x="380" y="356" font-size="11.5" fill="#855000" text-anchor="middle" font-weight="700">The second message could itself be continued</text><text x="380" y="372" font-size="11" fill="#855000" text-anchor="middle">with a second DSC and, if needed, a second empty ADD before it</text>
+</svg></div><figcaption>Figure 3 · Rule e). Each physical message is acknowledged with a general acknowledgment; the continuation chain is independent of the acknowledgments.</figcaption></figure>
+
+<h2 id="boundary"><span class="n">7 · Boundary case</span>When no empty ADD is needed</h2>
+<div class="std"><span class="label">Question and answer in §2.17.4</span><p>If a message is continued <b>after a complete segment</b>, should the continuing message have an empty ADD segment? <b>No.</b> A continuing message need not have an ADD segment if the continued message was split on a segment boundary.</p></div>
+<div class="table-scroll"><table><thead><tr><th>Where the cut falls</th><th>End of fragment</th><th>Start of next fragment</th></tr></thead><tbody>
+<tr><td>Between two segments</td><td><code>DSC|ptr</code></td><td><code>MSH…|ptr</code>, then the next whole segment</td></tr>
+<tr><td>Inside a segment</td><td><code>ADD</code> then <code>DSC|ptr</code></td><td><code>MSH…|ptr</code>, then <code>ADD|rest-of-segment</code></td></tr></tbody></table></div>
+
+<h2 id="traps"><span class="n">8 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“The continuing ADD can appear anywhere in fragment 2.”</strong> No — it must be the first segment of the following fragment (right after MSH).</li>
+<li><strong>“The marker ADD contains the data that follows.”</strong> No — the marker contains nothing but “ADD”; the data is in the ADD of the next fragment.</li>
+<li><strong>“DSC comes before the empty ADD.”</strong> No — order is: unfinished segment, empty ADD, DSC.</li>
+<li><strong>“A segment-boundary cut still needs an empty ADD.”</strong> No — §2.17.4 answers this explicitly.</li>
+<li><strong>“If OBX-5 is continued, ADD-9 holds OBX-9.”</strong> No — ADD-1 holds the rest of OBX-5, so ADD-9 holds OBX-13.</li></ul>
+
+<h2 id="quiz"><span class="n">9 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>List, in order, the last three segments of a fragment whose final segment is cut mid-field.</summary><p>The unfinished segment, an empty <code>ADD</code>, and <code>DSC</code> with the continuation pointer.</p></details>
+<details><summary>Reassemble: fragment 1 ends <code>NTE|1||Results revie</code> · <code>ADD</code> · <code>DSC|K9</code>; fragment 2 is <code>MSH|…|K9</code> · <code>ADD|wed with patient.</code></summary><p><code>NTE|1||Results reviewed with patient.</code></p></details>
+<details><summary>OBX-5 is continued in the next fragment. In which ADD field does OBX-14 appear?</summary><p>ADD-10 (ADD-n = OBX-(n+4)).</p></details>
+<details><summary>How does the receiver know a segment, not just the message, is continued?</summary><p>An ADD segment with no field separator appears immediately before the DSC.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Cut inside the last segment</strong> of a fragment → unfinished segment, <strong>empty ADD</strong>, <strong>DSC</strong>.</li><li><strong>Next fragment:</strong> MSH with MSH-14 = DSC-1, then <strong>ADD|rest</strong> as the first segment.</li><li><strong>Empty ADD</strong> = marker only (no field separator, no fields).</li><li><strong>Field shift:</strong> continuing OBX-5 → ADD-1; OBX-13 → ADD-9.</li><li><strong>Segment-boundary cut</strong> → no ADD needed.</li><li>Each physical message gets its own general acknowledgment in the unsolicited flow.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading74">HL7 v2.8 §2.10.2.2</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.10.2.1.html">Previous: 2.10.2.1</a><a class="button" href="2.10.3.html">Next: 2.10.3</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.2.2</div></footer>
+</body>
+</html>

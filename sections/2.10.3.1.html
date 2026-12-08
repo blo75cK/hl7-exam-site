@@ -1,1 +1,155 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.10.3.1 · Related segments and data usage · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.10.3.1</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.10.3.1</div><h1>Related segments and data usage</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.10">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading77">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.10.3.1 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.3.1</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.10.3.1: Related segments and data usage, with diagrams and examples.">
+<title>2.10.3.1 · Related segments and data usage · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">Chapter 2 contents</a> / <a href="2.10.html">Special protocols</a> / 2.10.3.1</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.10 pages"><strong>Special HL7 protocols</strong><a href="2.10.html">2.10 · Special HL7 protocols</a><a href="2.10.1.html">2.10.1 · Sequence number protocol</a><a href="2.10.2.html">2.10.2 · Continuation messages and segments</a><a href="2.10.2.0.html">2.10.2.0 · Segment fragmentation/continuation using the ADD segment</a><a href="2.10.2.1.html">2.10.2.1 · Segment fragmentation/continuation using the DSC segment</a><a href="2.10.2.2.html">2.10.2.2 · Segment fragmentation across messages</a><a href="2.10.3.html">2.10.3 · HL7 batch protocol</a><a href="2.10.3.0.html">2.10.3.0 · HL7 batch file structure</a><a href="2.10.3.1.html" aria-current="page">2.10.3.1 · Related segments and data usage</a><a href="2.10.3.2.html">2.10.3.2 · Acknowledging batches</a><a href="2.10.3.3.html">2.10.3.3 · Batch message as a query response</a><a href="2.10.4.html">2.10.4 · Protocol for interpreting repeating segments or segment groups in an update Message</a><a href="2.10.4.1.html">2.10.4.1 · Snapshot mode update definition</a><a href="2.10.4.1.1.html">2.10.4.1.1 · Snapshot Mode and Repeating Segments - Example</a><a href="2.10.4.1.2.html">2.10.4.1.2 · Snapshot Mode and Repeating Segment Groups</a><a href="2.10.4.2.html">2.10.4.2 · Action code/unique identifier mode update definition</a><a href="2.10.5.html">2.10.5 · Protocol for interpreting repeating fields in an update message</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.10.3.1 · Detailed explanation</div>
+<h1>Related segments and data usage</h1>
+<p class="lead">Four envelope segments — two headers that look like an MSH, two short trailers that count what came before.</p>
+<div class="summary">The batch protocol uses <code>BHS</code> Batch Header (§2.14.2), <code>BTS</code> Batch Trailer (§2.14.3), <code>FHS</code> File Header (§2.14.6) and <code>FTS</code> File Trailer (§2.14.7). The headers mirror the first fields of MSH (separators, sending/receiving application and facility, creation time, security) and add a <b>control ID</b> and a <b>reference control ID</b>. The trailers carry <b>counts</b> (BTS-1 messages, FTS-1 batches) and comments; <code>BTS-3</code> Batch Totals may hold one or more totals drawn from the messages, computed by a <b>site- or application-defined</b> method unless a functional chapter says otherwise.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#four">The four segments</a></li><li><a href="#headers">FHS and BHS field by field</a></li><li><a href="#msh">Headers compared with MSH</a></li><li><a href="#ids">Control IDs and reference IDs</a></li><li><a href="#trailers">BTS and FTS field by field</a></li><li><a href="#totals">BTS-3 Batch Totals</a></li><li><a href="#annotated">An annotated example</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="four"><span class="n">1 · Overview</span>The four segments</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 250" role="img" aria-label="The four envelope segments and their roles: FHS and FTS bracket the file, BHS and BTS bracket each batch" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="20" y="16" width="720" height="218" rx="14" fill="#fdf8ec" stroke="#c98400"/>
+<rect x="40" y="30" width="300" height="56" rx="10" fill="#fff6df" stroke="#c98400" stroke-width="1.5"/><text x="56" y="54" font-size="14" font-weight="700" fill="#855000">FHS · File Header</text><text x="56" y="73" font-size="11.5" fill="#855000">§2.14.6 · who/when/ID of the file</text>
+<rect x="420" y="30" width="300" height="56" rx="10" fill="#fff6df" stroke="#c98400" stroke-width="1.5"/><text x="436" y="54" font-size="14" font-weight="700" fill="#855000">FTS · File Trailer</text><text x="436" y="73" font-size="11.5" fill="#855000">§2.14.7 · FTS-1 = number of batches</text>
+<rect x="70" y="102" width="270" height="56" rx="10" fill="#fff" stroke="#c98400" stroke-width="1.5"/><text x="86" y="126" font-size="14" font-weight="700" fill="#855000">BHS · Batch Header</text><text x="86" y="145" font-size="11.5" fill="#855000">§2.14.2 · who/when/ID of the batch</text>
+<rect x="420" y="102" width="270" height="56" rx="10" fill="#fff" stroke="#c98400" stroke-width="1.5"/><text x="436" y="126" font-size="14" font-weight="700" fill="#855000">BTS · Batch Trailer</text><text x="436" y="145" font-size="11.5" fill="#855000">§2.14.3 · BTS-1 count · BTS-3 totals</text>
+<rect x="100" y="176" width="560" height="42" rx="10" fill="#edf5ff" stroke="#145bb0"/><text x="380" y="202" font-size="13" font-weight="700" fill="#145bb0" text-anchor="middle">MSH … MSH … MSH …  (the messages)</text>
+<text x="380" y="62" font-size="20" fill="#c98400" text-anchor="middle">⟷</text><text x="380" y="134" font-size="20" fill="#c98400" text-anchor="middle">⟷</text>
+</svg></div><figcaption>Figure 1 · Headers open, trailers close. Each header identifies; each trailer counts.</figcaption></figure>
+
+<h2 id="headers"><span class="n">2 · Headers</span>FHS and BHS field by field</h2>
+<p>FHS and BHS have the same 14-field layout; only the names differ (“File …” vs “Batch …”). All fields except 1 and 2 are optional.</p>
+<div class="table-scroll"><table><thead><tr><th>#</th><th>FHS field</th><th>BHS field</th><th>DT</th><th>Opt</th><th>Notes</th></tr></thead><tbody>
+<tr><td>1</td><td>File Field Separator</td><td>Batch Field Separator</td><td>ST</td><td>R</td><td>Recommended <code>|</code>; defines the separator for the rest of the file/batch</td></tr>
+<tr><td>2</td><td>File Encoding Characters</td><td>Batch Encoding Characters</td><td>ST</td><td>R</td><td>Component, repetition, escape, subcomponent, truncation — recommended <code>^~\&amp;#</code></td></tr>
+<tr><td>3</td><td>File Sending Application</td><td>Batch Sending Application</td><td>HD</td><td>O</td><td>Entirely site-defined</td></tr>
+<tr><td>4</td><td>File Sending Facility</td><td>Batch Sending Facility</td><td>HD</td><td>O</td><td>Entirely site-defined</td></tr>
+<tr><td>5</td><td>File Receiving Application</td><td>Batch Receiving Application</td><td>HD</td><td>O</td><td>Entirely site-defined</td></tr>
+<tr><td>6</td><td>File Receiving Facility</td><td>Batch Receiving Facility</td><td>HD</td><td>O</td><td>Entirely site-defined</td></tr>
+<tr><td>7</td><td>File Creation Date/Time</td><td>Batch Creation Date/Time</td><td>DTM</td><td>O</td><td>For BHS: a time zone given here is the default for the batch</td></tr>
+<tr><td>8</td><td>File Security</td><td>Batch Security</td><td>ST</td><td>O</td><td>Use not further specified</td></tr>
+<tr><td>9</td><td>File Name/ID</td><td>Batch Name/ID/Type</td><td>ST</td><td>O</td><td>Free for the processing application</td></tr>
+<tr><td>10</td><td>File Header Comment</td><td>Batch Comment</td><td>ST</td><td>O</td><td>Not further defined</td></tr>
+<tr class="hl"><td>11</td><td>File Control ID</td><td>Batch Control ID</td><td>ST</td><td>O</td><td>Uniquely identifies this file/batch</td></tr>
+<tr class="hl"><td>12</td><td>Reference File Control ID</td><td>Reference Batch Control ID</td><td>ST</td><td>O</td><td>Control ID of the original file/batch; absent on first transmission</td></tr>
+<tr><td>13</td><td>File Sending Network Address</td><td>Batch Sending Network Address</td><td>HD</td><td>O</td><td>Only if the transport cannot identify the sender's network location</td></tr>
+<tr><td>14</td><td>File Receiving Network Address</td><td>Batch Receiving Network Address</td><td>HD</td><td>O</td><td>Only if the transport cannot identify the receiver's network location</td></tr></tbody></table></div>
+
+<h2 id="msh"><span class="n">3 · Comparison</span>Headers compared with MSH</h2>
+<p>If you know MSH, you already know most of FHS/BHS. The first eight fields line up exactly; after that the header carries a name and comment instead of message type, and its control ID sits in field 11 instead of field 10.</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 270" role="img" aria-label="Field alignment between MSH and BHS: fields 1 to 8 match; MSH-9 message type corresponds to BHS-9 name; MSH-10 control ID corresponds to BHS-11" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<text x="20" y="44" font-size="13" font-weight="700" fill="#145bb0">MSH</text><text x="20" y="214" font-size="13" font-weight="700" fill="#855000">BHS</text>
+<g font-size="11" text-anchor="middle" font-weight="700">
+<rect x="70" y="24" width="56" height="34" rx="5" fill="#edf5ff" stroke="#145bb0"/><text x="98" y="45" fill="#145bb0">1–2</text>
+<rect x="132" y="24" width="56" height="34" rx="5" fill="#edf5ff" stroke="#145bb0"/><text x="160" y="45" fill="#145bb0">3–6</text>
+<rect x="194" y="24" width="56" height="34" rx="5" fill="#edf5ff" stroke="#145bb0"/><text x="222" y="45" fill="#145bb0">7</text>
+<rect x="256" y="24" width="56" height="34" rx="5" fill="#edf5ff" stroke="#145bb0"/><text x="284" y="45" fill="#145bb0">8</text>
+<rect x="318" y="24" width="90" height="34" rx="5" fill="#edf5ff" stroke="#145bb0"/><text x="363" y="40" fill="#145bb0">9</text><text x="363" y="53" fill="#145bb0" font-weight="400" font-size="10">message type</text>
+<rect x="414" y="24" width="90" height="34" rx="5" fill="#fff" stroke="#c98400" stroke-width="2"/><text x="459" y="40" fill="#855000">10</text><text x="459" y="53" fill="#855000" font-weight="400" font-size="10">control ID</text>
+<rect x="510" y="24" width="90" height="34" rx="5" fill="#edf5ff" stroke="#145bb0"/><text x="555" y="40" fill="#145bb0">11–12</text><text x="555" y="53" fill="#145bb0" font-weight="400" font-size="10">proc. ID, version</text>
+<rect x="606" y="24" width="90" height="34" rx="5" fill="#edf5ff" stroke="#145bb0"/><text x="651" y="40" fill="#145bb0">13+</text><text x="651" y="53" fill="#145bb0" font-weight="400" font-size="10">seq, cont. ptr …</text>
+<rect x="70" y="194" width="56" height="34" rx="5" fill="#fff6df" stroke="#c98400"/><text x="98" y="215" fill="#855000">1–2</text>
+<rect x="132" y="194" width="56" height="34" rx="5" fill="#fff6df" stroke="#c98400"/><text x="160" y="215" fill="#855000">3–6</text>
+<rect x="194" y="194" width="56" height="34" rx="5" fill="#fff6df" stroke="#c98400"/><text x="222" y="215" fill="#855000">7</text>
+<rect x="256" y="194" width="56" height="34" rx="5" fill="#fff6df" stroke="#c98400"/><text x="284" y="215" fill="#855000">8</text>
+<rect x="318" y="194" width="90" height="34" rx="5" fill="#fff6df" stroke="#c98400"/><text x="363" y="210" fill="#855000">9</text><text x="363" y="223" fill="#855000" font-weight="400" font-size="10">name/ID/type</text>
+<rect x="414" y="194" width="90" height="34" rx="5" fill="#fff6df" stroke="#c98400"/><text x="459" y="210" fill="#855000">10</text><text x="459" y="223" fill="#855000" font-weight="400" font-size="10">comment</text>
+<rect x="510" y="194" width="90" height="34" rx="5" fill="#fff" stroke="#c98400" stroke-width="2"/><text x="555" y="210" fill="#855000">11</text><text x="555" y="223" fill="#855000" font-weight="400" font-size="10">control ID</text>
+<rect x="606" y="194" width="90" height="34" rx="5" fill="#fff6df" stroke="#c98400"/><text x="651" y="210" fill="#855000">12–14</text><text x="651" y="223" fill="#855000" font-weight="400" font-size="10">ref ID, addresses</text></g>
+<g stroke="#26855e" stroke-width="1.6"><line x1="98" y1="58" x2="98" y2="194"/><line x1="160" y1="58" x2="160" y2="194"/><line x1="222" y1="58" x2="222" y2="194"/><line x1="284" y1="58" x2="284" y2="194"/></g>
+<line x1="363" y1="58" x2="363" y2="194" stroke="#9fb1c4" stroke-width="1.4" stroke-dasharray="5 4"/>
+<path d="M459,58 C459,130 555,120 555,194" fill="none" stroke="#c98400" stroke-width="2.2"/>
+<text x="190" y="128" font-size="11.5" fill="#146849" text-anchor="middle" font-weight="700">identical meaning</text><text x="370" y="128" font-size="11" fill="#56677b">similar idea</text><text x="520" y="118" font-size="11.5" fill="#855000" font-weight="700">control ID moves 10 → 11</text>
+</svg></div><figcaption>Figure 2 · Header alignment. A classic exam question: BHS-11 (not BHS-10) is the Batch Control ID, and BHS-12 refers back to an earlier one.</figcaption></figure>
+
+<h2 id="ids"><span class="n">4 · Identity</span>Control IDs and reference IDs</h2>
+<p><code>BHS-11</code> uniquely identifies a batch; it “can be echoed back in BHS-12 if an answering batch is needed”. <code>BHS-12</code> contains the BHS-11 of the batch as it was <b>originally transmitted</b> and is not present when a batch is sent for the first time. FHS-11/FHS-12 play the same roles for files.</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 220" role="img" aria-label="BHS-12 points back to the original batch in a response batch and in a corrected retransmission" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="b3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c98400"/></marker></defs>
+<rect x="270" y="20" width="220" height="70" rx="10" fill="#fff6df" stroke="#c98400" stroke-width="2"/><text x="380" y="44" font-size="13" font-weight="700" fill="#855000" text-anchor="middle">Original batch (LAB)</text><text x="380" y="63" font-size="12" fill="#855000" text-anchor="middle">BHS-11 = B-0412</text><text x="380" y="80" font-size="11" fill="#855000" text-anchor="middle">BHS-12 empty (first time)</text>
+<rect x="20" y="136" width="300" height="70" rx="10" fill="#eaf7ef" stroke="#26855e"/><text x="170" y="160" font-size="13" font-weight="700" fill="#146849" text-anchor="middle">Response batch (BILLING)</text><text x="170" y="179" font-size="12" fill="#146849" text-anchor="middle">BHS-11 = BA-0412 · BHS-12 = B-0412</text><text x="170" y="196" font-size="11" fill="#146849" text-anchor="middle">“answering batch”</text>
+<rect x="440" y="136" width="300" height="70" rx="10" fill="#edf5ff" stroke="#145bb0"/><text x="590" y="160" font-size="13" font-weight="700" fill="#145bb0" text-anchor="middle">Corrected resend (LAB)</text><text x="590" y="179" font-size="12" fill="#145bb0" text-anchor="middle">BHS-11 = B-0415 · BHS-12 = B-0412</text><text x="590" y="196" font-size="11" fill="#145bb0" text-anchor="middle">“retransmitted after correction”</text>
+<path d="M170,136 C170,100 230,60 266,58" fill="none" stroke="#c98400" stroke-width="2" marker-end="url(#b3a)"/><path d="M590,136 C590,100 530,60 494,58" fill="none" stroke="#c98400" stroke-width="2" marker-end="url(#b3a)"/>
+<text x="380" y="122" font-size="11.5" fill="#855000" text-anchor="middle" font-weight="700">BHS-12 always points back to the original BHS-11</text>
+</svg></div><figcaption>Figure 3 · Two uses of the reference ID: answering a batch, and resending a corrected batch (§2.10.3.2).</figcaption></figure>
+
+<h2 id="trailers"><span class="n">5 · Trailers</span>BTS and FTS field by field</h2>
+<div class="table-scroll"><table><thead><tr><th>Field</th><th>DT</th><th>Rpt</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>BTS-1</code> Batch Message Count</td><td>ST</td><td></td><td>Count of individual messages in the batch</td></tr>
+<tr><td><code>BTS-2</code> Batch Comment</td><td>ST</td><td></td><td>Free comment, not further defined</td></tr>
+<tr class="hl"><td><code>BTS-3</code> Batch Totals</td><td>NM</td><td>Y</td><td>One or more batch totals; repeat the field for each total</td></tr>
+<tr><td><code>FTS-1</code> File Batch Count</td><td>NM</td><td></td><td>Number of batches in the file</td></tr>
+<tr><td><code>FTS-2</code> File Trailer Comment</td><td>ST</td><td></td><td>Free text, use not further specified</td></tr></tbody></table></div>
+<div class="callout"><strong>Small detail, easy question</strong><p>BTS-1 counts <b>messages</b>; FTS-1 counts <b>batches</b>. Neither counts segments. (Note also the data types: BTS-1 is defined as ST, FTS-1 as NM.)</p></div>
+
+<h2 id="totals"><span class="n">6 · Totals</span>BTS-3 Batch Totals</h2>
+<div class="std"><span class="label">What the standard says</span><p>BTS-3 may have one or more totals <b>drawn from fields within the individual messages</b>. The method for computing such totals is determined on a <b>site or application basis</b> unless explicitly stated in a functional chapter. New users are encouraged to treat it as a <b>repeating NM</b>; before v2.5 it could be a CM with one total per component (v2.1/2.2 compatibility).</p></div>
+<p>So HL7 provides the slot; the partners agree what to add up. In the running example LAB and BILLING agree on two totals: the sum of the charge amounts (FT1-11) and the sum of the quantities (FT1-10).</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 240" role="img" aria-label="Computing two batch totals from FT1-10 and FT1-11 of three messages into a repeating BTS-3" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="b4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<g font-size="12"><rect x="20" y="20" width="330" height="200" rx="10" fill="#f8fafc" stroke="#9fb1c4"/><text x="36" y="44" font-weight="700" fill="#12273e">Messages in batch B-0412</text>
+<text x="36" y="72" fill="#56677b">message</text><text x="180" y="72" fill="#56677b">FT1-10 qty</text><text x="270" y="72" fill="#56677b">FT1-11 amount</text>
+<line x1="36" y1="80" x2="334" y2="80" stroke="#c7d2de"/>
+<text x="36" y="102" fill="#12273e">LAB-C-1001</text><text x="210" y="102" fill="#12273e" text-anchor="middle">1</text><text x="318" y="102" fill="#12273e" text-anchor="end">45.00</text>
+<text x="36" y="126" fill="#12273e">LAB-C-1002</text><text x="210" y="126" fill="#12273e" text-anchor="middle">1</text><text x="318" y="126" fill="#12273e" text-anchor="end">30.00</text>
+<text x="36" y="150" fill="#12273e">LAB-C-1003</text><text x="210" y="150" fill="#12273e" text-anchor="middle">1</text><text x="318" y="150" fill="#12273e" text-anchor="end">38.50</text>
+<line x1="36" y1="162" x2="334" y2="162" stroke="#12273e"/>
+<text x="36" y="186" fill="#12273e" font-weight="700">sum</text><text x="210" y="186" fill="#145bb0" text-anchor="middle" font-weight="700">3</text><text x="318" y="186" fill="#146849" text-anchor="end" font-weight="700">113.50</text></g>
+<line x1="352" y1="120" x2="410" y2="120" stroke="#56677b" stroke-width="2" marker-end="url(#b4a)"/>
+<rect x="420" y="70" width="320" height="100" rx="10" fill="#fff6df" stroke="#c98400" stroke-width="1.5"/><text x="580" y="98" font-size="12" fill="#855000" text-anchor="middle" font-weight="700">BTS|3||113.50~3</text>
+<g font-size="11.5" fill="#855000"><text x="440" y="124">BTS-1 = 3 messages</text><text x="440" y="142">BTS-3 rep 1 = 113.50 (amount total)</text><text x="440" y="160">BTS-3 rep 2 = 3 (quantity total)</text></g>
+</svg></div><figcaption>Figure 4 · BTS-3 repeats with “~”. The order and meaning of the repetitions are part of the site agreement, not of HL7.</figcaption></figure>
+<div class="msg"><div class="cap">The trailer with two agreed totals</div><pre><code><span class="s">BTS</span>|3||<span class="k">113.50</span>~<span class="k">3</span></code></pre></div>
+
+<h2 id="annotated"><span class="n">7 · Example</span>An annotated header</h2>
+<div class="msg"><div class="cap">BHS of the nightly charge batch, field by field</div><pre><code><span class="s">BHS</span>|^~\&amp;|LAB|CITYLAB|BILLING|CITYHOSP|20261209010000-0500||DAILY-CHARGES|Run 1 of 1|B-0412
+<span class="c">   ││    │   │       │       │        │                   ││             │          └ BHS-11 Batch Control ID</span>
+<span class="c">   ││    │   │       │       │        │                   ││             └ BHS-10 Batch Comment</span>
+<span class="c">   ││    │   │       │       │        │                   │└ BHS-9 Batch Name/ID/Type</span>
+<span class="c">   ││    │   │       │       │        │                   └ BHS-8 Batch Security (empty)</span>
+<span class="c">   ││    │   │       │       │        └ BHS-7 Creation Date/Time (−05:00 becomes the default time zone)</span>
+<span class="c">   ││    │   │       │       └ BHS-6 Receiving Facility</span>
+<span class="c">   ││    │   │       └ BHS-5 Receiving Application</span>
+<span class="c">   ││    │   └ BHS-4 Sending Facility</span>
+<span class="c">   ││    └ BHS-3 Sending Application</span>
+<span class="c">   │└ BHS-2 Encoding Characters</span>
+<span class="c">   └ BHS-1 Field Separator (the “|” itself)</span></code></pre></div>
+
+<h2 id="traps"><span class="n">8 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“BHS-10 is the Batch Control ID.”</strong> No — BHS-10 is the comment; the control ID is <b>BHS-11</b> (FHS-11 for files).</li>
+<li><strong>“BHS-12 is valued on every batch.”</strong> No — only when referring back to an earlier batch; absent on first transmission.</li>
+<li><strong>“HL7 defines how BTS-3 is calculated.”</strong> No — site/application basis unless a functional chapter states it.</li>
+<li><strong>“FTS-1 counts messages.”</strong> No — FTS-1 counts batches; BTS-1 counts messages.</li>
+<li><strong>“Multiple totals go in components of BTS-3.”</strong> Only in old v2.1/2.2-style CM usage; current practice is a repeating NM field.</li></ul>
+
+<h2 id="quiz"><span class="n">9 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which field of FHS uniquely identifies the file?</summary><p>FHS-11 File Control ID.</p></details>
+<details><summary>Which BHS field would you use to name the batch “DAILY-CHARGES”?</summary><p>BHS-9 Batch Name/ID/Type.</p></details>
+<details><summary>A file holds 2 batches with 120 and 80 messages. Fill in the trailers.</summary><p>First BTS-1 = 120, second BTS-1 = 80, FTS-1 = 2.</p></details>
+<details><summary>How do you send two batch totals?</summary><p>Repeat BTS-3: <code>BTS|n||total1~total2</code>. Their meaning is agreed between the sites.</p></details>
+<details><summary>A time zone appears in BHS-7. What is its effect?</summary><p>It is used throughout as the default time zone.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Segments:</strong> BHS §2.14.2 · BTS §2.14.3 · FHS §2.14.6 · FTS §2.14.7.</li><li><strong>Headers:</strong> fields 1–8 mirror MSH; 9 name, 10 comment, <strong>11 control ID</strong>, <strong>12 reference control ID</strong>, 13–14 network addresses.</li><li><strong>Trailers:</strong> BTS-1 messages, BTS-2 comment, BTS-3 totals (repeating NM); FTS-1 batches, FTS-2 comment.</li><li><strong>BTS-3</strong> computation is site/application-defined unless a functional chapter says otherwise.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading77">HL7 v2.8 §2.10.3.1</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.10.3.0.html">Previous: 2.10.3.0</a><a class="button" href="2.10.3.2.html">Next: 2.10.3.2</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.3.1</div></footer>
+</body>
+</html>

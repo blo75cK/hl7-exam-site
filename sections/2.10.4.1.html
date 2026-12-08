@@ -1,1 +1,128 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.10.4.1 · Snapshot mode update definition · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.10.4.1</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.10.4.1</div><h1>Snapshot mode update definition</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.10">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading82">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.10.4.1 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.4.1</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.10.4.1: Snapshot mode update definition, with diagrams and examples.">
+<title>2.10.4.1 · Snapshot mode update definition · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">Chapter 2 contents</a> / <a href="2.10.html">Special protocols</a> / 2.10.4.1</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.10 pages"><strong>Special HL7 protocols</strong><a href="2.10.html">2.10 · Special HL7 protocols</a><a href="2.10.1.html">2.10.1 · Sequence number protocol</a><a href="2.10.2.html">2.10.2 · Continuation messages and segments</a><a href="2.10.2.0.html">2.10.2.0 · Segment fragmentation/continuation using the ADD segment</a><a href="2.10.2.1.html">2.10.2.1 · Segment fragmentation/continuation using the DSC segment</a><a href="2.10.2.2.html">2.10.2.2 · Segment fragmentation across messages</a><a href="2.10.3.html">2.10.3 · HL7 batch protocol</a><a href="2.10.3.0.html">2.10.3.0 · HL7 batch file structure</a><a href="2.10.3.1.html">2.10.3.1 · Related segments and data usage</a><a href="2.10.3.2.html">2.10.3.2 · Acknowledging batches</a><a href="2.10.3.3.html">2.10.3.3 · Batch message as a query response</a><a href="2.10.4.html">2.10.4 · Protocol for interpreting repeating segments or segment groups in an update Message</a><a href="2.10.4.1.html" aria-current="page">2.10.4.1 · Snapshot mode update definition</a><a href="2.10.4.1.1.html">2.10.4.1.1 · Snapshot Mode and Repeating Segments - Example</a><a href="2.10.4.1.2.html">2.10.4.1.2 · Snapshot Mode and Repeating Segment Groups</a><a href="2.10.4.2.html">2.10.4.2 · Action code/unique identifier mode update definition</a><a href="2.10.5.html">2.10.5 · Protocol for interpreting repeating fields in an update message</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.10.4.1 · Detailed explanation</div>
+<h1>Snapshot mode update definition</h1>
+<p class="lead">Snapshot mode treats a repeating set as a single photograph: each new picture completely replaces the previous one. To show an empty picture, you must say so explicitly.</p>
+<div class="summary">For segments <b>without unique identifiers and action codes</b> (mainly <b>NTE</b> and <b>patient administration</b> segments) snapshot is the <b>only</b> option. The incoming set of repeating segments or groups <b>replaces</b> the receiver's set — equivalent to <b>delete everything, then add</b> what was sent — so <b>everything</b> must be sent in every update. To delete the whole set, send <b>one segment with “delete data” (<code>""</code>) in all fields</b>; sending <b>no</b> segment means <b>“no information”</b> and must not trigger any action. Since <b>v2.6</b>, by agreement or conformance profile, the null may be sent in fewer fields (key identifier, first field, customary fields, or required fields).</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#when">When snapshot is the only option</a></li><li><a href="#ambiguity">Why the syntax alone is not enough</a></li><li><a href="#replace">Replace = delete + add</a></li><li><a href="#states">Three situations a receiver must tell apart</a></li><li><a href="#deleteall">Deleting the whole set</a></li><li><a href="#v26">The v2.6 extended deletion signals</a></li><li><a href="#walk">Walkthrough with AL1</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="when"><span class="n">1 · Scope</span>When snapshot is the only option</h2>
+<div class="std"><span class="label">What the standard says</span><p>For segments that do <b>not</b> contain unique identifiers and action codes — mainly <b>NTE</b> and <b>patient administration</b> segments — the only option is to treat the information in the repeating segments and segment groups <b>as a whole</b>.</p></div>
+<p>Without a stable identifier the receiver cannot tell which stored repetition an incoming repetition corresponds to. Set IDs (NK1-1, AL1-1, IN1-1 …) only number the repetitions <b>within one message</b>; “NK1 #2” in today's message need not be the same person as “NK1 #2” last week. So the only safe interpretation is: <i>this is the whole list</i>.</p>
+
+<h2 id="ambiguity"><span class="n">2 · Background</span>Why the syntax alone is not enough</h2>
+<div class="std"><span class="label">What the standard says</span><p>When the abstract message syntax includes repeating units, there is <b>no implicit indication</b> of how they interact with a similar set in a prior or subsequent message — especially when only <b>part</b> of the information previously sent must be updated. The <b>existence</b> of a segment, and possibly the <b>lack of existence</b> of a segment, may serve to add, update, replace or delete information passed in prior messages. Special care is needed when multiple instances of a segment exist.</p></div>
+
+<h2 id="replace"><span class="n">3 · Definition</span>Replace = delete + add</h2>
+<div class="std"><span class="label">What the standard says</span><p>In snapshot mode, the set of repeating segments or groups in the incoming message <b>replaces</b> the corresponding information in the receiving application. This is equivalent to a <b>deletion of the prior information followed by the addition of the newly supplied information</b>. Everything (all repeating segments and segment groups) must be sent with <b>every</b> subsequent message in the series. There is no other way to indicate which ones changed and which did not.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 270" role="img" aria-label="Snapshot replacement: the stored set of three items is deleted and the incoming set of two items is added" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="n1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<rect x="20" y="20" width="200" height="200" rx="10" fill="#f8fafc" stroke="#9fb1c4"/><text x="120" y="44" font-size="12.5" font-weight="700" fill="#12273e" text-anchor="middle">Stored before</text>
+<g font-size="12"><rect x="40" y="60" width="160" height="34" rx="6" fill="#fff" stroke="#c7d2de"/><text x="52" y="82" fill="#12273e">Penicillin</text><rect x="40" y="102" width="160" height="34" rx="6" fill="#fff" stroke="#c7d2de"/><text x="52" y="124" fill="#12273e">Shellfish</text><rect x="40" y="144" width="160" height="34" rx="6" fill="#fff" stroke="#c7d2de"/><text x="52" y="166" fill="#12273e">Latex</text></g>
+<line x1="222" y1="120" x2="268" y2="120" stroke="#56677b" stroke-width="2" marker-end="url(#n1a)"/>
+<rect x="272" y="20" width="200" height="200" rx="10" fill="#fceef0" stroke="#a33241"/><text x="372" y="44" font-size="12.5" font-weight="700" fill="#a33241" text-anchor="middle">1 · delete all</text>
+<g font-size="12"><rect x="292" y="60" width="160" height="34" rx="6" fill="#fff" stroke="#e7b6be" stroke-dasharray="4 3"/><text x="304" y="82" fill="#c9a0a8" text-decoration="line-through">Penicillin</text><rect x="292" y="102" width="160" height="34" rx="6" fill="#fff" stroke="#e7b6be" stroke-dasharray="4 3"/><text x="304" y="124" fill="#c9a0a8" text-decoration="line-through">Shellfish</text><rect x="292" y="144" width="160" height="34" rx="6" fill="#fff" stroke="#e7b6be" stroke-dasharray="4 3"/><text x="304" y="166" fill="#c9a0a8" text-decoration="line-through">Latex</text></g>
+<line x1="474" y1="120" x2="520" y2="120" stroke="#56677b" stroke-width="2" marker-end="url(#n1a)"/>
+<rect x="524" y="20" width="216" height="200" rx="10" fill="#eaf7ef" stroke="#26855e"/><text x="632" y="44" font-size="12.5" font-weight="700" fill="#146849" text-anchor="middle">2 · add what was sent</text>
+<g font-size="12"><rect x="552" y="60" width="160" height="34" rx="6" fill="#fff" stroke="#26855e"/><text x="564" y="82" fill="#146849">Penicillin</text><rect x="552" y="102" width="160" height="34" rx="6" fill="#fff" stroke="#26855e"/><text x="564" y="124" fill="#146849">Latex</text></g>
+<text x="632" y="166" font-size="11" fill="#146849" text-anchor="middle">Shellfish is gone because</text><text x="632" y="182" font-size="11" fill="#146849" text-anchor="middle">it was not in the message</text>
+<text x="380" y="252" font-size="12" fill="#12273e" text-anchor="middle">Incoming update: <tspan font-family="ui-monospace,Consolas,monospace" fill="#145bb0">AL1|1|DA|PENI…  AL1|2|EA|LATEX…</tspan></text>
+</svg></div><figcaption>Figure 1 · Snapshot semantics. The receiver does not compare old and new members — it discards the old set and stores the new one.</figcaption></figure>
+
+<h2 id="states"><span class="n">4 · Interpretation</span>Three situations a receiver must tell apart</h2>
+<div class="table-scroll"><table><thead><tr><th>The update contains …</th><th>Meaning</th><th>Receiver action</th></tr></thead><tbody>
+<tr><td>One or more segments with data</td><td>“This is the complete current set”</td><td><b>Replace</b> the stored set with this set</td></tr>
+<tr><td>Exactly one segment with <code>""</code> (all fields, or per v2.6 options)</td><td>“There is now <b>nothing</b>”</td><td><b>Delete</b> the whole stored set</td></tr>
+<tr class="hl"><td><b>No</b> segment of that type at all</td><td>“<b>No information</b>” about this set</td><td><b>No action</b> — keep what is stored</td></tr></tbody></table></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 210" role="img" aria-label="Receiver decision: segment absent means no action, null segment means delete all, segments with data mean replace" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="n2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<rect x="20" y="75" width="170" height="60" rx="10" fill="#12273e"/><text x="105" y="100" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Update received</text><text x="105" y="118" fill="#a9cceb" font-size="11" text-anchor="middle">look at the repeating set</text>
+<g stroke="#56677b" stroke-width="1.6" fill="none"><path d="M190,105 C225,105 225,36 262,36" marker-end="url(#n2a)"/><path d="M190,105 H262" marker-end="url(#n2a)"/><path d="M190,105 C225,105 225,174 262,174" marker-end="url(#n2a)"/></g>
+<g font-size="12"><rect x="266" y="14" width="200" height="44" rx="8" fill="#fff" stroke="#9fb1c4"/><text x="278" y="34" fill="#12273e" font-weight="700">segment absent</text><text x="278" y="50" fill="#56677b" font-size="11">no NK1 / AL1 / IN1 at all</text>
+<rect x="266" y="83" width="200" height="44" rx="8" fill="#fff" stroke="#9fb1c4"/><text x="278" y="103" fill="#12273e" font-weight="700">one segment with ""</text><text x="278" y="119" fill="#56677b" font-size="11">e.g. NK1|""</text>
+<rect x="266" y="152" width="200" height="44" rx="8" fill="#fff" stroke="#9fb1c4"/><text x="278" y="172" fill="#12273e" font-weight="700">segments with data</text><text x="278" y="188" fill="#56677b" font-size="11">the full current list</text></g>
+<g stroke="#56677b" stroke-width="1.6"><line x1="466" y1="36" x2="516" y2="36" marker-end="url(#n2a)"/><line x1="466" y1="105" x2="516" y2="105" marker-end="url(#n2a)"/><line x1="466" y1="174" x2="516" y2="174" marker-end="url(#n2a)"/></g>
+<g font-size="12.5" font-weight="700"><rect x="520" y="14" width="220" height="44" rx="8" fill="#eef1f5" stroke="#9fb1c4"/><text x="630" y="41" fill="#56677b" text-anchor="middle">no action (keep)</text>
+<rect x="520" y="83" width="220" height="44" rx="8" fill="#fceef0" stroke="#a33241"/><text x="630" y="110" fill="#a33241" text-anchor="middle">delete all</text>
+<rect x="520" y="152" width="220" height="44" rx="8" fill="#eaf7ef" stroke="#26855e"/><text x="630" y="179" fill="#146849" text-anchor="middle">replace set</text></g>
+</svg></div><figcaption>Figure 2 · Absence is not deletion. Deletion must be signalled actively with the null value.</figcaption></figure>
+
+<h2 id="deleteall"><span class="n">5 · Deleting</span>Deleting the whole set</h2>
+<div class="std"><span class="label">What the standard says</span><p>To specify “delete all of the segments in this repeating group”, send a <b>single segment with “delete data” (<code>""</code>) in all fields</b>. This <b>actively</b> signals that information must be deleted. If no segment were sent, this would equate to “no information”, which should not signal the receiver to take an action — there would be a risk of misinterpreting the sender's intent.</p></div>
+<p>This builds on the field states of <a href="2.5.3.html">§2.5.3</a>: an <b>empty</b> field (nothing between the separators) means “not present / no information”, while the two double quotes <code>""</code> mean “null — delete any value you have”. Snapshot mode applies the same idea one level up, to whole segments.</p>
+<div class="table-scroll"><table><thead><tr><th>Level</th><th>“No information”</th><th>“Delete”</th></tr></thead><tbody>
+<tr><td>Field (§2.5.3)</td><td><code>|  |</code> empty field</td><td><code>|""|</code> null value</td></tr>
+<tr><td>Repeating set (§2.10.4.1)</td><td>No segment of that type</td><td>One segment with <code>""</code></td></tr></tbody></table></div>
+
+<h2 id="v26"><span class="n">6 · v2.6</span>The v2.6 extended deletion signals</h2>
+<p>Filling every field with <code>""</code> is clumsy — a sender may have to populate fields it never normally sends. To support assertions in some chapters (e.g. Chapter 6 financial management) and common practice, v2.6 extended the signal. <b>By agreement among messaging partners or a conformance profile</b>, a sender may signal deletion by transmitting the null value <b>only</b>:</p>
+<div class="table-scroll"><table><thead><tr><th>#</th><th>Null only in …</th><th>All other fields</th><th>Example</th></tr></thead><tbody>
+<tr><td>1</td><td>the <b>key identifier field</b>, if the segment has an explicit one</td><td>no data</td><td><code>IN1|""|""</code> — Chapter 6 signals “no insurance” by a null in the plan field (IN1-2); the standard's example in <a href="2.10.4.1.2.html">2.10.4.1.2</a> also nulls the set ID</td></tr>
+<tr><td>2</td><td>the <b>first field</b> of the segment</td><td>no data</td><td><code>NK1|""</code></td></tr>
+<tr><td>3</td><td>any combination of fields the sender <b>customarily sends</b></td><td>no data</td><td><code>NK1|""|""|""</code> — a sender that normally sends NK1-1 to NK1-3</td></tr>
+<tr><td>4</td><td>all <b>required</b> fields</td><td>no data</td><td><code>AL1|""||""</code> — AL1-1 and AL1-3 are the required fields</td></tr></tbody></table></div>
+<div class="callout amber"><strong>Only by agreement</strong><p>These shorter signals are valid only when the partners have agreed on them (or the conformance profile defines them). The baseline that every receiver should understand is still “one segment with <code>""</code> in all fields”. The benefit: the sender no longer has to populate fields it ordinarily does not send and the receiver does not expect.</p></div>
+
+<h2 id="walk"><span class="n">7 · Walkthrough</span>Walkthrough with AL1 (allergies)</h2>
+<p>AL1 has a set ID but no action code or permanent identifier, so a registration system that sends allergies in ADT messages uses snapshot mode.</p>
+<div class="msg"><div class="cap">1 · Admission (A01): three allergies</div><pre><code><span class="s">MSH</span>|^~\&amp;|REG|CITYHOSP|LAB|CITYLAB|20261209090000||ADT^A01^ADT_A01|REG-91001|P|2.8
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">AL1</span>|1|DA|PENI^Penicillin^L
+<span class="s">AL1</span>|2|FA|SHELL^Shellfish^L
+<span class="s">AL1</span>|3|EA|LATEX^Latex^L</code></pre></div>
+<div class="msg"><div class="cap">2 · Update (A08): shellfish was recorded in error — send the complete remaining list</div><pre><code><span class="s">MSH</span>|^~\&amp;|REG|CITYHOSP|LAB|CITYLAB|20261209101500||ADT^A08^ADT_A01|REG-91002|P|2.8
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">AL1</span>|1|DA|PENI^Penicillin^L
+<span class="s">AL1</span>|<span class="k">2</span>|EA|LATEX^Latex^L        <span class="c">← set ID renumbered: it is not an identifier</span></code></pre></div>
+<div class="msg"><div class="cap">3 · Update (A08) about the address only: no AL1 at all → allergies untouched</div><pre><code><span class="s">MSH</span>|^~\&amp;|REG|CITYHOSP|LAB|CITYLAB|20261209113000||ADT^A08^ADT_A01|REG-91003|P|2.8
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F|||12 New Street^^Springfield</code></pre></div>
+<div class="msg"><div class="cap">4 · Update (A08): all allergies withdrawn — one AL1 with "" in all fields</div><pre><code><span class="s">MSH</span>|^~\&amp;|REG|CITYHOSP|LAB|CITYLAB|20261209140000||ADT^A08^ADT_A01|REG-91004|P|2.8
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">AL1</span>|<span class="k">""</span>|<span class="k">""</span>|<span class="k">""</span>|<span class="k">""</span>|<span class="k">""</span>|<span class="k">""</span></code></pre></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 200" role="img" aria-label="Timeline of the receiver's allergy list across four messages" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="n3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9fb1c4"/></marker></defs>
+<line x1="20" y1="30" x2="740" y2="30" stroke="#9fb1c4" stroke-width="2" marker-end="url(#n3a)"/>
+<g font-size="11.5" font-weight="700" text-anchor="middle" fill="#12273e"><circle cx="105" cy="30" r="6" fill="#145bb0"/><text x="105" y="18">1 · A01</text><circle cx="285" cy="30" r="6" fill="#145bb0"/><text x="285" y="18">2 · A08 (2 × AL1)</text><circle cx="465" cy="30" r="6" fill="#145bb0"/><text x="465" y="18">3 · A08 (no AL1)</text><circle cx="645" cy="30" r="6" fill="#145bb0"/><text x="645" y="18">4 · A08 (AL1 "")</text></g>
+<g font-size="12"><rect x="30" y="50" width="150" height="130" rx="8" fill="#f8fafc" stroke="#9fb1c4"/><text x="44" y="76" fill="#12273e">Penicillin</text><text x="44" y="100" fill="#12273e">Shellfish</text><text x="44" y="124" fill="#12273e">Latex</text><text x="105" y="168" fill="#146849" font-weight="700" text-anchor="middle">added (3)</text>
+<rect x="210" y="50" width="150" height="130" rx="8" fill="#f8fafc" stroke="#9fb1c4"/><text x="224" y="76" fill="#12273e">Penicillin</text><text x="224" y="100" fill="#12273e">Latex</text><text x="285" y="168" fill="#146849" font-weight="700" text-anchor="middle">replaced (2)</text>
+<rect x="390" y="50" width="150" height="130" rx="8" fill="#f8fafc" stroke="#9fb1c4"/><text x="404" y="76" fill="#12273e">Penicillin</text><text x="404" y="100" fill="#12273e">Latex</text><text x="465" y="168" fill="#56677b" font-weight="700" text-anchor="middle">no action (2)</text>
+<rect x="570" y="50" width="150" height="130" rx="8" fill="#fceef0" stroke="#a33241"/><text x="645" y="104" fill="#a33241" text-anchor="middle">(empty)</text><text x="645" y="168" fill="#a33241" font-weight="700" text-anchor="middle">deleted (0)</text></g>
+</svg></div><figcaption>Figure 3 · The receiver's allergy list after each message. Message 3 shows why absence must mean “no information”: an address change must not wipe the allergies.</figcaption></figure>
+
+<h2 id="traps"><span class="n">8 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“In snapshot mode, send only the changed repetition.”</strong> No — send all repetitions every time; there is no way to flag which changed.</li>
+<li><strong>“Leaving out the segment deletes the list.”</strong> No — absence means “no information” and must not trigger an action.</li>
+<li><strong>“To delete all, send an empty segment such as NK1|.”</strong> No — deletion uses the null value <code>""</code> (in all fields, or the agreed v2.6 variant).</li>
+<li><strong>“The v2.6 shorter signals can be used with any receiver.”</strong> No — only by agreement among partners or a conformance profile.</li>
+<li><strong>“Snapshot mode is mainly for orders and results.”</strong> No — mainly for NTE and patient administration segments, which lack identifiers and action codes.</li></ul>
+
+<h2 id="quiz"><span class="n">9 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>What is snapshot replacement equivalent to?</summary><p>Deleting the prior information, followed by adding the newly supplied information.</p></details>
+<details><summary>How do you signal “delete all next of kin” in baseline snapshot mode?</summary><p>Send a single NK1 segment with <code>""</code> in all fields.</p></details>
+<details><summary>An A08 contains no NK1 segments. What does the receiver do with its stored next of kin?</summary><p>Nothing — absence means “no information”.</p></details>
+<details><summary>List the four v2.6 alternatives for signalling deletion.</summary><p>Null only in: the key identifier field (if explicit); the first field; any combination of customarily sent fields; all required fields — with all other fields carrying no data. Allowed by agreement or conformance profile.</p></details>
+<details><summary>Why are set IDs not enough to update one repetition?</summary><p>Set IDs only number repetitions within a message; they do not identify the same item across messages. That needs a unique identifier (action code mode).</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Only option</strong> for segments without unique IDs and action codes (NTE, patient administration).</li><li><strong>Replace</strong> = delete prior set + add new set; send <strong>everything</strong> each time.</li><li><strong>Delete all:</strong> one segment with <code>""</code> in all fields.</li><li><strong>Absent segment</strong> = no information = no action.</li><li><strong>v2.6, by agreement:</strong> null only in key ID / first field / customary fields / required fields.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading82">HL7 v2.8 §2.10.4.1</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.10.4.html">Previous: 2.10.4</a><a class="button" href="2.10.4.1.1.html">Next: 2.10.4.1.1</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.4.1</div></footer>
+</body>
+</html>

@@ -1,1 +1,129 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.10.5 · Protocol for interpreting repeating fields in an update message · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.10.5</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.10.5</div><h1>Protocol for interpreting repeating fields in an update message</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.10">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading86">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.10.5 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.5</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.10.5: Protocol for interpreting repeating fields in an update message, with diagrams and examples.">
+<title>2.10.5 · Protocol for interpreting repeating fields in an update message · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">Chapter 2 contents</a> / <a href="2.10.html">Special protocols</a> / 2.10.5</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.10 pages"><strong>Special HL7 protocols</strong><a href="2.10.html">2.10 · Special HL7 protocols</a><a href="2.10.1.html">2.10.1 · Sequence number protocol</a><a href="2.10.2.html">2.10.2 · Continuation messages and segments</a><a href="2.10.2.0.html">2.10.2.0 · Segment fragmentation/continuation using the ADD segment</a><a href="2.10.2.1.html">2.10.2.1 · Segment fragmentation/continuation using the DSC segment</a><a href="2.10.2.2.html">2.10.2.2 · Segment fragmentation across messages</a><a href="2.10.3.html">2.10.3 · HL7 batch protocol</a><a href="2.10.3.0.html">2.10.3.0 · HL7 batch file structure</a><a href="2.10.3.1.html">2.10.3.1 · Related segments and data usage</a><a href="2.10.3.2.html">2.10.3.2 · Acknowledging batches</a><a href="2.10.3.3.html">2.10.3.3 · Batch message as a query response</a><a href="2.10.4.html">2.10.4 · Protocol for interpreting repeating segments or segment groups in an update Message</a><a href="2.10.4.1.html">2.10.4.1 · Snapshot mode update definition</a><a href="2.10.4.1.1.html">2.10.4.1.1 · Snapshot Mode and Repeating Segments - Example</a><a href="2.10.4.1.2.html">2.10.4.1.2 · Snapshot Mode and Repeating Segment Groups</a><a href="2.10.4.2.html">2.10.4.2 · Action code/unique identifier mode update definition</a><a href="2.10.5.html" aria-current="page">2.10.5 · Protocol for interpreting repeating fields in an update message</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.10.5 · Detailed explanation</div>
+<h1>Protocol for interpreting repeating fields in an update message</h1>
+<p class="lead">Field repetitions separated by “~” have no identity of their own — so in an update the sender always sends the whole list, exactly like snapshot mode for segments.</p>
+<div class="summary">Segment action codes are <b>not relevant</b> to repeating fields: they cannot be applied to individual repetitions because repetitions <b>cannot be uniquely identified</b>. So the sender transmits the <b>full list</b> in every transaction. To delete one element, <b>leave it off</b> the list. To delete the <b>whole list</b>, transmit the field <b>once with a Null (<code>""</code>) in the first component</b>. Omitting or not populating the field is <b>not</b> a clear signal (field states, §2.5.3). Targeted deletion is acceptable only if the <b>data type</b> supports it — types without components (<b>ID, ST</b>) do not. When one system receives the same information from <b>several sources</b>, a <b>system of record</b> or business rules are needed to avoid desynchronization.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#why">Why action codes cannot help</a></li><li><a href="#rules">The rules</a></li><li><a href="#example">The standard's example: PD1-1</a></li><li><a href="#ambiguous">Why <code>S~""</code> is ambiguous</a></li><li><a href="#phone">A second example: home phone numbers</a></li><li><a href="#multi">Several sources, one receiver</a></li><li><a href="#summary">Segments vs fields: the full picture</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="why"><span class="n">1 · Reason</span>Why action codes cannot help</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 220" role="img" aria-label="A segment has one action code for the whole segment; field repetitions have no place for an action code or identifier" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Consolas,monospace">
+<text x="20" y="28" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#12273e">A segment can carry an action code …</text>
+<g font-size="14"><rect x="20" y="40" width="460" height="38" rx="6" fill="#fff" stroke="#9fb1c4"/><text x="32" y="65" fill="#12273e">IAM|1|DA|PENI^Penicillin^L|||<tspan fill="#a33241" font-weight="700">D</tspan>|<tspan fill="#6940a5" font-weight="700">ALG-501</tspan></text></g>
+<text x="500" y="56" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="11.5" fill="#a33241" font-weight="700">action for the whole segment</text><text x="500" y="72" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="11.5" fill="#6940a5" font-weight="700">identifier for the whole segment</text>
+<text x="20" y="120" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#12273e">… but repetitions inside a field cannot</text>
+<g font-size="15"><rect x="20" y="132" width="460" height="44" rx="6" fill="#fff" stroke="#9fb1c4"/><text x="32" y="160" fill="#12273e">PD1|<tspan fill="#145bb0" font-weight="700">S</tspan><tspan fill="#c98400" font-weight="700">~</tspan><tspan fill="#145bb0" font-weight="700">M</tspan>|…</text></g>
+<g font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="11.5"><text x="500" y="146" fill="#145bb0" font-weight="700">two repetitions of PD1-1</text><text x="500" y="162" fill="#56677b">no slot for “add”, “delete”</text><text x="500" y="178" fill="#56677b">no stable ID per repetition</text></g>
+<text x="20" y="206" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="11.5" fill="#56677b">The only thing a repetition has is its position (1st, 2nd …) — and positions change as soon as the list changes.</text>
+</svg></div><figcaption>Figure 1 · Action codes live at segment level. A repeating field is just a list of values separated by the repetition separator “~”.</figcaption></figure>
+
+<h2 id="rules"><span class="n">2 · Rules</span>The rules</h2>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>With repeating fields, segment action codes are not relevant; they cannot be applied to individual repetitions because these cannot be uniquely identified. Therefore all repetitions must be there — send a <b>full list for each transaction</b>. To delete an element, <b>leave it off the list</b> (analogous to snapshot mode). To delete the <b>whole list</b>, transmit the field <b>once with a Null in the first component</b>. The sender must make a statement about the action expected: omitting, or not populating, the field is <b>not a clear signal</b> under the field state definitions of §2.5.3.</p></div>
+<div class="table-scroll"><table><thead><tr><th>Intent</th><th>What the sender transmits</th><th>Example (PD1-1)</th></tr></thead><tbody>
+<tr><td>Set the list</td><td>All repetitions</td><td><code>PD1|S~M</code></td></tr>
+<tr><td>Delete one element</td><td>The full list <b>without</b> that element</td><td><code>PD1|S</code></td></tr>
+<tr><td>Delete the whole list</td><td>The field once, Null in the first component</td><td><code>PD1|""</code></td></tr>
+<tr class="hl"><td>No information / no change</td><td>Field empty or segment absent — <b>not</b> a deletion signal</td><td><code>PD1|</code></td></tr></tbody></table></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 230" role="img" aria-label="Receiver's stored list for PD1-1 after full list, list without M, null, and empty field" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="r1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<g text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="14" font-weight="700"><rect x="20" y="20" width="160" height="44" rx="8" fill="#edf5ff" stroke="#145bb0"/><text x="100" y="48" fill="#145bb0">PD1|S~M</text>
+<rect x="205" y="20" width="160" height="44" rx="8" fill="#edf5ff" stroke="#145bb0"/><text x="285" y="48" fill="#145bb0">PD1|S</text>
+<rect x="390" y="20" width="160" height="44" rx="8" fill="#edf5ff" stroke="#145bb0"/><text x="470" y="48" fill="#145bb0">PD1|""</text>
+<rect x="575" y="20" width="165" height="44" rx="8" fill="#eef1f5" stroke="#9fb1c4"/><text x="657" y="48" fill="#56677b">PD1|</text></g>
+<g stroke="#56677b" stroke-width="1.8"><line x1="100" y1="66" x2="100" y2="92" marker-end="url(#r1a)"/><line x1="285" y1="66" x2="285" y2="92" marker-end="url(#r1a)"/><line x1="470" y1="66" x2="470" y2="92" marker-end="url(#r1a)"/><line x1="657" y1="66" x2="657" y2="92" marker-end="url(#r1a)"/></g>
+<g font-size="12"><rect x="20" y="96" width="160" height="90" rx="8" fill="#f8fafc" stroke="#9fb1c4"/><text x="36" y="120" fill="#12273e">S · spouse dependent</text><text x="36" y="142" fill="#12273e">M · medical</text><text x="36" y="158" fill="#12273e">supervision required</text>
+<rect x="205" y="96" width="160" height="90" rx="8" fill="#f8fafc" stroke="#9fb1c4"/><text x="221" y="120" fill="#12273e">S · spouse dependent</text>
+<rect x="390" y="96" width="160" height="90" rx="8" fill="#fceef0" stroke="#a33241"/><text x="470" y="146" fill="#a33241" text-anchor="middle">(list deleted)</text>
+<rect x="575" y="96" width="165" height="90" rx="8" fill="#f8fafc" stroke="#9fb1c4" stroke-dasharray="5 3"/><text x="657" y="136" fill="#56677b" text-anchor="middle">unchanged —</text><text x="657" y="152" fill="#56677b" text-anchor="middle">not a clear signal</text></g>
+<g font-size="11.5" text-anchor="middle" font-weight="700"><text x="100" y="210" fill="#146849">list set</text><text x="285" y="210" fill="#146849">M left off → deleted</text><text x="470" y="210" fill="#a33241">Null in 1st component</text><text x="657" y="210" fill="#56677b">no action</text></g>
+</svg></div><figcaption>Figure 2 · Four transmissions of PD1-1 and what the receiver stores. Only an explicit Null deletes the whole list.</figcaption></figure>
+
+<h2 id="example"><span class="n">3 · Example</span>The standard's example: PD1-1 Living Dependency</h2>
+<p>A patient is added to the master patient index with two living conditions: <b>S</b> “spouse dependent” and <b>M</b> “medical supervision required”, in the repeating field PD1-1.</p>
+<div class="msg"><div class="cap">ADT^A28 — PD1-1 with two repetitions</div><pre><code><span class="s">MSH</span>|^~\&amp;|MPI|CITYHOSP|EHR|CITYHOSP|20261201100000||ADT^A28^ADT_A05|MPI-3001|P|2.8
+<span class="s">EVN</span>||20261201100000
+<span class="s">PID</span>|1||1234567^^^^MRN
+<span class="s">PD1</span>|<span class="k">S~M</span>
+<span class="s">PV1</span>|1|N</code></pre></div>
+<p>Later the “medical supervision required” condition is dropped. The sender transmits the <b>full remaining list</b> — just <code>S</code>:</p>
+<div class="msg"><div class="cap">ADT^A31 — full list without M</div><pre><code><span class="s">MSH</span>|^~\&amp;|MPI|CITYHOSP|EHR|CITYHOSP|20261206141500||ADT^A31^ADT_A05|MPI-3044|P|2.8
+<span class="s">EVN</span>||20261206141500
+<span class="s">PID</span>|1||1234567^^^^MRN
+<span class="s">PD1</span>|<span class="k">S</span>
+<span class="s">PV1</span>|1|N</code></pre></div>
+<p>(As printed, the standard’s example carries version 2.7 in MSH-12, pads PD1 with trailing separators and labels the A31 structure “ADT_A31”; A31 uses the ADT_A05 message structure, as shown here. The printed example also lists PV1 before PD1; in the ADT_A05 structure PD1 follows PID, as shown here.)</p>
+
+<h2 id="ambiguous"><span class="n">4 · Pitfall</span>Why <code>S~""</code> is ambiguous</h2>
+<div class="msg"><div class="cap">Not good practice — the standard's counter-example</div><pre><code><span class="s">PD1</span>|S~<span class="k">""</span></code></pre></div>
+<p>The intent is “keep S, delete M”. But PD1-1 is treated as a <b>data type without components</b>. The Null in the second repetition is just “a null value in position 2”: there is <b>no way to tie it to an actual element instance</b> in the receiver's persistent data store. Does it delete M? Whatever was second? Everything except S? The receiver cannot know.</p>
+<div class="callout amber"><strong>When precision is allowed</strong><p>The standard adds that it is “not incorrect” to be precise about specific information to be deleted <b>if the data type supports this capability</b>. Data types without components, such as <b>ID</b> or <b>ST</b>, do not. Unless such a capability exists and the partners have agreed on it, send the full list.</p></div>
+
+<h2 id="phone"><span class="n">5 · Example</span>A second example: home phone numbers</h2>
+<p>PID-13 Phone Number – Home repeats. The same full-list rule applies.</p>
+<div class="msg"><div class="cap">Three numbers on file → the landline is disconnected → all numbers withdrawn</div><pre><code><span class="c">initial: three repetitions</span>
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F|||||<span class="k">^PRN^PH^^^555^5550100~^PRN^CP^^^555^5550101~^NET^Internet^jane@example.org</span>
+<span class="c">landline dropped: full remaining list</span>
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F|||||<span class="k">^PRN^CP^^^555^5550101~^NET^Internet^jane@example.org</span>
+<span class="c">all numbers withdrawn: field once, Null in the first component</span>
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F|||||<span class="k">""</span></code></pre></div>
+<p>Counting from PID-8 (<code>F</code>), the five separators lead to PID-13. In the XTN repetitions, component 2 is the use code (PRN primary residence, NET network address), component 3 the equipment type (PH telephone, CP cellular phone, Internet), component 4 the communication (e-mail) address, and components 6–7 the area code and local number.</p>
+
+<h2 id="multi"><span class="n">6 · Governance</span>Several sources, one receiver</h2>
+<div class="std"><span class="label">What the standard says</span><p>The same processing rules (snapshot or update) can be applied to multiple systems and interfaces, but <b>desynchronization</b> can occur if a system receives similar information from <b>multiple sources</b>. Business rules and processes must determine whether there is a single authoritative source — a <b>System of Record</b> — or other logic to resolve disagreements between sources.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 290" role="img" aria-label="Two sources send full phone lists to one EHR; each full-list update overwrites the other's numbers unless a system of record is defined" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="r2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="r2p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6940a5"/></marker></defs>
+<rect x="20" y="30" width="180" height="70" rx="10" fill="#12273e"/><text x="110" y="60" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Registration (ADT)</text><text x="110" y="80" fill="#a9cceb" font-size="11" text-anchor="middle">knows the landline</text>
+<rect x="20" y="180" width="180" height="70" rx="10" fill="#6940a5"/><text x="110" y="210" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Patient portal</text><text x="110" y="230" fill="#e6dbf5" font-size="11" text-anchor="middle">knows the new mobile</text>
+<rect x="520" y="100" width="220" height="90" rx="10" fill="#fff" stroke="#9fb1c4" stroke-width="2"/><text x="630" y="126" font-size="13" font-weight="700" fill="#12273e" text-anchor="middle">EHR · PID-13 list</text><text x="630" y="150" font-size="11.5" fill="#a33241" text-anchor="middle">last full list wins —</text><text x="630" y="168" font-size="11.5" fill="#a33241" text-anchor="middle">the other source's number is lost</text>
+<path d="M200,65 C360,65 380,120 516,128" fill="none" stroke="#145bb0" stroke-width="2.2" marker-end="url(#r2b)"/><text x="350" y="78" font-size="11.5" fill="#145bb0" font-weight="700">09:00 · full list: landline</text>
+<path d="M200,215 C360,215 380,170 516,162" fill="none" stroke="#6940a5" stroke-width="2.2" marker-end="url(#r2p)"/><text x="350" y="232" font-size="11.5" fill="#6940a5" font-weight="700">09:05 · full list: mobile</text>
+<rect x="230" y="118" width="250" height="52" rx="8" fill="#fff6df" stroke="#c98400"/><text x="355" y="140" font-size="12" font-weight="700" fill="#855000" text-anchor="middle">Fix: name a system of record</text><text x="355" y="158" font-size="11" fill="#855000" text-anchor="middle">or business rules that merge sources</text>
+<text x="380" y="278" font-size="11.5" fill="#56677b" text-anchor="middle">Each sender follows the full-list rule correctly — the conflict is organisational, not syntactic.</text>
+</svg></div><figcaption>Figure 3 · Desynchronization with multiple sources. The full-list rule assumes the sender's list is the truth; with two senders, someone must decide whose truth counts.</figcaption></figure>
+
+<h2 id="summary"><span class="n">7 · Big picture</span>Segments vs fields: the full picture</h2>
+<div class="table-scroll"><table><thead><tr><th></th><th>Repeating segments / groups (§2.10.4)</th><th>Repeating fields (§2.10.5)</th></tr></thead><tbody>
+<tr><td>Modes available</td><td>Snapshot, or action code / unique identifier</td><td>Full list only (snapshot-like)</td></tr>
+<tr><td>Delete one member</td><td>Leave it out (snapshot) or send it with D (action code)</td><td>Leave it off the list</td></tr>
+<tr><td>Delete everything</td><td>One segment with <code>""</code> (or v2.6 variants); null the anchor for groups</td><td>Field once with Null in the first component</td></tr>
+<tr><td>Absent / empty</td><td>No information — no action</td><td>Not a clear signal — no action</td></tr>
+<tr><td>Who decides</td><td>Partners, where both modes are possible</td><td>Fixed by the standard</td></tr></tbody></table></div>
+
+<h2 id="traps"><span class="n">8 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“Use action code D to delete one repetition of a field.”</strong> No — action codes are segment-level; repetitions cannot be identified.</li>
+<li><strong>“Send only the new repetition to add it.”</strong> No — send the full list every time.</li>
+<li><strong>“An empty field deletes the list.”</strong> No — omitting or not populating the field is not a clear signal; use <code>""</code> in the first component.</li>
+<li><strong>“<code>S~""</code> deletes the second element.”</strong> No — for types without components (ID, ST) a null cannot be tied to a stored element; it is ambiguous.</li>
+<li><strong>“Following the rules guarantees consistency across interfaces.”</strong> No — with multiple sources you also need a system of record or business rules.</li></ul>
+
+<h2 id="quiz"><span class="n">9 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Why are segment action codes irrelevant for repeating fields?</summary><p>They cannot be applied to individual repetitions, because repetitions cannot be uniquely identified.</p></details>
+<details><summary>PD1-1 holds S~M. How do you remove S?</summary><p>Send the full remaining list: <code>PD1|M</code>.</p></details>
+<details><summary>How do you remove all living-dependency values?</summary><p>Send the field once with a Null in the first component: <code>PD1|""</code>.</p></details>
+<details><summary>Which data types cannot support precise deletion of a single repetition, according to the text?</summary><p>Data types without components, e.g. ID and ST.</p></details>
+<details><summary>Which section's field-state definitions explain why an empty field is not a deletion signal?</summary><p>Section 2.5.3.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>No action codes</strong> for field repetitions — they have no identity.</li><li><strong>Always the full list;</strong> delete one by leaving it off.</li><li><strong>Delete all:</strong> field once with <code>""</code> in the first component.</li><li><strong>Empty/omitted</strong> is not a clear signal (§2.5.3).</li><li><strong>ID/ST</strong> cannot target a deletion — <code>S~""</code> is ambiguous.</li><li><strong>Multiple sources</strong> → system of record or business rules.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading86">HL7 v2.8 §2.10.5</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.10.4.2.html">Previous: 2.10.4.2</a><a class="button" href="2.10.html">Back to 2.10 overview</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.5</div></footer>
+</body>
+</html>

@@ -1,1 +1,138 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.10.3.0 · HL7 batch file structure · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.10.3.0</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.10.3.0</div><h1>HL7 batch file structure</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.10">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading76">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.10.3.0 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.3.0</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.10.3.0: HL7 batch file structure, with diagrams and examples.">
+<title>2.10.3.0 · HL7 batch file structure · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">Chapter 2 contents</a> / <a href="2.10.html">Special protocols</a> / 2.10.3.0</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.10 pages"><strong>Special HL7 protocols</strong><a href="2.10.html">2.10 · Special HL7 protocols</a><a href="2.10.1.html">2.10.1 · Sequence number protocol</a><a href="2.10.2.html">2.10.2 · Continuation messages and segments</a><a href="2.10.2.0.html">2.10.2.0 · Segment fragmentation/continuation using the ADD segment</a><a href="2.10.2.1.html">2.10.2.1 · Segment fragmentation/continuation using the DSC segment</a><a href="2.10.2.2.html">2.10.2.2 · Segment fragmentation across messages</a><a href="2.10.3.html">2.10.3 · HL7 batch protocol</a><a href="2.10.3.0.html" aria-current="page">2.10.3.0 · HL7 batch file structure</a><a href="2.10.3.1.html">2.10.3.1 · Related segments and data usage</a><a href="2.10.3.2.html">2.10.3.2 · Acknowledging batches</a><a href="2.10.3.3.html">2.10.3.3 · Batch message as a query response</a><a href="2.10.4.html">2.10.4 · Protocol for interpreting repeating segments or segment groups in an update Message</a><a href="2.10.4.1.html">2.10.4.1 · Snapshot mode update definition</a><a href="2.10.4.1.1.html">2.10.4.1.1 · Snapshot Mode and Repeating Segments - Example</a><a href="2.10.4.1.2.html">2.10.4.1.2 · Snapshot Mode and Repeating Segment Groups</a><a href="2.10.4.2.html">2.10.4.2 · Action code/unique identifier mode update definition</a><a href="2.10.5.html">2.10.5 · Protocol for interpreting repeating fields in an update message</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.10.3.0 · Detailed explanation</div>
+<h1>HL7 batch file structure</h1>
+<p class="lead">One line of abstract syntax defines every HL7 batch file: optional file envelope, one or more batches with optional envelopes, and zero or more complete messages inside each batch.</p>
+<div class="summary">An HL7 batch file is <code>[FHS] { [BHS] { [MSH …] } [BTS] } [FTS]</code>. The square brackets make every envelope segment <b>optional</b>; the braces make batches and messages <b>repeatable</b>. A batch usually holds one message type but <b>may mix types</b>. Envelope segments are built with the <b>same construction rules</b> as message segments (§2.5.5 and §2.6). A batch may contain <b>zero</b> messages in exactly <b>two cases</b>: a periodic “nothing to send” submission, and an acknowledgment batch with no negative acknowledgments.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#syntax">The abstract syntax</a></li><li><a href="#read">Reading the brackets</a></li><li><a href="#multi">Example: a file with two batches</a></li><li><a href="#notes">The four notes</a></li><li><a href="#zero">The two zero-message cases</a></li><li><a href="#parse">Parsing a batch file</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="syntax"><span class="n">1 · Syntax</span>The abstract syntax</h2>
+<div class="msg"><div class="cap">HL7 batch file structure (HL7 abstract message syntax)</div><pre><code><span class="s">[FHS]</span>            <span class="c">(file header segment)</span>
+{                <span class="c">--- BATCH begin</span>
+  <span class="s">[BHS]</span>          <span class="c">(batch header segment)</span>
+  {[             <span class="c">--- MESSAGE begin</span>
+     <span class="s">MSH</span>         <span class="c">(zero or more HL7 messages)</span>
+     ....
+     ....
+  ]}             <span class="c">--- MESSAGE end</span>
+  <span class="s">[BTS]</span>          <span class="c">(batch trailer segment)</span>
+}                <span class="c">--- BATCH end</span>
+<span class="s">[FTS]</span>            <span class="c">(file trailer segment)</span></code></pre></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 360" role="img" aria-label="Tree of the batch file syntax with cardinalities: FHS 0..1, batch 1..n containing BHS 0..1, messages 0..n, BTS 0..1, FTS 0..1" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="b1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<rect x="300" y="14" width="160" height="40" rx="8" fill="#12273e"/><text x="380" y="39" fill="#fff" font-size="13.5" font-weight="700" text-anchor="middle">Batch file</text>
+<g stroke="#56677b" stroke-width="1.6" fill="none"><path d="M380,54 V74 H110 V96" marker-end="url(#b1a)"/><path d="M380,74 V96" marker-end="url(#b1a)"/><path d="M380,74 H650 V96" marker-end="url(#b1a)"/></g>
+<g text-anchor="middle"><rect x="40" y="100" width="140" height="50" rx="8" fill="#fff6df" stroke="#c98400" stroke-dasharray="6 3"/><text x="110" y="122" font-size="13" font-weight="700" fill="#855000">FHS</text><text x="110" y="139" font-size="11" fill="#855000">0..1 · file header</text>
+<rect x="290" y="100" width="180" height="50" rx="8" fill="#fff" stroke="#c98400" stroke-width="2"/><text x="380" y="122" font-size="13" font-weight="700" fill="#855000">Batch { }</text><text x="380" y="139" font-size="11" fill="#855000">1..n · repeats</text>
+<rect x="580" y="100" width="140" height="50" rx="8" fill="#fff6df" stroke="#c98400" stroke-dasharray="6 3"/><text x="650" y="122" font-size="13" font-weight="700" fill="#855000">FTS</text><text x="650" y="139" font-size="11" fill="#855000">0..1 · file trailer</text></g>
+<g stroke="#56677b" stroke-width="1.6" fill="none"><path d="M380,150 V172 H170 V194" marker-end="url(#b1a)"/><path d="M380,172 V194" marker-end="url(#b1a)"/><path d="M380,172 H590 V194" marker-end="url(#b1a)"/></g>
+<g text-anchor="middle"><rect x="100" y="198" width="140" height="50" rx="8" fill="#fff6df" stroke="#c98400" stroke-dasharray="6 3"/><text x="170" y="220" font-size="13" font-weight="700" fill="#855000">BHS</text><text x="170" y="237" font-size="11" fill="#855000">0..1 · batch header</text>
+<rect x="290" y="198" width="180" height="50" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="2"/><text x="380" y="220" font-size="13" font-weight="700" fill="#145bb0">Message {[ ]}</text><text x="380" y="237" font-size="11" fill="#145bb0">0..n · zero or more</text>
+<rect x="520" y="198" width="140" height="50" rx="8" fill="#fff6df" stroke="#c98400" stroke-dasharray="6 3"/><text x="590" y="220" font-size="13" font-weight="700" fill="#855000">BTS</text><text x="590" y="237" font-size="11" fill="#855000">0..1 · batch trailer</text></g>
+<path d="M380,248 V270" stroke="#56677b" stroke-width="1.6" marker-end="url(#b1a)"/>
+<rect x="250" y="274" width="260" height="70" rx="8" fill="#fff" stroke="#145bb0"/><text x="380" y="298" font-size="13" font-weight="700" fill="#145bb0" text-anchor="middle">MSH … (a complete HL7 message)</text><text x="380" y="316" font-size="11" fill="#56677b" text-anchor="middle">its own MSH-10, its own segments,</text><text x="380" y="331" font-size="11" fill="#56677b" text-anchor="middle">any message type</text>
+<g font-size="11" fill="#56677b"><rect x="30" y="300" width="14" height="10" fill="#fff6df" stroke="#c98400" stroke-dasharray="3 2"/><text x="50" y="309">dashed = optional [ ]</text><rect x="30" y="320" width="14" height="10" fill="#fff" stroke="#c98400" stroke-width="2"/><text x="50" y="329">bold = repeating { }</text></g>
+</svg></div><figcaption>Figure 1 · The batch syntax as a tree. Envelope segments are all optional; at least one batch is implied by the outer braces, but a batch may hold no messages.</figcaption></figure>
+
+<h2 id="read"><span class="n">2 · Notation</span>Reading the brackets</h2>
+<div class="table-scroll"><table><thead><tr><th>Notation</th><th>Meaning (abstract message syntax)</th><th>Applied here</th></tr></thead><tbody>
+<tr><td><code>[ X ]</code></td><td>X is optional</td><td>FHS, BHS, BTS and FTS may each be absent</td></tr>
+<tr><td><code>{ X }</code></td><td>X repeats one or more times</td><td>The batch block repeats — one file, several batches</td></tr>
+<tr><td><code>{[ X ]}</code></td><td>X is optional <i>and</i> repeating → zero or more</td><td>“zero or more HL7 messages” per batch</td></tr></tbody></table></div>
+<div class="callout amber"><strong>Optional on paper, agreed in practice</strong><p>Because every envelope segment is optional, the syntax allows very lean files. Real interfaces state in their specification which envelopes are required — for example “always FHS/BHS … BTS/FTS, with BTS-1 and FTS-1 valued” — so that the receiver can check completeness.</p></div>
+
+<h2 id="multi"><span class="n">3 · Example</span>A file with two batches and mixed message types</h2>
+<div class="msg"><div class="cap">One nightly file: batch 1 holds charges, batch 2 holds a mixed set of ADT and DFT messages</div><pre><code><span class="s">FHS</span>|^~\&amp;|LAB|CITYLAB|BILLING|CITYHOSP|20261209010000||nightly_20261208.hl7||F-20261208
+<span class="s">BHS</span>|^~\&amp;|LAB|CITYLAB|BILLING|CITYHOSP|20261209010000||CHARGES||<span class="k">B-0412</span>
+<span class="s">MSH</span>|^~\&amp;|LAB|CITYLAB|BILLING|CITYHOSP|20261209010000||<span class="m">DFT^P03^DFT_P03</span>|LAB-C-1001|P|2.8
+<span class="c">…EVN, PID, FT1…</span>
+<span class="s">MSH</span>|^~\&amp;|LAB|CITYLAB|BILLING|CITYHOSP|20261209010000||<span class="m">DFT^P03^DFT_P03</span>|LAB-C-1002|P|2.8
+<span class="c">…EVN, PID, FT1…</span>
+<span class="s">BTS</span>|2
+<span class="s">BHS</span>|^~\&amp;|LAB|CITYLAB|BILLING|CITYHOSP|20261209010000||CORRECTIONS||<span class="k">B-0413</span>
+<span class="s">MSH</span>|^~\&amp;|LAB|CITYLAB|BILLING|CITYHOSP|20261209010000||<span class="m">ADT^A08^ADT_A01</span>|LAB-C-1003|P|2.8
+<span class="c">…EVN, PID, PV1…</span>
+<span class="s">MSH</span>|^~\&amp;|LAB|CITYLAB|BILLING|CITYHOSP|20261209010000||<span class="m">DFT^P03^DFT_P03</span>|LAB-C-1004|P|2.8
+<span class="c">…EVN, PID, FT1…</span>
+<span class="s">BTS</span>|2
+<span class="s">FTS</span>|<span class="k">2</span></code></pre></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 220" role="img" aria-label="Layout of a file with two batches, the second mixing ADT and DFT messages" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="10" y="10" width="740" height="200" rx="12" fill="#fff6df" stroke="#c98400"/><text x="24" y="32" font-size="12" font-weight="700" fill="#855000">FHS · F-20261208</text><text x="736" y="32" font-size="12" font-weight="700" fill="#855000" text-anchor="end">FTS-1 = 2 batches</text>
+<rect x="30" y="44" width="340" height="150" rx="10" fill="#fdf8ec" stroke="#c98400" stroke-dasharray="6 4"/><text x="44" y="64" font-size="12" font-weight="700" fill="#855000">BHS · B-0412 “CHARGES”</text><text x="356" y="184" font-size="11.5" font-weight="700" fill="#855000" text-anchor="end">BTS-1 = 2</text>
+<rect x="390" y="44" width="340" height="150" rx="10" fill="#fdf8ec" stroke="#c98400" stroke-dasharray="6 4"/><text x="404" y="64" font-size="12" font-weight="700" fill="#855000">BHS · B-0413 “CORRECTIONS”</text><text x="716" y="184" font-size="11.5" font-weight="700" fill="#855000" text-anchor="end">BTS-1 = 2</text>
+<g font-size="12" text-anchor="middle" font-weight="700"><rect x="50" y="80" width="140" height="70" rx="8" fill="#edf5ff" stroke="#145bb0"/><text x="120" y="110" fill="#145bb0">DFT^P03</text><text x="120" y="128" fill="#56677b" font-weight="400" font-size="11">LAB-C-1001</text>
+<rect x="210" y="80" width="140" height="70" rx="8" fill="#edf5ff" stroke="#145bb0"/><text x="280" y="110" fill="#145bb0">DFT^P03</text><text x="280" y="128" fill="#56677b" font-weight="400" font-size="11">LAB-C-1002</text>
+<rect x="410" y="80" width="140" height="70" rx="8" fill="#f4effc" stroke="#6940a5"/><text x="480" y="110" fill="#6940a5">ADT^A08</text><text x="480" y="128" fill="#56677b" font-weight="400" font-size="11">LAB-C-1003</text>
+<rect x="570" y="80" width="140" height="70" rx="8" fill="#edf5ff" stroke="#145bb0"/><text x="640" y="110" fill="#145bb0">DFT^P03</text><text x="640" y="128" fill="#56677b" font-weight="400" font-size="11">LAB-C-1004</text></g>
+</svg></div><figcaption>Figure 2 · Several batches per file, and different message types in one batch, are both permitted.</figcaption></figure>
+
+<h2 id="notes"><span class="n">4 · Notes</span>The four notes in the standard</h2>
+<div class="table-scroll"><table><thead><tr><th>Note</th><th>What it says</th><th>Consequence</th></tr></thead><tbody>
+<tr><td>Sequence numbers</td><td>The sequence numbering protocol has a <b>natural application</b> in batch transfers (see acknowledging batches).</td><td>Numbering messages with MSH-13 across batches lets both sides see gaps and duplicates when only exceptions are acknowledged (<a href="2.10.1.html">§2.10.1</a>, <a href="2.10.3.2.html">§2.10.3.2</a>).</td></tr>
+<tr><td>Message types</td><td>A batch will usually contain a single message type, but nothing <b>restricts</b> a batch to one type.</td><td>The receiver must route each message by its own MSH-9, not by the batch.</td></tr>
+<tr><td>Encoding</td><td>File and batch header/trailer segments are defined exactly like message segments, so the construction rules of <a href="2.5.5.html">§2.5.5</a> and <a href="2.6.html">§2.6</a> encode and decode batch files.</td><td>One parser handles everything; FHS-1/2 and BHS-1/2 declare separators just like MSH-1/2.</td></tr>
+<tr><td>Zero messages</td><td>Only <b>two cases</b> allow a batch with zero HL7 messages.</td><td>See the next section.</td></tr></tbody></table></div>
+<div class="callout"><strong>A numbering slip in the standard</strong><p>The zero-message note refers to “Section 2.10.3.3, Acknowledging batches”. Acknowledging batches is <a href="2.10.3.2.html">2.10.3.2</a>; 2.10.3.3 is the query-response section.</p></div>
+
+<h2 id="zero"><span class="n">5 · Edge cases</span>The two zero-message cases</h2>
+<div class="cards"><div class="card amber"><h3>a) Periodic submission, nothing to send</h3><p>An agreement requires a batch every night. If there were no charges, the sender still sends an <b>empty batch</b> so the receiver knows the run happened and nothing was lost.</p></div>
+<div class="card green"><h3>b) No negative acknowledgments</h3><p>A response batch with <b>zero negative ACKs</b> means every message in the batch being acknowledged is <b>implicitly acknowledged</b> (the “exceptions only” option of §2.10.3.2).</p></div></div>
+<div class="msg"><div class="cap">a) Empty periodic batch — “no charges for 25 December”</div><pre><code><span class="s">FHS</span>|^~\&amp;|LAB|CITYLAB|BILLING|CITYHOSP|20261226010000||charges_20261225.hl7||F-20261225
+<span class="s">BHS</span>|^~\&amp;|LAB|CITYLAB|BILLING|CITYHOSP|20261226010000||DAILY-CHARGES||B-0429
+<span class="s">BTS</span>|<span class="k">0</span>
+<span class="s">FTS</span>|1</code></pre></div>
+<div class="msg"><div class="cap">b) Empty acknowledgment batch — “all of B-0412 accepted”</div><pre><code><span class="s">FHS</span>|^~\&amp;|BILLING|CITYHOSP|LAB|CITYLAB|20261209013000||||FA-20261208|F-20261208
+<span class="s">BHS</span>|^~\&amp;|BILLING|CITYHOSP|LAB|CITYLAB|20261209013000||ACK||BA-0412|<span class="k">B-0412</span>
+<span class="s">BTS</span>|<span class="k">0</span>
+<span class="s">FTS</span>|1</code></pre></div>
+<p>In (b), BHS-12 Reference Batch Control ID = <code>B-0412</code> tells LAB which batch is being acknowledged. Any other batch with zero messages is outside what the standard allows.</p>
+
+<h2 id="parse"><span class="n">6 · Implementation</span>Parsing a batch file</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 210" role="img" aria-label="Parsing loop: read segment, dispatch on segment ID FHS, BHS, MSH, BTS, FTS" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="b2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<rect x="20" y="80" width="140" height="50" rx="8" fill="#12273e"/><text x="90" y="102" fill="#fff" font-size="12.5" font-weight="700" text-anchor="middle">Read segment</text><text x="90" y="119" fill="#a9cceb" font-size="11" text-anchor="middle">look at the ID</text>
+<g stroke="#56677b" stroke-width="1.5" fill="none"><path d="M160,105 C190,105 190,30 216,30" marker-end="url(#b2a)"/><path d="M160,105 C195,105 195,68 216,68" marker-end="url(#b2a)"/><path d="M160,105 H216" marker-end="url(#b2a)"/><path d="M160,105 C195,105 195,142 216,142" marker-end="url(#b2a)"/><path d="M160,105 C190,105 190,180 216,180" marker-end="url(#b2a)"/></g>
+<g font-size="12"><rect x="220" y="14" width="520" height="30" rx="6" fill="#fff6df" stroke="#c98400"/><text x="232" y="34" fill="#855000"><tspan font-weight="700">FHS</tspan> — open file; read separators from FHS-1/FHS-2; remember FHS-11</text>
+<rect x="220" y="52" width="520" height="30" rx="6" fill="#fff6df" stroke="#c98400"/><text x="232" y="72" fill="#855000"><tspan font-weight="700">BHS</tspan> — open batch; reset message counter; remember BHS-11 (and BHS-12)</text>
+<rect x="220" y="90" width="520" height="30" rx="6" fill="#edf5ff" stroke="#145bb0"/><text x="232" y="110" fill="#145bb0"><tspan font-weight="700">MSH</tspan> — close the previous message, start a new one; count it; route by MSH-9</text>
+<rect x="220" y="128" width="520" height="30" rx="6" fill="#fff6df" stroke="#c98400"/><text x="232" y="148" fill="#855000"><tspan font-weight="700">BTS</tspan> — close batch; compare BTS-1 with the count, check BTS-3 totals</text>
+<rect x="220" y="166" width="520" height="30" rx="6" fill="#fff6df" stroke="#c98400"/><text x="232" y="186" fill="#855000"><tspan font-weight="700">FTS</tspan> — close file; compare FTS-1 with the number of batches</text></g>
+</svg></div><figcaption>Figure 3 · A typical parsing loop. Any other segment ID belongs to the current message. The checks against BTS-1, BTS-3 and FTS-1 are where batch reconciliation happens.</figcaption></figure>
+
+<h2 id="traps"><span class="n">7 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“FHS and FTS are required.”</strong> No — they are in square brackets: optional.</li>
+<li><strong>“A file contains exactly one batch.”</strong> No — the batch block is in braces and repeats.</li>
+<li><strong>“A batch must contain at least one message.”</strong> No — but zero messages are allowed only in the two listed cases.</li>
+<li><strong>“All messages in a batch must have the same type.”</strong> No — usual, not required.</li>
+<li><strong>“Batch files need their own encoding rules.”</strong> No — the §2.5.5 and §2.6 construction rules apply.</li></ul>
+
+<h2 id="quiz"><span class="n">8 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Write the batch file structure from memory.</summary><p><code>[FHS] { [BHS] { [MSH …] } [BTS] } [FTS]</code> — file header, one or more batches (each with optional header, zero or more messages, optional trailer), file trailer.</p></details>
+<details><summary>A file contains three batches of 10, 0 and 4 messages. What are the three BTS-1 values and FTS-1?</summary><p>BTS-1 = 10, 0 and 4; FTS-1 = 3. (The empty batch is only legitimate as a periodic submission or an exceptions-only ACK batch.)</p></details>
+<details><summary>When may a batch contain zero messages?</summary><p>(a) To meet a periodic-submission requirement when there is nothing to send; (b) as an acknowledgment batch with no negative acknowledgments, meaning all messages are implicitly acknowledged.</p></details>
+<details><summary>Can one batch contain both ADT^A08 and DFT^P03 messages?</summary><p>Yes. Nothing in the definition restricts a batch to one message type.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Syntax:</strong> [FHS] { [BHS] {[ MSH… ]} [BTS] } [FTS].</li><li><strong>Optional</strong> envelopes; <strong>repeating</strong> batches; <strong>zero or more</strong> messages per batch.</li><li><strong>Mixed types</strong> allowed; same encoding rules as messages.</li><li><strong>Zero messages</strong> only for periodic “nothing to send” or an ACK batch with no negative ACKs.</li><li>Sequence numbers fit batches naturally.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading76">HL7 v2.8 §2.10.3.0</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.10.3.html">Previous: 2.10.3</a><a class="button" href="2.10.3.1.html">Next: 2.10.3.1</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.3.0</div></footer>
+</body>
+</html>

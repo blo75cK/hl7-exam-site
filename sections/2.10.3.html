@@ -1,1 +1,113 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.10.3 · HL7 batch protocol · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.10.3</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.10.3</div><h1>HL7 batch protocol</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.10">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading75">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.10.3 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.3</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.10.3: HL7 batch protocol, with diagrams and examples.">
+<title>2.10.3 · HL7 batch protocol · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">Chapter 2 contents</a> / <a href="2.10.html">Special protocols</a> / 2.10.3</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.10 pages"><strong>Special HL7 protocols</strong><a href="2.10.html">2.10 · Special HL7 protocols</a><a href="2.10.1.html">2.10.1 · Sequence number protocol</a><a href="2.10.2.html">2.10.2 · Continuation messages and segments</a><a href="2.10.2.0.html">2.10.2.0 · Segment fragmentation/continuation using the ADD segment</a><a href="2.10.2.1.html">2.10.2.1 · Segment fragmentation/continuation using the DSC segment</a><a href="2.10.2.2.html">2.10.2.2 · Segment fragmentation across messages</a><a href="2.10.3.html" aria-current="page">2.10.3 · HL7 batch protocol</a><a href="2.10.3.0.html">2.10.3.0 · HL7 batch file structure</a><a href="2.10.3.1.html">2.10.3.1 · Related segments and data usage</a><a href="2.10.3.2.html">2.10.3.2 · Acknowledging batches</a><a href="2.10.3.3.html">2.10.3.3 · Batch message as a query response</a><a href="2.10.4.html">2.10.4 · Protocol for interpreting repeating segments or segment groups in an update Message</a><a href="2.10.4.1.html">2.10.4.1 · Snapshot mode update definition</a><a href="2.10.4.1.1.html">2.10.4.1.1 · Snapshot Mode and Repeating Segments - Example</a><a href="2.10.4.1.2.html">2.10.4.1.2 · Snapshot Mode and Repeating Segment Groups</a><a href="2.10.4.2.html">2.10.4.2 · Action code/unique identifier mode update definition</a><a href="2.10.5.html">2.10.5 · Protocol for interpreting repeating fields in an update message</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.10.3 · Detailed explanation</div>
+<h1>HL7 batch protocol</h1>
+<p class="lead">Sometimes the right way to send 4 000 messages is not 4 000 exchanges but one file. The batch protocol wraps ordinary HL7 messages in batch and file envelopes.</p>
+<div class="summary">The HL7 batch protocol transfers a <b>group of complete HL7 messages</b> in one go. Messages are grouped into <b>batches</b> (BHS … BTS) and batches into a <b>file</b> (FHS … FTS). The classic use is a batch of <b>financial transactions (DFT)</b> sent from an ancillary system to a financial system. A batch can travel <b>online</b> (a file transfer protocol) or <b>offline</b> (originally tape or diskette). The messages inside are unchanged — the same segments, the same encoding rules.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#why">Why batches?</a></li><li><a href="#online">Online exchange versus batch transfer</a></li><li><a href="#shape">The shape of a batch file</a></li><li><a href="#example">A first complete example</a></li><li><a href="#pages">The four subsections</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="why"><span class="n">1 · Motivation</span>Why batches?</h2>
+<div class="std"><span class="label">What the standard says</span><p>There are instances when it is convenient to transfer a <b>batch of HL7 messages</b>. A common example is a batch of financial posting detail transactions (<b>DFTs</b>) sent from an <b>ancillary</b> to a <b>financial system</b>. Such a batch could be sent <b>online</b> using a common file transfer protocol, or <b>offline</b> via tape or diskette.</p></div>
+<p>Typical reasons for choosing batch transfer today:</p>
+<div class="cards"><div class="card amber"><h3>Business rhythm</h3><p>Charges are posted once a night; claims are submitted once a day. Real-time delivery would bring no benefit.</p></div>
+<div class="card"><h3>Infrastructure</h3><p>Partners exchange files (SFTP, shared folders, a payer portal) rather than holding an MLLP connection open.</p></div>
+<div class="card green"><h3>Reconciliation</h3><p>Counts and totals in the trailers let the receiver check that the whole set arrived — e.g. “3 messages, total 113.50”.</p></div></div>
+
+<h2 id="online"><span class="n">2 · Contrast</span>Online exchange versus batch transfer</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 300" role="img" aria-label="Comparison: online mode sends each DFT message with its own acknowledgment; batch mode sends one file containing all messages and an optional acknowledgment batch" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="b0b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="b0g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker></defs>
+<rect x="10" y="10" width="360" height="280" rx="10" fill="#f8fafc" stroke="#9fb1c4"/><text x="190" y="34" font-size="13.5" font-weight="700" fill="#12273e" text-anchor="middle">Online (§2.9)</text>
+<rect x="390" y="10" width="360" height="280" rx="10" fill="#fdf8ec" stroke="#c98400"/><text x="570" y="34" font-size="13.5" font-weight="700" fill="#855000" text-anchor="middle">Batch (§2.10.3)</text>
+<g font-size="12" font-weight="700" fill="#fff" text-anchor="middle"><rect x="30" y="48" width="80" height="26" rx="6" fill="#12273e"/><text x="70" y="66">LAB</text><rect x="270" y="48" width="80" height="26" rx="6" fill="#12273e"/><text x="310" y="66">BILLING</text><rect x="410" y="48" width="80" height="26" rx="6" fill="#12273e"/><text x="450" y="66">LAB</text><rect x="650" y="48" width="80" height="26" rx="6" fill="#12273e"/><text x="690" y="66">BILLING</text></g>
+<g stroke="#9fb1c4" stroke-dasharray="4 4"><line x1="70" y1="74" x2="70" y2="280"/><line x1="310" y1="74" x2="310" y2="280"/><line x1="450" y1="74" x2="450" y2="280"/><line x1="690" y1="74" x2="690" y2="280"/></g>
+<g font-size="11"><line x1="74" y1="96" x2="306" y2="96" stroke="#145bb0" stroke-width="1.8" marker-end="url(#b0b)"/><text x="190" y="91" fill="#145bb0" text-anchor="middle">DFT 1</text><line x1="306" y1="114" x2="74" y2="114" stroke="#146849" stroke-width="1.6" marker-end="url(#b0g)"/><text x="190" y="110" fill="#146849" text-anchor="middle">ACK 1</text>
+<line x1="74" y1="140" x2="306" y2="140" stroke="#145bb0" stroke-width="1.8" marker-end="url(#b0b)"/><text x="190" y="135" fill="#145bb0" text-anchor="middle">DFT 2</text><line x1="306" y1="158" x2="74" y2="158" stroke="#146849" stroke-width="1.6" marker-end="url(#b0g)"/><text x="190" y="154" fill="#146849" text-anchor="middle">ACK 2</text>
+<line x1="74" y1="184" x2="306" y2="184" stroke="#145bb0" stroke-width="1.8" marker-end="url(#b0b)"/><text x="190" y="179" fill="#145bb0" text-anchor="middle">DFT 3</text><line x1="306" y1="202" x2="74" y2="202" stroke="#146849" stroke-width="1.6" marker-end="url(#b0g)"/><text x="190" y="198" fill="#146849" text-anchor="middle">ACK 3</text>
+<text x="190" y="236" fill="#56677b" text-anchor="middle">… one round trip per message</text><text x="190" y="256" fill="#56677b" text-anchor="middle">errors handled one by one, immediately</text></g>
+<rect x="478" y="88" width="144" height="100" rx="8" fill="#fff" stroke="#c98400" stroke-width="1.5"/><g font-family="ui-monospace,Consolas,monospace" font-size="11"><text x="490" y="106" fill="#855000" font-weight="700">FHS</text><text x="498" y="121" fill="#855000" font-weight="700">BHS</text><text x="506" y="136" fill="#145bb0">DFT 1, 2, 3 …</text><text x="498" y="152" fill="#855000" font-weight="700">BTS</text><text x="490" y="167" fill="#855000" font-weight="700">FTS</text></g><text x="550" y="182" font-size="10.5" fill="#56677b" text-anchor="middle">one file</text>
+<line x1="622" y1="138" x2="686" y2="138" stroke="#145bb0" stroke-width="2" marker-end="url(#b0b)"/>
+<line x1="686" y1="220" x2="454" y2="220" stroke="#146849" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#b0g)"/><text x="570" y="214" font-size="11" fill="#146849" text-anchor="middle">optional response batch (§2.10.3.2)</text>
+<text x="570" y="256" font-size="11" fill="#56677b" text-anchor="middle">accepted all at once,</text><text x="570" y="272" font-size="11" fill="#56677b" text-anchor="middle">errors on an exception basis</text>
+</svg></div><figcaption>Figure 1 · The same three charges, two ways. Batch mode trades immediacy for efficiency and an end-of-file reconciliation.</figcaption></figure>
+<div class="table-scroll"><table><thead><tr><th></th><th>Online exchange</th><th>Batch transfer</th></tr></thead><tbody>
+<tr><td>Unit of transfer</td><td>One message</td><td>One file of zero or more batches of messages</td></tr>
+<tr><td>Transport</td><td>Usually a session (e.g. MLLP over TCP)</td><td>File transfer online, or physical media offline</td></tr>
+<tr><td>Acknowledgment</td><td>Per message (§2.9)</td><td>Chosen per application: all messages, exceptions only, or a manual control report (§2.10.3.2)</td></tr>
+<tr><td>Message content</td><td>Normal HL7 message</td><td>The same normal HL7 messages, unchanged</td></tr></tbody></table></div>
+
+<h2 id="shape"><span class="n">3 · Structure</span>The shape of a batch file</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 290" role="img" aria-label="Nested structure: a file contains batches, each batch contains messages" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="20" y="14" width="720" height="262" rx="14" fill="#fff6df" stroke="#c98400" stroke-width="1.5"/><text x="36" y="38" font-size="13" font-weight="700" fill="#855000">FILE · FHS … FTS (optional)</text>
+<rect x="44" y="52" width="400" height="208" rx="12" fill="#fdf8ec" stroke="#c98400" stroke-dasharray="6 4"/><text x="60" y="74" font-size="12.5" font-weight="700" fill="#855000">BATCH 1 · BHS … BTS (optional)</text>
+<g font-size="12" font-weight="700" text-anchor="middle"><rect x="64" y="90" width="110" height="64" rx="8" fill="#edf5ff" stroke="#145bb0"/><text x="119" y="118" fill="#145bb0">MSH …</text><text x="119" y="136" fill="#145bb0" font-weight="400" font-size="11">message 1</text>
+<rect x="190" y="90" width="110" height="64" rx="8" fill="#edf5ff" stroke="#145bb0"/><text x="245" y="118" fill="#145bb0">MSH …</text><text x="245" y="136" fill="#145bb0" font-weight="400" font-size="11">message 2</text>
+<rect x="316" y="90" width="110" height="64" rx="8" fill="#edf5ff" stroke="#145bb0"/><text x="371" y="118" fill="#145bb0">MSH …</text><text x="371" y="136" fill="#145bb0" font-weight="400" font-size="11">message n</text>
+<rect x="64" y="172" width="362" height="70" rx="8" fill="#fff" stroke="#9fb1c4"/><text x="245" y="200" fill="#12273e" font-weight="400" font-size="11.5">zero or more complete HL7 messages,</text><text x="245" y="218" fill="#12273e" font-weight="400" font-size="11.5">usually (but not necessarily) of one type</text></g>
+<rect x="464" y="52" width="250" height="208" rx="12" fill="#fdf8ec" stroke="#c98400" stroke-dasharray="6 4"/><text x="480" y="74" font-size="12.5" font-weight="700" fill="#855000">BATCH 2 …</text>
+<g font-size="12" font-weight="700" text-anchor="middle"><rect x="484" y="90" width="100" height="64" rx="8" fill="#edf5ff" stroke="#145bb0"/><text x="534" y="118" fill="#145bb0">MSH …</text><rect x="598" y="90" width="100" height="64" rx="8" fill="#edf5ff" stroke="#145bb0"/><text x="648" y="118" fill="#145bb0">MSH …</text></g>
+<text x="589" y="200" font-size="11.5" fill="#855000" text-anchor="middle">one or more batches per file</text>
+</svg></div><figcaption>Figure 2 · File → batches → messages. Details, cardinalities and the zero-message cases are in §2.10.3.0.</figcaption></figure>
+
+<h2 id="example"><span class="n">4 · Example</span>A first complete example</h2>
+<p>Running example for the batch pages: the laboratory (LAB) sends yesterday's charges to the hospital billing system (BILLING) at 01:00 every night. Each charge is an ordinary <code>DFT^P03</code> message.</p>
+<div class="msg"><div class="cap">charges_20261208.hl7 — one file, one batch, three messages</div><pre><code><span class="s">FHS</span>|^~\&amp;|LAB|CITYLAB|BILLING|CITYHOSP|20261209010000||charges_20261208.hl7||<span class="k">F-20261208</span>
+<span class="s">BHS</span>|^~\&amp;|LAB|CITYLAB|BILLING|CITYHOSP|20261209010000||DAILY-CHARGES||<span class="k">B-0412</span>
+<span class="s">MSH</span>|^~\&amp;|LAB|CITYLAB|BILLING|CITYHOSP|20261209010000||DFT^P03^DFT_P03|<span class="m">LAB-C-1001</span>|P|2.8
+<span class="s">EVN</span>||20261209010000
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">FT1</span>|1|||20261208||CG|80053^Comprehensive metabolic panel^CPT|||1|45.00
+<span class="s">MSH</span>|^~\&amp;|LAB|CITYLAB|BILLING|CITYHOSP|20261209010000||DFT^P03^DFT_P03|<span class="m">LAB-C-1002</span>|P|2.8
+<span class="s">EVN</span>||20261209010000
+<span class="s">PID</span>|1||223344^^^CITYHOSP^MR||ROE^RICHARD||19720505|M
+<span class="s">FT1</span>|1|||20261208||CG|85025^Complete blood count^CPT|||1|30.00
+<span class="s">MSH</span>|^~\&amp;|LAB|CITYLAB|BILLING|CITYHOSP|20261209010000||DFT^P03^DFT_P03|<span class="m">LAB-C-1003</span>|P|2.8
+<span class="s">EVN</span>||20261209010000
+<span class="s">PID</span>|1||334455^^^CITYHOSP^MR||POE^ANNA||19910923|F
+<span class="s">FT1</span>|1|||20261208||CG|80061^Lipid panel^CPT|||1|38.50
+<span class="s">BTS</span>|<span class="k">3</span>||<span class="k">113.50</span>
+<span class="s">FTS</span>|<span class="k">1</span></code></pre></div>
+<p>Read it from the outside in: <code>FHS</code>/<code>FTS</code> wrap the file (FTS-1 = 1 batch); <code>BHS</code>/<code>BTS</code> wrap the batch (BTS-1 = 3 messages; BTS-3 = 113.50, the sum of FT1-11 amounts — a site-defined total); in between are three normal DFT messages, each with its own MSH and control ID.</p>
+
+<h2 id="pages"><span class="n">5 · Reading order</span>The four subsections</h2>
+<div class="cards"><div class="card amber"><h3><a href="2.10.3.0.html">2.10.3.0 Batch file structure</a></h3><p>The abstract syntax <code>[FHS] { [BHS] { [MSH…] } [BTS] } [FTS]</code>, notes on mixed message types, encoding, and the two zero-message cases.</p></div>
+<div class="card"><h3><a href="2.10.3.1.html">2.10.3.1 Related segments and data usage</a></h3><p>FHS, BHS, BTS and FTS field by field; how BTS-3 Batch Totals is computed.</p></div>
+<div class="card green"><h3><a href="2.10.3.2.html">2.10.3.2 Acknowledging batches</a></h3><p>Three options: acknowledge all, a manual control report, or exceptions only; BHS-12 on retransmission.</p></div>
+<div class="card purple"><h3><a href="2.10.3.3.html">2.10.3.3 Batch as a query response</a></h3><p>Asking a query whose answer comes back later as a batch (RCP response modality B).</p></div></div>
+
+<h2 id="traps"><span class="n">6 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“Messages in a batch use a special batch encoding.”</strong> No — they are ordinary HL7 messages; the envelope segments follow the same construction rules.</li>
+<li><strong>“Batches must be sent offline.”</strong> No — online via file transfer or offline via media are both allowed.</li>
+<li><strong>“The file and batch envelopes are mandatory.”</strong> No — FHS/FTS and BHS/BTS are shown as optional in the abstract syntax (§2.10.3.0).</li>
+<li><strong>“DFT is the only message allowed in a batch.”</strong> No — DFT is the standard's example; any messages may be batched.</li></ul>
+
+<h2 id="quiz"><span class="n">7 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>What is the standard's own example of a batch use case?</summary><p>A batch of financial posting detail transactions (DFTs) sent from an ancillary system to a financial system.</p></details>
+<details><summary>Name the four envelope segments and what they wrap.</summary><p>FHS and FTS wrap the file; BHS and BTS wrap each batch.</p></details>
+<details><summary>In the example, what do FTS-1, BTS-1 and BTS-3 contain?</summary><p>FTS-1 = 1 (batches in the file), BTS-1 = 3 (messages in the batch), BTS-3 = 113.50 (a site-defined batch total).</p></details>
+<details><summary>Do messages inside a batch keep their own MSH-10?</summary><p>Yes — each is a complete HL7 message with its own header and control ID.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Purpose:</strong> transfer many complete messages together (classic: DFT batch, ancillary → financial).</li><li><strong>Transport:</strong> online file transfer or offline media.</li><li><strong>Nesting:</strong> file (FHS/FTS) → batch (BHS/BTS) → messages (MSH…).</li><li><strong>Messages unchanged:</strong> same segments and encoding rules.</li><li><strong>Details:</strong> 2.10.3.0 structure · 2.10.3.1 segments · 2.10.3.2 acknowledging · 2.10.3.3 query response.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading75">HL7 v2.8 §2.10.3</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.10.2.2.html">Previous: 2.10.2.2</a><a class="button" href="2.10.3.0.html">Next: 2.10.3.0</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.3</div></footer>
+</body>
+</html>

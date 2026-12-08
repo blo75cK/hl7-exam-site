@@ -1,1 +1,204 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.10.1 · Sequence number protocol · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.10.1</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.10.1</div><h1>Sequence number protocol</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.10">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading70">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.10.1 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.1</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.10.1: Sequence number protocol, with diagrams and examples.">
+<title>2.10.1 · Sequence number protocol · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.10">Chapter 2 contents</a> / <a href="2.10.html">Special protocols</a> / 2.10.1</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.10 pages"><strong>Special HL7 protocols</strong><a href="2.10.html">2.10 · Special HL7 protocols</a><a href="2.10.1.html" aria-current="page">2.10.1 · Sequence number protocol</a><a href="2.10.2.html">2.10.2 · Continuation messages and segments</a><a href="2.10.2.0.html">2.10.2.0 · Segment fragmentation/continuation using the ADD segment</a><a href="2.10.2.1.html">2.10.2.1 · Segment fragmentation/continuation using the DSC segment</a><a href="2.10.2.2.html">2.10.2.2 · Segment fragmentation across messages</a><a href="2.10.3.html">2.10.3 · HL7 batch protocol</a><a href="2.10.3.0.html">2.10.3.0 · HL7 batch file structure</a><a href="2.10.3.1.html">2.10.3.1 · Related segments and data usage</a><a href="2.10.3.2.html">2.10.3.2 · Acknowledging batches</a><a href="2.10.3.3.html">2.10.3.3 · Batch message as a query response</a><a href="2.10.4.html">2.10.4 · Protocol for interpreting repeating segments or segment groups in an update Message</a><a href="2.10.4.1.html">2.10.4.1 · Snapshot mode update definition</a><a href="2.10.4.1.1.html">2.10.4.1.1 · Snapshot Mode and Repeating Segments - Example</a><a href="2.10.4.1.2.html">2.10.4.1.2 · Snapshot Mode and Repeating Segment Groups</a><a href="2.10.4.2.html">2.10.4.2 · Action code/unique identifier mode update definition</a><a href="2.10.5.html">2.10.5 · Protocol for interpreting repeating fields in an update message</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.10.1 · Detailed explanation</div>
+<h1>Sequence number protocol</h1>
+<p class="lead">A counter in every message header, echoed back in every acknowledgment — the simplest way to make sure a receiver applies each transaction exactly once, and in order.</p>
+<div class="summary">The initiator numbers each transaction in <code>MSH-13</code> Sequence Number (1, 2, 3 …). The receiver <b>stores the last accepted number securely before acknowledging</b> and returns its <b>expected</b> number in <code>MSA-4</code>. Two values are reserved: <b>0</b> (re)starts the link and asks “what do you expect next?”; <b>−1</b> forces a resynchronization. Comparing MSH-13 with MSA-4 tells the initiator whether all is well, an ACK was lost, or the link must be frozen for an operator.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#why">Why sequence numbers?</a></li><li><a href="#fields">The two fields</a></li><li><a href="#a">a) Initial conditions</a></li><li><a href="#b">b) Starting the link (0)</a></li><li><a href="#c">c) Normal operation</a></li><li><a href="#d">d) Error conditions</a></li><li><a href="#e">e) Forced resynchronization (−1)</a></li><li><a href="#zero">0 vs −1 side by side</a></li><li><a href="#note">Control messages without content</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="why"><span class="n">1 · Motivation</span>Why sequence numbers?</h2>
+<div class="std"><span class="label">What the standard says</span><p>For some data transactions keeping databases synchronized is critical. Example: a lab system needs the location of every inpatient to route <b>stat</b> results; if it receives an ADT transaction out of sequence, its census/location information may be wrong. A simple one-to-one acknowledgment scheme can prevent <b>out-of-sequence</b> transactions between two systems, but <b>only sequence numbers can prevent duplicate transactions</b>.</p></div>
+<p>Why can't acknowledgments alone stop duplicates? Because a <b>lost ACK</b> looks exactly like a lost message from the sender's side. The sender times out and resends — and the receiver, which had already processed the original, has no way to tell that the second copy is the same transaction.</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 360" role="img" aria-label="Comparison: without sequence numbers a resend after a lost ACK is processed twice; with sequence numbers the receiver recognises the duplicate" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="s1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="s1g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker></defs>
+<rect x="10" y="10" width="365" height="340" rx="10" fill="#fceef0"/><text x="192" y="34" font-size="13.5" font-weight="700" fill="#a33241" text-anchor="middle">Without sequence numbers</text>
+<rect x="385" y="10" width="365" height="340" rx="10" fill="#eaf7ef"/><text x="567" y="34" font-size="13.5" font-weight="700" fill="#146849" text-anchor="middle">With sequence numbers</text>
+<g font-size="12" font-weight="700" fill="#fff" text-anchor="middle"><rect x="30" y="48" width="80" height="26" rx="6" fill="#12273e"/><text x="70" y="66">REG</text><rect x="275" y="48" width="80" height="26" rx="6" fill="#12273e"/><text x="315" y="66">LAB</text><rect x="405" y="48" width="80" height="26" rx="6" fill="#12273e"/><text x="445" y="66">REG</text><rect x="650" y="48" width="80" height="26" rx="6" fill="#12273e"/><text x="690" y="66">LAB</text></g>
+<g stroke="#9fb1c4" stroke-dasharray="4 4"><line x1="70" y1="74" x2="70" y2="340"/><line x1="315" y1="74" x2="315" y2="340"/><line x1="445" y1="74" x2="445" y2="340"/><line x1="690" y1="74" x2="690" y2="340"/></g>
+<line x1="74" y1="100" x2="311" y2="100" stroke="#145bb0" stroke-width="2" marker-end="url(#s1b)"/><text x="192" y="93" font-size="11.5" fill="#145bb0" text-anchor="middle" font-weight="650">A02 transfer → bed 401</text>
+<text x="300" y="122" font-size="11" fill="#12273e" text-anchor="end">applied ✓</text>
+<line x1="311" y1="145" x2="200" y2="145" stroke="#146849" stroke-width="2" stroke-dasharray="6 4"/><text x="190" y="140" font-size="16" fill="#a33241" text-anchor="middle" font-weight="700">✕</text><text x="250" y="162" font-size="11" fill="#a33241" text-anchor="middle">ACK lost</text>
+<text x="80" y="190" font-size="11" fill="#12273e">timeout → resend</text>
+<line x1="74" y1="210" x2="311" y2="210" stroke="#145bb0" stroke-width="2" marker-end="url(#s1b)"/><text x="192" y="203" font-size="11.5" fill="#145bb0" text-anchor="middle" font-weight="650">same A02 again</text>
+<rect x="205" y="226" width="160" height="46" rx="6" fill="#fff" stroke="#a33241"/><text x="285" y="245" font-size="11.5" fill="#a33241" text-anchor="middle" font-weight="700">applied twice ✕</text><text x="285" y="262" font-size="10.5" fill="#a33241" text-anchor="middle">indistinguishable copy</text>
+<line x1="311" y1="300" x2="74" y2="300" stroke="#146849" stroke-width="2" marker-end="url(#s1g)"/><text x="192" y="293" font-size="11.5" fill="#146849" text-anchor="middle">ACK</text>
+<line x1="449" y1="100" x2="686" y2="100" stroke="#145bb0" stroke-width="2" marker-end="url(#s1b)"/><text x="567" y="93" font-size="11.5" fill="#145bb0" text-anchor="middle" font-weight="650">A02 · MSH-13 = 57</text>
+<text x="678" y="122" font-size="11" fill="#12273e" text-anchor="end">store 57, apply ✓</text>
+<line x1="686" y1="145" x2="575" y2="145" stroke="#146849" stroke-width="2" stroke-dasharray="6 4"/><text x="565" y="140" font-size="16" fill="#a33241" text-anchor="middle" font-weight="700">✕</text><text x="625" y="162" font-size="11" fill="#a33241" text-anchor="middle">ACK lost</text>
+<text x="455" y="190" font-size="11" fill="#12273e">timeout → resend 57</text>
+<line x1="449" y1="210" x2="686" y2="210" stroke="#145bb0" stroke-width="2" marker-end="url(#s1b)"/><text x="567" y="203" font-size="11.5" fill="#145bb0" text-anchor="middle" font-weight="650">A02 · MSH-13 = 57</text>
+<rect x="580" y="226" width="160" height="46" rx="6" fill="#fff" stroke="#26855e"/><text x="660" y="245" font-size="11.5" fill="#146849" text-anchor="middle" font-weight="700">already have 57</text><text x="660" y="262" font-size="10.5" fill="#146849" text-anchor="middle">not applied again</text>
+<line x1="686" y1="300" x2="449" y2="300" stroke="#146849" stroke-width="2" marker-end="url(#s1g)"/><text x="567" y="293" font-size="11.5" fill="#146849" text-anchor="middle" font-weight="650">ACK · MSA-4 = 58</text><text x="567" y="318" font-size="10.5" fill="#56677b" text-anchor="middle">“I expect 58” → REG sends the next one</text>
+</svg></div><figcaption>Figure 1 · The duplicate problem. A lost acknowledgment forces a resend. Only a number that identifies the transaction lets the receiver recognise the copy.</figcaption></figure>
+<div class="callout"><strong>Scope note from the standard</strong><p>The protocol covers <b>one transaction stream between two applications</b>. Even so, it is robust enough to build HL7-compatible <b>store-and-forward</b> applications (an interface engine that receives, stores and later forwards messages can number each outbound stream).</p></div>
+
+<h2 id="fields"><span class="n">2 · Fields</span>The two fields</h2>
+<div class="table-scroll"><table><thead><tr><th>Field</th><th>Set by</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>MSH-13</code> Sequence Number (NM)</td><td>Initiating system</td><td>A non-null value means the sequence number protocol is in use. Incremented by one for each subsequent transaction.</td></tr>
+<tr><td><code>MSA-4</code> Expected Sequence Number (NM)</td><td>Receiving system, in the acknowledgment</td><td>The number the receiver expects (normally an echo of the number just accepted; one higher after a duplicate; −1 during a forced resync).</td></tr></tbody></table></div>
+<div class="msg"><div class="cap">Where the fields sit</div><pre><code><span class="s">MSH</span>|^~\&amp;|REG|CITYHOSP|LAB|CITYLAB|20261209080000||ADT^A02^ADT_A02|REG-90017|P|2.8|<span class="k">57</span>
+<span class="c">        MSH-13 is the 13th field: …|MSH-10 control ID|MSH-11|MSH-12 version|MSH-13</span>
+
+<span class="s">MSA</span>|AA|REG-90017||<span class="k">57</span>
+<span class="c">        MSA-1 code | MSA-2 control ID | MSA-3 (withdrawn, empty) | MSA-4 expected sequence number</span></code></pre></div>
+
+<h2 id="a"><span class="n">3 · Rule a</span>Initial conditions</h2>
+<p>Before the first transaction flows, three things must be true:</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 270" role="img" aria-label="State kept by each side: the initiator keeps a numbered outgoing queue; the receiver keeps the last accepted sequence number in secure storage" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="s2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker></defs>
+<rect x="10" y="10" width="400" height="250" rx="12" fill="#f1f6fd" stroke="#9fb1c4"/><text x="210" y="34" font-size="14" font-weight="700" fill="#12273e" text-anchor="middle">Initiating system (REG)</text>
+<text x="30" y="60" font-size="12" font-weight="700" fill="#145bb0">Outgoing queue, indexed by sequence number</text>
+<g font-size="13" font-weight="700" text-anchor="middle"><rect x="30" y="72" width="66" height="44" rx="6" fill="#eef1f5" stroke="#c7d2de"/><text x="63" y="99" fill="#7a8899">54</text><rect x="102" y="72" width="66" height="44" rx="6" fill="#eef1f5" stroke="#c7d2de"/><text x="135" y="99" fill="#7a8899">55</text><rect x="174" y="72" width="66" height="44" rx="6" fill="#edf5ff" stroke="#145bb0"/><text x="207" y="99" fill="#145bb0">56</text><rect x="246" y="72" width="66" height="44" rx="6" fill="#edf5ff" stroke="#145bb0"/><text x="279" y="99" fill="#145bb0">57</text><rect x="318" y="72" width="66" height="44" rx="6" fill="#fff" stroke="#145bb0" stroke-dasharray="4 3"/><text x="351" y="99" fill="#145bb0">58</text></g>
+<text x="30" y="136" font-size="11" fill="#56677b">grey = already acknowledged (may still be kept) · dashed = next to send</text>
+<text x="30" y="166" font-size="12" fill="#12273e">• queue <tspan font-weight="700">length negotiated</tspan> per link — minimum <tspan font-weight="700">1</tspan></text>
+<text x="30" y="188" font-size="12" fill="#12273e">• numbers are <tspan font-weight="700">positive, non-zero integers</tspan></text>
+<text x="30" y="210" font-size="12" fill="#12273e">• <tspan font-weight="700">incremented by one</tspan> for each successive transaction</text>
+<text x="30" y="236" font-size="11" fill="#56677b">The queue lets REG resend “transaction N” on request.</text>
+<rect x="430" y="10" width="320" height="250" rx="12" fill="#eaf7ef" stroke="#9fb1c4"/><text x="590" y="34" font-size="14" font-weight="700" fill="#12273e" text-anchor="middle">Receiving system (LAB)</text>
+<rect x="500" y="60" width="180" height="70" rx="10" fill="#fff" stroke="#26855e" stroke-width="2"/><text x="590" y="86" font-size="11.5" fill="#146849" text-anchor="middle" font-weight="700">last accepted</text><text x="590" y="114" font-size="24" fill="#146849" text-anchor="middle" font-weight="700">57</text>
+<text x="450" y="160" font-size="12" fill="#12273e">• stored <tspan font-weight="700">securely</tspan> (survives a crash)</text>
+<text x="450" y="182" font-size="12" fill="#12273e">• stored <tspan font-weight="700">before</tspan> the ACK is sent</text>
+<text x="450" y="204" font-size="12" fill="#12273e">• compared with each new MSH-13</text>
+<text x="450" y="226" font-size="12" fill="#12273e">• enables fault-tolerant restart</text>
+</svg></div><figcaption>Figure 2 · The state each side keeps. If LAB crashes after storing 57 but before its ACK leaves, it still knows on restart that 57 was accepted.</figcaption></figure>
+<div class="table-scroll"><table><thead><tr><th>#</th><th>Condition</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>a1</td><td>Receiver stores the number of the most recently accepted transaction <b>securely, before acknowledging</b> it.</td><td>Allows comparison with the next number and a fault-tolerant restart. Acknowledge first and crash, and you could accept the resend as new.</td></tr>
+<tr><td>a2</td><td>Initiator keeps a <b>queue of outgoing transactions indexed by sequence number</b>; its length is negotiated during link design; minimum one.</td><td>When the receiver says “I expect 56”, the initiator can resend 56 — if it is still on the queue.</td></tr>
+<tr><td>a3</td><td>The number is a <b>positive (non-zero) integer</b>, incremented by one by the initiator for each successive transaction.</td><td>Zero and negative values are reserved for control (0 and −1, see below). Gaps would be meaningless.</td></tr></tbody></table></div>
+
+<h2 id="b"><span class="n">4 · Rule b</span>Starting the link with sequence number 0</h2>
+<ol class="flow"><li><b>0 is reserved</b>: it is allowed only when the initiating system <b>(re-)starts</b> the link.</li>
+<li>A receiver that gets MSH-13 = 0 responds with a <b>general acknowledgment</b> whose <code>MSA-4</code> = <b>last accepted + 1</b>. If no previous value exists (first start-up of the link), MSA-4 = <b>−1</b>: the receiver will adopt the positive number of the first transaction it accepts as its starting point.</li>
+<li>The initiator then sends the transaction <b>indexed by the expected number</b> — if it is still on its queue. Otherwise the link is <b>frozen until an operator intervenes</b>.</li></ol>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 360" role="img" aria-label="Sequence diagram for starting the link with sequence number zero" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="s3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="s3g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker><marker id="s3r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a33241"/></marker></defs>
+<g font-size="13" font-weight="700" fill="#fff" text-anchor="middle"><rect x="60" y="14" width="150" height="40" rx="8" fill="#12273e"/><text x="135" y="39">REG (initiator)</text><rect x="510" y="14" width="190" height="40" rx="8" fill="#12273e"/><text x="605" y="39">LAB (receiver)</text></g>
+<line x1="135" y1="54" x2="135" y2="350" stroke="#9fb1c4" stroke-dasharray="5 5"/><line x1="605" y1="54" x2="605" y2="350" stroke="#9fb1c4" stroke-dasharray="5 5"/>
+<rect x="615" y="66" width="135" height="40" rx="6" fill="#eaf7ef" stroke="#26855e"/><text x="682" y="83" font-size="11" fill="#146849" text-anchor="middle" font-weight="700">stored: 57</text><text x="682" y="98" font-size="10.5" fill="#146849" text-anchor="middle">(after a restart)</text>
+<line x1="141" y1="120" x2="599" y2="120" stroke="#145bb0" stroke-width="2.4" marker-end="url(#s3b)"/><text x="370" y="112" font-size="12.5" font-weight="700" fill="#145bb0" text-anchor="middle">1 · MSH-13 = 0   (“I am (re)starting — what do you expect?”)</text><text x="370" y="137" font-size="11" fill="#56677b" text-anchor="middle">no segments needed after MSH</text>
+<line x1="599" y1="180" x2="141" y2="180" stroke="#146849" stroke-width="2.4" marker-end="url(#s3g)"/><text x="370" y="172" font-size="12.5" font-weight="700" fill="#146849" text-anchor="middle">2 · general ACK · MSA-4 = 58  (57 + 1)</text><text x="370" y="197" font-size="11" fill="#56677b" text-anchor="middle">first start-up ever: MSA-4 = −1</text>
+<polygon points="135,215 215,245 135,275 55,245" fill="#fff6df" stroke="#c98400"/><text x="135" y="242" font-size="11.5" fill="#855000" text-anchor="middle" font-weight="700">58 on</text><text x="135" y="257" font-size="11.5" fill="#855000" text-anchor="middle" font-weight="700">queue?</text>
+<line x1="215" y1="245" x2="599" y2="245" stroke="#145bb0" stroke-width="2.4" marker-end="url(#s3b)"/><text x="400" y="237" font-size="12.5" font-weight="700" fill="#145bb0" text-anchor="middle">3a · yes → send transaction 58</text>
+<line x1="135" y1="275" x2="135" y2="305" stroke="#a33241" stroke-width="2" marker-end="url(#s3r)"/><rect x="40" y="308" width="200" height="38" rx="6" fill="#fceef0" stroke="#a33241"/><text x="140" y="324" font-size="11.5" fill="#a33241" text-anchor="middle" font-weight="700">3b · no → link frozen</text><text x="140" y="339" font-size="10.5" fill="#a33241" text-anchor="middle">until an operator intervenes</text>
+</svg></div><figcaption>Figure 3 · Starting (or restarting) the link. The zero message is a question; the answer in MSA-4 tells the initiator where to resume.</figcaption></figure>
+<div class="msg"><div class="cap">1 · REG restarts the link (no functional content after MSH)</div><pre><code><span class="s">MSH</span>|^~\&amp;|REG|CITYHOSP|LAB|CITYLAB|20261209070000||ADT^A08^ADT_A01|<span class="m">REG-90001</span>|P|2.8|<span class="k">0</span></code></pre></div>
+<div class="msg"><div class="cap">2 · LAB answers with a general acknowledgment: “I expect 58”</div><pre><code><span class="s">MSH</span>|^~\&amp;|LAB|CITYLAB|REG|CITYHOSP|20261209070001||ACK^A08^ACK|LAB-30001|P|2.8
+<span class="s">MSA</span>|AA|<span class="m">REG-90001</span>||<span class="k">58</span></code></pre></div>
+<p>The standard's own sample (§2.17.3) has exactly this shape: a start-up message with MSH-13 = 0 and no functional content, answered by <code>MSA|AA|XX3657||1</code> — the receiver expects transaction 1.</p>
+
+<h2 id="c"><span class="n">5 · Rule c</span>Normal operation</h2>
+<p>As the receiver accepts each transaction it <b>securely stores the sequence number</b> (which agrees with its expected number) and then acknowledges by <b>echoing that number in MSA-4</b>.</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 250" role="img" aria-label="Normal operation: each transaction number is stored and echoed in MSA-4" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="s4b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="s4g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker></defs>
+<g font-size="13" font-weight="700" fill="#fff" text-anchor="middle"><rect x="60" y="12" width="150" height="36" rx="8" fill="#12273e"/><text x="135" y="35">REG</text><rect x="470" y="12" width="150" height="36" rx="8" fill="#12273e"/><text x="545" y="35">LAB</text></g>
+<line x1="135" y1="48" x2="135" y2="240" stroke="#9fb1c4" stroke-dasharray="5 5"/><line x1="545" y1="48" x2="545" y2="240" stroke="#9fb1c4" stroke-dasharray="5 5"/>
+<line x1="141" y1="76" x2="539" y2="76" stroke="#145bb0" stroke-width="2.2" marker-end="url(#s4b)"/><text x="340" y="69" font-size="12" font-weight="700" fill="#145bb0" text-anchor="middle">A02 · MSH-13 = 58</text>
+<rect x="555" y="84" width="190" height="26" rx="5" fill="#eaf7ef" stroke="#26855e"/><text x="650" y="102" font-size="11.5" fill="#146849" text-anchor="middle">store 58 → then acknowledge</text>
+<line x1="539" y1="126" x2="141" y2="126" stroke="#146849" stroke-width="2.2" marker-end="url(#s4g)"/><text x="340" y="119" font-size="12" font-weight="700" fill="#146849" text-anchor="middle">ACK · MSA-4 = 58</text>
+<line x1="141" y1="170" x2="539" y2="170" stroke="#145bb0" stroke-width="2.2" marker-end="url(#s4b)"/><text x="340" y="163" font-size="12" font-weight="700" fill="#145bb0" text-anchor="middle">A03 · MSH-13 = 59</text>
+<rect x="555" y="178" width="190" height="26" rx="5" fill="#eaf7ef" stroke="#26855e"/><text x="650" y="196" font-size="11.5" fill="#146849" text-anchor="middle">store 59 → then acknowledge</text>
+<line x1="539" y1="220" x2="141" y2="220" stroke="#146849" stroke-width="2.2" marker-end="url(#s4g)"/><text x="340" y="213" font-size="12" font-weight="700" fill="#146849" text-anchor="middle">ACK · MSA-4 = 59</text>
+</svg></div><figcaption>Figure 4 · Steady state: MSA-4 equals the MSH-13 just sent. The order “store, then acknowledge” is the heart of the protocol.</figcaption></figure>
+<div class="msg"><div class="cap">Transaction 58 and its acknowledgment</div><pre><code><span class="s">MSH</span>|^~\&amp;|REG|CITYHOSP|LAB|CITYLAB|20261209080500||ADT^A02^ADT_A02|<span class="m">REG-90018</span>|P|2.8|<span class="k">58</span>
+<span class="s">EVN</span>||20261209080455
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">PV1</span>|1|I|W4^401^1
+
+<span class="s">MSH</span>|^~\&amp;|LAB|CITYLAB|REG|CITYHOSP|20261209080501||ACK^A02^ACK|LAB-30018|P|2.8
+<span class="s">MSA</span>|AA|<span class="m">REG-90018</span>||<span class="k">58</span></code></pre></div>
+
+<h2 id="d"><span class="n">6 · Rule d</span>Error conditions (initiator's point of view)</h2>
+<p>The receiver “generates” the error condition simply by what it puts in MSA-4. The initiator compares the number it <b>sent</b> (MSH-13, the “current value”) with the number it <b>got back</b> (MSA-4):</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 330" role="img" aria-label="Decision flow comparing MSA-4 with the MSH-13 that was sent" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="s5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<rect x="20" y="130" width="180" height="70" rx="10" fill="#12273e"/><text x="110" y="156" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">ACK received</text><text x="110" y="174" fill="#a9cceb" font-size="11.5" text-anchor="middle">compare MSA-4</text><text x="110" y="190" fill="#a9cceb" font-size="11.5" text-anchor="middle">with sent MSH-13 = N</text>
+<g stroke="#56677b" stroke-width="1.6" fill="none"><path d="M200,165 C230,165 230,45 262,45" marker-end="url(#s5a)"/><path d="M200,165 C235,165 235,125 262,125" marker-end="url(#s5a)"/><path d="M200,165 C235,165 235,205 262,205" marker-end="url(#s5a)"/><path d="M200,165 C230,165 230,285 262,285" marker-end="url(#s5a)"/></g>
+<g font-size="13" font-weight="700"><rect x="266" y="22" width="150" height="46" rx="8" fill="#eaf7ef" stroke="#26855e"/><text x="341" y="50" fill="#146849" text-anchor="middle">MSA-4 = N</text>
+<rect x="266" y="102" width="150" height="46" rx="8" fill="#edf5ff" stroke="#145bb0"/><text x="341" y="130" fill="#145bb0" text-anchor="middle">MSA-4 = N + 1</text>
+<rect x="266" y="182" width="150" height="46" rx="8" fill="#fff6df" stroke="#c98400"/><text x="341" y="210" fill="#855000" text-anchor="middle">MSA-4 &lt; N</text>
+<rect x="266" y="262" width="150" height="46" rx="8" fill="#fceef0" stroke="#a33241"/><text x="341" y="282" fill="#a33241" text-anchor="middle">anything else</text><text x="341" y="298" fill="#a33241" text-anchor="middle" font-size="11">e.g. MSA-4 &gt; N + 1</text></g>
+<g stroke="#56677b" stroke-width="1.6"><line x1="416" y1="45" x2="452" y2="45" marker-end="url(#s5a)"/><line x1="416" y1="125" x2="452" y2="125" marker-end="url(#s5a)"/><line x1="416" y1="205" x2="452" y2="205" marker-end="url(#s5a)"/><line x1="416" y1="285" x2="452" y2="285" marker-end="url(#s5a)"/></g>
+<g font-size="11.5"><rect x="456" y="18" width="290" height="54" rx="8" fill="#fff" stroke="#26855e"/><text x="468" y="39" fill="#146849" font-weight="700">c) normal operation</text><text x="468" y="58" fill="#12273e">accepted — send transaction N + 1</text>
+<rect x="456" y="98" width="290" height="54" rx="8" fill="#fff" stroke="#145bb0"/><text x="468" y="119" fill="#145bb0" font-weight="700">d1) previous ACK was lost</text><text x="468" y="138" fill="#12273e">N was a resend LAB already had → send next</text>
+<rect x="456" y="178" width="290" height="54" rx="8" fill="#fff" stroke="#c98400"/><text x="468" y="199" fill="#855000" font-weight="700">d2) receiver is behind</text><text x="468" y="218" fill="#12273e">restart with MSH-13 = 0, or freeze the link</text>
+<rect x="456" y="258" width="290" height="54" rx="8" fill="#fff" stroke="#a33241"/><text x="468" y="279" fill="#a33241" font-weight="700">d3) other errors</text><text x="468" y="298" fill="#12273e">freeze the link for operator intervention</text></g>
+</svg></div><figcaption>Figure 5 · The initiator's decision table. Only the “one greater” case is self-healing; the others need a restart or a human.</figcaption></figure>
+<h3>d1 · Walkthrough: the lost acknowledgment</h3>
+<ol><li>REG sends transaction <b>58</b>. LAB stores 58 and sends <code>MSA-4 = 58</code>, but that ACK is lost.</li>
+<li>REG times out and resends <b>58</b> (same MSH-13; whether MSH-10 is reused is an implementation choice).</li>
+<li>LAB sees 58 but already expects <b>59</b>. It does not apply the transaction again and answers <code>MSA-4 = 59</code>.</li>
+<li>REG sees MSA-4 = sent value + 1 → “the previous acknowledgment was lost; that transaction was sent again” → it continues with 59.</li></ol>
+<div class="msg"><div class="cap">LAB's answer to the duplicate 58 — the duplicate is identified purely by MSA-4</div><pre><code><span class="s">MSH</span>|^~\&amp;|LAB|CITYLAB|REG|CITYHOSP|20261209080731||ACK^A02^ACK|LAB-30019|P|2.8
+<span class="s">MSA</span>|AA|REG-90018||<span class="k">59</span></code></pre></div>
+<div class="callout amber"><strong>What the standard does not say</strong><p>§2.10.1 does not prescribe the MSA-1 code for a duplicate; the meaningful signal is MSA-4. Agree the code (and logging) in your interface specification.</p></div>
+<h3>d2 · Walkthrough: the receiver is behind</h3>
+<p>LAB was restored from last night's backup and now believes the last accepted number is 41. REG sends 60; LAB answers <code>MSA-4 = 42</code>. Because 42 &lt; 60, REG may <b>restart the link</b> with MSH-13 = 0 (LAB will answer 42 again, and REG resends 42 onward <i>if they are still on its queue</i>) or <b>freeze the link</b> for an operator. This is why queue length is negotiated: a one-message queue cannot recover from a large gap.</p>
+
+<h2 id="e"><span class="n">7 · Rule e</span>Forcing resynchronization with −1</h2>
+<p><b>−1 is reserved</b> for the initiating system to <b>re-synchronize</b> the link. A receiver that gets MSH-13 = −1 returns a general acknowledgment with <b>−1 in MSA-4</b>, then <b>resets</b> its stored number: the <b>next positive, non-zero</b> number it accepts becomes the new baseline.</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 270" role="img" aria-label="Sequence diagram of forced resynchronization with minus one" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="s6b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="s6g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker></defs>
+<g font-size="13" font-weight="700" fill="#fff" text-anchor="middle"><rect x="60" y="12" width="150" height="36" rx="8" fill="#12273e"/><text x="135" y="35">REG</text><rect x="470" y="12" width="150" height="36" rx="8" fill="#12273e"/><text x="545" y="35">LAB</text></g>
+<line x1="135" y1="48" x2="135" y2="260" stroke="#9fb1c4" stroke-dasharray="5 5"/><line x1="545" y1="48" x2="545" y2="260" stroke="#9fb1c4" stroke-dasharray="5 5"/>
+<rect x="555" y="56" width="190" height="26" rx="5" fill="#fceef0" stroke="#a33241"/><text x="650" y="74" font-size="11.5" fill="#a33241" text-anchor="middle">stored: 41 (out of step)</text>
+<line x1="141" y1="104" x2="539" y2="104" stroke="#145bb0" stroke-width="2.2" marker-end="url(#s6b)"/><text x="340" y="97" font-size="12" font-weight="700" fill="#145bb0" text-anchor="middle">MSH-13 = −1  (“forget the history”)</text>
+<line x1="539" y1="146" x2="141" y2="146" stroke="#146849" stroke-width="2.2" marker-end="url(#s6g)"/><text x="340" y="139" font-size="12" font-weight="700" fill="#146849" text-anchor="middle">general ACK · MSA-4 = −1</text>
+<rect x="555" y="152" width="190" height="26" rx="5" fill="#fff6df" stroke="#c98400"/><text x="650" y="170" font-size="11.5" fill="#855000" text-anchor="middle">reset: no baseline yet</text>
+<line x1="141" y1="200" x2="539" y2="200" stroke="#145bb0" stroke-width="2.2" marker-end="url(#s6b)"/><text x="340" y="193" font-size="12" font-weight="700" fill="#145bb0" text-anchor="middle">next transaction · MSH-13 = 60</text>
+<rect x="555" y="206" width="190" height="26" rx="5" fill="#eaf7ef" stroke="#26855e"/><text x="650" y="224" font-size="11.5" fill="#146849" text-anchor="middle">accept, new baseline = 60</text>
+<line x1="539" y1="248" x2="141" y2="248" stroke="#146849" stroke-width="2.2" marker-end="url(#s6g)"/><text x="340" y="241" font-size="12" font-weight="700" fill="#146849" text-anchor="middle">ACK · MSA-4 = 60</text>
+</svg></div><figcaption>Figure 6 · Forced resynchronization. Whatever positive number comes next becomes the receiver's new starting point — the old history is abandoned.</figcaption></figure>
+<div class="msg"><div class="cap">Resync request and answer</div><pre><code><span class="s">MSH</span>|^~\&amp;|REG|CITYHOSP|LAB|CITYLAB|20261209091500||ADT^A08^ADT_A01|REG-90100|P|2.8|<span class="k">-1</span>
+
+<span class="s">MSH</span>|^~\&amp;|LAB|CITYLAB|REG|CITYHOSP|20261209091501||ACK^A08^ACK|LAB-30100|P|2.8
+<span class="s">MSA</span>|AA|REG-90100||<span class="k">-1</span></code></pre></div>
+<div class="callout red"><strong>Use with care</strong><p>Resynchronization deliberately throws away the receiver's knowledge of what it has seen. Transactions sent while the two sides were out of step may be missing or duplicated; an operator usually reconciles them. That is the price of getting the link moving again.</p></div>
+
+<h2 id="zero"><span class="n">8 · Compare</span>0 versus −1 side by side</h2>
+<div class="table-scroll"><table><thead><tr><th></th><th>MSH-13 = 0</th><th>MSH-13 = −1</th></tr></thead><tbody>
+<tr><td>Purpose</td><td>(Re)start the link and <b>resume</b> where the receiver left off</td><td><b>Force</b> resynchronization; abandon the old numbering</td></tr>
+<tr><td>Receiver's MSA-4</td><td>Last accepted + 1 (or −1 if it has no history)</td><td>Always −1</td></tr>
+<tr><td>Receiver's stored value</td><td>Kept</td><td>Reset; next positive number accepted becomes the baseline</td></tr>
+<tr><td>Initiator's next step</td><td>Send the transaction indexed by MSA-4 from its queue, or freeze</td><td>Send the next transaction with any positive number</td></tr>
+<tr><td>Continuity guaranteed?</td><td>Yes, if the queue still holds the expected transaction</td><td>No — history is discarded</td></tr></tbody></table></div>
+
+<h2 id="note"><span class="n">9 · Note</span>Control messages without content</h2>
+<div class="std"><span class="label">What the standard says</span><p>When the initiating system sends a message with sequence number <b>0 or −1</b>, the segments beyond the MSH <b>need not be present</b>, or, if present, all their fields can be null. For these two cases the responding system needs to return only a <b>general acknowledgment</b>.</p></div>
+<p>So the start-up and resync messages are pure link-control messages. Their message type (in the examples, <code>ADT^A08</code>) only satisfies the header; the receiver does not process any event. The §2.17.3 sample says it directly: the message type and event code “are not used”.</p>
+
+<h2 id="traps"><span class="n">10 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“The first real transaction has sequence number 0.”</strong> No — 0 is reserved for (re)starting the link. Real transactions are positive, non-zero integers.</li>
+<li><strong>“The receiver acknowledges, then stores the number.”</strong> No — it stores securely <b>before</b> acknowledging.</li>
+<li><strong>“HL7 fixes the queue length.”</strong> No — it is negotiated per link; the minimum is one.</li>
+<li><strong>“MSA-4 = N + 1 means an error that freezes the link.”</strong> No — it means the previous ACK was lost; simply send the next transaction.</li>
+<li><strong>“−1 in an ACK to a start-up message is an error.”</strong> No — it means the receiver has no history (first start-up) and will take the next positive number as its baseline.</li>
+<li><strong>“0 and −1 messages need a full message body and an application response.”</strong> No — segments after MSH may be absent; a general acknowledgment is enough.</li></ul>
+
+<h2 id="quiz"><span class="n">11 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which problem can only sequence numbers solve, according to §2.10.1?</summary><p>Duplicate transactions. One-to-one acknowledgment can prevent out-of-sequence delivery, but not duplicates after a lost acknowledgment.</p></details>
+<details><summary>LAB has stored 120. REG restarts the link. What does LAB put in MSA-4?</summary><p>121 — one greater than the last accepted transaction.</p></details>
+<details><summary>A brand-new link starts. REG sends MSH-13 = 0. What is MSA-4?</summary><p>−1: no previous value exists, so the receiver will use the first positive number it accepts as its initial number.</p></details>
+<details><summary>REG sent 75 and received MSA-4 = 76. What happened and what next?</summary><p>The ACK for 75 was lost earlier and 75 was a resend that LAB already had. Send 76.</p></details>
+<details><summary>REG sent 75 and received MSA-4 = 70. Options?</summary><p>Restart the link with MSH-13 = 0 (and resend from 70 if still on the queue) or freeze the link for operator intervention.</p></details>
+<details><summary>REG restarts and receives MSA-4 = 70, but its queue only holds 73 onward. What happens?</summary><p>The link is frozen until an operator intervenes (rule b3).</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Fields:</strong> MSH-13 Sequence Number (sender) ↔ MSA-4 Expected Sequence Number (receiver).</li><li><strong>Initial conditions:</strong> receiver stores securely before ACK; initiator queue indexed by number (negotiated, min 1); positive, +1 each time.</li><li><strong>0:</strong> (re)start → MSA-4 = last + 1, or −1 if no history; send from queue or freeze.</li><li><strong>Normal:</strong> MSA-4 echoes MSH-13.</li><li><strong>Errors:</strong> N+1 → ACK lost, send next · &lt; N → restart with 0 or freeze · other → freeze.</li><li><strong>−1:</strong> forced resync → MSA-4 = −1; next positive number is the new baseline.</li><li>0 / −1 messages need no segments after MSH; a general ACK suffices.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading70">HL7 v2.8 §2.10.1</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.10.html">Previous: 2.10</a><a class="button" href="2.10.2.html">Next: 2.10.2</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.10.1</div></footer>
+</body>
+</html>

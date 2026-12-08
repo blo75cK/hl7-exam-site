@@ -387,103 +387,103 @@
     "number": "2.10",
     "title": "Special HL7 protocols",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading69",
-    "available": false
+    "available": true
   },
   {
     "number": "2.10.1",
     "title": "Sequence number protocol",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading70",
-    "available": false
+    "available": true
   },
   {
     "number": "2.10.2",
     "title": "Continuation messages and segments",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading71",
-    "available": false
+    "available": true
   },
   {
     "number": "2.10.2.0",
     "title": "Segment fragmentation/continuation using the ADD segment",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading72",
-    "available": false
+    "available": true
   },
   {
     "number": "2.10.2.1",
     "title": "Segment fragmentation/continuation using the DSC segment",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading73",
-    "available": false
+    "available": true
   },
   {
     "number": "2.10.2.2",
     "title": "Segment fragmentation across messages",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading74",
-    "available": false
+    "available": true
   },
   {
     "number": "2.10.3",
     "title": "HL7 batch protocol",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading75",
-    "available": false
+    "available": true
   },
   {
     "number": "2.10.3.0",
     "title": "HL7 batch file structure",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading76",
-    "available": false
+    "available": true
   },
   {
     "number": "2.10.3.1",
     "title": "Related segments and data usage",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading77",
-    "available": false
+    "available": true
   },
   {
     "number": "2.10.3.2",
     "title": "Acknowledging batches",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading78",
-    "available": false
+    "available": true
   },
   {
     "number": "2.10.3.3",
     "title": "Batch message as a query response",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading79",
-    "available": false
+    "available": true
   },
   {
     "number": "2.10.4",
     "title": "Protocol for interpreting repeating segments or segment groups in an update Message",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading80",
-    "available": false
+    "available": true
   },
   {
     "number": "2.10.4.1",
     "title": "Snapshot mode update definition",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading82",
-    "available": false
+    "available": true
   },
   {
     "number": "2.10.4.1.1",
     "title": "Snapshot Mode and Repeating Segments - Example",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading83",
-    "available": false
+    "available": true
   },
   {
     "number": "2.10.4.1.2",
     "title": "Snapshot Mode and Repeating Segment Groups",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading84",
-    "available": false
+    "available": true
   },
   {
     "number": "2.10.4.2",
     "title": "Action code/unique identifier mode update definition",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading85",
-    "available": false
+    "available": true
   },
   {
     "number": "2.10.5",
     "title": "Protocol for interpreting repeating fields in an update message",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading86",
-    "available": false
+    "available": true
   },
   {
     "number": "2.11",

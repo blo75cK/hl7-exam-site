@@ -17,7 +17,7 @@ function filter(){
   if(details)details.open=q||only?childCount>0:originalOpen.get(g);
  });
  document.querySelector('#empty').hidden=count>0;
- document.querySelector('#results').textContent=(q||only)?`${count} matching section${count===1?'':'s'}`:`251 section pages · 17 available · the rest have no explanation yet`;
+ document.querySelector('#results').textContent=(q||only)?`${count} matching section${count===1?'':'s'}`:`251 section pages · 34 available · the rest have no explanation yet`;
 }
 search.addEventListener('input',filter);
 available.addEventListener('click',()=>{available.setAttribute('aria-pressed',available.getAttribute('aria-pressed')!=='true');filter();});
