@@ -1,1 +1,77 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.5.5 · ERR-5 Application Error Code (CWE) 01815 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.5.5</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.5.5</div><h1>ERR-5 Application Error Code (CWE) 01815</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading137">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.5.5 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.5.5</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.5.5: ERR-5 Application Error Code (CWE) 01815, with diagrams and examples.">
+<title>2.14.5.5 · ERR-5 Application Error Code (CWE) 01815 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.5.5</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.5.0.html">2.14.5.0 · ERR field definition</a><a href="2.14.5.1.html">2.14.5.1 · ERR-1 Error Code and Location 00024</a><a href="2.14.5.2.html">2.14.5.2 · ERR-2 Error Location (ERL) 01812</a><a href="2.14.5.3.html">2.14.5.3 · ERR-3 HL7 Error Code (CWE) 01813</a><a href="2.14.5.4.html">2.14.5.4 · ERR-4 Severity (ID) 01814</a><a href="2.14.5.5.html" aria-current="page">2.14.5.5 · ERR-5 Application Error Code (CWE) 01815</a><a href="2.14.5.6.html">2.14.5.6 · ERR-6 Application Error Parameter (ST) 01816</a><a href="2.14.5.7.html">2.14.5.7 · ERR-7 Diagnostic Information (TX) 01817</a><a href="2.14.5.8.html">2.14.5.8 · ERR-8 User Message (TX) 01818</a><a href="2.14.5.9.html">2.14.5.9 · ERR-9 Inform Person Indicator (CWE) 01819</a><a href="2.14.5.10.html">2.14.5.10 · ERR-10 Override Type (CWE) 01820</a><a href="2.14.5.11.html">2.14.5.11 · ERR-11 Override Reason Code (CWE) 01821</a><a href="2.14.5.12.html">2.14.5.12 · ERR-12 Help Desk Contact Point (XTN) 01822</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.5.5 · Detailed explanation</div>
+<h1>ERR-5 Application Error Code (CWE) 01815</h1>
+<p class="lead">ERR-5 is the application’s own error code, more precise than the HL7 code in ERR-3.</p>
+<div class="summary"><b>ERR-5</b> is an <b>application specific code</b> that identifies the <b>specific error</b>. It is an <b>optional CWE</b> with <b>User-defined Table 0533</b>, which has <b>no suggested values</b>. If the message that belongs to the code has <b>parameters</b>, the recommended format is that of <b>java.text.MessageFormat</b>; the values are sent in <b>ERR-6</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#two">ERR-3 and ERR-5</a></li><li><a href="#ex">The deceased date</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>ERR-5</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>CWE</b> · coded with exceptions</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td>none stated in this table</td></tr>
+<tr><td>Code table</td><td>User-defined Table <b>0533</b></td></tr>
+<tr><td>Item number</td><td><code>01815</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>Application specific code identifying the specific error that occurred. Refer to User-defined Table 0533, Application Error Code, for suggested values. If the message associated with the code has parameters, it is recommended to write the message in the format of the java.text.MessageFormat approach. This style provides information on the parameter type, so that numbers, dates and times can be formatted appropriately for the language.</p></div>
+
+<h2 id="two"><span class="n">2 · Compare</span>ERR-3 and ERR-5</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 210" role="img" aria-label="The receiving application turns code and parameters into a sentence in the language of its user" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z8b0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="z8g1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker></defs>
+<rect x="14" y="30" width="210" height="70" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="119.0" y="60.8" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">ERR-5: DED01</text><text x="119.0" y="77.8" font-size="11.5" fill="#12273e" text-anchor="middle">ERR-6: 250 ~ 20261231</text>
+<rect x="292" y="14" width="176" height="104" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="380.0" y="44.8" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">text for DED01</text><text x="380.0" y="61.8" font-size="11.5" fill="#145bb0" text-anchor="middle">“… deductible of {0}</text><text x="380.0" y="78.8" font-size="11.5" fill="#145bb0" text-anchor="middle">for the period</text><text x="380.0" y="95.8" font-size="11.5" fill="#145bb0" text-anchor="middle">ending {1}.”</text>
+<rect x="536" y="14" width="210" height="46" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="641.0" y="32.8" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">English screen</text><text x="641.0" y="49.8" font-size="11.5" fill="#146849" text-anchor="middle">Dec 31, 2026</text>
+<rect x="536" y="72" width="210" height="46" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="641.0" y="90.8" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">other language</text><text x="641.0" y="107.8" font-size="11.5" fill="#146849" text-anchor="middle">31.12.2026</text>
+<path d="M226,65 H288" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z8b0)"/>
+<path d="M470,50 H503 V37 H532" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z8g1)"/>
+<path d="M470,82 H503 V95 H532" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z8g1)"/>
+<rect x="14" y="142" width="732" height="50" rx="8" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="30" y="163" font-size="12.5" fill="#12273e">ERR-3: the HL7 code, the same everywhere, for example 207</text>
+<text x="30" y="182" font-size="12.5" fill="#145bb0" font-weight="700">ERR-5: the application’s code, precise, but only its partners know it</text>
+</svg></div><figcaption>Figure 1 · The code is sent, not the sentence. Each application can show the text in its own language.</figcaption></figure>
+<div class="table-scroll"><table><thead><tr><th></th><th>ERR-3</th><th>ERR-5</th></tr></thead><tbody>
+<tr><td>Defined by</td><td>HL7, table 0357</td><td>the application, table 0533</td></tr>
+<tr><td>Use</td><td>required</td><td>optional</td></tr>
+<tr><td>Example</td><td><code>102</code> data type error</td><td><code>D117</code> deceased date before birth date</td></tr>
+<tr><td>Good for</td><td>automatic reaction of any system</td><td>help desk, precise text for the user</td></tr></tbody></table></div>
+
+<h2 id="ex"><span class="n">3 · Example</span>The deceased date</h2>
+<p>A rule says that the date of death must not be before the date of birth. HL7 has no code for that, the application has one:</p>
+<div class="msg"><div class="cap">General code in ERR-3, specific code in ERR-5</div><pre><code><span class="s">ERR</span>||PID^1^29~PID^1^7|207^Application internal error^HL70357|E|<span class="k">D117^Deceased date before birth date^99EHR</span>|||The date of death must not be before the date of birth.</code></pre></div>
+<p>The help desk searches for <code>D117</code> and knows at once which rule was broken. Two places are involved, so ERR-2 repeats.</p>
+
+<h2 id="traps"><span class="n">4 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“Table 0533 lists the standard application errors.”</strong> No. It is user-defined and has no suggested values.</li>
+<li><strong>“With ERR-5 present, ERR-3 can be left out.”</strong> No. ERR-3 is required.</li>
+<li><strong>“ERR-5 contains the text for the user.”</strong> The user text is ERR-8. ERR-5 is a code.</li></ul>
+
+<h2 id="quiz"><span class="n">5 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Who defines the values of ERR-5?</summary><p>The application or site.</p></details>
+<details><summary>What does the MessageFormat style add to a parameter?</summary><p>Its type, so that numbers and dates can be shown correctly in each language.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>ERR-5</strong> = own code, table 0533, no suggested values.</li><li><strong>Parameters</strong> go into ERR-6.</li><li><strong>ERR-3 general, ERR-5 specific.</strong> </li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading137">HL7 v2.8 §2.14.5.5</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.5.4.html">Previous: 2.14.5.4</a><a class="button" href="2.14.5.6.html">Next: 2.14.5.6</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.5.5</div></footer>
+</body>
+</html>

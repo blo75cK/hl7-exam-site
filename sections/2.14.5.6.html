@@ -1,1 +1,71 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.5.6 · ERR-6 Application Error Parameter (ST) 01816 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.5.6</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.5.6</div><h1>ERR-6 Application Error Parameter (ST) 01816</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading138">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.5.6 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.5.6</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.5.6: ERR-6 Application Error Parameter (ST) 01816, with diagrams and examples.">
+<title>2.14.5.6 · ERR-6 Application Error Parameter (ST) 01816 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.5.6</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.5.0.html">2.14.5.0 · ERR field definition</a><a href="2.14.5.1.html">2.14.5.1 · ERR-1 Error Code and Location 00024</a><a href="2.14.5.2.html">2.14.5.2 · ERR-2 Error Location (ERL) 01812</a><a href="2.14.5.3.html">2.14.5.3 · ERR-3 HL7 Error Code (CWE) 01813</a><a href="2.14.5.4.html">2.14.5.4 · ERR-4 Severity (ID) 01814</a><a href="2.14.5.5.html">2.14.5.5 · ERR-5 Application Error Code (CWE) 01815</a><a href="2.14.5.6.html" aria-current="page">2.14.5.6 · ERR-6 Application Error Parameter (ST) 01816</a><a href="2.14.5.7.html">2.14.5.7 · ERR-7 Diagnostic Information (TX) 01817</a><a href="2.14.5.8.html">2.14.5.8 · ERR-8 User Message (TX) 01818</a><a href="2.14.5.9.html">2.14.5.9 · ERR-9 Inform Person Indicator (CWE) 01819</a><a href="2.14.5.10.html">2.14.5.10 · ERR-10 Override Type (CWE) 01820</a><a href="2.14.5.11.html">2.14.5.11 · ERR-11 Override Reason Code (CWE) 01821</a><a href="2.14.5.12.html">2.14.5.12 · ERR-12 Help Desk Contact Point (XTN) 01822</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.5.6 · Detailed explanation</div>
+<h1>ERR-6 Application Error Parameter (ST) 01816</h1>
+<p class="lead">ERR-6 carries the values that complete the text of the application error code.</p>
+<div class="summary"><b>ERR-6</b> holds <b>additional information</b> to be used <b>together with ERR-5</b> to understand a particular error or warning. It is an <b>optional ST</b> that may repeat for up to <b>10 parameters</b>. The <b>order</b> of the repetitions decides which place in the text each value fills.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">The example of the standard</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>ERR-6</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>ST</b> · string data</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>Yes, up to 10 times</td></tr>
+<tr><td>Length</td><td><code>80#</code>: applications must store at least 80 characters; truncation follows the rules of the data type</td></tr>
+<tr><td>Item number</td><td><code>01816</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>Additional information to be used, together with the Application Error Code, to understand a particular error condition, warning etc. This field can repeat to allow for up to 10 parameters.</p></div>
+
+<h2 id="ex"><span class="n">2 · Example</span>The example of the standard</h2>
+<p>The code in ERR-5 stands for a text with two places. ERR-6 has two repetitions, <code>250</code> and <code>20021231</code>. A receiving application in the U.S. shows them as a dollar amount and a date:</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 232" role="img" aria-label="Two repetitions of ERR-6 are placed into the text at positions 0 and 1" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z9m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<text x="14" y="24" font-size="12" fill="#56677b" font-weight="700">ERR-6</text>
+<rect x="80" y="8" width="150" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="155.0" y="32.3" font-size="15" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">250</text>
+<text x="243" y="34" font-size="20" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">~</text>
+<rect x="256" y="8" width="190" height="40" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/><text x="351.0" y="32.3" font-size="15" fill="#6940a5" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">20021231</text>
+<text x="155" y="64" font-size="11.5" fill="#56677b" text-anchor="middle">1st repetition</text>
+<text x="351" y="64" font-size="11.5" fill="#56677b" text-anchor="middle">2nd repetition</text>
+<rect x="14" y="96" width="732" height="44" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="380" y="123" font-size="12.5" fill="#12273e" text-anchor="middle">The patient has a remaining deductible of <tspan fill="#145bb0" font-weight="700">{0, number, currency}</tspan> for the period ending <tspan fill="#6940a5" font-weight="700">{1, date, medium}</tspan>.</text>
+<path d="M380,144 V168" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z9m0)"/>
+<rect x="14" y="172" width="732" height="44" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/>
+<text x="380" y="199" font-size="13" fill="#12273e" text-anchor="middle">The patient has a remaining deductible of <tspan fill="#145bb0" font-weight="700">$250.00</tspan> for the period ending <tspan fill="#6940a5" font-weight="700">Dec 31, 2002</tspan>.</text>
+</svg></div><figcaption>Figure 1 · The repetitions fill the places in the text. The first repetition belongs to place 0.</figcaption></figure>
+<div class="msg"><div class="cap">The segment, with a local code for this text</div><pre><code><span class="s">ERR</span>|||0^Message accepted^HL70357|I|DED01^Remaining deductible^99PAY|<span class="k">250~20021231</span></code></pre></div>
+<p>Send the raw values, <code>250</code> and <code>20021231</code>, not <code>$250.00</code>. How to show them is decided by the receiver, for its user and language.</p>
+<div class="callout amber"><strong>Count from zero</strong><p>The places in the text start with <b>0</b>, but the repetitions of a field start with <b>1</b>. So place 0 takes repetition 1.</p></div>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“ERR-6 can stand alone.”</strong> It is meant to be used together with ERR-5. Without the code nobody knows the text.</li>
+<li><strong>“The parameters are separated by ^.”</strong> No. They are repetitions, separated by <code>~</code>.</li>
+<li><strong>“Any number of parameters is allowed.”</strong> No. At most 10.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which repetition fills place {1}?</summary><p>The second one.</p></details>
+<details><summary>Which data type do all parameters have in the message?</summary><p>ST, even if they are numbers or dates.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>ERR-6</strong> = values for the text of ERR-5.</li><li><strong>Repeats</strong> up to 10 times, order matters.</li><li><strong>Raw values,</strong> formatted by the receiver.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading138">HL7 v2.8 §2.14.5.6</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.5.5.html">Previous: 2.14.5.5</a><a class="button" href="2.14.5.7.html">Next: 2.14.5.7</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.5.6</div></footer>
+</body>
+</html>

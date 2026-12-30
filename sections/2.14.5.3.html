@@ -1,1 +1,94 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.5.3 · ERR-3 HL7 Error Code (CWE) 01813 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.5.3</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.5.3</div><h1>ERR-3 HL7 Error Code (CWE) 01813</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading135">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.5.3 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.5.3</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.5.3: ERR-3 HL7 Error Code (CWE) 01813, with diagrams and examples.">
+<title>2.14.5.3 · ERR-3 HL7 Error Code (CWE) 01813 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.5.3</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.5.0.html">2.14.5.0 · ERR field definition</a><a href="2.14.5.1.html">2.14.5.1 · ERR-1 Error Code and Location 00024</a><a href="2.14.5.2.html">2.14.5.2 · ERR-2 Error Location (ERL) 01812</a><a href="2.14.5.3.html" aria-current="page">2.14.5.3 · ERR-3 HL7 Error Code (CWE) 01813</a><a href="2.14.5.4.html">2.14.5.4 · ERR-4 Severity (ID) 01814</a><a href="2.14.5.5.html">2.14.5.5 · ERR-5 Application Error Code (CWE) 01815</a><a href="2.14.5.6.html">2.14.5.6 · ERR-6 Application Error Parameter (ST) 01816</a><a href="2.14.5.7.html">2.14.5.7 · ERR-7 Diagnostic Information (TX) 01817</a><a href="2.14.5.8.html">2.14.5.8 · ERR-8 User Message (TX) 01818</a><a href="2.14.5.9.html">2.14.5.9 · ERR-9 Inform Person Indicator (CWE) 01819</a><a href="2.14.5.10.html">2.14.5.10 · ERR-10 Override Type (CWE) 01820</a><a href="2.14.5.11.html">2.14.5.11 · ERR-11 Override Reason Code (CWE) 01821</a><a href="2.14.5.12.html">2.14.5.12 · ERR-12 Help Desk Contact Point (XTN) 01822</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.5.3 · Detailed explanation</div>
+<h1>ERR-3 HL7 Error Code (CWE) 01813</h1>
+<p class="lead">ERR-3 is the HL7 error code, the part of the error that every system can understand.</p>
+<div class="summary"><b>ERR-3</b> identifies the <b>HL7 (communications) error code</b>. It is <b>required</b>, has the data type <b>CWE</b> and takes its values from <b>HL7 Table 0357</b>: <b>0</b> success, <b>100 to 104</b> errors, <b>200 to 207</b> rejections. If the value is <b>0</b>, ERR-4 is <b>I</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#codes">All codes</a></li><li><a href="#ex">Code, text and coding system</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>ERR-3</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>CWE</b> · coded with exceptions</td></tr>
+<tr><td>Use</td><td><b>R</b> · required</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td>none stated in this table</td></tr>
+<tr><td>Code table</td><td>HL7 Table <b>0357</b></td></tr>
+<tr><td>Item number</td><td><code>01813</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>Identifies the HL7 (communications) error code. Refer to HL7 Table 0357, Message Error Condition Codes, for valid values.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 214" role="img" aria-label="Error codes 0, 100 to 104 and 200 to 207 with the typical answer" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="14" width="732" height="54" rx="10" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/>
+<text x="34" y="48" font-size="17" fill="#146849" font-weight="700" font-family="ui-monospace,Consolas,monospace">0</text>
+<text x="150" y="48" font-size="14" fill="#146849" font-weight="700">Success</text>
+<text x="260" y="48" font-size="12.5" fill="#12273e">message accepted</text>
+<text x="728" y="48" font-size="12" fill="#56677b" text-anchor="end">optional, AA already says it</text>
+<rect x="14" y="78" width="732" height="54" rx="10" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/>
+<text x="34" y="112" font-size="17" fill="#855000" font-weight="700" font-family="ui-monospace,Consolas,monospace">100–104</text>
+<text x="150" y="112" font-size="14" fill="#855000" font-weight="700">Error</text>
+<text x="260" y="112" font-size="12.5" fill="#12273e">the content is wrong</text>
+<text x="728" y="112" font-size="12" fill="#56677b" text-anchor="end">correct the message</text>
+<rect x="14" y="142" width="732" height="54" rx="10" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/>
+<text x="34" y="176" font-size="17" fill="#a33241" font-weight="700" font-family="ui-monospace,Consolas,monospace">200–207</text>
+<text x="150" y="176" font-size="14" fill="#a33241" font-weight="700">Rejection</text>
+<text x="260" y="176" font-size="12.5" fill="#12273e">not supported, not found or internal problem</text>
+<text x="728" y="176" font-size="12" fill="#56677b" text-anchor="end">correct, or try again later</text>
+</svg></div><figcaption>Figure 1 · Table 0357 has three families. The first digit tells which one.</figcaption></figure>
+
+<h2 id="codes"><span class="n">2 · Table 0357</span>All codes</h2>
+<div class="table-scroll"><table><thead><tr><th>Code</th><th>Description</th><th>Comment</th></tr></thead><tbody>
+<tr><td><b>0</b></td><td>Message accepted</td><td>Success. Optional; for systems that must always return a status code</td></tr>
+<tr><td><b>100</b></td><td>Segment sequence error</td><td>Segments not in the proper order, or required segments missing</td></tr>
+<tr><td><b>101</b></td><td>Required field missing</td><td>A required field is missing from a segment</td></tr>
+<tr><td><b>102</b></td><td>Data type error</td><td>For example letters in an NM field</td></tr>
+<tr><td><b>103</b></td><td>Table value not found</td><td>No match for a value of type ID or IS in its table</td></tr>
+<tr><td><b>104</b></td><td>Value too long</td><td>Longer than the normative length, or than the application can handle</td></tr>
+<tr><td><b>200</b></td><td>Unsupported message type</td><td>Rejection</td></tr>
+<tr><td><b>201</b></td><td>Unsupported event code</td><td>Rejection</td></tr>
+<tr><td><b>202</b></td><td>Unsupported processing id</td><td>Rejection</td></tr>
+<tr><td><b>203</b></td><td>Unsupported version id</td><td>Rejection</td></tr>
+<tr><td><b>204</b></td><td>Unknown key identifier</td><td>Patient, order etc. not found; for transactions other than additions</td></tr>
+<tr><td><b>205</b></td><td>Duplicate key identifier</td><td>Patient, order etc. already exists; for additions</td></tr>
+<tr><td><b>206</b></td><td>Application record locked</td><td>Transaction not possible at the storage level</td></tr>
+<tr><td><b>207</b></td><td>Application internal error</td><td>Catch-all for errors not covered by other codes</td></tr></tbody></table></div>
+
+<h2 id="ex"><span class="n">3 · Example</span>Code, text and coding system</h2>
+<div class="msg"><div class="cap">A letter in the date of birth</div><pre><code><span class="s">ERR</span>||PID^1^7|<span class="k">102^Data type error^HL70357</span>|E||||The date of birth must be a date.</code></pre></div>
+<p>Component 1 is the code, component 2 the text, component 3 the coding system. For HL7 tables the coding system is written <code>HL7</code> plus the table number: <code>HL70357</code>.</p>
+<div class="callout"><strong>204 or 205?</strong><p><b>204</b>: I should <b>change</b> something and cannot find it. <b>205</b>: I should <b>add</b> something and it is already there.</p></div>
+
+<h2 id="traps"><span class="n">4 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“Code 103 means that a field is missing.”</strong> No. 101 is the missing field. 103 is a value that is not in the table.</li>
+<li><strong>“ERR-3 holds the application’s own codes.”</strong> No. Those go into ERR-5.</li>
+<li><strong>“Code 0 must be sent after every success.”</strong> No. It is optional, because AA conveys success.</li>
+<li><strong>“207 means that the message has a format error.”</strong> No. It is the catch-all for internal errors.</li></ul>
+
+<h2 id="quiz"><span class="n">5 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>An ADT^A08 arrives for an unknown patient. Which code?</summary><p>204, unknown key identifier.</p></details>
+<details><summary>The version in MSH-12 is not supported. Which code?</summary><p>203</p></details>
+<details><summary>Which segment order problem code exists?</summary><p>100, segment sequence error. It also covers missing required segments.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>0 success, 1xx error, 2xx rejection.</strong> </li><li><strong>101</strong> missing, <b>102</b> wrong type, <b>103</b> not in table, <b>104</b> too long.</li><li><strong>204</strong> not found, <b>205</b> already there.</li><li><strong>Required,</strong> CWE, <code>HL70357</code>.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading135">HL7 v2.8 §2.14.5.3</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.5.2.html">Previous: 2.14.5.2</a><a class="button" href="2.14.5.4.html">Next: 2.14.5.4</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.5.3</div></footer>
+</body>
+</html>

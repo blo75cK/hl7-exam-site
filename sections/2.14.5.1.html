@@ -1,1 +1,67 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.5.1 · ERR-1 Error Code and Location 00024 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.5.1</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.5.1</div><h1>ERR-1 Error Code and Location 00024</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading133">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.5.1 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.5.1</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.5.1: ERR-1 Error Code and Location 00024, with diagrams and examples.">
+<title>2.14.5.1 · ERR-1 Error Code and Location 00024 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.5.1</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.5.0.html">2.14.5.0 · ERR field definition</a><a href="2.14.5.1.html" aria-current="page">2.14.5.1 · ERR-1 Error Code and Location 00024</a><a href="2.14.5.2.html">2.14.5.2 · ERR-2 Error Location (ERL) 01812</a><a href="2.14.5.3.html">2.14.5.3 · ERR-3 HL7 Error Code (CWE) 01813</a><a href="2.14.5.4.html">2.14.5.4 · ERR-4 Severity (ID) 01814</a><a href="2.14.5.5.html">2.14.5.5 · ERR-5 Application Error Code (CWE) 01815</a><a href="2.14.5.6.html">2.14.5.6 · ERR-6 Application Error Parameter (ST) 01816</a><a href="2.14.5.7.html">2.14.5.7 · ERR-7 Diagnostic Information (TX) 01817</a><a href="2.14.5.8.html">2.14.5.8 · ERR-8 User Message (TX) 01818</a><a href="2.14.5.9.html">2.14.5.9 · ERR-9 Inform Person Indicator (CWE) 01819</a><a href="2.14.5.10.html">2.14.5.10 · ERR-10 Override Type (CWE) 01820</a><a href="2.14.5.11.html">2.14.5.11 · ERR-11 Override Reason Code (CWE) 01821</a><a href="2.14.5.12.html">2.14.5.12 · ERR-12 Help Desk Contact Point (XTN) 01822</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.5.1 · Detailed explanation</div>
+<h1>ERR-1 Error Code and Location 00024</h1>
+<p class="lead">ERR-1 is gone. Its two jobs were taken over by ERR-2 and ERR-3.</p>
+<div class="summary"><b>ERR-1</b> Error Code and Location was <b>deprecated in v2.4</b> and <b>withdrawn in v2.7</b>. Use <b>ERR-2</b> for the location and <b>ERR-3</b> for the code. The position still exists, so the field stays <b>empty</b> in v2.8 messages.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#steps">Deprecated first, withdrawn later</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>ERR-1</th></tr></thead><tbody>
+<tr><td>Data type</td><td>none (removed)</td></tr>
+<tr><td>Use</td><td><b>W</b> · withdrawn</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td>none stated in this table</td></tr>
+<tr><td>Item number</td><td><code>00024</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>This field was deprecated in V2.4 and is withdrawn in V2.7. Refer to ERR-2 and ERR-3 instead.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 176" role="img" aria-label="The old field ERR-1 combined location and code; since v2.7 ERR-2 holds the location and ERR-3 the code" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z4g0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker></defs>
+<rect x="14" y="52" width="240" height="66" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4" stroke-dasharray="5 3"/><text x="134.0" y="80.8" font-size="12" fill="#a33241" font-weight="700" text-anchor="middle">ERR-1</text><text x="134.0" y="97.8" font-size="11.5" fill="#a33241" text-anchor="middle">location and code in one field</text>
+<rect x="430" y="20" width="316" height="54" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="588.0" y="42.8" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">ERR-2 Error Location</text><text x="588.0" y="59.8" font-size="11.5" fill="#146849" text-anchor="middle">data type ERL, up to six levels</text>
+<rect x="430" y="98" width="316" height="54" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="588.0" y="120.8" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">ERR-3 HL7 Error Code</text><text x="588.0" y="137.8" font-size="11.5" fill="#146849" text-anchor="middle">data type CWE, table 0357</text>
+<path d="M256,74 H340 V47 H426" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z4g0)"/>
+<path d="M256,96 H340 V125 H426" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z4g0)"/>
+</svg></div><figcaption>Figure 1 · One old field became two better ones.</figcaption></figure>
+
+<h2 id="steps"><span class="n">2 · History</span>Deprecated first, withdrawn later</h2>
+<div class="table-scroll"><table><thead><tr><th>Version</th><th>Status</th><th>What it means</th></tr></thead><tbody>
+<tr><td>2.4</td><td>deprecated</td><td>still described, but do not use it in new interfaces</td></tr>
+<tr><td>2.7</td><td>withdrawn</td><td>the definition has been removed from the standard</td></tr>
+<tr><td>2.8</td><td><code>W</code> in the table</td><td>only number, name and item number are left</td></tr></tbody></table></div>
+<p>This is the normal way a field disappears in HL7. <a href="2.8.3.html">§2.8.3</a> describes deprecation and <a href="2.8.4.html">§2.8.4</a> removal. The number 1 is never given to another field.</p>
+<div class="msg"><div class="cap">Two separators after ERR: field 1 is empty</div><pre><code><span class="s">ERR</span>||PID^1^7|102^Data type error^HL70357|E</code></pre></div>
+<div class="callout amber"><strong>You will still meet it</strong><p>Older systems send ERR-1, and <a href="2.9.3.3.html">§2.9.3.3</a> still mentions it. A receiver of v2.8 messages must not expect anything there.</p></div>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“ERR-1 was withdrawn in v2.4.”</strong> No. It was <b>deprecated</b> in 2.4 and <b>withdrawn</b> in 2.7.</li>
+<li><strong>“Because ERR-1 is withdrawn, ERR-2 becomes the first field.”</strong> No. Field numbers never move. ERR-1 stays empty.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which fields replace ERR-1?</summary><p>ERR-2 (location) and ERR-3 (code).</p></details>
+<details><summary>Why do ERR segments start with <code>ERR||</code>?</summary><p>Because the withdrawn field 1 stays empty.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Deprecated 2.4,</strong> withdrawn 2.7.</li><li><strong>Now:</strong> ERR-2 where, ERR-3 what.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading133">HL7 v2.8 §2.14.5.1</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.5.0.html">Previous: 2.14.5.0</a><a class="button" href="2.14.5.2.html">Next: 2.14.5.2</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.5.1</div></footer>
+</body>
+</html>

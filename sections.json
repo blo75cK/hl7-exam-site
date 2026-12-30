@@ -753,85 +753,85 @@
     "number": "2.14.5",
     "title": "ERR - error segment",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading131",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.5.0",
     "title": "ERR field definition",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading132",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.5.1",
     "title": "ERR-1 Error Code and Location 00024",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading133",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.5.2",
     "title": "ERR-2 Error Location (ERL) 01812",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading134",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.5.3",
     "title": "ERR-3 HL7 Error Code (CWE) 01813",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading135",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.5.4",
     "title": "ERR-4 Severity (ID) 01814",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading136",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.5.5",
     "title": "ERR-5 Application Error Code (CWE) 01815",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading137",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.5.6",
     "title": "ERR-6 Application Error Parameter (ST) 01816",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading138",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.5.7",
     "title": "ERR-7 Diagnostic Information (TX) 01817",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading139",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.5.8",
     "title": "ERR-8 User Message (TX) 01818",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading140",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.5.9",
     "title": "ERR-9 Inform Person Indicator (CWE) 01819",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading141",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.5.10",
     "title": "ERR-10 Override Type (CWE) 01820",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading142",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.5.11",
     "title": "ERR-11 Override Reason Code (CWE) 01821",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading143",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.5.12",
     "title": "ERR-12 Help Desk Contact Point (XTN) 01822",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading144",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.6",

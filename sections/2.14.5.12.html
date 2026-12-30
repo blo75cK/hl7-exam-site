@@ -1,1 +1,87 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.5.12 · ERR-12 Help Desk Contact Point (XTN) 01822 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.5.12</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.5.12</div><h1>ERR-12 Help Desk Contact Point (XTN) 01822</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading144">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.5.12 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.5.12</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.5.12: ERR-12 Help Desk Contact Point (XTN) 01822, with diagrams and examples.">
+<title>2.14.5.12 · ERR-12 Help Desk Contact Point (XTN) 01822 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.5.12</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.5.0.html">2.14.5.0 · ERR field definition</a><a href="2.14.5.1.html">2.14.5.1 · ERR-1 Error Code and Location 00024</a><a href="2.14.5.2.html">2.14.5.2 · ERR-2 Error Location (ERL) 01812</a><a href="2.14.5.3.html">2.14.5.3 · ERR-3 HL7 Error Code (CWE) 01813</a><a href="2.14.5.4.html">2.14.5.4 · ERR-4 Severity (ID) 01814</a><a href="2.14.5.5.html">2.14.5.5 · ERR-5 Application Error Code (CWE) 01815</a><a href="2.14.5.6.html">2.14.5.6 · ERR-6 Application Error Parameter (ST) 01816</a><a href="2.14.5.7.html">2.14.5.7 · ERR-7 Diagnostic Information (TX) 01817</a><a href="2.14.5.8.html">2.14.5.8 · ERR-8 User Message (TX) 01818</a><a href="2.14.5.9.html">2.14.5.9 · ERR-9 Inform Person Indicator (CWE) 01819</a><a href="2.14.5.10.html">2.14.5.10 · ERR-10 Override Type (CWE) 01820</a><a href="2.14.5.11.html">2.14.5.11 · ERR-11 Override Reason Code (CWE) 01821</a><a href="2.14.5.12.html" aria-current="page">2.14.5.12 · ERR-12 Help Desk Contact Point (XTN) 01822</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.5.12 · Detailed explanation</div>
+<h1>ERR-12 Help Desk Contact Point (XTN) 01822</h1>
+<p class="lead">ERR-12 tells the user how to reach the help desk for this error.</p>
+<div class="summary"><b>ERR-12</b> lists <b>phone, e-mail, fax and other relevant numbers for helpdesk support</b> related to the specified error. It is an <b>optional, repeating XTN</b>, one repetition per contact.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">A phone number and an e-mail address</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>ERR-12</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>XTN</b> · extended telecommunication number</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>Yes</td></tr>
+<tr><td>Length</td><td>none stated in this table</td></tr>
+<tr><td>Item number</td><td><code>01822</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>Lists phone, e-mail, fax, and other relevant numbers for helpdesk support related to the specified error.</p></div>
+
+<h2 id="ex"><span class="n">2 · Example</span>A phone number and an e-mail address</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 168" role="img" aria-label="An XTN value for a phone number and one for an e-mail address, component by component" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<text x="14" y="56" font-size="13" fill="#145bb0" font-weight="700">phone</text>
+<rect x="84" y="34" width="40.2" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="104.1" y="55.5" font-size="13" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">WPN</text>
+<text x="104.1" y="27" font-size="11" fill="#56677b" text-anchor="middle">2</text>
+<rect x="127.2" y="34" width="34" height="34" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="2"/>
+<text x="144.2" y="55.5" font-size="13" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">PH</text>
+<text x="144.2" y="27" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">3</text>
+<rect x="164.2" y="34" width="34" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="181.2" y="55.5" font-size="13" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace"></text>
+<text x="181.2" y="27" font-size="11" fill="#56677b" text-anchor="middle">4</text>
+<rect x="201.2" y="34" width="34" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="218.2" y="55.5" font-size="13" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace"></text>
+<text x="218.2" y="27" font-size="11" fill="#56677b" text-anchor="middle">5</text>
+<rect x="238.2" y="34" width="40.2" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="258.3" y="55.5" font-size="13" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">555</text>
+<text x="258.3" y="27" font-size="11" fill="#56677b" text-anchor="middle">6</text>
+<rect x="281.4" y="34" width="72.4" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="317.6" y="55.5" font-size="13" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">5550199</text>
+<text x="317.6" y="27" font-size="11" fill="#56677b" text-anchor="middle">7</text>
+<text x="14" y="128" font-size="13" fill="#6940a5" font-weight="700">e-mail</text>
+<rect x="84" y="106" width="40.2" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="104.1" y="127.5" font-size="13" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">WPN</text>
+<text x="104.1" y="99" font-size="11" fill="#56677b" text-anchor="middle">2</text>
+<rect x="127.2" y="106" width="80.5" height="34" rx="5" fill="#f4effc" stroke="#6940a5" stroke-width="2"/>
+<text x="167.4" y="127.5" font-size="13" fill="#6940a5" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">Internet</text>
+<text x="167.4" y="99" font-size="11" fill="#6940a5" font-weight="700" text-anchor="middle">3</text>
+<rect x="210.7" y="106" width="185.3" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="303.3" y="127.5" font-size="13" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">help@drughist.example</text>
+<text x="303.3" y="99" font-size="11" fill="#56677b" text-anchor="middle">4</text>
+</svg></div><figcaption>Figure 1 · Two repetitions, two kinds of contact. Component 3 tells which kind it is.</figcaption></figure>
+<div class="msg"><div class="cap">Two contacts in one field</div><pre><code><span class="s">ERR</span>|||207^Application internal error^HL70357|F||||The system is not available.||||<span class="k">^WPN^PH^^^555^5550199~^WPN^Internet^help@drughist.example</span></code></pre></div>
+<p>In an XTN component 1 is withdrawn and stays empty. Component 2 is the use (<code>WPN</code>, work number), component 3 the equipment (<code>PH</code> telephone, <code>FX</code> fax, <code>Internet</code>), component 4 an address, components 6 and 7 area code and local number.</p>
+<p>In the use case of the standard, the contact data is stored in a database and the most current entry is sent with every error. Nobody has to maintain phone numbers in all the sending applications.</p>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“ERR-12 is the phone number of the patient.”</strong> No. It is the contact of the help desk.</li>
+<li><strong>“A second number needs a second ERR segment.”</strong> No. The field repeats.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which component of XTN holds an e-mail address?</summary><p>Component 4, Communication Address.</p></details>
+<details><summary>Which data type does ERR-12 have?</summary><p>XTN, extended telecommunication number.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>ERR-12</strong> = help desk contact, XTN, repeating.</li><li><strong>Phone:</strong> components 6 and 7. <b>E-mail:</b> component 4.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading144">HL7 v2.8 §2.14.5.12</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.5.11.html">Previous: 2.14.5.11</a><a class="button" href="2.14.6.html">Next: 2.14.6</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.5.12</div></footer>
+</body>
+</html>

@@ -1,1 +1,68 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.5.7 · ERR-7 Diagnostic Information (TX) 01817 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.5.7</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.5.7</div><h1>ERR-7 Diagnostic Information (TX) 01817</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading139">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.5.7 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.5.7</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.5.7: ERR-7 Diagnostic Information (TX) 01817, with diagrams and examples.">
+<title>2.14.5.7 · ERR-7 Diagnostic Information (TX) 01817 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.5.7</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.5.0.html">2.14.5.0 · ERR field definition</a><a href="2.14.5.1.html">2.14.5.1 · ERR-1 Error Code and Location 00024</a><a href="2.14.5.2.html">2.14.5.2 · ERR-2 Error Location (ERL) 01812</a><a href="2.14.5.3.html">2.14.5.3 · ERR-3 HL7 Error Code (CWE) 01813</a><a href="2.14.5.4.html">2.14.5.4 · ERR-4 Severity (ID) 01814</a><a href="2.14.5.5.html">2.14.5.5 · ERR-5 Application Error Code (CWE) 01815</a><a href="2.14.5.6.html">2.14.5.6 · ERR-6 Application Error Parameter (ST) 01816</a><a href="2.14.5.7.html" aria-current="page">2.14.5.7 · ERR-7 Diagnostic Information (TX) 01817</a><a href="2.14.5.8.html">2.14.5.8 · ERR-8 User Message (TX) 01818</a><a href="2.14.5.9.html">2.14.5.9 · ERR-9 Inform Person Indicator (CWE) 01819</a><a href="2.14.5.10.html">2.14.5.10 · ERR-10 Override Type (CWE) 01820</a><a href="2.14.5.11.html">2.14.5.11 · ERR-11 Override Reason Code (CWE) 01821</a><a href="2.14.5.12.html">2.14.5.12 · ERR-12 Help Desk Contact Point (XTN) 01822</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.5.7 · Detailed explanation</div>
+<h1>ERR-7 Diagnostic Information (TX) 01817</h1>
+<p class="lead">ERR-7 is the technical detail for the people who look for the cause.</p>
+<div class="summary"><b>ERR-7</b> contains information that <b>help desk or other support personnel</b> may use to <b>diagnose</b> a problem. It is an <b>optional TX</b>. Applications must be able to store at least <b>2048</b> characters, the largest length in this segment. Longer text may be truncated.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">An exception in the receiving system</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>ERR-7</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>TX</b> · text data</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td><code>2048#</code>: applications must store at least 2048 characters; truncation follows the rules of the data type</td></tr>
+<tr><td>Item number</td><td><code>01817</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>Information that may be used by help desk or other support personnel to diagnose a problem.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 190" role="img" aria-label="ERR-7 goes to the help desk, ERR-8 to the user" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z10a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#855000"/></marker><marker id="z10g1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker></defs>
+<rect x="14" y="66" width="130" height="52" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/><text x="79.0" y="96.3" font-size="12" fill="#a33241" font-weight="700" text-anchor="middle">one error</text>
+<rect x="210" y="14" width="536" height="68" rx="10" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/>
+<text x="226" y="38" font-size="13" fill="#855000" font-weight="700">ERR-7 · for the help desk</text>
+<text x="226" y="62" font-size="12" fill="#12273e" font-family="ui-monospace,Consolas,monospace">NullPointerException at RxdStore.java:212; session 88A1; db=PH02</text>
+<rect x="210" y="104" width="536" height="68" rx="10" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/>
+<text x="226" y="128" font-size="13" fill="#146849" font-weight="700">ERR-8 · for the user</text>
+<text x="226" y="152" font-size="12.5" fill="#12273e">“The dispense could not be stored. Please try again in a few minutes.”</text>
+<path d="M146,82 H176 V48 H206" fill="none" stroke="#855000" stroke-width="1.8" marker-end="url(#z10a0)"/>
+<path d="M146,102 H176 V138 H206" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z10g1)"/>
+</svg></div><figcaption>Figure 1 · Two texts for two readers. Never show ERR-7 to a user, and never expect ERR-8 to be enough for support.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>An exception in the receiving system</h2>
+<div class="msg"><div class="cap">Technical text in ERR-7, plain text in ERR-8</div><pre><code><span class="s">ERR</span>|||207^Application internal error^HL70357|E|||<span class="k">NullPointerException at RxdStore.java:212; session 88A1; db=PH02</span>|The dispense could not be stored. Please try again in a few minutes.</code></pre></div>
+<p>In the use case of the standard, the program throws an exception with a large amount of detail. The receiving application puts it into the reply. When the user calls the help desk, the staff ask for this text.</p>
+<p>There is one place where ERR-7 has a fixed role: if a <b>UAC</b> segment is refused, ERR-3 is 207 and ERR-7 reports the specific reason, such as “User credentials expired” (<a href="2.14.15.html">§2.14.15</a>).</p>
+<div class="callout amber"><strong>Be careful what you reveal</strong><p>Diagnostic text can contain server names, queries or patient data. Decide which details may leave your system. This is advice, not a rule of the standard.</p></div>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“ERR-7 is shown to the user.”</strong> No. The user text is ERR-8.</li>
+<li><strong>“ERR-7 must be coded.”</strong> No. It is free text. Codes are in ERR-3 and ERR-5.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which conformance length does ERR-7 have?</summary><p>2048#</p></details>
+<details><summary>Which ERR field reports expired user credentials?</summary><p>ERR-7, with ERR-3 = 207.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>ERR-7</strong> = for support, TX, 2048#.</li><li><strong>ERR-8</strong> = for the user, TX, 250#.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading139">HL7 v2.8 §2.14.5.7</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.5.6.html">Previous: 2.14.5.6</a><a class="button" href="2.14.5.8.html">Next: 2.14.5.8</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.5.7</div></footer>
+</body>
+</html>

@@ -1,1 +1,96 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.5.4 · ERR-4 Severity (ID) 01814 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.5.4</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.5.4</div><h1>ERR-4 Severity (ID) 01814</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading136">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.5.4 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.5.4</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.5.4: ERR-4 Severity (ID) 01814, with diagrams and examples.">
+<title>2.14.5.4 · ERR-4 Severity (ID) 01814 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.5.4</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.5.0.html">2.14.5.0 · ERR field definition</a><a href="2.14.5.1.html">2.14.5.1 · ERR-1 Error Code and Location 00024</a><a href="2.14.5.2.html">2.14.5.2 · ERR-2 Error Location (ERL) 01812</a><a href="2.14.5.3.html">2.14.5.3 · ERR-3 HL7 Error Code (CWE) 01813</a><a href="2.14.5.4.html" aria-current="page">2.14.5.4 · ERR-4 Severity (ID) 01814</a><a href="2.14.5.5.html">2.14.5.5 · ERR-5 Application Error Code (CWE) 01815</a><a href="2.14.5.6.html">2.14.5.6 · ERR-6 Application Error Parameter (ST) 01816</a><a href="2.14.5.7.html">2.14.5.7 · ERR-7 Diagnostic Information (TX) 01817</a><a href="2.14.5.8.html">2.14.5.8 · ERR-8 User Message (TX) 01818</a><a href="2.14.5.9.html">2.14.5.9 · ERR-9 Inform Person Indicator (CWE) 01819</a><a href="2.14.5.10.html">2.14.5.10 · ERR-10 Override Type (CWE) 01820</a><a href="2.14.5.11.html">2.14.5.11 · ERR-11 Override Reason Code (CWE) 01821</a><a href="2.14.5.12.html">2.14.5.12 · ERR-12 Help Desk Contact Point (XTN) 01822</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.5.4 · Detailed explanation</div>
+<h1>ERR-4 Severity (ID) 01814</h1>
+<p class="lead">ERR-4 tells how serious the problem is: information, warning, error or fatal error.</p>
+<div class="summary"><b>ERR-4</b> identifies the <b>severity</b> of an application error. It is a <b>required ID</b> of one character from <b>HL7 Table 0516</b>: <b>I</b> Information, <b>W</b> Warning, <b>E</b> Error, <b>F</b> Fatal Error. If <b>ERR-3 is 0</b>, ERR-4 is <b>I</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">The two examples of the standard</a></li><li><a href="#msa">Severity and MSA-1</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>ERR-4</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>ID</b> · coded value, HL7-defined table</td></tr>
+<tr><td>Use</td><td><b>R</b> · required</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td><code>1..1</code>: exactly 1 character</td></tr>
+<tr><td>Code table</td><td>HL7 Table <b>0516</b></td></tr>
+<tr><td>Item number</td><td><code>01814</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>Identifies the severity of an application error. Knowing if something is an error, a warning or information is intrinsic to how an application handles the content. Refer to HL7 Table 0516, Error Severity, for valid values. If ERR-3 has the value “0”, ERR-4 will have the value “I”.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 196" role="img" aria-label="Four severities from information to fatal error, divided by whether the transaction was successful" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="42" width="172" height="108" rx="10" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="100" y="74" font-size="22" fill="#145bb0" font-weight="700" text-anchor="middle">I</text>
+<text x="100" y="96" font-size="13" fill="#145bb0" font-weight="700" text-anchor="middle">Information</text>
+<text x="100" y="118" font-size="12" fill="#12273e" text-anchor="middle">successful,</text>
+<text x="100" y="135" font-size="12" fill="#12273e" text-anchor="middle">something to know</text>
+<rect x="199" y="42" width="172" height="108" rx="10" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/>
+<text x="285" y="74" font-size="22" fill="#855000" font-weight="700" text-anchor="middle">W</text>
+<text x="285" y="96" font-size="13" fill="#855000" font-weight="700" text-anchor="middle">Warning</text>
+<text x="285" y="118" font-size="12" fill="#12273e" text-anchor="middle">successful,</text>
+<text x="285" y="135" font-size="12" fill="#12273e" text-anchor="middle">but there may be issues</text>
+<rect x="392" y="42" width="172" height="108" rx="10" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/>
+<text x="478" y="74" font-size="22" fill="#a33241" font-weight="700" text-anchor="middle">E</text>
+<text x="478" y="96" font-size="13" fill="#a33241" font-weight="700" text-anchor="middle">Error</text>
+<text x="478" y="118" font-size="12" fill="#12273e" text-anchor="middle">transaction</text>
+<text x="478" y="135" font-size="12" fill="#12273e" text-anchor="middle">unsuccessful</text>
+<rect x="577" y="42" width="172" height="108" rx="10" fill="#12273e" stroke="#12273e" stroke-width="1.4"/>
+<text x="663" y="74" font-size="22" fill="#fff" font-weight="700" text-anchor="middle">F</text>
+<text x="663" y="96" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">Fatal Error</text>
+<text x="663" y="118" font-size="12" fill="#fff" text-anchor="middle">not processed:</text>
+<text x="663" y="135" font-size="12" fill="#fff" text-anchor="middle">application or network</text>
+<line x1="380" y1="14" x2="380" y2="182" stroke="#56677b" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="190" y="28" font-size="12.5" fill="#146849" font-weight="700" text-anchor="middle">transaction successful</text>
+<text x="570" y="28" font-size="12.5" fill="#a33241" font-weight="700" text-anchor="middle">transaction not successful</text>
+<text x="190" y="176" font-size="12" fill="#12273e" text-anchor="middle">inform the user, go on</text>
+<text x="570" y="176" font-size="12" fill="#12273e" text-anchor="middle">correct or repeat</text>
+</svg></div><figcaption>Figure 1 · The line between W and E matters most: on the left the transaction went through, on the right it did not.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Examples</span>The two examples of the standard</h2>
+<div class="table-scroll"><table><thead><tr><th>Severity</th><th>Example</th></tr></thead><tbody>
+<tr><td><b>W</b> Warning</td><td>Notes were present but were ignored, because they could not be processed automatically. Information could have been missed.</td></tr>
+<tr><td><b>I</b> Information</td><td>A payor answers a claim and adds that the remaining coverage is under the limit.</td></tr></tbody></table></div>
+<div class="msg"><div class="cap">A warning and an information from two different replies</div><pre><code><span class="s">ERR</span>||NTE^1|207^Application internal error^HL70357|<span class="k">W</span>||||The notes were not stored.
+<span class="s">ERR</span>|||0^Message accepted^HL70357|<span class="k">I</span>||||Remaining coverage: 250.00</code></pre></div>
+<p>With <b>W</b> and <b>I</b> the transaction was successful. The first message was stored, only its notes were not.</p>
+
+<h2 id="msa"><span class="n">3 · Together</span>Severity and MSA-1</h2>
+<p>Severity belongs to <b>one ERR</b>, the code in <code>MSA-1</code> to the <b>whole message</b>. A sensible combination, as advice:</p>
+<div class="table-scroll"><table><thead><tr><th>ERR-4 in the reply</th><th>MSA-1 (application level)</th></tr></thead><tbody>
+<tr><td>only I or W</td><td><span class="code ok">AA</span></td></tr>
+<tr><td>at least one E</td><td><span class="code err">AE</span> or <span class="code rej">AR</span></td></tr>
+<tr><td>F</td><td><span class="code rej">AR</span></td></tr></tbody></table></div>
+
+<h2 id="traps"><span class="n">4 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“W means that the transaction failed.”</strong> No. With a warning the transaction was successful.</li>
+<li><strong>“F is a formatting error.”</strong> No. F is a fatal error: the message was not processed because of an application or network failure.</li>
+<li><strong>“ERR-4 is optional, E is assumed.”</strong> No. ERR-4 is required.</li></ul>
+
+<h2 id="quiz"><span class="n">5 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which severity goes with ERR-3 = 0?</summary><p>I</p></details>
+<details><summary>Which table is used?</summary><p>HL7 Table 0516, Error Severity.</p></details>
+<details><summary>Which two severities mean “successful”?</summary><p>W and I.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>I, W</strong> = successful. <b>E, F</b> = not.</li><li><strong>Table 0516,</strong> required.</li><li><strong>ERR-3 = 0 → ERR-4 = I.</strong> </li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading136">HL7 v2.8 §2.14.5.4</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.5.3.html">Previous: 2.14.5.3</a><a class="button" href="2.14.5.5.html">Next: 2.14.5.5</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.5.4</div></footer>
+</body>
+</html>

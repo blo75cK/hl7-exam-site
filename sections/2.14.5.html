@@ -1,1 +1,140 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.5 · ERR - error segment · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.5</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.5</div><h1>ERR - error segment</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading131">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.5 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.5</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.5: ERR - error segment, with diagrams and examples.">
+<title>2.14.5 · ERR - error segment · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.5</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html" aria-current="page">2.14.5 · ERR - error segment</a><a href="2.14.5.0.html">2.14.5.0 · ERR field definition</a><a href="2.14.5.1.html">2.14.5.1 · ERR-1 Error Code and Location 00024</a><a href="2.14.5.2.html">2.14.5.2 · ERR-2 Error Location (ERL) 01812</a><a href="2.14.5.3.html">2.14.5.3 · ERR-3 HL7 Error Code (CWE) 01813</a><a href="2.14.5.4.html">2.14.5.4 · ERR-4 Severity (ID) 01814</a><a href="2.14.5.5.html">2.14.5.5 · ERR-5 Application Error Code (CWE) 01815</a><a href="2.14.5.6.html">2.14.5.6 · ERR-6 Application Error Parameter (ST) 01816</a><a href="2.14.5.7.html">2.14.5.7 · ERR-7 Diagnostic Information (TX) 01817</a><a href="2.14.5.8.html">2.14.5.8 · ERR-8 User Message (TX) 01818</a><a href="2.14.5.9.html">2.14.5.9 · ERR-9 Inform Person Indicator (CWE) 01819</a><a href="2.14.5.10.html">2.14.5.10 · ERR-10 Override Type (CWE) 01820</a><a href="2.14.5.11.html">2.14.5.11 · ERR-11 Override Reason Code (CWE) 01821</a><a href="2.14.5.12.html">2.14.5.12 · ERR-12 Help Desk Contact Point (XTN) 01822</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.5 · Detailed explanation</div>
+<h1>ERR - error segment</h1>
+<p class="lead">ERR explains what went wrong, where, how serious it is, and what can be done about it.</p>
+<div class="summary">The <b>ERR</b> segment adds <b>error comments to acknowledgment messages</b>. <b>MSA-1</b> gives only the overall result; <b>ERR</b> gives the details. It may <b>repeat</b>, once per error, warning or information. Two fields are required: <b>ERR-3</b>, the HL7 error code (table 0357), and <b>ERR-4</b>, the severity (table 0516). <b>ERR-2</b> says where the problem is. <b>ERR-1</b> is <b>withdrawn</b>. Other fields carry the application’s own code, texts, override options and the help desk contact.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#what">What ERR adds to MSA</a></li><li><a href="#ex">A dispense that cannot be processed</a></li><li><a href="#uses">The eleven use cases of the standard</a></li><li><a href="#chain">ERR and OVR work together</a></li><li><a href="#refs">Old references to ERR</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="what"><span class="n">1 · Purpose</span>What ERR adds to MSA</h2>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>The ERR segment is used to add error comments to acknowledgment messages.</p></div>
+<p><code>MSA|AE</code> says “error” and nothing more. The user cannot correct anything with that. ERR tells the rest, and it does so for different readers at once:</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 300" role="img" aria-label="Who reads which field of ERR: the program reads 2 to 6, the user reads 8, the help desk reads 5, 7 and 12, and the person who dispenses reads 9 to 11" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="14" width="732" height="60" rx="10" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="28" y="40" font-size="13" fill="#145bb0" font-weight="700">The receiving program</text>
+<text x="28" y="59" font-size="11.5" fill="#12273e">What is wrong, where, how bad?</text>
+<rect x="250" y="27" width="71" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="285.5" y="49" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">2 where</text>
+<rect x="329" y="27" width="92" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="375.0" y="49" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">3 HL7 code</text>
+<rect x="429" y="27" width="92" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="475.0" y="49" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">4 severity</text>
+<rect x="14" y="84" width="732" height="60" rx="10" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/>
+<text x="28" y="110" font-size="13" fill="#146849" font-weight="700">The user at the screen</text>
+<text x="28" y="129" font-size="11.5" fill="#12273e">What do I read? Whom may I tell?</text>
+<rect x="250" y="97" width="85" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="292.5" y="119" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">8 message</text>
+<rect x="343" y="97" width="113" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="399.5" y="119" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">9 inform whom</text>
+<rect x="14" y="154" width="732" height="60" rx="10" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/>
+<text x="28" y="180" font-size="13" fill="#855000" font-weight="700">The help desk</text>
+<text x="28" y="199" font-size="11.5" fill="#12273e">What exactly happened?</text>
+<rect x="250" y="167" width="92" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="296.0" y="189" font-size="12" fill="#855000" font-weight="700" text-anchor="middle">5 app code</text>
+<rect x="350" y="167" width="106" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="403.0" y="189" font-size="12" fill="#855000" font-weight="700" text-anchor="middle">6 parameters</text>
+<rect x="464" y="167" width="85" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="506.5" y="189" font-size="12" fill="#855000" font-weight="700" text-anchor="middle">7 details</text>
+<rect x="557" y="167" width="92" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="603.0" y="189" font-size="12" fill="#855000" font-weight="700" text-anchor="middle">12 contact</text>
+<rect x="14" y="224" width="732" height="60" rx="10" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<text x="28" y="250" font-size="13" fill="#6940a5" font-weight="700">The person who may decide</text>
+<text x="28" y="269" font-size="11.5" fill="#12273e">Can I go ahead anyway?</text>
+<rect x="250" y="237" width="134" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="317.0" y="259" font-size="12" fill="#6940a5" font-weight="700" text-anchor="middle">10 override type</text>
+<rect x="392" y="237" width="92" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="438.0" y="259" font-size="12" fill="#6940a5" font-weight="700" text-anchor="middle">11 reasons</text>
+</svg></div><figcaption>Figure 1 · One segment for several readers. Every field answers the question of one of them.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>A dispense that cannot be processed</h2>
+<p>The pharmacy application <code>DISPENSE</code> reports a dispense to the regional drug history system <code>DRUGHIST</code>. The dispensed amount is missing, and the drug may interact with another one. The answer has one MSA and two ERR segments:</p>
+<div class="msg"><div class="cap">One error and one warning in the same reply</div><pre><code><span class="s">MSH</span>|^~\&amp;#|DRUGHIST|REGION|DISPENSE|CITYPHARM|20270105101502||ACK^O13^ACK|DH-4401|P|2.8
+<span class="s">MSA</span>|AE|<span class="m">DSP-7301</span>
+<span class="k">ERR</span>||RXD^1^4|101^Required field missing^HL70357|<span class="k">E</span>||||Please enter the dispensed amount.
+<span class="k">ERR</span>||RXD^1^2|207^Application internal error^HL70357|<span class="k">W</span>|IA12^Possible interaction^99DHE|||This drug may interact with Warfarin.</code></pre></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 222" role="img" aria-label="One acknowledgment with one MSA and two ERR segments: an error and a warning" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z2m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<rect x="14" y="14" width="340" height="190" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<rect x="28" y="28" width="312" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="184.0" y="40.8" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">MSH</text><text x="184.0" y="57.8" font-size="11.5" fill="#12273e" text-anchor="middle">who answers, to whom</text>
+<rect x="28" y="68" width="312" height="34" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="184.0" y="89.3" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">MSA|AE|…</text>
+<rect x="28" y="108" width="312" height="38" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/><text x="184.0" y="122.8" font-size="12" fill="#a33241" font-weight="700" text-anchor="middle">ERR · severity E</text><text x="184.0" y="139.8" font-size="11.5" fill="#a33241" text-anchor="middle">dispensed amount missing</text>
+<rect x="28" y="152" width="312" height="38" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="184.0" y="166.8" font-size="12" fill="#855000" font-weight="700" text-anchor="middle">ERR · severity W</text><text x="184.0" y="183.8" font-size="11.5" fill="#855000" text-anchor="middle">possible interaction</text>
+<rect x="450" y="68" width="296" height="34" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="598.0" y="89.3" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">overall result: application error</text>
+<rect x="450" y="108" width="296" height="38" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/><text x="598.0" y="131.3" font-size="12" fill="#a33241" font-weight="700" text-anchor="middle">this stopped the transaction</text>
+<rect x="450" y="152" width="296" height="38" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="598.0" y="175.3" font-size="12" fill="#855000" font-weight="700" text-anchor="middle">shown to the user as a warning</text>
+<path d="M356,85 H446" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z2m0)"/>
+<path d="M356,127 H446" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z2m0)"/>
+<path d="M356,171 H446" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z2m0)"/>
+</svg></div><figcaption>Figure 2 · One MSA, as many ERR segments as there are problems. Each ERR has its own severity.</figcaption></figure>
+<div class="table-scroll"><table><thead><tr><th>Field</th><th>First ERR</th><th>Second ERR</th></tr></thead><tbody>
+<tr><td>ERR-2 where</td><td>field 4 of the first RXD</td><td>field 2 of the first RXD</td></tr>
+<tr><td>ERR-3 HL7 code</td><td>101, required field missing</td><td>207, the catch-all code</td></tr>
+<tr><td>ERR-4 severity</td><td>E, error</td><td>W, warning</td></tr>
+<tr><td>ERR-5 own code</td><td>none</td><td>IA12, a local code</td></tr>
+<tr><td>ERR-8 for the user</td><td>Please enter …</td><td>This drug may interact …</td></tr></tbody></table></div>
+<p>Table 0357 has no code for “interaction”, because it describes technical problems. That is why the clinical meaning is in <code>ERR-5</code>, with the application’s own code.</p>
+
+<h2 id="uses"><span class="n">3 · Use cases</span>The eleven use cases of the standard</h2>
+<p>The standard explains the fields with short stories. This is a compact list:</p>
+<div class="table-scroll"><table><thead><tr><th>Use case</th><th>Field</th><th>The story in a few words</th></tr></thead><tbody>
+<tr><td>Severity</td><td>ERR-4</td><td>Two statements in one reply, one error and one warning</td></tr>
+<tr><td>Application error code</td><td>ERR-5</td><td>Help desk finds the exact cause from the code</td></tr>
+<tr><td>Application error parameter</td><td>ERR-6</td><td>A value is filled into the text that belongs to the code</td></tr>
+<tr><td>Diagnostic information</td><td>ERR-7</td><td>Details of an exception, for the help desk</td></tr>
+<tr><td>User message</td><td>ERR-8</td><td>A text shown to the user, who can correct and repeat</td></tr>
+<tr><td>Inform person</td><td>ERR-9</td><td>Possible drug abuse: do not tell the patient</td></tr>
+<tr><td>Override type</td><td>ERR-10</td><td>“Dispense Held Prescription” would allow the exception</td></tr>
+<tr><td>Override reason codes</td><td>ERR-11</td><td>Replacement of lost product</td></tr>
+<tr><td>Help desk contact</td><td>ERR-12</td><td>The current contact is read from a database</td></tr>
+<tr><td>Better location</td><td>ERR-2</td><td>3rd repetition of a field, component and subcomponent</td></tr>
+<tr><td>Several locations</td><td>ERR-2 repeating</td><td>One of two fields must be filled, both are empty</td></tr></tbody></table></div>
+
+<h2 id="chain"><span class="n">4 · Context</span>ERR and OVR work together</h2>
+<p>ERR can announce that a rule <b>may be overridden</b> (<code>ERR-10</code>) and which reasons are accepted (<code>ERR-11</code>). The sender then repeats the transaction with an <b>OVR</b> segment that names the type and the reason. See <a href="2.14.11.html">§2.14.11</a>.</p>
+<div class="table-scroll"><table><thead><tr><th>Step</th><th>Message</th><th>Important part</th></tr></thead><tbody>
+<tr><td>1</td><td>dispense</td><td>breaks a business rule</td></tr>
+<tr><td>2</td><td>acknowledgment with ERR</td><td>ERR-10 and ERR-11 offer an override</td></tr>
+<tr><td>3</td><td>dispense again, with OVR</td><td>OVR-1 and OVR-2 use the offer</td></tr>
+<tr><td>4</td><td>acknowledgment</td><td>accepted</td></tr></tbody></table></div>
+
+<h2 id="refs"><span class="n">5 · Watch out</span>Old references to ERR</h2>
+<div class="callout amber"><strong>Three outdated places in chapter 2</strong><p><a href="2.9.2.html">§2.9.2</a> and <a href="2.9.3.html">§2.9.3</a> send the reader to section “2.15.5” for the ERR fields; the right one is <b>2.14.5</b>. <a href="2.9.3.3.html">§2.9.3.3</a> still lists <code>ERR-1</code> and <code>MSA-3</code>, although both are withdrawn. And in chapter 2C, table 0357 is said to be used in ERR-4; it is used in <b>ERR-3</b>.</p></div>
+
+<h2 id="traps"><span class="n">6 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“One ERR segment lists all errors of a message.”</strong> No. Send one ERR per problem. The segment repeats.</li>
+<li><strong>“ERR-1 is the first field to fill.”</strong> No. ERR-1 is withdrawn. Start with ERR-2.</li>
+<li><strong>“ERR replaces MSA.”</strong> No. MSA is required in the acknowledgment. ERR adds details.</li>
+<li><strong>“ERR is used only for errors.”</strong> No. It also carries warnings and information, see ERR-4.</li>
+<li><strong>“ERR-8 is meant for programmers.”</strong> No. ERR-8 is for the user. Technical details go into ERR-7.</li></ul>
+
+<h2 id="quiz"><span class="n">7 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which two ERR fields are required?</summary><p>ERR-3 and ERR-4.</p></details>
+<details><summary>How do you send an error and a warning together?</summary><p>With two ERR segments in one acknowledgment, each with its own severity.</p></details>
+<details><summary>Where is the technical detail for the help desk?</summary><p>In ERR-7, Diagnostic Information.</p></details>
+<details><summary>One of two fields must be filled, and both are empty. How is that reported?</summary><p>With one ERR in which ERR-2 repeats, once per field.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>ERR</strong> = details for MSA, repeats per problem.</li><li><strong>Required:</strong> ERR-3 (0357) and ERR-4 (0516).</li><li><strong>Withdrawn:</strong> ERR-1.</li><li><strong>Where:</strong> ERR-2. <b>User:</b> ERR-8. <b>Help desk:</b> ERR-5, 6, 7, 12.</li><li><strong>Override:</strong> ERR-10 and 11 offer it, OVR uses it.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading131">HL7 v2.8 §2.14.5</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.4.2.html">Previous: 2.14.4.2</a><a class="button" href="2.14.5.0.html">Next: 2.14.5.0</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.5</div></footer>
+</body>
+</html>

@@ -1,1 +1,97 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.5.0 · ERR field definition · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.5.0</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.5.0</div><h1>ERR field definition</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading132">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.5.0 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.5.0</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.5.0: ERR field definition, with diagrams and examples.">
+<title>2.14.5.0 · ERR field definition · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.5.0</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.5.0.html" aria-current="page">2.14.5.0 · ERR field definition</a><a href="2.14.5.1.html">2.14.5.1 · ERR-1 Error Code and Location 00024</a><a href="2.14.5.2.html">2.14.5.2 · ERR-2 Error Location (ERL) 01812</a><a href="2.14.5.3.html">2.14.5.3 · ERR-3 HL7 Error Code (CWE) 01813</a><a href="2.14.5.4.html">2.14.5.4 · ERR-4 Severity (ID) 01814</a><a href="2.14.5.5.html">2.14.5.5 · ERR-5 Application Error Code (CWE) 01815</a><a href="2.14.5.6.html">2.14.5.6 · ERR-6 Application Error Parameter (ST) 01816</a><a href="2.14.5.7.html">2.14.5.7 · ERR-7 Diagnostic Information (TX) 01817</a><a href="2.14.5.8.html">2.14.5.8 · ERR-8 User Message (TX) 01818</a><a href="2.14.5.9.html">2.14.5.9 · ERR-9 Inform Person Indicator (CWE) 01819</a><a href="2.14.5.10.html">2.14.5.10 · ERR-10 Override Type (CWE) 01820</a><a href="2.14.5.11.html">2.14.5.11 · ERR-11 Override Reason Code (CWE) 01821</a><a href="2.14.5.12.html">2.14.5.12 · ERR-12 Help Desk Contact Point (XTN) 01822</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.5.0 · Detailed explanation</div>
+<h1>ERR field definition</h1>
+<p class="lead">The ERR attribute table with twelve fields in plain words.</p>
+<div class="summary">ERR has <b>12 fields</b>. <b>ERR-1</b> is <b>W</b>, withdrawn. <b>ERR-3</b> and <b>ERR-4</b> are <b>R</b>. All others are optional. <b>Five fields repeat</b>: 2, 6 (up to <b>10</b> times), 9, 11 and 12. <b>Six fields</b> have a code table: 3 (<b>0357</b>), 4 (<b>0516</b>), 5 (<b>0533</b>), 9 (<b>0517</b>), 10 (<b>0518</b>) and 11 (<b>0519</b>).</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#table">The twelve fields</a></li><li><a href="#groups">Four groups</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="table"><span class="n">1 · Table</span>The twelve fields</h2>
+<div class="table-scroll"><table><thead><tr><th>Field</th><th>Name</th><th>Type</th><th>Use</th><th>Repeats</th><th>Table</th><th>LEN / C.LEN</th><th>In plain words</th></tr></thead><tbody>
+<tr><td><b>1</b></td><td>Error Code and Location</td><td>–</td><td>W</td><td>–</td><td>–</td><td>–</td><td>Do not use. ERR-2 and ERR-3 replace it</td></tr>
+<tr><td><b>2</b></td><td>Error Location</td><td>ERL</td><td>O</td><td>Y</td><td>–</td><td>–</td><td>Where the problem is</td></tr>
+<tr class="hl"><td><b>3</b></td><td>HL7 Error Code</td><td>CWE</td><td>R</td><td>–</td><td>0357</td><td>–</td><td>What kind of problem, as an HL7 code</td></tr>
+<tr class="hl"><td><b>4</b></td><td>Severity</td><td>ID</td><td>R</td><td>–</td><td>0516</td><td><code>1..1</code></td><td>How serious: E, W, I or F</td></tr>
+<tr><td><b>5</b></td><td>Application Error Code</td><td>CWE</td><td>O</td><td>–</td><td>0533</td><td>–</td><td>The application’s own code</td></tr>
+<tr><td><b>6</b></td><td>Application Error Parameter</td><td>ST</td><td>O</td><td>Y/10</td><td>–</td><td><code>80#</code></td><td>Values for the text of that code</td></tr>
+<tr><td><b>7</b></td><td>Diagnostic Information</td><td>TX</td><td>O</td><td>–</td><td>–</td><td><code>2048#</code></td><td>Technical details for the help desk</td></tr>
+<tr><td><b>8</b></td><td>User Message</td><td>TX</td><td>O</td><td>–</td><td>–</td><td><code>250#</code></td><td>Text for the user</td></tr>
+<tr><td><b>9</b></td><td>Inform Person Indicator</td><td>CWE</td><td>O</td><td>Y</td><td>0517</td><td>–</td><td>Who should, or should not, be told</td></tr>
+<tr><td><b>10</b></td><td>Override Type</td><td>CWE</td><td>O</td><td>–</td><td>0518</td><td>–</td><td>Which kind of override is possible</td></tr>
+<tr><td><b>11</b></td><td>Override Reason Code</td><td>CWE</td><td>O</td><td>Y</td><td>0519</td><td>–</td><td>Which reasons for an override are accepted</td></tr>
+<tr><td><b>12</b></td><td>Help Desk Contact Point</td><td>XTN</td><td>O</td><td>Y</td><td>–</td><td>–</td><td>Phone, e-mail or fax of the help desk</td></tr></tbody></table></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 134" role="img" aria-label="An ERR segment with fields 1 to 8 as cells" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z3r0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a33241"/></marker></defs>
+<rect x="14" y="40" width="38.3" height="34" rx="5" fill="#12273e" stroke="#12273e" stroke-width="1.2"/>
+<text x="33.2" y="61.5" font-size="12" fill="#fff" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">ERR</text>
+<rect x="55.3" y="40" width="34" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="72.3" y="61.5" font-size="12" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace"></text>
+<text x="72.3" y="33" font-size="11" fill="#56677b" text-anchor="middle">1</text>
+<rect x="92.3" y="40" width="68.1" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="126.4" y="61.5" font-size="12" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">RXD^1^4</text>
+<text x="126.4" y="33" font-size="11" fill="#56677b" text-anchor="middle">2</text>
+<rect x="163.4" y="40" width="269.0" height="34" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="2"/>
+<text x="297.9" y="61.5" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">101^Required field missing^HL70357</text>
+<text x="297.9" y="33" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">3</text>
+<rect x="435.4" y="40" width="34" height="34" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="2"/>
+<text x="452.4" y="61.5" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">E</text>
+<text x="452.4" y="33" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">4</text>
+<rect x="472.4" y="40" width="34" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="489.4" y="61.5" font-size="12" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace"></text>
+<text x="489.4" y="33" font-size="11" fill="#56677b" text-anchor="middle">5</text>
+<rect x="509.4" y="40" width="34" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="526.4" y="61.5" font-size="12" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace"></text>
+<text x="526.4" y="33" font-size="11" fill="#56677b" text-anchor="middle">6</text>
+<rect x="546.4" y="40" width="34" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="563.4" y="61.5" font-size="12" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace"></text>
+<text x="563.4" y="33" font-size="11" fill="#56677b" text-anchor="middle">7</text>
+<rect x="583.4" y="40" width="120.2" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="643.4" y="61.5" font-size="12" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">Please enter …</text>
+<text x="643.4" y="33" font-size="11" fill="#56677b" text-anchor="middle">8</text>
+<text x="66" y="104" font-size="12" fill="#a33241" font-weight="700" text-anchor="middle">withdrawn</text>
+<text x="330" y="104" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">required</text>
+<path d="M66,92 V78" fill="none" stroke="#a33241" stroke-width="1.8" marker-end="url(#z3r0)"/>
+</svg></div><figcaption>Figure 1 · A typical ERR: field 1 stays empty, 3 and 4 are always there.</figcaption></figure>
+
+<h2 id="groups"><span class="n">2 · Memory aid</span>Four groups</h2>
+<ul><li><b>2 to 4, the HL7 part:</b> where, what, how bad. Every system understands it.</li><li><b>5 and 6, the application part:</b> own code and its parameters.</li><li><b>7 to 9, the people:</b> 7 support, 8 user, 9 who may be told.</li><li><b>10 to 12, what next:</b> override type, override reasons, help desk.</li></ul>
+<div class="table-scroll"><table><thead><tr><th>Length</th><th>Field</th></tr></thead><tbody>
+<tr><td><code>80#</code></td><td>ERR-6 parameter</td></tr>
+<tr><td><code>2048#</code></td><td>ERR-7 diagnostic information</td></tr>
+<tr><td><code>250#</code></td><td>ERR-8 user message</td></tr></tbody></table></div>
+<p>All three lengths have <code>#</code>: truncation is allowed. The most generous one is for the technical details.</p>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“ERR-10 repeats, because several overrides may be possible.”</strong> No. ERR-10 does not repeat. ERR-11, the reasons, does.</li>
+<li><strong>“ERR-6 may repeat without a limit.”</strong> No. Y/10 means at most 10 times.</li>
+<li><strong>“All coded fields of ERR use HL7 tables.”</strong> No. 0357 and 0516 are HL7 tables. 0517, 0518, 0519 and 0533 are user-defined.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which fields of ERR repeat?</summary><p>2, 6, 9, 11 and 12.</p></details>
+<details><summary>Which ERR field has the longest conformance length?</summary><p>ERR-7, with 2048#.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>12 fields:</strong> 1 withdrawn, 2 required, 9 optional.</li><li><strong>Repeat:</strong> 2, 6 (max 10), 9, 11, 12.</li><li><strong>HL7 tables:</strong> 0357 and 0516, the two required fields.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading132">HL7 v2.8 §2.14.5.0</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.5.html">Previous: 2.14.5</a><a class="button" href="2.14.5.1.html">Next: 2.14.5.1</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.5.0</div></footer>
+</body>
+</html>

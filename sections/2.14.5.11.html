@@ -1,1 +1,71 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.5.11 · ERR-11 Override Reason Code (CWE) 01821 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.5.11</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.5.11</div><h1>ERR-11 Override Reason Code (CWE) 01821</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading143">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.5.11 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.5.11</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.5.11: ERR-11 Override Reason Code (CWE) 01821, with diagrams and examples.">
+<title>2.14.5.11 · ERR-11 Override Reason Code (CWE) 01821 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.5.11</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.5.0.html">2.14.5.0 · ERR field definition</a><a href="2.14.5.1.html">2.14.5.1 · ERR-1 Error Code and Location 00024</a><a href="2.14.5.2.html">2.14.5.2 · ERR-2 Error Location (ERL) 01812</a><a href="2.14.5.3.html">2.14.5.3 · ERR-3 HL7 Error Code (CWE) 01813</a><a href="2.14.5.4.html">2.14.5.4 · ERR-4 Severity (ID) 01814</a><a href="2.14.5.5.html">2.14.5.5 · ERR-5 Application Error Code (CWE) 01815</a><a href="2.14.5.6.html">2.14.5.6 · ERR-6 Application Error Parameter (ST) 01816</a><a href="2.14.5.7.html">2.14.5.7 · ERR-7 Diagnostic Information (TX) 01817</a><a href="2.14.5.8.html">2.14.5.8 · ERR-8 User Message (TX) 01818</a><a href="2.14.5.9.html">2.14.5.9 · ERR-9 Inform Person Indicator (CWE) 01819</a><a href="2.14.5.10.html">2.14.5.10 · ERR-10 Override Type (CWE) 01820</a><a href="2.14.5.11.html" aria-current="page">2.14.5.11 · ERR-11 Override Reason Code (CWE) 01821</a><a href="2.14.5.12.html">2.14.5.12 · ERR-12 Help Desk Contact Point (XTN) 01822</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.5.11 · Detailed explanation</div>
+<h1>ERR-11 Override Reason Code (CWE) 01821</h1>
+<p class="lead">ERR-11 lists the reasons the receiver would accept for an override.</p>
+<div class="summary"><b>ERR-11</b> provides a <b>list of potential override codes</b> that can be used to override the rule that caused the error. It is an <b>optional, repeating CWE</b>. Its table is <b>User-defined Table 0519</b>, Override Reason, which has <b>no suggested values</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">Lost or spoiled product</a></li><li><a href="#tables">Table 0519 and table 0521</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>ERR-11</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>CWE</b> · coded with exceptions</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>Yes</td></tr>
+<tr><td>Length</td><td>none stated in this table</td></tr>
+<tr><td>Code table</td><td>User-defined Table <b>0519</b></td></tr>
+<tr><td>Item number</td><td><code>01821</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>Provides a list of potential override codes that can be used to override enforcement of the application rule that generated the error. Refer to User-defined Table 0519, Override Reason, for suggested values.</p></div>
+
+<h2 id="ex"><span class="n">2 · Example</span>Lost or spoiled product</h2>
+<p>In the use case of the standard a patient’s remaining pills are spoiled. The replacement would exceed the prescribed maximum, so the system refuses. The pharmacist overrides the rule with a code for <b>replacement of lost product</b>.</p>
+<div class="msg"><div class="cap">Two acceptable reasons</div><pre><code><span class="s">ERR</span>||RXD^1^4|207^Application internal error^HL70357|E|MX01^Maximum exceeded^99DHE|||More than the prescribed amount.||EXTN^Extension Override^HL70518|<span class="k">LOST^Product lost^99OVR~SPOIL^Product spoiled^99OVR</span></code></pre></div>
+<p>The application can show these codes as a list. The user picks one, and the code is returned in <code>OVR-2</code>.</p>
+
+<h2 id="tables"><span class="n">3 · Watch out</span>Table 0519 and table 0521</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 178" role="img" aria-label="Tables: ERR-10 and OVR-1 share table 0518, but ERR-11 uses 0519 and OVR-2 uses 0521" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z14g0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker><marker id="z14a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#855000"/></marker></defs>
+<rect x="14" y="16" width="220" height="60" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="124.0" y="41.8" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">ERR-10 type</text><text x="124.0" y="58.8" font-size="11.5" fill="#146849" text-anchor="middle">table 0518</text>
+<rect x="526" y="16" width="220" height="60" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="636.0" y="41.8" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">OVR-1 type</text><text x="636.0" y="58.8" font-size="11.5" fill="#146849" text-anchor="middle">table 0518</text>
+<text x="380" y="42" font-size="13" fill="#146849" font-weight="700" text-anchor="middle">the same table</text>
+<path d="M238,56 H522" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z14g0)"/>
+<rect x="14" y="96" width="220" height="60" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="124.0" y="121.8" font-size="12" fill="#855000" font-weight="700" text-anchor="middle">ERR-11 reasons</text><text x="124.0" y="138.8" font-size="11.5" fill="#855000" text-anchor="middle">table 0519</text>
+<rect x="526" y="96" width="220" height="60" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="636.0" y="121.8" font-size="12" fill="#855000" font-weight="700" text-anchor="middle">OVR-2 reason</text><text x="636.0" y="138.8" font-size="11.5" fill="#855000" text-anchor="middle">table 0521</text>
+<text x="380" y="122" font-size="13" fill="#855000" font-weight="700" text-anchor="middle">two different tables</text>
+<path d="M238,136 H522" fill="none" stroke="#855000" stroke-width="1.8" marker-end="url(#z14a1)"/>
+</svg></div><figcaption>Figure 1 · Same idea, different tables. The type shares one table, the reason does not.</figcaption></figure>
+<p>The standard gives <code>ERR-11</code> table <b>0519</b> (Override Reason) and <code>OVR-2</code> table <b>0521</b> (Override Code). Both are user-defined and empty. Since the sender returns a code it got in ERR-11, partners should use the same codes in both.</p>
+
+<h2 id="traps"><span class="n">4 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“ERR-11 contains the reason for the error.”</strong> No. It lists reasons that would justify an <b>override</b>.</li>
+<li><strong>“ERR-11 and OVR-2 use the same table number.”</strong> No. 0519 and 0521.</li>
+<li><strong>“HL7 suggests a list of reasons.”</strong> No. Table 0519 has no suggested values.</li></ul>
+
+<h2 id="quiz"><span class="n">5 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Why does ERR-11 repeat?</summary><p>It offers a list of possible codes, from which one is chosen.</p></details>
+<details><summary>In which field does the chosen code come back?</summary><p>In OVR-2.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>ERR-11</strong> = accepted reasons, repeating, table 0519.</li><li><strong>Answer</strong> in OVR-2, table 0521.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading143">HL7 v2.8 §2.14.5.11</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.5.10.html">Previous: 2.14.5.10</a><a class="button" href="2.14.5.12.html">Next: 2.14.5.12</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.5.11</div></footer>
+</body>
+</html>
