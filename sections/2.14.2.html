@@ -1,1 +1,145 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.2 · BHS - batch header segment · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.2</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.2</div><h1>BHS - batch header segment</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading106">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.2 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.2</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.2: BHS - batch header segment, with diagrams and examples.">
+<title>2.14.2 · BHS - batch header segment · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.2</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html" aria-current="page">2.14.2 · BHS - batch header segment</a><a href="2.14.2.0.html">2.14.2.0 · BHS field definitions</a><a href="2.14.2.1.html">2.14.2.1 · BHS-1 Batch Field Separator (ST) 00081</a><a href="2.14.2.2.html">2.14.2.2 · BHS-2 Batch Encoding Characters (ST) 00082</a><a href="2.14.2.3.html">2.14.2.3 · BHS-3 Batch Sending Application (HD) 00083</a><a href="2.14.2.4.html">2.14.2.4 · BHS-4 Batch Sending Facility (HD) 00084</a><a href="2.14.2.5.html">2.14.2.5 · BHS-5 Batch Receiving Application (HD) 00085</a><a href="2.14.2.6.html">2.14.2.6 · BHS-6 Batch Receiving Facility (HD) 00086</a><a href="2.14.2.7.html">2.14.2.7 · BHS-7 Batch Creation Date/Time (DTM) 00087</a><a href="2.14.2.8.html">2.14.2.8 · BHS-8 Batch Security (ST) 00088</a><a href="2.14.2.9.html">2.14.2.9 · BHS-9 Batch Name/ID/Type (ST) 00089</a><a href="2.14.2.10.html">2.14.2.10 · BHS-10 Batch Comment (ST) 00090</a><a href="2.14.2.11.html">2.14.2.11 · BHS-11 Batch Control ID (ST) 00091</a><a href="2.14.2.12.html">2.14.2.12 · BHS-12 Reference Batch Control ID (ST) 00092</a><a href="2.14.2.13.html">2.14.2.13 · BHS-13 Batch Sending Network Address (HD) 02271</a><a href="2.14.2.14.html">2.14.2.14 · BHS-14 Batch Receiving Network Address (HD) 02272</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.2 · Detailed explanation</div>
+<h1>BHS - batch header segment</h1>
+<p class="lead">BHS is the first segment of a batch: it says who sends which batch to whom, and gives it an ID.</p>
+<div class="summary">The <b>BHS</b> segment defines the <b>start of a batch</b>, a group of messages sent together. It has <b>14 fields</b> and looks very much like <b>MSH</b>: separators, sending and receiving application and facility, date/time, security. Then come fields of its own: <b>batch name</b>, <b>comment</b>, <b>control ID</b> and <b>reference control ID</b>. Only <b>BHS-1</b> and <b>BHS-2</b> are required. <b>BTS</b> closes the batch.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#what">What BHS is for</a></li><li><a href="#fields">The fields in one line</a></li><li><a href="#batch">A complete batch</a></li><li><a href="#msh">BHS and MSH side by side</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="what"><span class="n">1 · Purpose</span>What BHS is for</h2>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>The BHS segment defines the start of a batch.</p></div>
+<p>City Lab collects the charges of a day and sends them to the billing system at night, all together. The rules for such a file are in <a href="2.10.3.html">§2.10.3</a>, the HL7 batch protocol. BHS is the label on the package.</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 300" role="img" aria-label="A file: FHS, then a batch from BHS to BTS with messages inside, then FTS" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="14" width="732" height="272" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="28" y="38" font-size="13" fill="#6940a5" font-weight="700" font-family="ui-monospace,Consolas,monospace">FHS</text>
+<text x="66" y="38" font-size="12" fill="#56677b">file header (optional)</text>
+<rect x="34" y="50" width="692" height="196" rx="10" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<rect x="48" y="62" width="664" height="40" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="2.4"/>
+<text x="62" y="87" font-size="14" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">BHS</text>
+<text x="102" y="87" font-size="12.5" fill="#12273e">“this is batch B-0412, from LAB to BILLING, made on 9 December at 01:00”</text>
+<rect x="48" y="112" width="328" height="50" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="212.0" y="132.8" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">MSH … LAB-C-1001</text><text x="212.0" y="149.8" font-size="11.5" fill="#12273e" text-anchor="middle">charge for patient 1</text>
+<rect x="384" y="112" width="328" height="50" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="548.0" y="132.8" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">MSH … LAB-C-1002</text><text x="548.0" y="149.8" font-size="11.5" fill="#12273e" text-anchor="middle">charge for patient 2</text>
+<rect x="48" y="172" width="664" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="62" y="194" font-size="14" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">BTS</text>
+<text x="102" y="194" font-size="12.5" fill="#12273e">batch trailer: “2 messages”</text>
+<text x="380" y="232" font-size="12" fill="#56677b" text-anchor="middle">a second batch would follow here, with its own BHS and BTS</text>
+<text x="28" y="272" font-size="13" fill="#6940a5" font-weight="700" font-family="ui-monospace,Consolas,monospace">FTS</text>
+<text x="66" y="272" font-size="12" fill="#56677b">file trailer (optional)</text>
+</svg></div><figcaption>Figure 1 · BHS opens a batch and BTS closes it. A file may hold several batches, and each batch has its own pair.</figcaption></figure>
+<p>In the structure of <a href="2.10.3.0.html">§2.10.3.0</a> BHS stands in square brackets, so even the batch header is <b>optional</b>. In practice partners nearly always use it, because the control ID is in it.</p>
+
+<h2 id="fields"><span class="n">2 · Structure</span>The fields in one line</h2>
+<div class="msg"><div class="cap">The batch header of the nightly charges</div><pre><code><span class="k">BHS</span>|^~\&amp;#|LAB|CITYLAB|BILLING|CITYHOSP|20261209010000||DAILY-CHARGES|Charges of 8 December|<span class="m">B-0412</span></code></pre></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 128" role="img" aria-label="The BHS segment cut into its fields with numbers" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="40" width="37.4" height="34" rx="5" fill="#12273e" stroke="#12273e" stroke-width="1.2"/>
+<text x="32.7" y="61.5" font-size="11.5" fill="#fff" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">BHS</text>
+<rect x="54.4" y="40" width="34" height="34" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="2"/>
+<text x="71.4" y="61.5" font-size="11.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">|</text>
+<text x="71.4" y="33" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">1</text>
+<rect x="91.4" y="40" width="51.6" height="34" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="2"/>
+<text x="117.2" y="61.5" font-size="11.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">^~\&amp;#</text>
+<text x="117.2" y="33" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">2</text>
+<rect x="146.0" y="40" width="37.4" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="164.7" y="61.5" font-size="11.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">LAB</text>
+<text x="164.7" y="33" font-size="11" fill="#56677b" text-anchor="middle">3</text>
+<rect x="186.4" y="40" width="65.9" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="219.4" y="61.5" font-size="11.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">CITYLAB</text>
+<text x="219.4" y="33" font-size="11" fill="#56677b" text-anchor="middle">4</text>
+<rect x="255.3" y="40" width="65.9" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="288.3" y="61.5" font-size="11.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">BILLING</text>
+<text x="288.3" y="33" font-size="11" fill="#56677b" text-anchor="middle">5</text>
+<rect x="324.2" y="40" width="73.0" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="360.8" y="61.5" font-size="11.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">CITYHOSP</text>
+<text x="360.8" y="33" font-size="11" fill="#56677b" text-anchor="middle">6</text>
+<rect x="400.3" y="40" width="115.8" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="458.2" y="61.5" font-size="11.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">20261209010000</text>
+<text x="458.2" y="33" font-size="11" fill="#56677b" text-anchor="middle">7</text>
+<rect x="519.1" y="40" width="34" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="536.1" y="61.5" font-size="11.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace"></text>
+<text x="536.1" y="33" font-size="11" fill="#56677b" text-anchor="middle">8</text>
+<rect x="556.1" y="40" width="65.9" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="589.1" y="61.5" font-size="11.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">DAILY-…</text>
+<text x="589.1" y="33" font-size="11" fill="#56677b" text-anchor="middle">9</text>
+<rect x="625.0" y="40" width="34" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="642.0" y="61.5" font-size="11.5" fill="#56677b" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">…</text>
+<text x="642.0" y="33" font-size="11" fill="#56677b" text-anchor="middle">10</text>
+<rect x="662.0" y="40" width="58.8" height="34" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="2"/>
+<text x="691.4" y="61.5" font-size="11.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">B-0412</text>
+<text x="691.4" y="33" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">11</text>
+<text x="14" y="104" font-size="12" fill="#145bb0" font-weight="700">1 and 2 are required, everything else is optional.</text>
+<text x="746" y="104" font-size="12" fill="#145bb0" font-weight="700" text-anchor="end">11 identifies this batch.</text>
+</svg></div><figcaption>Figure 2 · The same BHS, field by field. The first separator is itself BHS-1, so the next field is BHS-2.</figcaption></figure>
+<div class="table-scroll"><table><thead><tr><th>Fields</th><th>Question they answer</th><th>Details</th></tr></thead><tbody>
+<tr><td>1, 2</td><td>How is this segment written?</td><td><a href="2.14.2.1.html">BHS-1</a>, <a href="2.14.2.2.html">BHS-2</a></td></tr>
+<tr><td>3 to 6</td><td>From whom, to whom?</td><td><a href="2.14.2.3.html">BHS-3</a>, <a href="2.14.2.4.html">BHS-4</a>, <a href="2.14.2.5.html">BHS-5</a>, <a href="2.14.2.6.html">BHS-6</a></td></tr>
+<tr><td>7</td><td>When was it made?</td><td><a href="2.14.2.7.html">BHS-7</a></td></tr>
+<tr><td>8</td><td>Any security information?</td><td><a href="2.14.2.8.html">BHS-8</a></td></tr>
+<tr><td>9, 10</td><td>What is in it, for a human or a program?</td><td><a href="2.14.2.9.html">BHS-9</a>, <a href="2.14.2.10.html">BHS-10</a></td></tr>
+<tr><td>11, 12</td><td>Which batch is it, and which one does it refer to?</td><td><a href="2.14.2.11.html">BHS-11</a>, <a href="2.14.2.12.html">BHS-12</a></td></tr>
+<tr><td>13, 14</td><td>From and to which network address?</td><td><a href="2.14.2.13.html">BHS-13</a>, <a href="2.14.2.14.html">BHS-14</a></td></tr></tbody></table></div>
+
+<h2 id="batch"><span class="n">3 · Example</span>A complete batch</h2>
+<div class="msg"><div class="cap">One batch with two charges</div><pre><code><span class="s">BHS</span>|^~\&amp;#|LAB|CITYLAB|BILLING|CITYHOSP|20261209010000||DAILY-CHARGES|Charges of 8 December|<span class="m">B-0412</span>
+<span class="s">MSH</span>|^~\&amp;#|LAB|CITYLAB|BILLING|CITYHOSP|20261209010000||DFT^P03^DFT_P03|LAB-C-1001|P|2.8
+<span class="s">EVN</span>||20261209010000
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">FT1</span>|1|||20261208||CG|GLU^Glucose^99LAB|||1|12.50
+<span class="s">MSH</span>|^~\&amp;#|LAB|CITYLAB|BILLING|CITYHOSP|20261209010000||DFT^P03^DFT_P03|LAB-C-1002|P|2.8
+<span class="s">EVN</span>||20261209010000
+<span class="s">PID</span>|1||223344^^^CITYHOSP^MR||ROE^RICHARD||19720505|M
+<span class="s">FT1</span>|1|||20261208||CG|CBC^Complete blood count^99LAB|||1|30.00
+<span class="s">BTS</span>|2||42.50</code></pre></div>
+<p>Every message in the batch keeps its own <code>MSH</code> with its own control ID. BHS does not replace them. <code>BTS</code> closes the batch with the number of messages (2) and a total (42.50).</p>
+
+<h2 id="msh"><span class="n">4 · Compare</span>BHS and MSH side by side</h2>
+<div class="table-scroll"><table><thead><tr><th>Fields 1 to 8</th><th>MSH</th><th>BHS</th></tr></thead><tbody>
+<tr><td>1 to 6</td><td>separators, sender, receiver</td><td>the same meaning, for the batch</td></tr>
+<tr><td>7 date/time</td><td><b>required</b></td><td><b>optional</b></td></tr>
+<tr><td>8 security</td><td>optional</td><td>optional</td></tr></tbody></table></div>
+<div class="table-scroll"><table><thead><tr><th>Content</th><th>MSH</th><th>BHS</th></tr></thead><tbody>
+<tr><td>Type of content</td><td>MSH-9, required, coded</td><td>BHS-9 name/ID/type, optional, free text</td></tr>
+<tr class="hl"><td>Control ID</td><td>MSH-10, required</td><td>BHS-11, optional</td></tr>
+<tr><td>Reference to an earlier one</td><td>not in MSH; <code>MSA-2</code> in the reply</td><td>BHS-12</td></tr>
+<tr><td>Network addresses</td><td>MSH-24, MSH-25</td><td>BHS-13, BHS-14</td></tr>
+<tr><td>Processing ID, version</td><td>MSH-11, MSH-12</td><td>none: each message has its own</td></tr></tbody></table></div>
+<div class="callout amber"><strong>The trap in the numbers</strong><p>Up to field 8 the numbers of MSH and BHS agree. From field 9 on they do not. The control ID is <code>MSH-<b>10</b></code> but <code>BHS-<b>11</b></code>.</p></div>
+
+<h2 id="traps"><span class="n">5 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“BHS starts a file.”</strong> No. FHS starts a file, BHS starts a batch.</li>
+<li><strong>“BHS-10 is the batch control ID.”</strong> No. BHS-10 is the comment. The control ID is <b>BHS-11</b>.</li>
+<li><strong>“BHS replaces the MSH of the messages in the batch.”</strong> No. Every message keeps its complete MSH.</li>
+<li><strong>“BHS-7, the creation time, is required like MSH-7.”</strong> No. In BHS only fields 1 and 2 are required.</li>
+<li><strong>“BHS contains the version of the messages.”</strong> No. There is no version field in BHS. Each message says it in MSH-12.</li></ul>
+
+<h2 id="quiz"><span class="n">6 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which segment closes what BHS opens?</summary><p>BTS, the batch trailer.</p></details>
+<details><summary>How many fields does BHS have, and which are required?</summary><p>14 fields. BHS-1 and BHS-2 are required.</p></details>
+<details><summary>Where is the batch control ID?</summary><p>In BHS-11.</p></details>
+<details><summary>Which fields have no counterpart in MSH?</summary><p>The name/ID/type (BHS-9), the comment (BHS-10) and the reference control ID (BHS-12).</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>BHS</strong> = start of a batch, BTS = end.</li><li><strong>Required:</strong> only BHS-1 and BHS-2.</li><li><strong>BHS-11</strong> control ID, <b>BHS-12</b> reference to an earlier batch.</li><li><strong>Same as MSH:</strong> fields 1 to 8, then the numbers differ.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading106">HL7 v2.8 §2.14.2</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.1.1.html">Previous: 2.14.1.1</a><a class="button" href="2.14.2.0.html">Next: 2.14.2.0</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.2</div></footer>
+</body>
+</html>

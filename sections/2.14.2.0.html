@@ -1,1 +1,95 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.2.0 · BHS field definitions · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.2.0</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.2.0</div><h1>BHS field definitions</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading107">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.2.0 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.2.0</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.2.0: BHS field definitions, with diagrams and examples.">
+<title>2.14.2.0 · BHS field definitions · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.2.0</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.2.0.html" aria-current="page">2.14.2.0 · BHS field definitions</a><a href="2.14.2.1.html">2.14.2.1 · BHS-1 Batch Field Separator (ST) 00081</a><a href="2.14.2.2.html">2.14.2.2 · BHS-2 Batch Encoding Characters (ST) 00082</a><a href="2.14.2.3.html">2.14.2.3 · BHS-3 Batch Sending Application (HD) 00083</a><a href="2.14.2.4.html">2.14.2.4 · BHS-4 Batch Sending Facility (HD) 00084</a><a href="2.14.2.5.html">2.14.2.5 · BHS-5 Batch Receiving Application (HD) 00085</a><a href="2.14.2.6.html">2.14.2.6 · BHS-6 Batch Receiving Facility (HD) 00086</a><a href="2.14.2.7.html">2.14.2.7 · BHS-7 Batch Creation Date/Time (DTM) 00087</a><a href="2.14.2.8.html">2.14.2.8 · BHS-8 Batch Security (ST) 00088</a><a href="2.14.2.9.html">2.14.2.9 · BHS-9 Batch Name/ID/Type (ST) 00089</a><a href="2.14.2.10.html">2.14.2.10 · BHS-10 Batch Comment (ST) 00090</a><a href="2.14.2.11.html">2.14.2.11 · BHS-11 Batch Control ID (ST) 00091</a><a href="2.14.2.12.html">2.14.2.12 · BHS-12 Reference Batch Control ID (ST) 00092</a><a href="2.14.2.13.html">2.14.2.13 · BHS-13 Batch Sending Network Address (HD) 02271</a><a href="2.14.2.14.html">2.14.2.14 · BHS-14 Batch Receiving Network Address (HD) 02272</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.2.0 · Detailed explanation</div>
+<h1>BHS field definitions</h1>
+<p class="lead">The BHS attribute table with every field in plain words.</p>
+<div class="summary">BHS has <b>14 fields</b>. <b>None repeats</b> and <b>none refers to a code table</b>. <b>BHS-1</b> has a length of exactly 1 and <b>BHS-2</b> of 4 to 5. The text fields 8 to 12 have conformance lengths of <b>40, 40, 80, 20 and 20</b>, all with <b>=</b>, so these values may never be truncated.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#table">The fourteen fields</a></li><li><a href="#patterns">What the table tells you</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="table"><span class="n">1 · Table</span>The fourteen fields</h2>
+<div class="table-scroll"><table><thead><tr><th>Field</th><th>Name</th><th>Type</th><th>Use</th><th>Repeats</th><th>Table</th><th>LEN / C.LEN</th><th>In plain words</th></tr></thead><tbody>
+<tr class="hl"><td><b>1</b></td><td>Batch Field Separator</td><td>ST</td><td>R</td><td>–</td><td>–</td><td><code>1..1</code></td><td>The field separator, normally <code>|</code></td></tr>
+<tr class="hl"><td><b>2</b></td><td>Batch Encoding Characters</td><td>ST</td><td>R</td><td>–</td><td>–</td><td><code>4..5</code></td><td>The other separators, normally <code>^~\&amp;#</code></td></tr>
+<tr><td><b>3</b></td><td>Batch Sending Application</td><td>HD</td><td>O</td><td>–</td><td>–</td><td>–</td><td>System that sends the batch</td></tr>
+<tr><td><b>4</b></td><td>Batch Sending Facility</td><td>HD</td><td>O</td><td>–</td><td>–</td><td>–</td><td>Its facility or instance</td></tr>
+<tr><td><b>5</b></td><td>Batch Receiving Application</td><td>HD</td><td>O</td><td>–</td><td>–</td><td>–</td><td>System that receives the batch</td></tr>
+<tr><td><b>6</b></td><td>Batch Receiving Facility</td><td>HD</td><td>O</td><td>–</td><td>–</td><td>–</td><td>Its facility or instance</td></tr>
+<tr><td><b>7</b></td><td>Batch Creation Date/Time</td><td>DTM</td><td>O</td><td>–</td><td>–</td><td>–</td><td>When the batch was created</td></tr>
+<tr><td><b>8</b></td><td>Batch Security</td><td>ST</td><td>O</td><td>–</td><td>–</td><td><code>40=</code></td><td>Security information, content not specified</td></tr>
+<tr><td><b>9</b></td><td>Batch Name/ID/Type</td><td>ST</td><td>O</td><td>–</td><td>–</td><td><code>40=</code></td><td>Name, ID or type for the receiving program</td></tr>
+<tr><td><b>10</b></td><td>Batch Comment</td><td>ST</td><td>O</td><td>–</td><td>–</td><td><code>80=</code></td><td>Remark for people</td></tr>
+<tr><td><b>11</b></td><td>Batch Control ID</td><td>ST</td><td>O</td><td>–</td><td>–</td><td><code>20=</code></td><td>ID of this batch</td></tr>
+<tr><td><b>12</b></td><td>Reference Batch Control ID</td><td>ST</td><td>O</td><td>–</td><td>–</td><td><code>20=</code></td><td>ID of the original batch</td></tr>
+<tr><td><b>13</b></td><td>Batch Sending Network Address</td><td>HD</td><td>O</td><td>–</td><td>–</td><td>–</td><td>Network address it came from</td></tr>
+<tr><td><b>14</b></td><td>Batch Receiving Network Address</td><td>HD</td><td>O</td><td>–</td><td>–</td><td>–</td><td>Network address it went to</td></tr></tbody></table></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 250" role="img" aria-label="The fourteen fields of BHS in seven groups" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="12" width="732" height="28" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="28" y="31" font-size="12.5" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">1  2</text>
+<text x="170" y="31" font-size="12.5" fill="#145bb0" font-weight="700">Syntax</text>
+<text x="300" y="31" font-size="12" fill="#12273e">separator, encoding characters</text>
+<rect x="14" y="45" width="732" height="28" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="28" y="64" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">3  4  5  6</text>
+<text x="170" y="64" font-size="12.5" fill="#12273e" font-weight="700">Parties</text>
+<text x="300" y="64" font-size="12" fill="#12273e">application and facility, sender then receiver</text>
+<rect x="14" y="78" width="732" height="28" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="28" y="97" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">7</text>
+<text x="170" y="97" font-size="12.5" fill="#12273e" font-weight="700">Time</text>
+<text x="300" y="97" font-size="12" fill="#12273e">creation date/time of the batch</text>
+<rect x="14" y="111" width="732" height="28" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="28" y="130" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">8</text>
+<text x="170" y="130" font-size="12.5" fill="#12273e" font-weight="700">Security</text>
+<text x="300" y="130" font-size="12" fill="#12273e">not specified by HL7</text>
+<rect x="14" y="144" width="732" height="28" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="28" y="163" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">9  10</text>
+<text x="170" y="163" font-size="12.5" fill="#12273e" font-weight="700">Label</text>
+<text x="300" y="163" font-size="12" fill="#12273e">name/ID/type, comment</text>
+<rect x="14" y="177" width="732" height="28" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="28" y="196" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">11  12</text>
+<text x="170" y="196" font-size="12.5" fill="#12273e" font-weight="700">Control</text>
+<text x="300" y="196" font-size="12" fill="#12273e">own ID, ID of an earlier batch</text>
+<rect x="14" y="210" width="732" height="28" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="28" y="229" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">13  14</text>
+<text x="170" y="229" font-size="12.5" fill="#12273e" font-weight="700">Network</text>
+<text x="300" y="229" font-size="12" fill="#12273e">sending and receiving address</text>
+</svg></div><figcaption>Figure 1 · Fourteen fields in seven groups. Blue is required.</figcaption></figure>
+
+<h2 id="patterns"><span class="n">2 · Patterns</span>What the table tells you</h2>
+<ul><li><b>Item numbers</b> run from 00081 to 00092. The two network addresses have much higher numbers, 02271 and 02272: they joined the segment much later.</li><li><b>Data types:</b> only three. <code>HD</code> for the parties and addresses, <code>DTM</code> for the time, <code>ST</code> for everything else.</li><li><b>No tables:</b> <code>MSH-3</code> and <code>MSH-4</code> name the user-defined tables 0361 and 0362. The corresponding BHS fields name none.</li></ul>
+<div class="callout amber"><strong>Item 00090 appears twice</strong><p><code>BHS-10</code> and <code>BTS-2</code> are the same data element, Batch Comment, item 00090. The lengths differ: <code>80=</code> in BHS (never truncate) and <code>80#</code> in BTS (truncation allowed).</p></div>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“BHS-3 uses HL7 Table 0361.”</strong> The BHS table names no code table. Table 0361 is given for MSH-3 and MSH-5.</li>
+<li><strong>“BHS-10 may be truncated to 80 characters.”</strong> No. The entry is <code>80=</code>, and = means never truncate.</li>
+<li><strong>“BHS-5 may repeat to address several receivers.”</strong> No. No field of BHS repeats.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which two fields have a normative length (LEN)?</summary><p>BHS-1 (1..1) and BHS-2 (4..5).</p></details>
+<details><summary>What is the conformance length of the batch control ID?</summary><p>20, with =, so it may never be truncated.</p></details>
+<details><summary>Which three data types occur in BHS?</summary><p>ST, HD and DTM.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>14 fields,</strong> 2 required, 0 repeating, 0 tables.</li><li><strong>40 · 40 · 80 · 20 · 20:</strong> conformance lengths of fields 8 to 12.</li><li><strong>Every length has =:</strong> do not truncate.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading107">HL7 v2.8 §2.14.2.0</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.2.html">Previous: 2.14.2</a><a class="button" href="2.14.2.1.html">Next: 2.14.2.1</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.2.0</div></footer>
+</body>
+</html>

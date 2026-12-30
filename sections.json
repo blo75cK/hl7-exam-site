@@ -603,97 +603,97 @@
     "number": "2.14.2",
     "title": "BHS - batch header segment",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading106",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.2.0",
     "title": "BHS field definitions",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading107",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.2.1",
     "title": "BHS-1 Batch Field Separator (ST) 00081",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading108",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.2.2",
     "title": "BHS-2 Batch Encoding Characters (ST) 00082",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading109",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.2.3",
     "title": "BHS-3 Batch Sending Application (HD) 00083",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading110",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.2.4",
     "title": "BHS-4 Batch Sending Facility (HD) 00084",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading111",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.2.5",
     "title": "BHS-5 Batch Receiving Application (HD) 00085",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading112",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.2.6",
     "title": "BHS-6 Batch Receiving Facility (HD) 00086",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading113",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.2.7",
     "title": "BHS-7 Batch Creation Date/Time (DTM) 00087",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading114",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.2.8",
     "title": "BHS-8 Batch Security (ST) 00088",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading115",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.2.9",
     "title": "BHS-9 Batch Name/ID/Type (ST) 00089",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading116",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.2.10",
     "title": "BHS-10 Batch Comment (ST) 00090",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading117",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.2.11",
     "title": "BHS-11 Batch Control ID (ST) 00091",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading118",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.2.12",
     "title": "BHS-12 Reference Batch Control ID (ST) 00092",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading119",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.2.13",
     "title": "BHS-13 Batch Sending Network Address (HD) 02271",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading120",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.2.14",
     "title": "BHS-14 Batch Receiving Network Address (HD) 02272",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading121",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.3",

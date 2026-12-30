@@ -1,1 +1,82 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.2.7 · BHS-7 Batch Creation Date/Time (DTM) 00087 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.2.7</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.2.7</div><h1>BHS-7 Batch Creation Date/Time (DTM) 00087</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading114">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.2.7 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.2.7</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.2.7: BHS-7 Batch Creation Date/Time (DTM) 00087, with diagrams and examples.">
+<title>2.14.2.7 · BHS-7 Batch Creation Date/Time (DTM) 00087 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.2.7</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.2.0.html">2.14.2.0 · BHS field definitions</a><a href="2.14.2.1.html">2.14.2.1 · BHS-1 Batch Field Separator (ST) 00081</a><a href="2.14.2.2.html">2.14.2.2 · BHS-2 Batch Encoding Characters (ST) 00082</a><a href="2.14.2.3.html">2.14.2.3 · BHS-3 Batch Sending Application (HD) 00083</a><a href="2.14.2.4.html">2.14.2.4 · BHS-4 Batch Sending Facility (HD) 00084</a><a href="2.14.2.5.html">2.14.2.5 · BHS-5 Batch Receiving Application (HD) 00085</a><a href="2.14.2.6.html">2.14.2.6 · BHS-6 Batch Receiving Facility (HD) 00086</a><a href="2.14.2.7.html" aria-current="page">2.14.2.7 · BHS-7 Batch Creation Date/Time (DTM) 00087</a><a href="2.14.2.8.html">2.14.2.8 · BHS-8 Batch Security (ST) 00088</a><a href="2.14.2.9.html">2.14.2.9 · BHS-9 Batch Name/ID/Type (ST) 00089</a><a href="2.14.2.10.html">2.14.2.10 · BHS-10 Batch Comment (ST) 00090</a><a href="2.14.2.11.html">2.14.2.11 · BHS-11 Batch Control ID (ST) 00091</a><a href="2.14.2.12.html">2.14.2.12 · BHS-12 Reference Batch Control ID (ST) 00092</a><a href="2.14.2.13.html">2.14.2.13 · BHS-13 Batch Sending Network Address (HD) 02271</a><a href="2.14.2.14.html">2.14.2.14 · BHS-14 Batch Receiving Network Address (HD) 02272</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.2.7 · Detailed explanation</div>
+<h1>BHS-7 Batch Creation Date/Time (DTM) 00087</h1>
+<p class="lead">BHS-7 is the date and time at which the sending system created the batch.</p>
+<div class="summary"><b>BHS-7</b> carries the <b>creation date/time</b>, data type <b>DTM</b>. It is <b>optional</b>, unlike MSH-7. If it contains a <b>time zone</b>, that zone is the <b>default</b> for the content that follows.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#time">Which moment is it?</a></li><li><a href="#zone">DTM and the time zone</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>BHS-7</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>DTM</b> · date/time</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td>none stated in this table</td></tr>
+<tr><td>Item number</td><td><code>00087</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>The field contains the date/time that the sending system created the message. If the time zone is specified, it will be used throughout the message as the default time zone.</p></div>
+<div class="callout amber"><strong>“Message” means “batch” here</strong><p>The text is copied word for word from MSH-7. In a batch header it can only mean the creation of the batch.</p></div>
+
+<h2 id="time"><span class="n">2 · Meaning</span>Which moment is it?</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 140" role="img" aria-label="Timeline: charges at 10:15 and 16:40, batch created at 01:00 the next day, received at 01:05" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<line x1="30" y1="52" x2="730" y2="52" stroke="#9fb1c4" stroke-width="3"/>
+<circle cx="90" cy="52" r="6" fill="#56677b"/>
+<text x="90" y="30" font-size="12.5" fill="#56677b" text-anchor="middle">8 Dec 10:15</text>
+<text x="90" y="84" font-size="12" fill="#12273e" text-anchor="middle">glucose test charged</text>
+<circle cx="270" cy="52" r="6" fill="#56677b"/>
+<text x="270" y="30" font-size="12.5" fill="#56677b" text-anchor="middle">8 Dec 16:40</text>
+<text x="270" y="84" font-size="12" fill="#12273e" text-anchor="middle">blood count charged</text>
+<circle cx="480" cy="52" r="9" fill="#145bb0"/>
+<text x="480" y="30" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">9 Dec 01:00</text>
+<text x="480" y="84" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">batch created = BHS-7</text>
+<circle cx="660" cy="52" r="6" fill="#56677b"/>
+<text x="660" y="30" font-size="12.5" fill="#56677b" text-anchor="middle">9 Dec 01:05</text>
+<text x="660" y="84" font-size="12" fill="#12273e" text-anchor="middle">file received</text>
+<text x="480" y="112" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">20261209010000</text>
+</svg></div><figcaption>Figure 1 · Four moments. BHS-7 is the moment when the batch was created, not when something happened to the patient.</figcaption></figure>
+<div class="table-scroll"><table><thead><tr><th>Moment</th><th>Field</th></tr></thead><tbody>
+<tr><td>The charge was made</td><td><code>FT1-4</code> in the message</td></tr>
+<tr><td>The single message was created</td><td><code>MSH-7</code> of that message</td></tr>
+<tr class="hl"><td>The <b>batch</b> was created</td><td><b><code>BHS-7</code></b></td></tr>
+<tr><td>The file was created</td><td><code>FHS-7</code></td></tr></tbody></table></div>
+
+<h2 id="zone"><span class="n">3 · Format</span>DTM and the time zone</h2>
+<p>A <code>DTM</code> value is as precise as the number of its digits: <code>20261209</code> is a day, <code>20261209010000</code> a second. A time zone is added as <code>+HHMM</code> or <code>-HHMM</code>.</p>
+<div class="msg"><div class="cap">Without and with a time zone</div><pre><code><span class="s">BHS</span>|^~\&amp;#|LAB|CITYLAB|BILLING|CITYHOSP|<span class="k">20261209010000</span>||DAILY-CHARGES||B-0412
+<span class="s">BHS</span>|^~\&amp;#|LAB|CITYLAB|BILLING|CITYHOSP|<span class="k">20261209010000-0500</span>||DAILY-CHARGES||B-0412</code></pre></div>
+<p>Without a zone, the local time zone of the <b>sender</b> is assumed. If partners work in different zones, always send it.</p>
+
+<h2 id="traps"><span class="n">4 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“BHS-7 is required.”</strong> No. MSH-7 is required, BHS-7 is optional.</li>
+<li><strong>“BHS-7 is the time of transmission.”</strong> No, the time of creation. A batch can wait before it is sent.</li>
+<li><strong>“Without a time zone, UTC is assumed.”</strong> No. The local time zone of the sender is assumed.</li></ul>
+
+<h2 id="quiz"><span class="n">5 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>What does a time zone in BHS-7 do besides completing the value?</summary><p>It becomes the default time zone for what follows.</p></details>
+<details><summary>How is one o’clock at night in New York (UTC−5) written, on 9 December 2026?</summary><p><code>20261209010000-0500</code></p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>BHS-7</strong> = batch created.</li><li><strong>Optional</strong> here, required in MSH.</li><li><strong>Time zone</strong> given once = default for the rest.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading114">HL7 v2.8 §2.14.2.7</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.2.6.html">Previous: 2.14.2.6</a><a class="button" href="2.14.2.8.html">Next: 2.14.2.8</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.2.7</div></footer>
+</body>
+</html>

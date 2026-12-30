@@ -1,1 +1,89 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.2.12 · BHS-12 Reference Batch Control ID (ST) 00092 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.2.12</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.2.12</div><h1>BHS-12 Reference Batch Control ID (ST) 00092</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading119">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.2.12 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.2.12</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.2.12: BHS-12 Reference Batch Control ID (ST) 00092, with diagrams and examples.">
+<title>2.14.2.12 · BHS-12 Reference Batch Control ID (ST) 00092 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.2.12</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.2.0.html">2.14.2.0 · BHS field definitions</a><a href="2.14.2.1.html">2.14.2.1 · BHS-1 Batch Field Separator (ST) 00081</a><a href="2.14.2.2.html">2.14.2.2 · BHS-2 Batch Encoding Characters (ST) 00082</a><a href="2.14.2.3.html">2.14.2.3 · BHS-3 Batch Sending Application (HD) 00083</a><a href="2.14.2.4.html">2.14.2.4 · BHS-4 Batch Sending Facility (HD) 00084</a><a href="2.14.2.5.html">2.14.2.5 · BHS-5 Batch Receiving Application (HD) 00085</a><a href="2.14.2.6.html">2.14.2.6 · BHS-6 Batch Receiving Facility (HD) 00086</a><a href="2.14.2.7.html">2.14.2.7 · BHS-7 Batch Creation Date/Time (DTM) 00087</a><a href="2.14.2.8.html">2.14.2.8 · BHS-8 Batch Security (ST) 00088</a><a href="2.14.2.9.html">2.14.2.9 · BHS-9 Batch Name/ID/Type (ST) 00089</a><a href="2.14.2.10.html">2.14.2.10 · BHS-10 Batch Comment (ST) 00090</a><a href="2.14.2.11.html">2.14.2.11 · BHS-11 Batch Control ID (ST) 00091</a><a href="2.14.2.12.html" aria-current="page">2.14.2.12 · BHS-12 Reference Batch Control ID (ST) 00092</a><a href="2.14.2.13.html">2.14.2.13 · BHS-13 Batch Sending Network Address (HD) 02271</a><a href="2.14.2.14.html">2.14.2.14 · BHS-14 Batch Receiving Network Address (HD) 02272</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.2.12 · Detailed explanation</div>
+<h1>BHS-12 Reference Batch Control ID (ST) 00092</h1>
+<p class="lead">BHS-12 points back to the original batch, when a batch is sent again or answered.</p>
+<div class="summary"><b>BHS-12</b> contains the value of <b>BHS-11</b> of the batch <b>as it was originally transmitted</b>. It is <b>not present</b> when the batch is sent for the <b>first time</b>. Two situations fill it: a <b>retransmission</b> after corrections and an <b>answering batch</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">A corrected batch</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>BHS-12</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>ST</b> · string data</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td><code>20=</code>: applications must store at least 20 characters; the value may never be truncated</td></tr>
+<tr><td>Item number</td><td><code>00092</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>The field contains the value of BHS-11 Batch Control ID when this batch was originally transmitted. It is not present if this batch is being sent for the first time.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 246" role="img" aria-label="Three batches: first transmission without BHS-12, corrected resend with BHS-12, answer with BHS-12" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="14" width="732" height="64" rx="10" fill="#eef1f5" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="30" y="42" font-size="13" fill="#12273e" font-weight="700">First transmission</text>
+<text x="30" y="62" font-size="12" fill="#56677b">LAB → BILLING</text>
+<text x="300" y="51" font-size="12" fill="#12273e">BHS-11</text>
+<rect x="356" y="29" width="130" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="421" y="51" font-size="13" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">B-0412</text>
+<text x="530" y="51" font-size="12" fill="#12273e">BHS-12</text>
+<rect x="586" y="29" width="140" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="656" y="51" font-size="13" fill="#56677b" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">(empty)</text>
+<rect x="14" y="90" width="732" height="64" rx="10" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/>
+<text x="30" y="118" font-size="13" fill="#855000" font-weight="700">Sent again after correction</text>
+<text x="30" y="138" font-size="12" fill="#56677b">LAB → BILLING</text>
+<text x="300" y="127" font-size="12" fill="#12273e">BHS-11</text>
+<rect x="356" y="105" width="130" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="421" y="127" font-size="13" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">B-0415</text>
+<text x="530" y="127" font-size="12" fill="#12273e">BHS-12</text>
+<rect x="586" y="105" width="140" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="656" y="127" font-size="13" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">B-0412</text>
+<rect x="14" y="166" width="732" height="64" rx="10" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/>
+<text x="30" y="194" font-size="13" fill="#146849" font-weight="700">Answering batch</text>
+<text x="30" y="214" font-size="12" fill="#56677b">BILLING → LAB</text>
+<text x="300" y="203" font-size="12" fill="#12273e">BHS-11</text>
+<rect x="356" y="181" width="130" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="421" y="203" font-size="13" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">BA-0412</text>
+<text x="530" y="203" font-size="12" fill="#12273e">BHS-12</text>
+<rect x="586" y="181" width="140" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="656" y="203" font-size="13" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">B-0412</text>
+</svg></div><figcaption>Figure 1 · BHS-12 is empty the first time. It is filled when a batch is sent again, or when a batch answers another.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>A corrected batch</h2>
+<p>The billing system rejected one charge of batch <code>B-0412</code>. The laboratory corrects it and sends a new batch. <a href="2.10.3.2.html">§2.10.3.2</a> says that BHS-12 of the retransmitted batch should hold the control ID of the original one.</p>
+<div class="msg"><div class="cap">The retransmitted batch</div><pre><code><span class="s">BHS</span>|^~\&amp;#|LAB|CITYLAB|BILLING|CITYHOSP|20261209100000||DAILY-CHARGES|Corrected resend|B-0415|<span class="k">B-0412</span></code></pre></div>
+<div class="table-scroll"><table><thead><tr><th>The receiver finds</th><th>It means</th></tr></thead><tbody>
+<tr><td>BHS-12 empty</td><td>a new batch</td></tr>
+<tr><td>BHS-12 filled, sender is my partner’s sending system</td><td>the batch replaces or completes an earlier one</td></tr>
+<tr><td>BHS-12 filled with an ID that I created</td><td>the batch answers one of mine</td></tr></tbody></table></div>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“BHS-12 contains the ID of the previous batch in the sequence.”</strong> No. It is the ID of the <b>original</b> batch that is sent again or answered.</li>
+<li><strong>“BHS-12 is always filled.”</strong> No. It is not present the first time.</li>
+<li><strong>“BHS-12 identifies the message in error.”</strong> No. It identifies a batch. Single messages are identified by MSH-10 and MSA-2.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>A batch arrives with BHS-11 = B-0420 and no BHS-12. What do you conclude?</summary><p>It is sent for the first time.</p></details>
+<details><summary>Which value goes into BHS-12 of a resend of B-0420?</summary><p><code>B-0420</code></p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>BHS-12</strong> = BHS-11 of the original.</li><li><strong>Empty</strong> on first transmission.</li><li><strong>Used for</strong> resend and answer.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading119">HL7 v2.8 §2.14.2.12</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.2.11.html">Previous: 2.14.2.11</a><a class="button" href="2.14.2.13.html">Next: 2.14.2.13</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.2.12</div></footer>
+</body>
+</html>

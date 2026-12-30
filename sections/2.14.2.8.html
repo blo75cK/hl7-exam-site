@@ -1,1 +1,71 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.2.8 · BHS-8 Batch Security (ST) 00088 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.2.8</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.2.8</div><h1>BHS-8 Batch Security (ST) 00088</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading115">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.2.8 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.2.8</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.2.8: BHS-8 Batch Security (ST) 00088, with diagrams and examples.">
+<title>2.14.2.8 · BHS-8 Batch Security (ST) 00088 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.2.8</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.2.0.html">2.14.2.0 · BHS field definitions</a><a href="2.14.2.1.html">2.14.2.1 · BHS-1 Batch Field Separator (ST) 00081</a><a href="2.14.2.2.html">2.14.2.2 · BHS-2 Batch Encoding Characters (ST) 00082</a><a href="2.14.2.3.html">2.14.2.3 · BHS-3 Batch Sending Application (HD) 00083</a><a href="2.14.2.4.html">2.14.2.4 · BHS-4 Batch Sending Facility (HD) 00084</a><a href="2.14.2.5.html">2.14.2.5 · BHS-5 Batch Receiving Application (HD) 00085</a><a href="2.14.2.6.html">2.14.2.6 · BHS-6 Batch Receiving Facility (HD) 00086</a><a href="2.14.2.7.html">2.14.2.7 · BHS-7 Batch Creation Date/Time (DTM) 00087</a><a href="2.14.2.8.html" aria-current="page">2.14.2.8 · BHS-8 Batch Security (ST) 00088</a><a href="2.14.2.9.html">2.14.2.9 · BHS-9 Batch Name/ID/Type (ST) 00089</a><a href="2.14.2.10.html">2.14.2.10 · BHS-10 Batch Comment (ST) 00090</a><a href="2.14.2.11.html">2.14.2.11 · BHS-11 Batch Control ID (ST) 00091</a><a href="2.14.2.12.html">2.14.2.12 · BHS-12 Reference Batch Control ID (ST) 00092</a><a href="2.14.2.13.html">2.14.2.13 · BHS-13 Batch Sending Network Address (HD) 02271</a><a href="2.14.2.14.html">2.14.2.14 · BHS-14 Batch Receiving Network Address (HD) 02272</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.2.8 · Detailed explanation</div>
+<h1>BHS-8 Batch Security (ST) 00088</h1>
+<p class="lead">BHS-8 is reserved for security features, but HL7 does not say what to put into it.</p>
+<div class="summary"><b>BHS-8</b> is used in <b>some applications of HL7</b> to implement security features. Its use is <b>not further specified</b>. It is an <b>optional ST</b> of at least 40 characters that must not be truncated. In most interfaces it is empty.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">Empty, or by agreement</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>BHS-8</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>ST</b> · string data</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td><code>40=</code>: applications must store at least 40 characters; the value may never be truncated</td></tr>
+<tr><td>Item number</td><td><code>00088</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>In some applications of HL7, this field is used to implement security features. Its use is not yet further specified.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 166" role="img" aria-label="What HL7 defines about BHS-8 and what partners must define" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="14" width="360" height="138" rx="10" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="194" y="38" font-size="13" fill="#145bb0" font-weight="700" text-anchor="middle">HL7 defines</text>
+<text x="34" y="66" font-size="12" fill="#12273e">the position: field 8</text>
+<text x="34" y="88" font-size="12" fill="#12273e">the type: string data (ST)</text>
+<text x="34" y="110" font-size="12" fill="#12273e">the length to support: 40, no truncation</text>
+<text x="34" y="132" font-size="12" fill="#12273e">the use: optional</text>
+<rect x="386" y="14" width="360" height="138" rx="10" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/>
+<text x="566" y="38" font-size="13" fill="#855000" font-weight="700" text-anchor="middle">The partners must define</text>
+<text x="406" y="66" font-size="12" fill="#12273e">what the value means</text>
+<text x="406" y="88" font-size="12" fill="#12273e">who creates it</text>
+<text x="406" y="110" font-size="12" fill="#12273e">who checks it, and how</text>
+<text x="406" y="132" font-size="12" fill="#12273e">what happens if the check fails</text>
+</svg></div><figcaption>Figure 1 · HL7 reserves the place and leaves the content open.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>Empty, or by agreement</h2>
+<div class="msg"><div class="cap">Usual: empty. Below: a value two partners have agreed on</div><pre><code><span class="s">BHS</span>|^~\&amp;#|LAB|CITYLAB|BILLING|CITYHOSP|20261209010000||DAILY-CHARGES||B-0412
+<span class="s">BHS</span>|^~\&amp;#|LAB|CITYLAB|BILLING|CITYHOSP|20261209010000|<span class="k">CHK-7F3A91</span>|DAILY-CHARGES||B-0412</code></pre></div>
+<p>The second value is invented: a check value that the billing system compares with its own calculation.</p>
+<div class="callout red"><strong>Do not rely on this field</strong><p>A string in a header does not protect anything by itself, and passwords do not belong in it, since anyone who can read the file can read them. Protect the file and the connection instead. For the identity of a <b>user</b> there is the UAC segment (<a href="2.14.15.html">§2.14.15</a>).</p></div>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“BHS-8 contains the encryption key.”</strong> No. The content is not specified at all.</li>
+<li><strong>“BHS-8 is required for patient data.”</strong> No, it is optional.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>What does the standard say about the content of BHS-8?</summary><p>Only that some applications use it for security features, and that its use is not further specified.</p></details>
+<details><summary>Which fields in MSH and FHS have the same purpose?</summary><p>MSH-8 and FHS-8, also field 8.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Field 8</strong> = security in MSH, BHS and FHS.</li><li><strong>Content:</strong> not specified.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading115">HL7 v2.8 §2.14.2.8</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.2.7.html">Previous: 2.14.2.7</a><a class="button" href="2.14.2.9.html">Next: 2.14.2.9</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.2.8</div></footer>
+</body>
+</html>

@@ -1,1 +1,107 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.2.1 · BHS-1 Batch Field Separator (ST) 00081 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.2.1</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.2.1</div><h1>BHS-1 Batch Field Separator (ST) 00081</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading108">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.2.1 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.2.1</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.2.1: BHS-1 Batch Field Separator (ST) 00081, with diagrams and examples.">
+<title>2.14.2.1 · BHS-1 Batch Field Separator (ST) 00081 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.2.1</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.2.0.html">2.14.2.0 · BHS field definitions</a><a href="2.14.2.1.html" aria-current="page">2.14.2.1 · BHS-1 Batch Field Separator (ST) 00081</a><a href="2.14.2.2.html">2.14.2.2 · BHS-2 Batch Encoding Characters (ST) 00082</a><a href="2.14.2.3.html">2.14.2.3 · BHS-3 Batch Sending Application (HD) 00083</a><a href="2.14.2.4.html">2.14.2.4 · BHS-4 Batch Sending Facility (HD) 00084</a><a href="2.14.2.5.html">2.14.2.5 · BHS-5 Batch Receiving Application (HD) 00085</a><a href="2.14.2.6.html">2.14.2.6 · BHS-6 Batch Receiving Facility (HD) 00086</a><a href="2.14.2.7.html">2.14.2.7 · BHS-7 Batch Creation Date/Time (DTM) 00087</a><a href="2.14.2.8.html">2.14.2.8 · BHS-8 Batch Security (ST) 00088</a><a href="2.14.2.9.html">2.14.2.9 · BHS-9 Batch Name/ID/Type (ST) 00089</a><a href="2.14.2.10.html">2.14.2.10 · BHS-10 Batch Comment (ST) 00090</a><a href="2.14.2.11.html">2.14.2.11 · BHS-11 Batch Control ID (ST) 00091</a><a href="2.14.2.12.html">2.14.2.12 · BHS-12 Reference Batch Control ID (ST) 00092</a><a href="2.14.2.13.html">2.14.2.13 · BHS-13 Batch Sending Network Address (HD) 02271</a><a href="2.14.2.14.html">2.14.2.14 · BHS-14 Batch Receiving Network Address (HD) 02272</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.2.1 · Detailed explanation</div>
+<h1>BHS-1 Batch Field Separator (ST) 00081</h1>
+<p class="lead">BHS-1 is the character that separates the fields: the fourth character of the segment, normally the vertical bar.</p>
+<div class="summary"><b>BHS-1</b> is a single character, directly after the letters <code>BHS</code>. It <b>is</b> the separator and at the same time <b>defines</b> it. The recommended value is <b><code>|</code></b> (ASCII 124). It is <b>required</b>, with a length of exactly 1.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#how">How a parser finds it</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>BHS-1</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>ST</b> · string data</td></tr>
+<tr><td>Use</td><td><b>R</b> · required</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td><code>1..1</code>: exactly 1 character</td></tr>
+<tr><td>Item number</td><td><code>00081</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>The field contains the separator between the segment ID and the first real field, BHS-2. It serves as the separator and defines the character used as separator from there on. The recommended value is <code>|</code> (ASCII 124).</p></div>
+
+<h2 id="how"><span class="n">2 · Reading</span>How a parser finds it</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 170" role="img" aria-label="The first characters of BHS in boxes: B, H, S and then the separator at position 4" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z4b0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker></defs>
+<rect x="20" y="40" width="38" height="40" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="39" y="66" font-size="16" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">B</text>
+<text x="39" y="30" font-size="11" fill="#56677b" text-anchor="middle">1</text>
+<rect x="62" y="40" width="38" height="40" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="81" y="66" font-size="16" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">H</text>
+<text x="81" y="30" font-size="11" fill="#56677b" text-anchor="middle">2</text>
+<rect x="104" y="40" width="38" height="40" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="123" y="66" font-size="16" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">S</text>
+<text x="123" y="30" font-size="11" fill="#56677b" text-anchor="middle">3</text>
+<rect x="146" y="40" width="38" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="2"/>
+<text x="165" y="66" font-size="16" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">|</text>
+<text x="165" y="30" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">4</text>
+<rect x="188" y="40" width="38" height="40" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="207" y="66" font-size="16" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">^</text>
+<text x="207" y="30" font-size="11" fill="#56677b" text-anchor="middle">5</text>
+<rect x="230" y="40" width="38" height="40" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="249" y="66" font-size="16" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">~</text>
+<text x="249" y="30" font-size="11" fill="#56677b" text-anchor="middle">6</text>
+<rect x="272" y="40" width="38" height="40" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="291" y="66" font-size="16" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">\</text>
+<text x="291" y="30" font-size="11" fill="#56677b" text-anchor="middle">7</text>
+<rect x="314" y="40" width="38" height="40" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="333" y="66" font-size="16" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">&amp;</text>
+<text x="333" y="30" font-size="11" fill="#56677b" text-anchor="middle">8</text>
+<rect x="356" y="40" width="38" height="40" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="375" y="66" font-size="16" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">#</text>
+<text x="375" y="30" font-size="11" fill="#56677b" text-anchor="middle">9</text>
+<rect x="398" y="40" width="38" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.2"/>
+<text x="417" y="66" font-size="16" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">|</text>
+<text x="417" y="30" font-size="11" fill="#56677b" text-anchor="middle">10</text>
+<rect x="440" y="40" width="38" height="40" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="459" y="66" font-size="16" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">L</text>
+<text x="459" y="30" font-size="11" fill="#56677b" text-anchor="middle">11</text>
+<rect x="482" y="40" width="38" height="40" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="501" y="66" font-size="16" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">A</text>
+<text x="501" y="30" font-size="11" fill="#56677b" text-anchor="middle">12</text>
+<rect x="524" y="40" width="38" height="40" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="543" y="66" font-size="16" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">B</text>
+<text x="543" y="30" font-size="11" fill="#56677b" text-anchor="middle">13</text>
+<text x="83" y="112" font-size="12" fill="#56677b" text-anchor="middle">segment ID</text>
+<text x="165" y="130" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">BHS-1</text>
+<text x="290" y="112" font-size="12" fill="#56677b" text-anchor="middle">BHS-2</text>
+<text x="417" y="130" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">the same character again: end of BHS-2</text>
+<path d="M165,116 V84" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z4b0)"/>
+<path d="M417,116 V84" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z4b0)"/>
+</svg></div><figcaption>Figure 1 · The parser reads three letters and then takes character 4, whatever it is, as the field separator.</figcaption></figure>
+<p>There is no separator in front of BHS-1, because it is the separator. That is why counting starts differently in the three header segments: after <code>BHS|</code> comes field <b>2</b>, not field 1. The same is true for <a href="2.14.9.1.html">MSH-1</a> and <a href="2.14.6.1.html">FHS-1</a>.</p>
+<div class="table-scroll"><table><thead><tr><th>Segment</th><th>Text</th><th>Value after the first separator</th></tr></thead><tbody>
+<tr><td>Header segment</td><td><code>BHS|^~\&amp;#|LAB</code></td><td>field <b>2</b></td></tr>
+<tr><td>Any other segment</td><td><code>BTS|2||42.50</code></td><td>field <b>1</b></td></tr></tbody></table></div>
+<div class="callout green"><strong>Advice: use the same characters everywhere</strong><p>The messages in the batch bring their own <code>MSH-1</code> and <code>MSH-2</code>. Nothing is easier to read, and to test, than a file in which all headers use the same recommended characters.</p></div>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“In BHS|^~\&amp;#|LAB the value LAB is BHS-2.”</strong> No. It is BHS-3. The first <code>|</code> is BHS-1.</li>
+<li><strong>“BHS-1 is optional, because everybody uses |.”</strong> No. It is required.</li>
+<li><strong>“HL7 demands the character |.”</strong> No. It is the recommended value.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>What is the ASCII code of the recommended separator?</summary><p>124</p></details>
+<details><summary>At which character position does BHS-1 stand?</summary><p>Position 4, right after the segment ID.</p></details>
+<details><summary>Which three segments have the separator as field 1?</summary><p>MSH, BHS and FHS.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Character 4</strong> of the segment is the separator.</li><li><strong>Recommended:</strong> | = ASCII 124.</li><li><strong>Count from 2</strong> after the first separator in MSH, BHS and FHS.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading108">HL7 v2.8 §2.14.2.1</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.2.0.html">Previous: 2.14.2.0</a><a class="button" href="2.14.2.2.html">Next: 2.14.2.2</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.2.1</div></footer>
+</body>
+</html>

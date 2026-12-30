@@ -1,1 +1,83 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.2.3 · BHS-3 Batch Sending Application (HD) 00083 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.2.3</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.2.3</div><h1>BHS-3 Batch Sending Application (HD) 00083</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading110">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.2.3 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.2.3</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.2.3: BHS-3 Batch Sending Application (HD) 00083, with diagrams and examples.">
+<title>2.14.2.3 · BHS-3 Batch Sending Application (HD) 00083 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.2.3</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.2.0.html">2.14.2.0 · BHS field definitions</a><a href="2.14.2.1.html">2.14.2.1 · BHS-1 Batch Field Separator (ST) 00081</a><a href="2.14.2.2.html">2.14.2.2 · BHS-2 Batch Encoding Characters (ST) 00082</a><a href="2.14.2.3.html" aria-current="page">2.14.2.3 · BHS-3 Batch Sending Application (HD) 00083</a><a href="2.14.2.4.html">2.14.2.4 · BHS-4 Batch Sending Facility (HD) 00084</a><a href="2.14.2.5.html">2.14.2.5 · BHS-5 Batch Receiving Application (HD) 00085</a><a href="2.14.2.6.html">2.14.2.6 · BHS-6 Batch Receiving Facility (HD) 00086</a><a href="2.14.2.7.html">2.14.2.7 · BHS-7 Batch Creation Date/Time (DTM) 00087</a><a href="2.14.2.8.html">2.14.2.8 · BHS-8 Batch Security (ST) 00088</a><a href="2.14.2.9.html">2.14.2.9 · BHS-9 Batch Name/ID/Type (ST) 00089</a><a href="2.14.2.10.html">2.14.2.10 · BHS-10 Batch Comment (ST) 00090</a><a href="2.14.2.11.html">2.14.2.11 · BHS-11 Batch Control ID (ST) 00091</a><a href="2.14.2.12.html">2.14.2.12 · BHS-12 Reference Batch Control ID (ST) 00092</a><a href="2.14.2.13.html">2.14.2.13 · BHS-13 Batch Sending Network Address (HD) 02271</a><a href="2.14.2.14.html">2.14.2.14 · BHS-14 Batch Receiving Network Address (HD) 02272</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.2.3 · Detailed explanation</div>
+<h1>BHS-3 Batch Sending Application (HD) 00083</h1>
+<p class="lead">BHS-3 names the application that sends the batch.</p>
+<div class="summary"><b>BHS-3</b> identifies the <b>sending application</b> uniquely among all applications of the <b>network enterprise</b>, that is, all applications that exchange HL7 messages within the enterprise. The data type is <b>HD</b>, the field is <b>optional</b>, and the values are <b>entirely site-defined</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#hd">Two ways to fill an HD</a></li><li><a href="#batch">Batch sender and message sender</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>BHS-3</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>HD</b> · hierarchic designator</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td>none stated in this table</td></tr>
+<tr><td>Item number</td><td><code>00083</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>The field uniquely identifies the sending application among all other applications within the network enterprise. The network enterprise consists of all applications that participate in the exchange of HL7 messages within the enterprise. Entirely site-defined.</p></div>
+
+<h2 id="hd"><span class="n">2 · Data type</span>Two ways to fill an HD</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 214" role="img" aria-label="An HD can hold a local name in component 1 or a universal ID in components 2 and 3" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<text x="14" y="26" font-size="13" fill="#145bb0" font-weight="700">Local name only</text>
+<rect x="14" y="36" width="230" height="38" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="129" y="60" font-size="13" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">LAB</text>
+<text x="256" y="60" font-size="12" fill="#12273e">the simple form, enough inside one enterprise</text>
+<text x="14" y="106" font-size="13" fill="#6940a5" font-weight="700">World-wide identifier</text>
+<rect x="14" y="116" width="120" height="38" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="74.0" y="140" font-size="12.5" fill="#56677b" text-anchor="middle">empty</text>
+<text x="74.0" y="172" font-size="11.5" fill="#56677b" text-anchor="middle">component 1</text>
+<rect x="140" y="116" width="380" height="38" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<text x="330.0" y="140" font-size="12.5" fill="#6940a5" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">2.16.840.1.113883.19.4.7</text>
+<text x="330.0" y="172" font-size="11.5" fill="#56677b" text-anchor="middle">component 2 · Universal ID</text>
+<rect x="526" y="116" width="220" height="38" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<text x="636.0" y="140" font-size="12.5" fill="#6940a5" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">ISO</text>
+<text x="636.0" y="172" font-size="11.5" fill="#56677b" text-anchor="middle">component 3 · type</text>
+<text x="14" y="202" font-size="12" fill="#12273e">Components 2 and 3 belong together: both filled or both empty.</text>
+</svg></div><figcaption>Figure 1 · The three components of HD. Use component 1 alone, or components 2 and 3 together, or all three.</figcaption></figure>
+<div class="msg"><div class="cap">The sending application of the nightly batch</div><pre><code><span class="s">BHS</span>|^~\&amp;#|<span class="k">LAB</span>|CITYLAB|BILLING|CITYHOSP|20261209010000||DAILY-CHARGES||B-0412
+<span class="c">the same system with a universal ID as well</span>
+<span class="s">BHS</span>|^~\&amp;#|<span class="k">LAB^2.16.840.1.113883.19.4.7^ISO</span>|CITYLAB|BILLING|CITYHOSP|20261209010000||DAILY-CHARGES||B-0412</code></pre></div>
+
+<h2 id="batch"><span class="n">3 · In a batch</span>Batch sender and message sender</h2>
+<p>Often <code>BHS-3</code> and the <code>MSH-3</code> of the messages are equal. They can differ when one system collects the messages of others:</p>
+<div class="table-scroll"><table><thead><tr><th>Field</th><th>Value</th><th>Who is it?</th></tr></thead><tbody>
+<tr><td><code>BHS-3</code></td><td><code>GATEWAY</code></td><td>the system that built and sent the batch</td></tr>
+<tr><td><code>MSH-3</code> of message 1</td><td><code>LAB</code></td><td>the system that created this message</td></tr>
+<tr><td><code>MSH-3</code> of message 2</td><td><code>RAD</code></td><td>another system, same batch</td></tr></tbody></table></div>
+<p>This is an illustration. HL7 does not say how the two fields must relate, so the partners should agree on it.</p>
+
+<h2 id="traps"><span class="n">4 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“BHS-3 must be registered with HL7.”</strong> No. The values are entirely site-defined.</li>
+<li><strong>“BHS-3 is required.”</strong> No, it is optional.</li>
+<li><strong>“In HD, component 2 can stand alone.”</strong> No. Components 2 and 3 are either both valued or both empty.</li></ul>
+
+<h2 id="quiz"><span class="n">5 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>What is the “network enterprise”?</summary><p>All applications that participate in the exchange of HL7 messages within the enterprise.</p></details>
+<details><summary>Which data type does BHS-3 have?</summary><p>HD, hierarchic designator.</p></details>
+<details><summary>Which field names the site of the sending application?</summary><p>BHS-4.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>BHS-3</strong> = who sends the batch (application).</li><li><strong>HD:</strong> name, or universal ID + type.</li><li><strong>Site-defined,</strong> optional, no table.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading110">HL7 v2.8 §2.14.2.3</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.2.2.html">Previous: 2.14.2.2</a><a class="button" href="2.14.2.4.html">Next: 2.14.2.4</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.2.3</div></footer>
+</body>
+</html>

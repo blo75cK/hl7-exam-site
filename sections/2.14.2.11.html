@@ -1,1 +1,74 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.2.11 · BHS-11 Batch Control ID (ST) 00091 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.2.11</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.2.11</div><h1>BHS-11 Batch Control ID (ST) 00091</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading118">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.2.11 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.2.11</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.2.11: BHS-11 Batch Control ID (ST) 00091, with diagrams and examples.">
+<title>2.14.2.11 · BHS-11 Batch Control ID (ST) 00091 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.2.11</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.2.0.html">2.14.2.0 · BHS field definitions</a><a href="2.14.2.1.html">2.14.2.1 · BHS-1 Batch Field Separator (ST) 00081</a><a href="2.14.2.2.html">2.14.2.2 · BHS-2 Batch Encoding Characters (ST) 00082</a><a href="2.14.2.3.html">2.14.2.3 · BHS-3 Batch Sending Application (HD) 00083</a><a href="2.14.2.4.html">2.14.2.4 · BHS-4 Batch Sending Facility (HD) 00084</a><a href="2.14.2.5.html">2.14.2.5 · BHS-5 Batch Receiving Application (HD) 00085</a><a href="2.14.2.6.html">2.14.2.6 · BHS-6 Batch Receiving Facility (HD) 00086</a><a href="2.14.2.7.html">2.14.2.7 · BHS-7 Batch Creation Date/Time (DTM) 00087</a><a href="2.14.2.8.html">2.14.2.8 · BHS-8 Batch Security (ST) 00088</a><a href="2.14.2.9.html">2.14.2.9 · BHS-9 Batch Name/ID/Type (ST) 00089</a><a href="2.14.2.10.html">2.14.2.10 · BHS-10 Batch Comment (ST) 00090</a><a href="2.14.2.11.html" aria-current="page">2.14.2.11 · BHS-11 Batch Control ID (ST) 00091</a><a href="2.14.2.12.html">2.14.2.12 · BHS-12 Reference Batch Control ID (ST) 00092</a><a href="2.14.2.13.html">2.14.2.13 · BHS-13 Batch Sending Network Address (HD) 02271</a><a href="2.14.2.14.html">2.14.2.14 · BHS-14 Batch Receiving Network Address (HD) 02272</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.2.11 · Detailed explanation</div>
+<h1>BHS-11 Batch Control ID (ST) 00091</h1>
+<p class="lead">BHS-11 is the identifier of this batch. A reply batch repeats it in BHS-12.</p>
+<div class="summary"><b>BHS-11</b> <b>uniquely identifies</b> a particular batch. If an <b>answering batch</b> is needed, the value can be <b>echoed back in BHS-12</b>, Reference Batch Control ID. The field is an <b>optional ST</b> with a conformance length of <b>20</b>, never truncated. It does for a batch what MSH-10 does for a message.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">Batch and answering batch</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>BHS-11</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>ST</b> · string data</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td><code>20=</code>: applications must store at least 20 characters; the value may never be truncated</td></tr>
+<tr><td>Item number</td><td><code>00091</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>The field is used to uniquely identify a particular batch. It can be echoed back in BHS-12 Reference Batch Control ID if an answering batch is needed.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 232" role="img" aria-label="LAB sends batch B-0412; BILLING answers with batch BA-0412 whose BHS-12 is B-0412" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z14b0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="z14g1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker></defs>
+<rect x="14" y="14" width="130" height="36" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="79.0" y="36.3" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">LAB</text>
+<rect x="616" y="14" width="130" height="36" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="681.0" y="36.3" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">BILLING</text>
+<line x1="79" y1="50" x2="79" y2="222" stroke="#9fb1c4" stroke-width="2"/>
+<line x1="681" y1="50" x2="681" y2="222" stroke="#9fb1c4" stroke-width="2"/>
+<path d="M81,104 H677" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z14b0)"/>
+<path d="M679,190 H83" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z14g1)"/>
+<text x="380" y="72" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">batch of charges</text>
+<text x="380" y="95" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">BHS-11 = <tspan fill="#145bb0" font-weight="700">B-0412</tspan> · BHS-12 is empty</text>
+<text x="380" y="158" font-size="12.5" fill="#146849" font-weight="700" text-anchor="middle">batch of acknowledgments</text>
+<text x="380" y="181" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">BHS-11 = BA-0412 · BHS-12 = <tspan fill="#145bb0" font-weight="700">B-0412</tspan></text>
+</svg></div><figcaption>Figure 1 · An answering batch has its own control ID and echoes the original one in BHS-12.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>Batch and answering batch</h2>
+<div class="msg"><div class="cap">The two headers</div><pre><code><span class="s">BHS</span>|^~\&amp;#|LAB|CITYLAB|BILLING|CITYHOSP|20261209010000||DAILY-CHARGES||<span class="k">B-0412</span>
+<span class="s">BHS</span>|^~\&amp;#|BILLING|CITYHOSP|LAB|CITYLAB|20261209013000||ACK||BA-0412|<span class="k">B-0412</span></code></pre></div>
+<div class="table-scroll"><table><thead><tr><th>Level</th><th>Own ID</th><th>Reference to it</th></tr></thead><tbody>
+<tr><td>Message</td><td><code>MSH-10</code></td><td><code>MSA-2</code> in the reply</td></tr>
+<tr class="hl"><td><b>Batch</b></td><td><b><code>BHS-11</code></b></td><td><b><code>BHS-12</code></b></td></tr>
+<tr><td>File</td><td><code>FHS-11</code></td><td><code>FHS-12</code></td></tr></tbody></table></div>
+<div class="callout green"><strong>Always fill it</strong><p>The table says optional. But without this ID you can neither answer a batch, nor resend it, nor find out that you received it twice.</p></div>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“BHS-11 is required.”</strong> No. It is optional in the table, although very useful.</li>
+<li><strong>“The answering batch must reuse the same BHS-11.”</strong> No. It has its own ID and puts the original one into BHS-12.</li>
+<li><strong>“Long IDs may be shortened to 20 characters.”</strong> No. <code>20=</code> means at least 20 must be supported, and no truncation.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Where is the batch control ID echoed?</summary><p>In BHS-12 of the answering batch.</p></details>
+<details><summary>Which field does the same for a file?</summary><p>FHS-11.</p></details>
+<details><summary>Which field does the same for a message?</summary><p>MSH-10.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>BHS-11</strong> = unique ID of this batch.</li><li><strong>Echo:</strong> BHS-12.</li><li><strong>10 for messages, 11 for batches and files.</strong> </li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading118">HL7 v2.8 §2.14.2.11</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.2.10.html">Previous: 2.14.2.10</a><a class="button" href="2.14.2.12.html">Next: 2.14.2.12</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.2.11</div></footer>
+</body>
+</html>

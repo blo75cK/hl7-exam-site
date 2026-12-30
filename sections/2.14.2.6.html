@@ -1,1 +1,70 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.2.6 · BHS-6 Batch Receiving Facility (HD) 00086 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.2.6</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.2.6</div><h1>BHS-6 Batch Receiving Facility (HD) 00086</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading113">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.2.6 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.2.6</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.2.6: BHS-6 Batch Receiving Facility (HD) 00086, with diagrams and examples.">
+<title>2.14.2.6 · BHS-6 Batch Receiving Facility (HD) 00086 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.2.6</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.2.0.html">2.14.2.0 · BHS field definitions</a><a href="2.14.2.1.html">2.14.2.1 · BHS-1 Batch Field Separator (ST) 00081</a><a href="2.14.2.2.html">2.14.2.2 · BHS-2 Batch Encoding Characters (ST) 00082</a><a href="2.14.2.3.html">2.14.2.3 · BHS-3 Batch Sending Application (HD) 00083</a><a href="2.14.2.4.html">2.14.2.4 · BHS-4 Batch Sending Facility (HD) 00084</a><a href="2.14.2.5.html">2.14.2.5 · BHS-5 Batch Receiving Application (HD) 00085</a><a href="2.14.2.6.html" aria-current="page">2.14.2.6 · BHS-6 Batch Receiving Facility (HD) 00086</a><a href="2.14.2.7.html">2.14.2.7 · BHS-7 Batch Creation Date/Time (DTM) 00087</a><a href="2.14.2.8.html">2.14.2.8 · BHS-8 Batch Security (ST) 00088</a><a href="2.14.2.9.html">2.14.2.9 · BHS-9 Batch Name/ID/Type (ST) 00089</a><a href="2.14.2.10.html">2.14.2.10 · BHS-10 Batch Comment (ST) 00090</a><a href="2.14.2.11.html">2.14.2.11 · BHS-11 Batch Control ID (ST) 00091</a><a href="2.14.2.12.html">2.14.2.12 · BHS-12 Reference Batch Control ID (ST) 00092</a><a href="2.14.2.13.html">2.14.2.13 · BHS-13 Batch Sending Network Address (HD) 02271</a><a href="2.14.2.14.html">2.14.2.14 · BHS-14 Batch Receiving Network Address (HD) 02272</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.2.6 · Detailed explanation</div>
+<h1>BHS-6 Batch Receiving Facility (HD) 00086</h1>
+<p class="lead">BHS-6 says for which organization or site the receiving application should work.</p>
+<div class="summary"><b>BHS-6</b> identifies the receiving application among <b>multiple identical instances</b> of it that run <b>on behalf of different organizations</b>. It is an <b>optional HD</b> and <b>entirely site-defined</b>. The standard refers to BHS-4 for further comments.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">The four parties together</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>BHS-6</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>HD</b> · hierarchic designator</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td>none stated in this table</td></tr>
+<tr><td>Item number</td><td><code>00086</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>The field identifies the receiving application among multiple identical instances of the application running on behalf of different organizations. See the comments at <a href="2.14.2.4.html">BHS-4</a>. Entirely site-defined.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 214" role="img" aria-label="One billing service runs three identical copies of the application BILLING for three organizations; BHS-6 selects the copy" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z9b0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker></defs>
+<rect x="420" y="14" width="326" height="186" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="583" y="36" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">Service company, application BILLING</text>
+<rect x="440" y="48" width="286" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="583.0" y="72.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">copy for CITYHOSP</text>
+<rect x="440" y="96" width="286" height="40" rx="8" fill="#eef1f5" stroke="#9fb1c4" stroke-width="1.4"/><text x="583.0" y="120.3" font-size="12" fill="#56677b" font-weight="700" text-anchor="middle">copy for NORTHCLINIC</text>
+<rect x="440" y="144" width="286" height="40" rx="8" fill="#eef1f5" stroke="#9fb1c4" stroke-width="1.4"/><text x="583.0" y="168.3" font-size="12" fill="#56677b" font-weight="700" text-anchor="middle">copy for LAKEHOSP</text>
+<rect x="14" y="50" width="330" height="40" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="28" y="75" font-size="12" fill="#12273e" font-family="ui-monospace,Consolas,monospace">BHS|…|LAB|CITYLAB|BILLING|<tspan fill="#145bb0" font-weight="700">CITYHOSP</tspan>|…</text>
+<path d="M346,69 H436" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z9b0)"/>
+<text x="14" y="122" font-size="12.5" fill="#12273e">BHS-5 answers: which program?</text>
+<text x="14" y="144" font-size="12.5" fill="#145bb0" font-weight="700">BHS-6 answers: whose copy of it?</text>
+</svg></div><figcaption>Figure 1 · One service company runs the same program for three hospitals. BHS-5 is BILLING for all of them, and BHS-6 selects the copy.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>The four parties together</h2>
+<div class="msg"><div class="cap">Sender and receiver, each with application and facility</div><pre><code><span class="s">BHS</span>|^~\&amp;#|LAB|CITYLAB|BILLING|<span class="k">CITYHOSP</span>|20261209010000||DAILY-CHARGES||B-0412</code></pre></div>
+<div class="table-scroll"><table><thead><tr><th></th><th>Application</th><th>Facility</th></tr></thead><tbody>
+<tr><td>Sending</td><td>BHS-3 = LAB</td><td>BHS-4 = CITYLAB</td></tr>
+<tr><td>Receiving</td><td>BHS-5 = BILLING</td><td><b>BHS-6 = CITYHOSP</b></td></tr></tbody></table></div>
+<p>The receiving side is often described best with the instance: the same program, installed once, may keep the accounts of several hospitals. A batch delivered to the wrong copy would post charges to the wrong hospital.</p>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“BHS-6 is needed only if the receiver has several applications.”</strong> No. That is BHS-5. BHS-6 separates identical instances of <b>one</b> application.</li>
+<li><strong>“BHS-6 names the legal owner of the data.”</strong> No. The definition speaks of an application instance, and the value is site-defined.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>What does BHS-6 distinguish?</summary><p>Multiple identical instances of the receiving application, running on behalf of different organizations.</p></details>
+<details><summary>Which other field’s comments apply here?</summary><p>Those of BHS-4.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>BHS-6</strong> = which copy of the receiver.</li><li><strong>Keyword:</strong> multiple identical instances, different organizations.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading113">HL7 v2.8 §2.14.2.6</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.2.5.html">Previous: 2.14.2.5</a><a class="button" href="2.14.2.7.html">Next: 2.14.2.7</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.2.6</div></footer>
+</body>
+</html>

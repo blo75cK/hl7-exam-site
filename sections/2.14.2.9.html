@@ -1,1 +1,76 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.2.9 · BHS-9 Batch Name/ID/Type (ST) 00089 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.2.9</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.2.9</div><h1>BHS-9 Batch Name/ID/Type (ST) 00089</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading116">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.2.9 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.2.9</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.2.9: BHS-9 Batch Name/ID/Type (ST) 00089, with diagrams and examples.">
+<title>2.14.2.9 · BHS-9 Batch Name/ID/Type (ST) 00089 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.2.9</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.2.0.html">2.14.2.0 · BHS field definitions</a><a href="2.14.2.1.html">2.14.2.1 · BHS-1 Batch Field Separator (ST) 00081</a><a href="2.14.2.2.html">2.14.2.2 · BHS-2 Batch Encoding Characters (ST) 00082</a><a href="2.14.2.3.html">2.14.2.3 · BHS-3 Batch Sending Application (HD) 00083</a><a href="2.14.2.4.html">2.14.2.4 · BHS-4 Batch Sending Facility (HD) 00084</a><a href="2.14.2.5.html">2.14.2.5 · BHS-5 Batch Receiving Application (HD) 00085</a><a href="2.14.2.6.html">2.14.2.6 · BHS-6 Batch Receiving Facility (HD) 00086</a><a href="2.14.2.7.html">2.14.2.7 · BHS-7 Batch Creation Date/Time (DTM) 00087</a><a href="2.14.2.8.html">2.14.2.8 · BHS-8 Batch Security (ST) 00088</a><a href="2.14.2.9.html" aria-current="page">2.14.2.9 · BHS-9 Batch Name/ID/Type (ST) 00089</a><a href="2.14.2.10.html">2.14.2.10 · BHS-10 Batch Comment (ST) 00090</a><a href="2.14.2.11.html">2.14.2.11 · BHS-11 Batch Control ID (ST) 00091</a><a href="2.14.2.12.html">2.14.2.12 · BHS-12 Reference Batch Control ID (ST) 00092</a><a href="2.14.2.13.html">2.14.2.13 · BHS-13 Batch Sending Network Address (HD) 02271</a><a href="2.14.2.14.html">2.14.2.14 · BHS-14 Batch Receiving Network Address (HD) 02272</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.2.9 · Detailed explanation</div>
+<h1>BHS-9 Batch Name/ID/Type (ST) 00089</h1>
+<p class="lead">BHS-9 is a free label that the application processing the batch can use: a name, an ID or a type.</p>
+<div class="summary"><b>BHS-9</b> can be used by the <b>application processing the batch</b>. It is an <b>optional ST</b> with a conformance length of <b>40</b>, never truncated. The text says it can have <b>extra components</b>, but a note adds that this is kept only for <b>backward compatibility</b> and is <b>not an accepted format</b> for the ST data type today.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">A name, and the old form with components</a></li><li><a href="#vs">BHS-9 or BHS-11?</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>BHS-9</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>ST</b> · string data</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td><code>40=</code>: applications must store at least 40 characters; the value may never be truncated</td></tr>
+<tr><td>Item number</td><td><code>00089</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>The field can be used by the application processing the batch. It can have extra components if needed. <b>Note:</b> the text about extra components has been retained for backward compatibility, but it is not currently an accepted format for the ST data type.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 170" role="img" aria-label="BHS-9 can be a name, an ID or a type; the program that processes the batch decides" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="16" width="236" height="64" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="132.0" y="43.8" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">Name</text><text x="132.0" y="60.8" font-size="11.5" fill="#145bb0" text-anchor="middle">which kind of job is it?</text>
+<rect x="14" y="92" width="236" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="132" y="114" font-size="13" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">DAILY-CHARGES</text>
+<rect x="262" y="16" width="236" height="64" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="380.0" y="43.8" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">ID</text><text x="380.0" y="60.8" font-size="11.5" fill="#145bb0" text-anchor="middle">which run was it?</text>
+<rect x="262" y="92" width="236" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="380" y="114" font-size="13" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">RUN-2026-343</text>
+<rect x="510" y="16" width="236" height="64" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="628.0" y="43.8" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">Type</text><text x="628.0" y="60.8" font-size="11.5" fill="#145bb0" text-anchor="middle">which messages are inside?</text>
+<rect x="510" y="92" width="236" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="628" y="114" font-size="13" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">DFT</text>
+<text x="380" y="154" font-size="12.5" fill="#56677b" text-anchor="middle">choose one meaning and write it into the interface specification</text>
+</svg></div><figcaption>Figure 1 · One field, three possible uses. The receiving program decides which.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>A name, and the old form with components</h2>
+<div class="msg"><div class="cap">Good: one plain string</div><pre><code><span class="s">BHS</span>|^~\&amp;#|LAB|CITYLAB|BILLING|CITYHOSP|20261209010000||<span class="k">DAILY-CHARGES</span>||B-0412</code></pre></div>
+<div class="msg"><div class="cap">Old style: components in an ST field. Do not send this in new interfaces</div><pre><code><span class="s">BHS</span>|^~\&amp;#|LAB|CITYLAB|BILLING|CITYHOSP|20261209010000||<span class="k">DAILY^RUN343^DFT</span>||B-0412</code></pre></div>
+<p><code>ST</code> is a primitive data type, one string without components. That is why the second form no longer fits. A receiver may still meet it in old interfaces.</p>
+
+<h2 id="vs"><span class="n">3 · Compare</span>BHS-9 or BHS-11?</h2>
+<div class="table-scroll"><table><thead><tr><th></th><th>BHS-9 Name/ID/Type</th><th>BHS-11 Control ID</th></tr></thead><tbody>
+<tr><td>Purpose</td><td>sorting and processing</td><td>identifying exactly this batch</td></tr>
+<tr><td>Unique?</td><td>not required</td><td>yes, it uniquely identifies the batch</td></tr>
+<tr><td>Echoed in a reply?</td><td>no</td><td>yes, in BHS-12</td></tr>
+<tr><td>Example</td><td><code>DAILY-CHARGES</code>, the same every night</td><td><code>B-0412</code>, new every night</td></tr></tbody></table></div>
+
+<h2 id="traps"><span class="n">4 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“BHS-9 is the batch control ID, because its name contains “ID”.”</strong> No. The control ID is BHS-11.</li>
+<li><strong>“BHS-9 is a coded field like MSH-9.”</strong> No. MSH-9 is a required MSG with tables. BHS-9 is optional free text.</li>
+<li><strong>“Extra components in BHS-9 are the recommended way.”</strong> No. They are only described for backward compatibility.</li></ul>
+
+<h2 id="quiz"><span class="n">5 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Why are extra components not accepted any more?</summary><p>The field has the data type ST, which has no components.</p></details>
+<details><summary>Who uses BHS-9?</summary><p>The application that processes the batch.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>BHS-9</strong> = free label for the processing program.</li><li><strong>Extra components:</strong> history, not for new interfaces.</li><li><strong>Not the control ID.</strong> That is BHS-11.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading116">HL7 v2.8 §2.14.2.9</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.2.8.html">Previous: 2.14.2.8</a><a class="button" href="2.14.2.10.html">Next: 2.14.2.10</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.2.9</div></footer>
+</body>
+</html>
