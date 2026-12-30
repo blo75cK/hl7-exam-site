@@ -1,1 +1,67 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.4.0 · DSC field definitions · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.4.0</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.4.0</div><h1>DSC field definitions</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading128">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.4.0 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.4.0</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.4.0: DSC field definitions, with diagrams and examples.">
+<title>2.14.4.0 · DSC field definitions · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.4.0</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.4.0.html" aria-current="page">2.14.4.0 · DSC field definitions</a><a href="2.14.4.1.html">2.14.4.1 · DSC-1 Continuation Pointer (ST) 00014</a><a href="2.14.4.2.html">2.14.4.2 · DSC-2 Continuation Style (ID) 01354</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.4.0 · Detailed explanation</div>
+<h1>DSC field definitions</h1>
+<p class="lead">The DSC attribute table: a pointer and a style.</p>
+<div class="summary"><b>DSC-1</b> is an <b>ST</b> with conformance length <b>180=</b>. <b>DSC-2</b> is an <b>ID</b> of exactly one character from <b>HL7 Table 0398</b>. Both are <b>optional</b> and neither repeats.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#table">The two fields</a></li><li><a href="#same">Item 00014 in two places</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="table"><span class="n">1 · Table</span>The two fields</h2>
+<div class="table-scroll"><table><thead><tr><th>Field</th><th>Name</th><th>Type</th><th>Use</th><th>Repeats</th><th>Table</th><th>LEN / C.LEN</th><th>In plain words</th></tr></thead><tbody>
+<tr><td><b>1</b></td><td>Continuation Pointer</td><td>ST</td><td>O</td><td>–</td><td>–</td><td><code>180=</code></td><td>Value that links this part with the next one</td></tr>
+<tr><td><b>2</b></td><td>Continuation Style</td><td>ID</td><td>O</td><td>–</td><td>0398</td><td><code>1..1</code></td><td>F = fragmented message, I = interactive continuation</td></tr></tbody></table></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 136" role="img" aria-label="DSC with its two fields" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="150" y="40" width="42.0" height="40" rx="5" fill="#12273e" stroke="#12273e" stroke-width="1.2"/>
+<text x="171.0" y="64.5" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">DSC</text>
+<rect x="195.0" y="40" width="163.6" height="40" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="2"/>
+<text x="276.8" y="64.5" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">LIS-20261209-0042</text>
+<text x="276.8" y="33" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">DSC-1 · pointer</text>
+<rect x="361.6" y="40" width="93.8" height="40" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="2"/>
+<text x="408.5" y="64.5" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">F</text>
+<text x="408.5" y="33" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">DSC-2 · style</text>
+<text x="320" y="112" font-size="12" fill="#145bb0" text-anchor="middle">the next part carries the same value</text>
+<text x="500" y="112" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">F or I</text>
+</svg></div><figcaption>Figure 1 · Two fields, both optional: which thread, and which kind of continuation.</figcaption></figure>
+
+<h2 id="same"><span class="n">2 · Detail</span>Item 00014 in two places</h2>
+<p>The item number of <code>DSC-1</code> is <b>00014</b>, exactly like <code>MSH-14</code>. They are the same data element in two segments, with the same type and length. That fits their use, because the value of one is copied into the other.</p>
+<div class="table-scroll"><table><thead><tr><th></th><th>DSC-1</th><th>MSH-14</th></tr></thead><tbody>
+<tr><td>Name</td><td>Continuation Pointer</td><td>Continuation Pointer</td></tr>
+<tr><td>Item</td><td>00014</td><td>00014</td></tr>
+<tr><td>Type and length</td><td>ST, 180=</td><td>ST, 180=</td></tr>
+<tr><td>Says</td><td>“more will come under this value”</td><td>“I continue the message with this value”</td></tr></tbody></table></div>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“DSC-2 is required.”</strong> No. Both fields are optional in the table.</li>
+<li><strong>“DSC-1 may be cut to fit.”</strong> No. 180= means it may never be truncated. A cut pointer would no longer match.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which table belongs to DSC-2?</summary><p>HL7 Table 0398, Continuation Style Code.</p></details>
+<details><summary>Which other field has item number 00014?</summary><p>MSH-14.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>DSC-1:</strong> ST, 180=, item 00014.</li><li><strong>DSC-2:</strong> ID, 1..1, table 0398.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading128">HL7 v2.8 §2.14.4.0</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.4.html">Previous: 2.14.4</a><a class="button" href="2.14.4.1.html">Next: 2.14.4.1</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.4.0</div></footer>
+</body>
+</html>

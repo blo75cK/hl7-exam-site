@@ -1,1 +1,70 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.4.2 · DSC-2 Continuation Style (ID) 01354 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.4.2</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.4.2</div><h1>DSC-2 Continuation Style (ID) 01354</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading130">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.4.2 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.4.2</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.4.2: DSC-2 Continuation Style (ID) 01354, with diagrams and examples.">
+<title>2.14.4.2 · DSC-2 Continuation Style (ID) 01354 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.4.2</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.4.0.html">2.14.4.0 · DSC field definitions</a><a href="2.14.4.1.html">2.14.4.1 · DSC-1 Continuation Pointer (ST) 00014</a><a href="2.14.4.2.html" aria-current="page">2.14.4.2 · DSC-2 Continuation Style (ID) 01354</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.4.2 · Detailed explanation</div>
+<h1>DSC-2 Continuation Style (ID) 01354</h1>
+<p class="lead">DSC-2 says which of the two continuation protocols is in use: F or I.</p>
+<div class="summary"><b>DSC-2</b> tells whether this is a <b>fragmented message</b> or part of an <b>interactive continuation</b>. The value comes from <b>HL7 Table 0398</b>: <b>F</b> = Fragmentation, <b>I</b> = Interactive Continuation. The field is an <b>optional ID</b> of exactly one character.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">Both styles</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>DSC-2</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>ID</b> · coded value, HL7-defined table</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td><code>1..1</code>: exactly 1 character</td></tr>
+<tr><td>Code table</td><td>HL7 Table <b>0398</b></td></tr>
+<tr><td>Item number</td><td><code>01354</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>Indicates whether this is a fragmented message (see <a href="2.10.2.html">§2.10.2</a>) or part of an interactive continuation message (see section 5.6.3). Refer to HL7 Table 0398, Continuation Style Code, for valid values.</p></div>
+<div class="table-scroll"><table><thead><tr><th>Value</th><th>Description</th><th>Section</th></tr></thead><tbody>
+<tr><td><code>F</code></td><td>Fragmentation</td><td><a href="2.10.2.html">§2.10.2</a></td></tr>
+<tr><td><code>I</code></td><td>Interactive Continuation</td><td>5.6.3 (chapter 5)</td></tr></tbody></table></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 206" role="img" aria-label="A decision: is the message too long, use F; does the client want portions, use I" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z9b0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="z9p1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6940a5"/></marker></defs>
+<rect x="250" y="14" width="260" height="48" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="380.0" y="42.3" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">Who triggers the next part?</text>
+<rect x="40" y="128" width="300" height="62" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="190.0" y="154.8" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">F · Fragmentation</text><text x="190.0" y="171.8" font-size="11.5" fill="#145bb0" text-anchor="middle">the sender sends it anyway</text>
+<rect x="420" y="128" width="300" height="62" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/><text x="570.0" y="154.8" font-size="12" fill="#6940a5" font-weight="700" text-anchor="middle">I · Interactive continuation</text><text x="570.0" y="171.8" font-size="11.5" fill="#6940a5" text-anchor="middle">it comes only if the client asks</text>
+<path d="M330,64 V92 H190 V124" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z9b0)"/>
+<path d="M430,64 V92 H570 V124" fill="none" stroke="#6940a5" stroke-width="1.8" marker-end="url(#z9p1)"/>
+<text x="180" y="86" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="end">the sender</text>
+<text x="582" y="86" font-size="12.5" fill="#6940a5" font-weight="700">the client</text>
+</svg></div><figcaption>Figure 1 · Which style? Look at who decides about the next part.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>Both styles</h2>
+<div class="msg"><div class="cap">A fragment of a long result message, and a portion of a query result</div><pre><code><span class="s">DSC</span>|LIS-20261209-0042|<span class="k">F</span>
+<span class="s">DSC</span>|77|<span class="k">I</span></code></pre></div>
+<p>With <b>F</b> the receiver must wait and join the parts before it processes the message. With <b>I</b> every response is complete enough to be displayed, and the user decides whether to see more. The client can also end the dialog, for example with a cancel query (<code>QCN^J01</code>). A fragmented message cannot be cancelled like that.</p>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“I stands for “incomplete”.”</strong> No. It stands for Interactive Continuation.</li>
+<li><strong>“With F the receiver requests the next fragment.”</strong> No. The sender sends it without being asked.</li>
+<li><strong>“Partners can add their own style codes to a user-defined table.”</strong> No. 0398 is an HL7 table.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>A pharmacy system returns 8 lines and waits. Which style?</summary><p>I</p></details>
+<details><summary>A pathology report is sent in three messages. Which style?</summary><p>F</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>F</strong> = fragmentation, sender in control.</li><li><strong>I</strong> = interactive, client in control.</li><li><strong>Table 0398,</strong> one character.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading130">HL7 v2.8 §2.14.4.2</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.4.1.html">Previous: 2.14.4.1</a><a class="button" href="2.14.5.html">Next: 2.14.5</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.4.2</div></footer>
+</body>
+</html>

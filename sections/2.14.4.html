@@ -1,1 +1,104 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.4 · DSC - continuation pointer segment · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.4</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.4</div><h1>DSC - continuation pointer segment</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading127">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.4 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.4</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.4: DSC - continuation pointer segment, with diagrams and examples.">
+<title>2.14.4 · DSC - continuation pointer segment · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.4</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html" aria-current="page">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.4.0.html">2.14.4.0 · DSC field definitions</a><a href="2.14.4.1.html">2.14.4.1 · DSC-1 Continuation Pointer (ST) 00014</a><a href="2.14.4.2.html">2.14.4.2 · DSC-2 Continuation Style (ID) 01354</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.4 · Detailed explanation</div>
+<h1>DSC - continuation pointer segment</h1>
+<p class="lead">DSC says that something is not complete: more will follow, and this is the pointer to find it.</p>
+<div class="summary">The <b>DSC</b> segment is used in the <b>continuation protocol</b>. It has <b>two optional fields</b>: <b>DSC-1</b>, the <b>continuation pointer</b>, and <b>DSC-2</b>, the <b>continuation style</b>. Style <b>F</b> (fragmentation) means that a message was too long and the sender will send the rest. Style <b>I</b> (interactive continuation) means that a query has more results and the client may ask for them.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#what">Two situations, one segment</a></li><li><a href="#frag">A long message in two fragments</a></li><li><a href="#inter">A long query result</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="what"><span class="n">1 · Purpose</span>Two situations, one segment</h2>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>The DSC segment is used in the continuation protocol.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 252" role="img" aria-label="Fragmentation: the sender pushes all parts. Interactive continuation: the client asks for every further part" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z6b0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="z6n1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#12273e"/></marker><marker id="z6p2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6940a5"/></marker></defs>
+<text x="185" y="24" font-size="13" fill="#145bb0" font-weight="700" text-anchor="middle">F · fragmented message</text>
+<text x="575" y="24" font-size="13" fill="#6940a5" font-weight="700" text-anchor="middle">I · interactive continuation</text>
+<line x1="380" y1="10" x2="380" y2="244" stroke="#9fb1c4" stroke-dasharray="4 4"/>
+<rect x="14" y="36" width="90" height="28" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="59.0" y="54.3" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">Sender</text>
+<rect x="266" y="36" width="90" height="28" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="311.0" y="54.3" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">Receiver</text>
+<line x1="59" y1="64" x2="59" y2="240" stroke="#9fb1c4" stroke-width="2"/>
+<line x1="311" y1="64" x2="311" y2="240" stroke="#9fb1c4" stroke-width="2"/>
+<rect x="404" y="36" width="90" height="28" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="449.0" y="54.3" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">Client</text>
+<rect x="656" y="36" width="90" height="28" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="701.0" y="54.3" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">Server</text>
+<line x1="449" y1="64" x2="449" y2="240" stroke="#9fb1c4" stroke-width="2"/>
+<line x1="701" y1="64" x2="701" y2="240" stroke="#9fb1c4" stroke-width="2"/>
+<text x="185" y="94" font-size="11.5" fill="#145bb0" font-weight="700" text-anchor="middle">part 1, ends with DSC|0042|F</text>
+<text x="185" y="150" font-size="11.5" fill="#145bb0" font-weight="700" text-anchor="middle">part 2, MSH-14 = 0042</text>
+<text x="185" y="206" font-size="11.5" fill="#56677b" text-anchor="middle">… the last part has no DSC</text>
+<path d="M61,102 H307" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z6b0)"/>
+<path d="M61,158 H307" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z6b0)"/>
+<text x="575" y="85" font-size="11.5" fill="#12273e" font-weight="700" text-anchor="middle">query</text>
+<path d="M451,92 H697" fill="none" stroke="#12273e" stroke-width="1.8" marker-end="url(#z6n1)"/>
+<text x="575" y="121" font-size="11.5" fill="#6940a5" font-weight="700" text-anchor="middle">first 8 lines, DSC|77|I</text>
+<path d="M697,128 H453" fill="none" stroke="#6940a5" stroke-width="1.8" marker-end="url(#z6p2)"/>
+<text x="575" y="157" font-size="11.5" fill="#12273e" font-weight="700" text-anchor="middle">query again + DSC|77|I</text>
+<path d="M451,164 H697" fill="none" stroke="#12273e" stroke-width="1.8" marker-end="url(#z6n1)"/>
+<text x="575" y="193" font-size="11.5" fill="#6940a5" font-weight="700" text-anchor="middle">next 8 lines, no DSC = end</text>
+<path d="M697,200 H453" fill="none" stroke="#6940a5" stroke-width="1.8" marker-end="url(#z6p2)"/>
+</svg></div><figcaption>Figure 1 · The same segment in two protocols. On the left the sender decides, on the right the client asks.</figcaption></figure>
+<div class="table-scroll"><table><thead><tr><th></th><th>Fragmentation (F)</th><th>Interactive continuation (I)</th></tr></thead><tbody>
+<tr><td>What is split</td><td>one logical message</td><td>the result of a query</td></tr>
+<tr><td>Who decides about the next part</td><td>the <b>sender</b></td><td>the <b>client</b>, who may also stop</td></tr>
+<tr><td>How the parts are linked</td><td><code>DSC-1</code> = <code>MSH-14</code> of the next message</td><td>the client repeats <code>DSC-1</code> in its next query</td></tr>
+<tr><td>End</td><td>the last message has no DSC</td><td>no DSC, or an empty <code>DSC-1</code></td></tr>
+<tr><td>Rules in</td><td><a href="2.10.2.html">§2.10.2</a></td><td>chapter 5, section 5.6.3</td></tr></tbody></table></div>
+
+<h2 id="frag"><span class="n">2 · Example F</span>A long message in two fragments</h2>
+<div class="msg"><div class="cap">Fragment 1 ends with DSC</div><pre><code><span class="s">MSH</span>|^~\&amp;#|LIS|CITYLAB|EHR|CITYHOSP|20261209140000||ORU^R01^ORU_R01|LIS-7001|P|2.8
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">OBR</span>|1|ORD-889^EHR|S26-1201^LIS|PANEL^Extended chemistry panel^L
+<span class="s">OBX</span>|1|NM|NA^Sodium^L||140|mmol/L|136-145||||F
+<span class="k">DSC</span>|<span class="m">LIS-20261209-0042</span>|F</code></pre></div>
+<div class="msg"><div class="cap">Fragment 2 points back with MSH-14 and has no DSC: it is the last one</div><pre><code><span class="s">MSH</span>|^~\&amp;#|LIS|CITYLAB|EHR|CITYHOSP|20261209140001||ORU^R01^ORU_R01|LIS-7002|P|2.8||<span class="m">LIS-20261209-0042</span>
+<span class="s">OBX</span>|2|NM|K^Potassium^L||4.1|mmol/L|3.5-5.1||||F</code></pre></div>
+<p>DSC is the <b>last segment</b> of the fragment. If the cut falls inside a segment, an empty <code>ADD</code> stands before it (<a href="2.14.1.html">§2.14.1</a>).</p>
+
+<h2 id="inter"><span class="n">3 · Example I</span>A long query result</h2>
+<div class="msg"><div class="cap">The server returns the first lines and a pointer (shortened)</div><pre><code><span class="s">MSH</span>|^~\&amp;#|PHARM|CITYHOSP|EHR|CITYHOSP|20261209141000||RDY^K15^RDY_K15|PH-8858|P|2.8
+<span class="s">MSA</span>|AA|EHR-8699
+<span class="s">QAK</span>|Q001|OK
+<span class="s">QPD</span>|Q41^DispenseHistory^99PH|Q001|123456^^^CITYHOSP^MR
+<span class="s">DSP</span>|||10/12/2026 Verapamil 120 mg
+<span class="s">DSP</span>|||09/21/2026 Baclofen 10 mg
+<span class="k">DSC</span>|<span class="m">77</span>|I</code></pre></div>
+<div class="msg"><div class="cap">The client wants more: the same query, with DSC after RCP</div><pre><code><span class="s">MSH</span>|^~\&amp;#|EHR|CITYHOSP|PHARM|CITYHOSP|20261209141200||QBP^Q41^QBP_Q15|EHR-8702|P|2.8
+<span class="s">QPD</span>|Q41^DispenseHistory^99PH|Q001|123456^^^CITYHOSP^MR
+<span class="s">RCP</span>|I|2^LI
+<span class="k">DSC</span>|<span class="m">77</span>|I</code></pre></div>
+<p>Chapter 5 has the full protocol. Note that here DSC travels in <b>both</b> directions, and <code>MSH-14</code> is not used.</p>
+
+<h2 id="traps"><span class="n">4 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“DSC-1 holds the ID of the next message.”</strong> No. It holds a pointer value. The next message repeats it in MSH-14 but has its own MSH-10.</li>
+<li><strong>“DSC is used only for queries.”</strong> No. It is also used for fragmented messages (style F).</li>
+<li><strong>“The last fragment ends with an empty DSC.”</strong> For fragmentation the last message simply has no DSC.</li>
+<li><strong>“With style I the server sends the rest automatically.”</strong> No. The client has to ask for it.</li></ul>
+
+<h2 id="quiz"><span class="n">5 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which two values can DSC-2 have?</summary><p>F, fragmentation, and I, interactive continuation.</p></details>
+<details><summary>Where does DSC stand in a fragment?</summary><p>At the end, as the last segment.</p></details>
+<details><summary>Which MSH field works together with DSC-1 in fragmentation?</summary><p>MSH-14, Continuation Pointer.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>DSC</strong> = more will follow.</li><li><strong>F:</strong> sender pushes. DSC-1 = next MSH-14.</li><li><strong>I:</strong> client asks again with the same DSC-1.</li><li><strong>No DSC</strong> = the end.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading127">HL7 v2.8 §2.14.4</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.3.3.html">Previous: 2.14.3.3</a><a class="button" href="2.14.4.0.html">Next: 2.14.4.0</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.4</div></footer>
+</body>
+</html>

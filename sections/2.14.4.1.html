@@ -1,1 +1,100 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.4.1 · DSC-1 Continuation Pointer (ST) 00014 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.4.1</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.4.1</div><h1>DSC-1 Continuation Pointer (ST) 00014</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading129">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.4.1 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.4.1</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.4.1: DSC-1 Continuation Pointer (ST) 00014, with diagrams and examples.">
+<title>2.14.4.1 · DSC-1 Continuation Pointer (ST) 00014 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.4.1</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.4.0.html">2.14.4.0 · DSC field definitions</a><a href="2.14.4.1.html" aria-current="page">2.14.4.1 · DSC-1 Continuation Pointer (ST) 00014</a><a href="2.14.4.2.html">2.14.4.2 · DSC-2 Continuation Style (ID) 01354</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.4.1 · Detailed explanation</div>
+<h1>DSC-1 Continuation Pointer (ST) 00014</h1>
+<p class="lead">DSC-1 is the value that ties one part to the next.</p>
+<div class="summary"><b>DSC-1</b> contains the <b>continuation pointer</b>. In a <b>fragmented message</b> the next message repeats it in <b>MSH-14</b>. In a <b>query</b> it is <b>not present in the initial query</b>; the server returns it, and the client sends it back to get more. If the response has it <b>null or not present</b>, there is <b>no more data</b>. It works for <b>display-oriented and record-oriented</b> messages.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#value">What to put into it</a></li><li><a href="#states">What the receiver concludes</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>DSC-1</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>ST</b> · string data</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td><code>180=</code>: applications must store at least 180 characters; the value may never be truncated</td></tr>
+<tr><td>Item number</td><td><code>00014</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>The field contains the continuation pointer. In an initial query it is not present. If the responder returns a value of null or not present, there is no more data to fulfill any future continuation request. For continuations of unsolicited messages see chapter 5 and section 2.10.2. Continuation protocols work with both display- and record-oriented messages.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 226" role="img" aria-label="Three messages linked like a chain: DSC-1 of each one equals MSH-14 of the next" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z8b0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="z8p1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6940a5"/></marker></defs>
+<rect x="14" y="16" width="232" height="166" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="130" y="38" font-size="12.5" fill="#12273e" font-weight="700" text-anchor="middle">message 1</text>
+<rect x="26" y="50" width="208" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="36" y="72" font-size="11.5" fill="#56677b">MSH-14</text>
+<text x="224" y="72" font-size="13" fill="#56677b" text-anchor="end" font-family="ui-monospace,Consolas,monospace">empty</text>
+<rect x="26" y="136" width="208" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="36" y="158" font-size="11.5" fill="#56677b">DSC-1</text>
+<text x="224" y="158" font-size="13" fill="#145bb0" font-weight="700" text-anchor="end" font-family="ui-monospace,Consolas,monospace">…-0042</text>
+<rect x="264" y="16" width="232" height="166" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="380" y="38" font-size="12.5" fill="#12273e" font-weight="700" text-anchor="middle">message 2</text>
+<rect x="276" y="50" width="208" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="286" y="72" font-size="11.5" fill="#56677b">MSH-14</text>
+<text x="474" y="72" font-size="13" fill="#145bb0" font-weight="700" text-anchor="end" font-family="ui-monospace,Consolas,monospace">…-0042</text>
+<rect x="276" y="136" width="208" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="286" y="158" font-size="11.5" fill="#56677b">DSC-1</text>
+<text x="474" y="158" font-size="13" fill="#6940a5" font-weight="700" text-anchor="end" font-family="ui-monospace,Consolas,monospace">…-0043</text>
+<rect x="514" y="16" width="232" height="166" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="630" y="38" font-size="12.5" fill="#12273e" font-weight="700" text-anchor="middle">message 3</text>
+<rect x="526" y="50" width="208" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="536" y="72" font-size="11.5" fill="#56677b">MSH-14</text>
+<text x="724" y="72" font-size="13" fill="#6940a5" font-weight="700" text-anchor="end" font-family="ui-monospace,Consolas,monospace">…-0043</text>
+<rect x="526" y="136" width="208" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="536" y="158" font-size="11.5" fill="#56677b">DSC-1</text>
+<text x="724" y="158" font-size="13" fill="#56677b" text-anchor="end" font-family="ui-monospace,Consolas,monospace">no DSC</text>
+<path d="M236,153 H255 V67 H272" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z8b0)"/>
+<path d="M486,153 H505 V67 H522" fill="none" stroke="#6940a5" stroke-width="1.8" marker-end="url(#z8p1)"/>
+<text x="130" y="210" font-size="12.5" fill="#12273e" font-weight="700" text-anchor="middle">first: no MSH-14</text>
+<text x="380" y="210" font-size="12.5" fill="#12273e" font-weight="700" text-anchor="middle">middle: both</text>
+<text x="630" y="210" font-size="12.5" fill="#12273e" font-weight="700" text-anchor="middle">last: no DSC</text>
+</svg></div><figcaption>Figure 1 · Follow the values. Each link of the chain has its own pointer.</figcaption></figure>
+
+<h2 id="value"><span class="n">2 · Value</span>What to put into it</h2>
+<p>The value must be <b>unique</b>, so that the receiver finds the right partner even when other messages arrive in between. The receiver does not interpret it. <a href="2.17.4.html">§2.17.4</a> shows two ways to build one:</p>
+<div class="table-scroll"><table><thead><tr><th>Pattern</th><th>Example from the standard</th></tr></thead><tbody>
+<tr><td>site, interface, date, counter of the day</td><td><code>BWH-LDS-19990331-27</code></td></tr>
+<tr><td>site, interface, medical record number, date/time</td><td><code>MGH-PCIS-1234567-19980331121314</code></td></tr></tbody></table></div>
+<div class="msg"><div class="cap">The chain in the segments</div><pre><code><span class="s">DSC</span>|<span class="k">LIS-20261209-0042</span>|F
+<span class="s">MSH</span>|^~\&amp;#|LIS|CITYLAB|EHR|CITYHOSP|20261209140001||ORU^R01^ORU_R01|LIS-7002|P|2.8||<span class="k">LIS-20261209-0042</span></code></pre></div>
+<div class="callout amber"><strong>Not the message control ID</strong><p>Every fragment has its own <code>MSH-10</code>. The pointer is an additional value, and each pair of messages has a different one.</p></div>
+
+<h2 id="states"><span class="n">3 · States</span>What the receiver concludes</h2>
+<div class="table-scroll"><table><thead><tr><th>DSC in the message</th><th>Fragmented message</th><th>Query response</th></tr></thead><tbody>
+<tr><td>DSC-1 filled</td><td>another fragment will come</td><td>more data is available, ask for it</td></tr>
+<tr><td>DSC-1 empty</td><td>not described; simply leave DSC out</td><td>no more data</td></tr>
+<tr><td>no DSC segment</td><td>this was the last fragment, or the message was never split</td><td>no more data</td></tr></tbody></table></div>
+<p>If a fragment announces more and nothing comes, that is a <b>protocol error</b> (<a href="2.10.2.1.html">§2.10.2.1</a>).</p>
+
+<h2 id="traps"><span class="n">4 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“All fragments of a message carry the same pointer.”</strong> No. Each pair has its own value: DSC-1 of one, MSH-14 of the next.</li>
+<li><strong>“An initial query contains DSC-1.”</strong> No. In an initial query the field is not present.</li>
+<li><strong>“DSC-1 repeats MSH-10 of the message.”</strong> No. It is an independent, unique value.</li></ul>
+
+<h2 id="quiz"><span class="n">5 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Message 2 of 3 has MSH-14 = A1 and DSC-1 = A2. What does message 3 have in MSH-14?</summary><p><code>A2</code></p></details>
+<details><summary>A query response arrives with <code>DSC||I</code>. Is there more data?</summary><p>No. An empty pointer means that there is no more data.</p></details>
+<details><summary>Does the receiver have to understand the structure of the value?</summary><p>No. It only compares it.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>DSC-1 = MSH-14</strong> of the next fragment.</li><li><strong>Unique</strong> per pair of messages.</li><li><strong>Null or absent</strong> in a response = no more data.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading129">HL7 v2.8 §2.14.4.1</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.4.0.html">Previous: 2.14.4.0</a><a class="button" href="2.14.4.2.html">Next: 2.14.4.2</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.4.1</div></footer>
+</body>
+</html>

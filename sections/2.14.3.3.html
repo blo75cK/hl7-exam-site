@@ -1,1 +1,80 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.3.3 · BTS-3 Batch Totals (NM) 00095 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.3.3</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.3.3</div><h1>BTS-3 Batch Totals (NM) 00095</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading126">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.3.3 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.3.3</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.3.3: BTS-3 Batch Totals (NM) 00095, with diagrams and examples.">
+<title>2.14.3.3 · BTS-3 Batch Totals (NM) 00095 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.3.3</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.3.0.html">2.14.3.0 · BTS field definitions</a><a href="2.14.3.1.html">2.14.3.1 · BTS-1 Batch Message Count (ST) 00093</a><a href="2.14.3.2.html">2.14.3.2 · BTS-2 Batch Comment (ST) 00090</a><a href="2.14.3.3.html" aria-current="page">2.14.3.3 · BTS-3 Batch Totals (NM) 00095</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.3.3 · Detailed explanation</div>
+<h1>BTS-3 Batch Totals (NM) 00095</h1>
+<p class="lead">BTS-3 carries control totals of the batch, one per repetition.</p>
+<div class="summary"><b>BTS-3</b> contains the <b>batch total</b>. If there is <b>more than one total</b>, the field <b>repeats</b>. The data type is <b>NM</b>. Before <b>v2.5</b> it may have been a <b>CM</b> with one total per <b>component</b>, for compatibility with versions 2.1 and 2.2. How a total is computed is decided by the <b>site or application</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">One total and three totals</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>BTS-3</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>NM</b> · numeric</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>Yes</td></tr>
+<tr><td>Length</td><td>none stated in this table</td></tr>
+<tr><td>Item number</td><td><code>00095</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>The field contains the batch total. If more than a single batch total exists, the field may be repeated. New users are encouraged to use NM and to define the field as repeating. Prior to v2.5 it may have been defined as a CM data type for backward compatibility with versions 2.2 and 2.1, with each total carried as a separate component of type NM.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 214" role="img" aria-label="BTS-3 today with repetitions of NM, and before v2.5 with components of a CM" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<text x="14" y="28" font-size="13" fill="#146849" font-weight="700">Today: NM, repeating</text>
+<text x="14" y="124" font-size="13" fill="#855000" font-weight="700">Before v2.5: CM, one total per component</text>
+<rect x="14" y="40" width="120" height="40" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="74.0" y="64.3" font-size="15" fill="#146849" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">42.50</text>
+<text x="149" y="67" font-size="20" fill="#146849" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">~</text>
+<rect x="164" y="40" width="120" height="40" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="224.0" y="64.3" font-size="15" fill="#146849" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">2</text>
+<text x="299" y="67" font-size="20" fill="#146849" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">~</text>
+<rect x="314" y="40" width="120" height="40" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="374.0" y="64.3" font-size="15" fill="#146849" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">17</text>
+<text x="480" y="65" font-size="13.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">BTS|2||42.50~2~17</text>
+<rect x="14" y="136" width="120" height="40" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="74.0" y="160.3" font-size="15" fill="#855000" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">42.50</text>
+<text x="149" y="163" font-size="20" fill="#855000" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">^</text>
+<rect x="164" y="136" width="120" height="40" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="224.0" y="160.3" font-size="15" fill="#855000" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">2</text>
+<text x="299" y="163" font-size="20" fill="#855000" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">^</text>
+<rect x="314" y="136" width="120" height="40" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="374.0" y="160.3" font-size="15" fill="#855000" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">17</text>
+<text x="480" y="161" font-size="13.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">BTS|2||42.50^2^17</text>
+<text x="74" y="98" font-size="11.5" fill="#56677b" text-anchor="middle">sum of amounts</text>
+<text x="224" y="98" font-size="11.5" fill="#56677b" text-anchor="middle">charges</text>
+<text x="374" y="98" font-size="11.5" fill="#56677b" text-anchor="middle">tests</text>
+<text x="14" y="204" font-size="12" fill="#56677b">What each total means, and the order, is an agreement.</text>
+</svg></div><figcaption>Figure 1 · The same three totals in the old and in the new form.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>One total and three totals</h2>
+<div class="msg"><div class="cap">Total amount only; then amount, number of charges, number of tests</div><pre><code><span class="s">BTS</span>|2||<span class="k">42.50</span>
+<span class="s">BTS</span>|2||<span class="k">42.50~2~17</span></code></pre></div>
+<p><a href="2.10.3.1.html">§2.10.3.1</a> explains where totals come from: they are drawn from <b>fields within the individual messages</b>, such as the amounts in <code>FT1-11</code>. Unless a functional chapter gives a rule, the method is decided by the site or the application.</p>
+<div class="callout"><strong>Why a total of anything is useful</strong><p>Sometimes partners add up numbers that make no sense as a sum, such as patient numbers. The result is only good for one thing: if a single digit was changed on the way, the totals no longer agree.</p></div>
+<p><code>NM</code> is a plain number. <code>42.50</code> is right, <code>42.50 USD</code> or <code>42,50</code> is not.</p>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“Several totals are separated by ^.”</strong> That was the old CM form. Today the field repeats, with <code>~</code>.</li>
+<li><strong>“HL7 defines which totals must be sent.”</strong> No. The method is determined by the site or application.</li>
+<li><strong>“BTS-3 must equal BTS-1.”</strong> No. BTS-1 counts messages. BTS-3 holds totals drawn from fields.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which data type does each repetition have?</summary><p>NM</p></details>
+<details><summary>In which old data type were totals sent as components?</summary><p>CM</p></details>
+<details><summary>How do you send the totals 100 and 200 today?</summary><p><code>BTS|…||100~200</code></p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>BTS-3</strong> = totals, NM, repeating.</li><li><strong>~ today, ^ before v2.5.</strong> </li><li><strong>Meaning</strong> agreed by the partners.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading126">HL7 v2.8 §2.14.3.3</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.3.2.html">Previous: 2.14.3.2</a><a class="button" href="2.14.4.html">Next: 2.14.4</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.3.3</div></footer>
+</body>
+</html>

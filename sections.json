@@ -699,55 +699,55 @@
     "number": "2.14.3",
     "title": "BTS - batch trailer segment",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading122",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.3.0",
     "title": "BTS field definitions",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading123",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.3.1",
     "title": "BTS-1 Batch Message Count (ST) 00093",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading124",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.3.2",
     "title": "BTS-2 Batch Comment (ST) 00090",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading125",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.3.3",
     "title": "BTS-3 Batch Totals (NM) 00095",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading126",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.4",
     "title": "DSC - continuation pointer segment",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading127",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.4.0",
     "title": "DSC field definitions",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading128",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.4.1",
     "title": "DSC-1 Continuation Pointer (ST) 00014",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading129",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.4.2",
     "title": "DSC-2 Continuation Style (ID) 01354",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading130",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.5",

@@ -1,1 +1,66 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.3.0 · BTS field definitions · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.3.0</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.3.0</div><h1>BTS field definitions</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading123">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.3.0 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.3.0</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.3.0: BTS field definitions, with diagrams and examples.">
+<title>2.14.3.0 · BTS field definitions · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.3.0</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.3.0.html" aria-current="page">2.14.3.0 · BTS field definitions</a><a href="2.14.3.1.html">2.14.3.1 · BTS-1 Batch Message Count (ST) 00093</a><a href="2.14.3.2.html">2.14.3.2 · BTS-2 Batch Comment (ST) 00090</a><a href="2.14.3.3.html">2.14.3.3 · BTS-3 Batch Totals (NM) 00095</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.3.0 · Detailed explanation</div>
+<h1>BTS field definitions</h1>
+<p class="lead">The BTS attribute table: three optional fields, one of them repeating.</p>
+<div class="summary">BTS has <b>three fields</b>: <b>BTS-1</b> (ST, <code>10=</code>), <b>BTS-2</b> (ST, <code>80#</code>) and <b>BTS-3</b> (NM, repeating). All are <b>optional</b>. No field has a code table or a normative length.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#table">The three fields</a></li><li><a href="#details">Three things worth noticing</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="table"><span class="n">1 · Table</span>The three fields</h2>
+<div class="table-scroll"><table><thead><tr><th>Field</th><th>Name</th><th>Type</th><th>Use</th><th>Repeats</th><th>Table</th><th>LEN / C.LEN</th><th>In plain words</th></tr></thead><tbody>
+<tr><td><b>1</b></td><td>Batch Message Count</td><td>ST</td><td>O</td><td>–</td><td>–</td><td><code>10=</code></td><td>Number of messages in this batch</td></tr>
+<tr><td><b>2</b></td><td>Batch Comment</td><td>ST</td><td>O</td><td>–</td><td>–</td><td><code>80#</code></td><td>Remark for people</td></tr>
+<tr><td><b>3</b></td><td>Batch Totals</td><td>NM</td><td>O</td><td>Y</td><td>–</td><td>–</td><td>One or more control totals</td></tr></tbody></table></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 118" role="img" aria-label="The three fields of BTS in a line: count, comment, total" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="40" width="39.2" height="34" rx="5" fill="#12273e" stroke="#12273e" stroke-width="1.2"/>
+<text x="33.6" y="61.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">BTS</text>
+<rect x="56.2" y="40" width="93.8" height="34" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="2"/>
+<text x="103.2" y="61.5" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">2</text>
+<text x="103.2" y="33" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">BTS-1 · count</text>
+<rect x="153.1" y="40" width="171.0" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="238.6" y="61.5" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">End of daily charges</text>
+<text x="238.6" y="33" font-size="11" fill="#56677b" text-anchor="middle">BTS-2 · comment</text>
+<rect x="327.1" y="40" width="100.4" height="34" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="2"/>
+<text x="377.2" y="61.5" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">42.50~2</text>
+<text x="377.2" y="33" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">BTS-3 · totals</text>
+<text x="746" y="62" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="end">~ separates two totals</text>
+<text x="14" y="104" font-size="12" fill="#56677b">Here the second total is a number of tests. The partners decide which totals exist and in which order.</text>
+</svg></div><figcaption>Figure 1 · The complete segment. Three cells, none of them required.</figcaption></figure>
+
+<h2 id="details"><span class="n">2 · Details</span>Three things worth noticing</h2>
+<ul><li><b>BTS-1 is a string.</b> A count is a number, but the data type is <code>ST</code> with <code>10=</code>: at least 10 characters, never truncated. Send only digits.</li><li><b>BTS-2 has item number 00090</b>, the same as BHS-10. It is the same data element, although the truncation rule differs (<code>80#</code> here, <code>80=</code> there).</li><li><b>BTS-3 is the only repeating field</b> among the four batch and file segments BHS, BTS, FHS and FTS.</li></ul>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“BTS-3 is a string, because amounts have a currency.”</strong> No. It is NM, a plain number without a currency.</li>
+<li><strong>“BTS-1 is limited to 10 characters.”</strong> No. <code>10=</code> is the minimum an application must support.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which data types does BTS use?</summary><p>ST, ST and NM.</p></details>
+<details><summary>What does the Y in the RP/# column of BTS-3 mean?</summary><p>The field may repeat without a stated limit.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>ST · ST · NM,</strong> all optional.</li><li><strong>Only BTS-3</strong> repeats.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading123">HL7 v2.8 §2.14.3.0</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.3.html">Previous: 2.14.3</a><a class="button" href="2.14.3.1.html">Next: 2.14.3.1</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.3.0</div></footer>
+</body>
+</html>
