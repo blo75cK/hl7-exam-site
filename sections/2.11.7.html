@@ -1,1 +1,100 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.11.7 · Fields · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.11">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.11.7</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.11.7</div><h1>Fields</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.11">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading96">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.11.7 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.11.7</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.11.7: Fields, with diagrams and examples.">
+<title>2.11.7 · Fields · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.11">Chapter 2 contents</a> / <a href="2.11.html">Local extension</a> / 2.11.7</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.11 pages"><strong>Local extension</strong><a href="2.11.html">2.11 · Local extension</a><a href="2.11.1.html">2.11.1 · Messages</a><a href="2.11.2.html">2.11.2 · Trigger events</a><a href="2.11.3.html">2.11.3 · Segment groups</a><a href="2.11.4.html">2.11.4 · Segments</a><a href="2.11.4.0.html">2.11.4.0 · Local extension rules for segments</a><a href="2.11.4.1.html">2.11.4.1 · Caveats for locally extending segments</a><a href="2.11.5.html">2.11.5 · Data types</a><a href="2.11.6.html">2.11.6 · Tables</a><a href="2.11.7.html" aria-current="page">2.11.7 · Fields</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.11.7 · Detailed explanation</div>
+<h1>Fields</h1>
+<p class="lead">A field is extended through its data type.</p>
+<div class="summary">“Fields may be extended locally by the extension of <b>data types</b>.” The section then points to <b>§2.11.5</b>. So everything said there applies here: new components only at the <b>end</b>, no redefinition of existing ones, the result is a <b>Z data type</b>, and the practice is <b>particularly ill-advised</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#meaning">What the sentence says</a></li><li><a href="#confuse">Extending a field or adding a field?</a></li><li><a href="#other">Other things you might want to do to a field</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="meaning"><span class="n">1 · Meaning</span>What the sentence says</h2>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>Fields may be extended locally by the extension of data types. See section 2.11.5, Data types.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 268" role="img" aria-label="Field PV1-3 has data type PL; when the data type receives a local component, the field is extended" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z5p0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6940a5"/></marker></defs>
+<text x="14" y="40" font-size="13" fill="#12273e" font-weight="700">As defined</text>
+<text x="14" y="58" font-size="11.5" fill="#56677b">by HL7</text>
+<text x="14" y="166" font-size="13" fill="#12273e" font-weight="700">Extended</text>
+<text x="14" y="184" font-size="11.5" fill="#56677b">locally</text>
+<rect x="110" y="18" width="632" height="92" rx="10" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="124" y="42" font-size="12.5" fill="#12273e" font-weight="700">Field PV1-3 · data type PL</text>
+<rect x="124" y="56" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="143.0" y="78.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">1</text>
+<rect x="166" y="56" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="185.0" y="78.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">2</text>
+<rect x="208" y="56" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="227.0" y="78.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">3</text>
+<rect x="250" y="56" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="269.0" y="78.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">4</text>
+<rect x="292" y="56" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="311.0" y="78.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">5</text>
+<rect x="334" y="56" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="353.0" y="78.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">6</text>
+<rect x="376" y="56" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="395.0" y="78.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">7</text>
+<rect x="418" y="56" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="437.0" y="78.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">8</text>
+<rect x="460" y="56" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="479.0" y="78.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">9</text>
+<rect x="502" y="56" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="521.0" y="78.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">10</text>
+<rect x="544" y="56" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="563.0" y="78.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">11</text>
+<rect x="110" y="144" width="632" height="92" rx="10" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<text x="124" y="168" font-size="12.5" fill="#6940a5" font-weight="700">Field PV1-3 · data type PL + 1 local component = Z data type</text>
+<rect x="124" y="182" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="143.0" y="204.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">1</text>
+<rect x="166" y="182" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="185.0" y="204.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">2</text>
+<rect x="208" y="182" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="227.0" y="204.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">3</text>
+<rect x="250" y="182" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="269.0" y="204.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">4</text>
+<rect x="292" y="182" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="311.0" y="204.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">5</text>
+<rect x="334" y="182" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="353.0" y="204.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">6</text>
+<rect x="376" y="182" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="395.0" y="204.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">7</text>
+<rect x="418" y="182" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="437.0" y="204.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">8</text>
+<rect x="460" y="182" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="479.0" y="204.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">9</text>
+<rect x="502" y="182" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="521.0" y="204.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">10</text>
+<rect x="544" y="182" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="563.0" y="204.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">11</text>
+<rect x="586" y="182" width="140" height="36" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="656.0" y="204.3" font-size="12.5" fill="#855000" font-weight="700" text-anchor="middle">12 · local</text>
+<path d="M426,112 V140" fill="none" stroke="#6940a5" stroke-width="1.8" marker-end="url(#z5p0)"/>
+<text x="438" y="131" font-size="12" fill="#6940a5" font-weight="700">new component at the end</text>
+</svg></div><figcaption>Figure 1 · A field is a position with a data type. Extending the data type extends the field.</figcaption></figure>
+<p>A field has a position, a name, a data type, an optionality, a repetition rule and sometimes a table. Extending a field means giving its content more structure, and the data type is what defines that structure. That is why this section has no rules of its own.</p>
+
+<h2 id="confuse"><span class="n">2 · Comparison</span>Extending a field or adding a field?</h2>
+<p>These two sound alike and are easy to mix up in an exam:</p>
+<div class="table-scroll"><table><thead><tr><th></th><th>Extending a field</th><th>Adding a field</th></tr></thead><tbody>
+<tr><td>What grows</td><td>The <b>data type</b> of one existing field</td><td>The <b>segment</b></td></tr>
+<tr><td>Separator that appears</td><td>One more <code>^</code></td><td>One more <code>|</code></td></tr>
+<tr><td>Section</td><td><a href="2.11.5.html">§2.11.5</a> c</td><td><a href="2.11.4.0.html">§2.11.4.0</a></td></tr>
+<tr><td>Verdict</td><td>“particularly ill-advised”</td><td>“not prohibited”, but “ill-advised”</td></tr></tbody></table></div>
+<div class="msg"><div class="cap">Extending a field: PV1-3 gets a local component 12</div><pre><code><span class="s">PV1</span>|1|I|W12^1204^A^CITYHOSP^^^^^^^^<span class="k">PRN-W12</span></code></pre></div>
+<div class="msg"><div class="cap">Adding a field: EVN gets a local field 8</div><pre><code><span class="s">EVN</span>||20261230083000||||20261230082500|CITYHOSP|<span class="k">NIGHT^Night shift^99SHF</span></code></pre></div>
+
+<h2 id="other"><span class="n">3 · Overview</span>Other things you might want to do to a field</h2>
+<div class="table-scroll"><table><thead><tr><th>Wish</th><th>Answer</th><th>Where</th></tr></thead><tbody>
+<tr><td>Use your own codes in it</td><td>Yes, if the field is <b>CWE</b> or its table is user-defined</td><td><a href="2.11.6.html">§2.11.6</a></td></tr>
+<tr><td>Change a component from NM to ST</td><td>No, prohibited</td><td><a href="2.11.5.html">§2.11.5</a> b</td></tr>
+<tr><td>Use the field for something else</td><td>No, that modifies an existing segment</td><td><a href="2.11.4.0.html">§2.11.4.0</a></td></tr>
+<tr><td>Send extra data without touching the field</td><td>Yes, with a Z segment</td><td><a href="2.11.1.html">§2.11.1</a> e</td></tr></tbody></table></div>
+
+<h2 id="traps"><span class="n">4 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“§2.11.7 allows new fields to be added to a segment.”</strong> No — it is about extending an existing field through its data type. Adding fields is §2.11.4.</li>
+<li><strong>“A field can be extended without changing its data type.”</strong> No — the extension of the data type is the way a field is extended.</li>
+<li><strong>“Extending a field is harmless because receivers ignore extra components.”</strong> Receivers do ignore them today, but the next release may use the same position.</li></ul>
+
+<h2 id="quiz"><span class="n">5 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>How may a field be extended locally?</summary><p>By extending its data type.</p></details>
+<details><summary>Which section holds the rules?</summary><p>§2.11.5, Data types.</p></details>
+<details><summary>Which separator shows that a field was extended rather than added?</summary><p>The component separator, usually <code>^</code>. A new field would add a <code>|</code>.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Extend a field =</strong> extend its data type (§2.11.5).</li><li><strong>Add a field =</strong> extend the segment (§2.11.4).</li><li><strong>New components</strong> go at the end and create a Z data type.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading96">HL7 v2.8 §2.11.7</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.11.6.html">Previous: 2.11.6</a><a class="button" href="2.11.html">Back to 2.11 overview</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.11.7</div></footer>
+</body>
+</html>

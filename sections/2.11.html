@@ -1,1 +1,151 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.11 · Local extension · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.11">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.11</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.11</div><h1>Local extension</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.11">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading87">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.11 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.11</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.11: Local extension, with diagrams and examples.">
+<title>2.11 · Local extension · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.11">Chapter 2 contents</a> / <a href="2.11.html">Local extension</a> / 2.11</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.11 pages"><strong>Local extension</strong><a href="2.11.html" aria-current="page">2.11 · Local extension</a><a href="2.11.1.html">2.11.1 · Messages</a><a href="2.11.2.html">2.11.2 · Trigger events</a><a href="2.11.3.html">2.11.3 · Segment groups</a><a href="2.11.4.html">2.11.4 · Segments</a><a href="2.11.4.0.html">2.11.4.0 · Local extension rules for segments</a><a href="2.11.4.1.html">2.11.4.1 · Caveats for locally extending segments</a><a href="2.11.5.html">2.11.5 · Data types</a><a href="2.11.6.html">2.11.6 · Tables</a><a href="2.11.7.html">2.11.7 · Fields</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.11 · Detailed explanation</div>
+<h1>Local extension</h1>
+<p class="lead">What a site may add to HL7 on its own, what it must leave alone, and what is possible but a bad idea.</p>
+<div class="summary">A <b>local extension</b> is something a site adds to HL7 for its own use. New parts are welcome when they are clearly marked as local: <b>Z messages</b>, <b>Z trigger events</b> and <b>Z segments</b>. Some extensions are possible but <b>ill-advised</b>, because the next HL7 release may collide with them: extra HL7 segments in an HL7 message, local fields in an HL7 segment, local components in an HL7 data type. A few are <b>not allowed</b>: creating or dissolving segment groups, and redefining existing data type components. The <b>inter-version compatibility rules</b> of §2.8 still apply, basic structures should not be altered, and the <b>conformance</b> mechanism of section 2.B should be reviewed first, because it may remove the need for an extension.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#what">What the section covers</a></li><li><a href="#map">The verdict for every part of a message</a></li><li><a href="#z">The letter Z</a></li><li><a href="#wire">A local extension on the wire</a></li><li><a href="#first">Before you extend anything</a></li><li><a href="#pages">How the subsection pages fit together</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="what"><span class="n">1 · Scope</span>What the section covers</h2>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>Section 2.11 specifies where local extensions to a message and its parts are <b>allowed</b>, where they are <b>not</b>, and where they are <b>ill-advised</b>. The inter-version compatibility rules must be followed, together with the restrictions in the subsections. In general, <b>basic structures should not be altered</b>. Before extending locally, review the <b>conformance mechanism</b> in section 2.B, “Conformance Using Message Profiles”: using it may eliminate the need.</p></div>
+<p>Section 2.8 and section 2.11 answer two different questions. <a href="2.8.html">§2.8</a> says what <b>HL7 itself</b> may change from one version to the next. §2.11 says what <b>you</b> may change at your own site. The standard makes that split explicitly: §2.8 covers only changes HL7 introduces, and sends the reader to §2.11 for local ones.</p>
+<p>Three words carry the whole section. Learn to tell them apart, because exam questions are built on them:</p>
+<div class="table-scroll"><table><thead><tr><th>Verdict</th><th>Meaning</th><th>Wording used in the standard</th></tr></thead><tbody>
+<tr><td><span class="code ok">Allowed</span></td><td>Do it when you need it</td><td>“may develop”, “may be defined”, “is allowed”</td></tr>
+<tr><td><span class="code err">Ill-advised</span></td><td>Possible, but expect trouble with a later HL7 release</td><td>“ill-advised”, “not prohibited”</td></tr>
+<tr><td><span class="code rej">Not allowed</span></td><td>The result is no longer valid HL7</td><td>“SHALL NOT”, “may not”, “prohibited”</td></tr></tbody></table></div>
+
+<h2 id="map"><span class="n">2 · Overview</span>The verdict for every part of a message</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 436" role="img" aria-label="Nested view of an HL7 message: message, segment group, segment, field, data type and table, each with what may be extended locally" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="14" width="732" height="408" rx="12" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="30" y="38" font-size="13.5" fill="#145bb0" font-weight="700">Message · 2.11.1</text>
+<text x="30" y="57" font-size="11.5" fill="#12273e"><tspan fill="#146849" font-weight="700">yes:</tspan> new Z message, Z segment added · <tspan fill="#855000" font-weight="700">ill-advised:</tspan> extra HL7 segment</text>
+<rect x="520" y="24" width="212" height="42" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="626.0" y="41.3" font-size="12.5" fill="#146849" font-weight="700" text-anchor="middle">Trigger event · 2.11.2</text><text x="626.0" y="57.3" font-size="11.5" fill="#146849" text-anchor="middle">yes: new Z events</text>
+<rect x="34" y="76" width="692" height="332" rx="12" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<text x="50" y="100" font-size="13.5" fill="#6940a5" font-weight="700">Segment group · 2.11.3</text>
+<text x="50" y="119" font-size="11.5" fill="#12273e"><tspan fill="#146849" font-weight="700">yes:</tspan> repeat it, add a Z segment · <tspan fill="#a33241" font-weight="700">never:</tspan> create a group, ungroup a group</text>
+<rect x="54" y="136" width="652" height="258" rx="12" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="70" y="160" font-size="13.5" fill="#12273e" font-weight="700">Segment · 2.11.4</text>
+<text x="70" y="179" font-size="11.5" fill="#12273e"><tspan fill="#146849" font-weight="700">yes:</tspan> new Z segment · <tspan fill="#855000" font-weight="700">ill-advised:</tspan> local field in an HL7 segment</text>
+<text x="70" y="196" font-size="11.5" fill="#12273e"><tspan fill="#a33241" font-weight="700">never:</tspan> modify an existing segment, except as §2.8.2 permits</text>
+<rect x="74" y="212" width="612" height="168" rx="12" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="90" y="236" font-size="13.5" fill="#12273e" font-weight="700">Field · 2.11.7</text>
+<text x="90" y="255" font-size="11.5" fill="#12273e">extended through its data type</text>
+<rect x="94" y="270" width="280" height="94" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="234.0" y="295.8" font-size="12.5" fill="#855000" font-weight="700" text-anchor="middle">Data type · 2.11.5</text><text x="234.0" y="312.8" font-size="11.5" fill="#855000" text-anchor="middle">new local type: yes, in a local field</text><text x="234.0" y="329.8" font-size="11.5" fill="#855000" text-anchor="middle">extra component at the end: ill-advised</text><text x="234.0" y="346.8" font-size="11.5" fill="#855000" text-anchor="middle">redefine a component: never</text>
+<rect x="388" y="270" width="280" height="94" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="528.0" y="295.8" font-size="12.5" fill="#146849" font-weight="700" text-anchor="middle">Table · 2.11.6</text><text x="528.0" y="312.8" font-size="11.5" fill="#146849" text-anchor="middle">redefine suggested values: yes</text><text x="528.0" y="329.8" font-size="11.5" fill="#146849" text-anchor="middle">local table for a Z field: yes</text><text x="528.0" y="346.8" font-size="11.5" fill="#146849" text-anchor="middle">local table for a CWE field: yes</text>
+</svg></div><figcaption>Figure 1 · The parts of a message from the outside in, with the verdict for each. The outer layers are easy to extend with new Z parts. The closer you get to something HL7 has already defined, the stricter the rules become.</figcaption></figure>
+<div class="table-scroll"><table><thead><tr><th>Section</th><th>Part</th><th><span class="code ok">Allowed</span></th><th><span class="code err">Ill-advised</span></th><th><span class="code rej">Not allowed</span></th></tr></thead><tbody>
+<tr><td><a href="2.11.1.html">2.11.1</a></td><td>Message</td><td>Z messages; Z segments added to Z messages or to HL7 messages</td><td>Adding HL7 segments (such as NTE) to an HL7 message</td><td>—</td></tr>
+<tr><td><a href="2.11.2.html">2.11.2</a></td><td>Trigger event</td><td>Z trigger events</td><td>—</td><td>—</td></tr>
+<tr><td><a href="2.11.3.html">2.11.3</a></td><td>Segment group</td><td>Repeating a group; adding a Z segment to a group</td><td>—</td><td>Turning segments into a group; ungrouping a group</td></tr>
+<tr><td><a href="2.11.4.html">2.11.4</a></td><td>Segment</td><td>Local fields inside a Z segment</td><td>Local fields inside an HL7 segment</td><td>Modifying an existing segment, except as in §2.8.2</td></tr>
+<tr><td><a href="2.11.5.html">2.11.5</a></td><td>Data type</td><td>Local data types for fields of Z segments</td><td>Adding components at the end of an HL7 data type (“particularly ill-advised”)</td><td>Redefining an existing component</td></tr>
+<tr><td><a href="2.11.6.html">2.11.6</a></td><td>Table</td><td>Redefining suggested values of user-defined tables; local tables for Z fields and for CWE fields</td><td>—</td><td>Redefining the values of an HL7 table (§2.C.1.2)</td></tr>
+<tr><td><a href="2.11.7.html">2.11.7</a></td><td>Field</td><td>Through its data type</td><td>See data types</td><td>See data types</td></tr></tbody></table></div>
+
+<h2 id="z"><span class="n">3 · Naming</span>The letter Z</h2>
+<p>HL7 promises never to use names that begin with <b>Z</b>. That promise is what makes local names safe: a Z name can never clash with a future HL7 name.</p>
+<div class="table-scroll"><table><thead><tr><th>What</th><th>Rule</th><th>Where</th></tr></thead><tbody>
+<tr><td>Message type</td><td>Codes beginning with Z are reserved for locally defined messages; HL7 SHALL NOT define them</td><td><a href="2.5.1.html">§2.5.1</a></td></tr>
+<tr><td>Trigger event</td><td>Same rule, same sentence</td><td><a href="2.5.1.html">§2.5.1</a></td></tr>
+<tr><td>Segment ID</td><td>Codes beginning with Z are reserved for locally defined segments</td><td><a href="2.5.2.html">§2.5.2</a></td></tr>
+<tr><td>Escape sequence</td><td><code>\Zdddd...\</code> is the local escape sequence; its meaning is left to the partners</td><td><a href="2.7.8.html">§2.7.8</a></td></tr></tbody></table></div>
+<div class="callout amber"><strong>Two Z systems can still collide with each other</strong><p>HL7 stays away from Z names, but nobody coordinates them between sites. Your <code>ZWB</code> and another hospital’s <code>ZWB</code> may be entirely different. This is a practical note, not a rule from the text: write every Z part down in the interface specification.</p></div>
+
+<h2 id="wire"><span class="n">4 · Example</span>A local extension on the wire</h2>
+<p>City Hospital prints wristbands. HL7 has no segment for that, so the hospital defines <code>ZWB</code> and adds it to the normal admission message. The same example runs through all the pages of this section.</p>
+<div class="msg"><div class="cap">ADT^A01 with a local wristband segment</div><pre><code><span class="s">MSH</span>|^~\&amp;|REG|CITYHOSP|EHR|CITYHOSP|20261230083000||ADT^A01^ADT_A01|<span class="m">REG-7001</span>|P|2.8
+<span class="s">EVN</span>||20261230083000
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">PV1</span>|1|I|W12^1204^A^CITYHOSP
+<span class="k">ZWB|WB-778201^REG|20261230083100|ADULT^Adult band^99WBT</span></code></pre></div>
+<p>MSH-9 is still <code>ADT^A01^ADT_A01</code>, because the message still says “this patient was admitted”. <code>ZWB</code> uses HL7 data types: an entity identifier (EI), a date/time (DTM) and a coded value (CWE) whose third component <code>99WBT</code> names a local table.</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 292" role="img" aria-label="One ADT message with a Z segment goes to a print service that knows ZWB and to an EHR that does not; the EHR ignores the unknown segment and processes the rest" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z2m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker><marker id="z2g1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker></defs>
+<rect x="20" y="96" width="150" height="84" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="95.0" y="125.3" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">REG</text><text x="95.0" y="142.3" font-size="11.5" fill="#a9cceb" text-anchor="middle">registration system</text><text x="95.0" y="159.3" font-size="11.5" fill="#a9cceb" text-anchor="middle">adds ZWB</text>
+<rect x="222" y="40" width="250" height="204" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="236" y="62" font-size="12.5" fill="#12273e" font-weight="700">ADT^A01^ADT_A01</text>
+<rect x="236" y="74" width="222" height="26" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="248" y="91.3" font-size="12" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">MSH|…</text>
+<rect x="236" y="106" width="222" height="26" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="248" y="123.3" font-size="12" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">EVN|…</text>
+<rect x="236" y="138" width="222" height="26" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="248" y="155.3" font-size="12" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">PID|…</text>
+<rect x="236" y="170" width="222" height="26" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="248" y="187.3" font-size="12" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">PV1|…</text>
+<rect x="236" y="202" width="222" height="26" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="248" y="219.3" font-size="12" fill="#855000" font-weight="700" font-family="ui-monospace,Consolas,monospace">ZWB|WB-778201^REG|…</text>
+<rect x="560" y="24" width="180" height="96" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="650.0" y="59.3" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">WBPRINT</text><text x="650.0" y="76.3" font-size="11.5" fill="#146849" text-anchor="middle">knows ZWB</text><text x="650.0" y="93.3" font-size="11.5" fill="#146849" text-anchor="middle">prints the wristband</text>
+<rect x="560" y="164" width="180" height="96" rx="8" fill="#eef1f5" stroke="#9fb1c4" stroke-width="1.4"/><text x="650.0" y="190.8" font-size="12" fill="#56677b" font-weight="700" text-anchor="middle">EHR</text><text x="650.0" y="207.8" font-size="11.5" fill="#56677b" text-anchor="middle">does not know ZWB</text><text x="650.0" y="224.8" font-size="11.5" fill="#56677b" text-anchor="middle">ignores that segment,</text><text x="650.0" y="241.8" font-size="11.5" fill="#56677b" text-anchor="middle">stores the admission</text>
+<path d="M172,138 H218" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z2m0)"/>
+<path d="M474,110 C515,110 520,72 556,72" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z2g1)"/>
+<path d="M474,174 C515,174 520,212 556,212" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z2m0)"/>
+</svg></div><figcaption>Figure 2 · Why Z segments are the safe way to extend. The receiver that knows ZWB uses it. The one that does not must skip it and still process the admission.</figcaption></figure>
+<p>The EHR’s behaviour is not politeness. <a href="2.6.2.html">§2.6.2</a> tells every recipient to ignore segments, fields, components and extra field repetitions that are present but not expected, and <a href="2.8.1.html">§2.8.1</a> adds that this must not cause an application failure.</p>
+
+<h2 id="first"><span class="n">5 · Decision</span>Before you extend anything</h2>
+<p>The best local extension is the one you did not need. The standard advises looking at message profiles first: a profile can make an optional field required, limit repetitions or fix a vocabulary <b>without adding anything</b> to HL7.</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 250" role="img" aria-label="Four steps to try in order: use what HL7 has, constrain it with a conformance profile, add a Z segment or Z message, and only as a last resort extend HL7 content" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z3m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<rect x="16" y="54" width="164" height="104" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="98.0" y="84.8" font-size="13" fill="#146849" font-weight="700" text-anchor="middle">1 · Use HL7</text><text x="98.0" y="101.8" font-size="11.5" fill="#146849" text-anchor="middle">a message, segment</text><text x="98.0" y="118.8" font-size="11.5" fill="#146849" text-anchor="middle">or field that exists</text><text x="98.0" y="135.8" font-size="11.5" fill="#146849" text-anchor="middle">already</text>
+<path d="M182,106 H198" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z3m0)"/>
+<rect x="202" y="54" width="164" height="104" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="284.0" y="84.8" font-size="13" fill="#145bb0" font-weight="700" text-anchor="middle">2 · Conformance</text><text x="284.0" y="101.8" font-size="11.5" fill="#145bb0" text-anchor="middle">constrain it with a</text><text x="284.0" y="118.8" font-size="11.5" fill="#145bb0" text-anchor="middle">message profile</text><text x="284.0" y="135.8" font-size="11.5" fill="#145bb0" text-anchor="middle">(section 2.B)</text>
+<path d="M368,106 H384" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z3m0)"/>
+<rect x="388" y="54" width="164" height="104" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/><text x="470.0" y="84.8" font-size="13" fill="#6940a5" font-weight="700" text-anchor="middle">3 · Add with Z</text><text x="470.0" y="101.8" font-size="11.5" fill="#6940a5" text-anchor="middle">a Z segment, Z event</text><text x="470.0" y="118.8" font-size="11.5" fill="#6940a5" text-anchor="middle">or Z message</text><text x="470.0" y="135.8" font-size="11.5" fill="#6940a5" text-anchor="middle">of your own</text>
+<path d="M554,106 H570" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z3m0)"/>
+<rect x="574" y="54" width="164" height="104" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="656.0" y="84.8" font-size="13" fill="#855000" font-weight="700" text-anchor="middle">4 · Last resort</text><text x="656.0" y="101.8" font-size="11.5" fill="#855000" text-anchor="middle">a local field or</text><text x="656.0" y="118.8" font-size="11.5" fill="#855000" text-anchor="middle">component in HL7</text><text x="656.0" y="135.8" font-size="11.5" fill="#855000" text-anchor="middle">content</text>
+<text x="20" y="34" font-size="13" fill="#12273e" font-weight="700">Try these from left to right. Stop at the first one that works.</text>
+<text x="98" y="186" font-size="11.5" fill="#146849" font-weight="700" text-anchor="middle">no extension needed</text>
+<text x="284" y="186" font-size="11.5" fill="#146849" font-weight="700" text-anchor="middle">no extension needed</text>
+<text x="470" y="186" font-size="11.5" fill="#6940a5" font-weight="700" text-anchor="middle">allowed</text>
+<text x="656" y="186" font-size="11.5" fill="#855000" font-weight="700" text-anchor="middle">ill-advised</text>
+<rect x="16" y="206" width="722" height="30" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/>
+<text x="377" y="226" font-size="12" fill="#a33241" font-weight="700" text-anchor="middle">Never: regroup segments, redefine a component, change what an existing segment means</text>
+</svg></div><figcaption>Figure 3 · A working order for deciding. The standard itself says only that conformance should be reviewed first; the four-step order is study advice built from the verdicts in Figure 1.</figcaption></figure>
+
+<h2 id="pages"><span class="n">6 · Reading order</span>How the subsection pages fit together</h2>
+<div class="table-scroll"><table><thead><tr><th>Page</th><th>What you learn</th></tr></thead><tbody>
+<tr><td><a href="2.11.1.html">2.11.1 Messages</a></td><td>Six rules for Z messages, Z acknowledgments and Z segments, and why adding NTE is risky</td></tr>
+<tr><td><a href="2.11.2.html">2.11.2 Trigger events</a></td><td>When to create a Z event and when to keep the existing one</td></tr>
+<tr><td><a href="2.11.3.html">2.11.3 Segment groups</a></td><td>Why groups are fixed, with the two examples of the standard</td></tr>
+<tr><td><a href="2.11.4.html">2.11.4 Segments</a></td><td>The two ways to add local fields</td></tr>
+<tr><td><a href="2.11.4.0.html">2.11.4.0 Local extension rules for segments</a></td><td>What SHALL NOT be modified and where local fields belong</td></tr>
+<tr><td><a href="2.11.4.1.html">2.11.4.1 Caveats</a></td><td>How a local field collides with the next HL7 release</td></tr>
+<tr><td><a href="2.11.5.html">2.11.5 Data types</a></td><td>New types, prohibited changes and Z data types</td></tr>
+<tr><td><a href="2.11.6.html">2.11.6 Tables</a></td><td>Local values and local tables</td></tr>
+<tr><td><a href="2.11.7.html">2.11.7 Fields</a></td><td>Why a field is extended through its data type</td></tr></tbody></table></div>
+
+<h2 id="traps"><span class="n">7 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“Local extensions are forbidden in HL7 v2.”</strong> No — many are explicitly allowed. Only some changes are prohibited.</li>
+<li><strong>“Ill-advised means not allowed.”</strong> No — ill-advised extensions are possible but likely to cause conformance problems later. Prohibited ones break the standard now.</li>
+<li><strong>“A receiver must reject a message with an unknown Z segment.”</strong> No — it must ignore what it does not expect and process the rest (§2.6.2, §2.8.1).</li>
+<li><strong>“Version compatibility rules do not apply to local changes.”</strong> No — the section says the inter-version compatibility rules must be followed as well.</li>
+<li><strong>“HL7 may one day publish an official Z segment.”</strong> No — Z codes SHALL NOT be defined within the HL7 Standard.</li>
+<li><strong>“A Z segment is always the first thing to try.”</strong> No — review the conformance mechanism first; it may eliminate the need.</li></ul>
+
+<h2 id="quiz"><span class="n">8 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which three kinds of HL7 names are reserved for local use when they begin with Z?</summary><p>Message types, trigger event codes and segment IDs.</p></details>
+<details><summary>Name two extensions that are ill-advised but not prohibited.</summary><p>Any two of: adding HL7 segments such as NTE to an HL7 message, adding local fields to an HL7 segment, adding local components to an HL7 data type.</p></details>
+<details><summary>Name two changes that are not allowed.</summary><p>Any two of: turning segments into a group, ungrouping a group, redefining an existing data type component, modifying an existing segment outside §2.8.2.</p></details>
+<details><summary>What does the standard advise you to review before extending locally?</summary><p>The conformance mechanism in section 2.B, “Conformance Using Message Profiles”.</p></details>
+<details><summary>What is the difference between §2.8 and §2.11?</summary><p>§2.8 covers changes HL7 makes between versions. §2.11 covers changes a site makes locally.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Z =</strong> local. HL7 never defines message types, events or segments that begin with Z.</li><li><strong>Allowed:</strong> Z messages, Z events, Z segments, local tables for Z and CWE fields, repeating a group.</li><li><strong>Ill-advised:</strong> HL7 segments added to HL7 messages, local fields in HL7 segments, local components in HL7 data types.</li><li><strong>Not allowed:</strong> grouping, ungrouping, redefining components.</li><li><strong>Conformance first:</strong> a message profile may remove the need to extend.</li><li><strong>Unknown parts are ignored,</strong> not rejected.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading87">HL7 v2.8 §2.11</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="../index.html#group-2.11">Back to contents</a><a class="button" href="2.11.1.html">Next: 2.11.1</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.11</div></footer>
+</body>
+</html>

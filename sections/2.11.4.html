@@ -1,1 +1,95 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.11.4 · Segments · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.11">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.11.4</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.11.4</div><h1>Segments</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.11">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading91">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.11.4 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.11.4</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.11.4: Segments, with diagrams and examples.">
+<title>2.11.4 · Segments · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.11">Chapter 2 contents</a> / <a href="2.11.html">Local extension</a> / 2.11.4</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.11 pages"><strong>Local extension</strong><a href="2.11.html">2.11 · Local extension</a><a href="2.11.1.html">2.11.1 · Messages</a><a href="2.11.2.html">2.11.2 · Trigger events</a><a href="2.11.3.html">2.11.3 · Segment groups</a><a href="2.11.4.html" aria-current="page">2.11.4 · Segments</a><a href="2.11.4.0.html">2.11.4.0 · Local extension rules for segments</a><a href="2.11.4.1.html">2.11.4.1 · Caveats for locally extending segments</a><a href="2.11.5.html">2.11.5 · Data types</a><a href="2.11.6.html">2.11.6 · Tables</a><a href="2.11.7.html">2.11.7 · Fields</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.11.4 · Detailed explanation</div>
+<h1>Segments</h1>
+<p class="lead">A heading with two parts: the rules for local fields, and the trouble they cause later.</p>
+<div class="summary">Section 2.11.4 has no text of its own. Its two subsections cover the <b>rules</b> (2.11.4.0) and the <b>caveats</b> (2.11.4.1) for extending segments. In short: local fields belong in your own <b>Z segments</b>. Adding them to an HL7 segment is <b>not prohibited but ill-advised</b>, because the next release may use the same position. Existing segments <b>SHALL NOT be modified</b> except as §2.8.2 allows.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#map">Three things you might want to do</a></li><li><a href="#compare">The same data, two places</a></li><li><a href="#pages">The two subsections</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="map"><span class="n">1 · Overview</span>Three things you might want to do</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 286" role="img" aria-label="Three segment strips: a Z segment full of local fields is allowed, a local field at the end of an HL7 segment is ill-advised, changing the meaning of an existing field is not allowed" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="14" width="732" height="80" rx="10" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/>
+<text x="28" y="36" font-size="13" fill="#146849" font-weight="700">Own fields in a Z segment</text>
+<text x="732" y="36" font-size="12" fill="#146849" font-weight="700" text-anchor="end">allowed</text>
+<rect x="28" y="48" width="56" height="34" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="56.0" y="69.3" font-size="13" fill="#fff" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">ZWB</text>
+<rect x="88" y="48" width="56" height="34" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="116.0" y="69.3" font-size="12.5" fill="#855000" font-weight="700" text-anchor="middle">1</text>
+<rect x="148" y="48" width="56" height="34" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="176.0" y="69.3" font-size="12.5" fill="#855000" font-weight="700" text-anchor="middle">2</text>
+<rect x="208" y="48" width="56" height="34" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="236.0" y="69.3" font-size="12.5" fill="#855000" font-weight="700" text-anchor="middle">3</text>
+<rect x="268" y="48" width="56" height="34" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="296.0" y="69.3" font-size="12.5" fill="#855000" font-weight="700" text-anchor="middle">4</text>
+<rect x="14" y="106" width="732" height="80" rx="10" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/>
+<text x="28" y="128" font-size="13" fill="#855000" font-weight="700">Own field at the end of an HL7 segment</text>
+<text x="732" y="128" font-size="12" fill="#855000" font-weight="700" text-anchor="end">not prohibited, but ill-advised</text>
+<rect x="28" y="140" width="56" height="34" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="56.0" y="161.3" font-size="13" fill="#fff" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">EVN</text>
+<rect x="88" y="140" width="56" height="34" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="116.0" y="161.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">1</text>
+<rect x="148" y="140" width="56" height="34" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="176.0" y="161.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">2</text>
+<rect x="208" y="140" width="56" height="34" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="236.0" y="161.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">3</text>
+<rect x="268" y="140" width="56" height="34" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="296.0" y="161.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">4</text>
+<rect x="328" y="140" width="56" height="34" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="356.0" y="161.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">5</text>
+<rect x="388" y="140" width="56" height="34" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="416.0" y="161.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">6</text>
+<rect x="448" y="140" width="56" height="34" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="476.0" y="161.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">7</text>
+<rect x="508" y="140" width="56" height="34" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="536.0" y="161.3" font-size="12.5" fill="#855000" font-weight="700" text-anchor="middle">8</text>
+<rect x="14" y="198" width="732" height="80" rx="10" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/>
+<text x="28" y="220" font-size="13" fill="#a33241" font-weight="700">A changed existing field</text>
+<text x="732" y="220" font-size="12" fill="#a33241" font-weight="700" text-anchor="end">SHALL NOT, except as in §2.8.2</text>
+<rect x="28" y="232" width="56" height="34" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="56.0" y="253.3" font-size="13" fill="#fff" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">EVN</text>
+<rect x="88" y="232" width="56" height="34" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="116.0" y="253.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">1</text>
+<rect x="148" y="232" width="56" height="34" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="176.0" y="253.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">2</text>
+<rect x="208" y="232" width="56" height="34" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/><text x="236.0" y="253.3" font-size="12.5" fill="#a33241" font-weight="700" text-anchor="middle">3</text>
+<rect x="268" y="232" width="56" height="34" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="296.0" y="253.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">4</text>
+<rect x="328" y="232" width="56" height="34" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="356.0" y="253.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">5</text>
+<rect x="388" y="232" width="56" height="34" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="416.0" y="253.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">6</text>
+<rect x="448" y="232" width="56" height="34" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="476.0" y="253.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">7</text>
+</svg></div><figcaption>Figure 1 · Three things a site might do with fields. Blue fields are defined by HL7, orange ones are local, red is a change to something HL7 defined.</figcaption></figure>
+<div class="table-scroll"><table><thead><tr><th>What you want</th><th>Verdict</th><th>Where</th></tr></thead><tbody>
+<tr><td>Create a Z segment with your own fields</td><td><span class="code ok">Allowed</span></td><td><a href="2.11.1.html">§2.11.1</a> d and e, <a href="2.11.4.0.html">§2.11.4.0</a></td></tr>
+<tr><td>Add your own field to an HL7 segment</td><td><span class="code err">Ill-advised</span></td><td><a href="2.11.4.0.html">§2.11.4.0</a>, <a href="2.11.4.1.html">§2.11.4.1</a></td></tr>
+<tr><td>Change a field that HL7 has defined</td><td><span class="code rej">Not allowed</span> except as in <a href="2.8.2.html">§2.8.2</a></td><td><a href="2.11.4.0.html">§2.11.4.0</a></td></tr></tbody></table></div>
+
+<h2 id="compare"><span class="n">2 · Example</span>The same data, two places</h2>
+<p>City Hospital wants to record which shift registered the patient. HL7 has no such field in <code>EVN</code>, whose last official field is 7.</p>
+<div class="msg"><div class="cap">Better: a field in the hospital’s own segment</div><pre><code><span class="s">EVN</span>||20261230083000||||20261230082500|CITYHOSP
+<span class="k">ZEV|NIGHT^Night shift^99SHF</span></code></pre></div>
+<div class="msg"><div class="cap">Ill-advised: a local field 8 in EVN</div><pre><code><span class="s">EVN</span>||20261230083000||||20261230082500|CITYHOSP|<span class="k">NIGHT^Night shift^99SHF</span></code></pre></div>
+<p>Both work today, and a receiver that does not know the data ignores it in both cases. The difference appears when HL7 publishes its own <code>EVN-8</code>. Page <a href="2.11.4.1.html">2.11.4.1</a> shows what happens then.</p>
+
+<h2 id="pages"><span class="n">3 · Reading order</span>The two subsections</h2>
+<div class="table-scroll"><table><thead><tr><th>Page</th><th>Question it answers</th></tr></thead><tbody>
+<tr><td><a href="2.11.4.0.html">2.11.4.0 Local extension rules for segments</a></td><td>What am I allowed to do?</td></tr>
+<tr><td><a href="2.11.4.1.html">2.11.4.1 Caveats for locally extending segments</a></td><td>What can go wrong if I add a field to an HL7 segment anyway?</td></tr></tbody></table></div>
+
+<h2 id="traps"><span class="n">4 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“Adding a local field to an HL7 segment is prohibited.”</strong> No — it is ill-advised, but not prohibited.</li>
+<li><strong>“Modifying an existing segment is only ill-advised.”</strong> No — it SHALL NOT be done, except as §2.8.2 specifies.</li>
+<li><strong>“Local fields are allowed only in HL7 segments.”</strong> The reverse is the recommended place: your own Z segments.</li></ul>
+
+<h2 id="quiz"><span class="n">5 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Where should local fields go?</summary><p>Into locally defined segments (Z segments).</p></details>
+<details><summary>Which section lists the changes that are permitted to existing segments?</summary><p>§2.8.2, “Changing messages or message constituents”.</p></details>
+<details><summary>What is the main risk of a local field in an HL7 segment?</summary><p>Conformance problems with the next release, for example a collision with a new official field.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Z segment + own fields:</strong> allowed.</li><li><strong>HL7 segment + own field:</strong> not prohibited, but ill-advised.</li><li><strong>Existing HL7 field changed:</strong> SHALL NOT, except as in §2.8.2.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading91">HL7 v2.8 §2.11.4</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.11.3.html">Previous: 2.11.3</a><a class="button" href="2.11.4.0.html">Next: 2.11.4.0</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.11.4</div></footer>
+</body>
+</html>

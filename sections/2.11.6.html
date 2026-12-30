@@ -1,1 +1,123 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.11.6 · Tables · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.11">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.11.6</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.11.6</div><h1>Tables</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.11">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading95">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.11.6 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.11.6</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.11.6: Tables, with diagrams and examples.">
+<title>2.11.6 · Tables · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.11">Chapter 2 contents</a> / <a href="2.11.html">Local extension</a> / 2.11.6</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.11 pages"><strong>Local extension</strong><a href="2.11.html">2.11 · Local extension</a><a href="2.11.1.html">2.11.1 · Messages</a><a href="2.11.2.html">2.11.2 · Trigger events</a><a href="2.11.3.html">2.11.3 · Segment groups</a><a href="2.11.4.html">2.11.4 · Segments</a><a href="2.11.4.0.html">2.11.4.0 · Local extension rules for segments</a><a href="2.11.4.1.html">2.11.4.1 · Caveats for locally extending segments</a><a href="2.11.5.html">2.11.5 · Data types</a><a href="2.11.6.html" aria-current="page">2.11.6 · Tables</a><a href="2.11.7.html">2.11.7 · Fields</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.11.6 · Detailed explanation</div>
+<h1>Tables</h1>
+<p class="lead">Codes are the friendliest place for local extensions: you may redefine suggested values and bring your own tables.</p>
+<div class="summary">Three rules: users may <b>redefine suggested values in user-defined tables</b>; <b>local tables</b> may be defined for <b>Z fields</b>; and local tables may be assigned to <b>HL7 fields with data type CWE</b>. The section refers to 2.5.3.7 “Table”, but the actual definitions of table types are in <b>chapter 2C</b>. There you also learn the limit: the values of an <b>HL7 table may not be redefined</b> locally.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#rules">The three rules</a></li><li><a href="#types">Which kind of table is it?</a></li><li><a href="#suggested">Redefining suggested values</a></li><li><a href="#local">Using a local table</a></li><li><a href="#cwe">CWE and CNE</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="rules"><span class="n">1 · Rules</span>The three rules</h2>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><ul><li><b>a)</b> Users may redefine <b>suggested values</b> in User-defined tables.</li><li><b>b)</b> Local tables may be defined for <b>Z fields</b>.</li><li><b>c)</b> Local tables may be assigned to HL7 fields with data type <b>CWE</b>.</li></ul></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 300" role="img" aria-label="Decision for local codes: Z field gets a local table; HL7 field of type CWE may get a local table; user-defined table may have its suggested values redefined; HL7 table values may not be redefined" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z3g0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker><marker id="z3r1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a33241"/></marker></defs>
+<rect x="14" y="16" width="260" height="50" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="144.0" y="45.3" font-size="12.5" fill="#12273e" font-weight="700" text-anchor="middle">Is the field in your own Z segment?</text>
+<rect x="342" y="16" width="210" height="50" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="447.0" y="36.8" font-size="12.5" fill="#146849" font-weight="700" text-anchor="middle">Define a local table</text><text x="447.0" y="53.8" font-size="11.5" fill="#146849" text-anchor="middle">rule b</text>
+<text x="570" y="46" font-size="12.5" fill="#12273e" font-family="ui-monospace,Consolas,monospace">ZWB-3 → 99WBT</text>
+<path d="M276,41 H338" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z3g0)"/>
+<text x="306" y="33" font-size="11.5" fill="#146849" font-weight="700" text-anchor="middle">yes</text>
+<rect x="14" y="86" width="260" height="50" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="144.0" y="115.3" font-size="12.5" fill="#12273e" font-weight="700" text-anchor="middle">Is its table user-defined?</text>
+<rect x="342" y="86" width="210" height="50" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="447.0" y="106.8" font-size="12.5" fill="#146849" font-weight="700" text-anchor="middle">Redefine the suggested values</text><text x="447.0" y="123.8" font-size="11.5" fill="#146849" text-anchor="middle">rule a</text>
+<text x="570" y="116" font-size="12.5" fill="#12273e" font-family="ui-monospace,Consolas,monospace">PV1-10 → Table 0069</text>
+<path d="M276,111 H338" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z3g0)"/>
+<text x="306" y="103" font-size="11.5" fill="#146849" font-weight="700" text-anchor="middle">yes</text>
+<rect x="14" y="156" width="260" height="50" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="144.0" y="185.3" font-size="12.5" fill="#12273e" font-weight="700" text-anchor="middle">Is it an HL7 field of type CWE?</text>
+<rect x="342" y="156" width="210" height="50" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="447.0" y="176.8" font-size="12.5" fill="#146849" font-weight="700" text-anchor="middle">Assign a local table</text><text x="447.0" y="193.8" font-size="11.5" fill="#146849" text-anchor="middle">rule c</text>
+<text x="570" y="186" font-size="12.5" fill="#12273e" font-family="ui-monospace,Consolas,monospace">PV1-10 → 99HSV</text>
+<path d="M276,181 H338" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z3g0)"/>
+<text x="306" y="173" font-size="11.5" fill="#146849" font-weight="700" text-anchor="middle">yes</text>
+<rect x="14" y="226" width="260" height="50" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="144.0" y="255.3" font-size="12.5" fill="#12273e" font-weight="700" text-anchor="middle">Is it a value of an HL7 table?</text>
+<rect x="342" y="226" width="210" height="50" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/><text x="447.0" y="246.8" font-size="12.5" fill="#a33241" font-weight="700" text-anchor="middle">Do not redefine it</text><text x="447.0" y="263.8" font-size="11.5" fill="#a33241" text-anchor="middle">§2.C.1.2</text>
+<text x="570" y="256" font-size="12.5" fill="#12273e" font-family="ui-monospace,Consolas,monospace">A01 in Table 0003</text>
+<path d="M276,251 H338" fill="none" stroke="#a33241" stroke-width="1.8" marker-end="url(#z3r1)"/>
+<text x="306" y="243" font-size="11.5" fill="#a33241" font-weight="700" text-anchor="middle">yes</text>
+</svg></div><figcaption>Figure 1 · Which rule applies to your code. The last row comes from chapter 2C, not from 2.11.6.</figcaption></figure>
+<div class="callout amber"><strong>Where the rules really are</strong><p>The text says the rules are the same as in section 2.5.3.7, “Table”. In v2.8 that <a href="2.5.3.7.html">section</a> only sends you on to chapter 2C, Code Tables. The definitions used below are in §2.C.1.1 to §2.C.1.4.</p></div>
+
+<h2 id="types"><span class="n">2 · Background</span>Which kind of table is it?</h2>
+<p>Chapter 2C sorts tables by who owns the content. That decides what you may do with them:</p>
+<div class="table-scroll"><table><thead><tr><th>Kind of table</th><th>Owner of the values</th><th>What a site may do</th><th>Example</th></tr></thead><tbody>
+<tr><td>User-defined</td><td>The site; HL7 may publish suggested values</td><td>Use, extend or <b>redefine</b> the suggested values</td><td>Table 0069 Hospital Service</td></tr>
+<tr><td>HL7</td><td>HL7</td><td>Not redefine values; the table <b>may be extended</b> with local values</td><td>Table 0003 Event Type</td></tr>
+<tr><td>External (referenced or imported)</td><td>Another organization</td><td>Extend only where the field is <b>CWE</b>; not where it is <b>CNE</b></td><td>Table 0834 MIME Types</td></tr>
+<tr><td>Local</td><td>The site, with its own table identifier</td><td>Everything; for Z fields and CWE fields</td><td><code>99WBT</code> band types</td></tr></tbody></table></div>
+
+<h2 id="suggested"><span class="n">3 · Rule a</span>Redefining suggested values</h2>
+<p>HL7 gives a user-defined table a number and often a <b>starter set</b> of values. Table 0069, Hospital Service, suggests <code>MED</code>, <code>SUR</code>, <code>URO</code>, <code>PUL</code> and <code>CAR</code>. City Hospital may keep them, add to them, or replace them.</p>
+<div class="table-scroll"><table><thead><tr><th>Table 0069</th><th>Suggested by HL7</th><th>City Hospital</th></tr></thead><tbody>
+<tr><td><code>MED</code></td><td>Medical Service</td><td>Medical Service</td></tr>
+<tr class="hl"><td><code>CAR</code></td><td>Cardiac Service</td><td>Heart Center</td></tr>
+<tr class="hl"><td><code>ONC</code></td><td>not in the list</td><td>Oncology</td></tr></tbody></table></div>
+<div class="callout amber"><strong>Allowed is not the same as wise</strong><p>Chapter 2C recommends using the suggested values where they apply and building extensions on them. A partner who knows only the suggested list will read <code>CAR</code> as Cardiac Service.</p></div>
+
+<h2 id="local"><span class="n">4 · Rules b and c</span>Using a local table</h2>
+<p>A local table has an identifier that HL7 did not assign. In a <code>CWE</code> field the third component names the coding system. For local codes, Table 0396 provides names of the form <b>99zzz</b>, where each z is a letter or digit.</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 220" role="img" aria-label="Three CWE components: identifier ONC, text Oncology, coding system 99HSV, compared with CAR from HL7 table 0069" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="196" y="44" width="120" height="48" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="256.0" y="72.3" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">CAR</text>
+<rect x="326" y="44" width="200" height="48" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="426.0" y="72.3" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">Cardiac Service</text>
+<rect x="536" y="44" width="200" height="48" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="636.0" y="72.3" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">HL70069</text>
+<rect x="196" y="134" width="120" height="48" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="256.0" y="162.3" font-size="14" fill="#855000" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">ONC</text>
+<rect x="326" y="134" width="200" height="48" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="426.0" y="162.3" font-size="14" fill="#855000" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">Oncology</text>
+<rect x="536" y="134" width="200" height="48" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="636.0" y="162.3" font-size="14" fill="#855000" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">99HSV</text>
+<text x="14" y="66" font-size="12.5" fill="#12273e" font-weight="700">Suggested value</text>
+<text x="14" y="84" font-size="11.5" fill="#56677b">from Table 0069</text>
+<text x="14" y="156" font-size="12.5" fill="#12273e" font-weight="700">Local value</text>
+<text x="14" y="174" font-size="11.5" fill="#56677b">from the hospital’s table</text>
+<text x="256" y="28" font-size="12" fill="#56677b" font-weight="700" text-anchor="middle">CWE.1 · code</text>
+<text x="426" y="28" font-size="12" fill="#56677b" font-weight="700" text-anchor="middle">CWE.2 · text</text>
+<text x="636" y="28" font-size="12" fill="#56677b" font-weight="700" text-anchor="middle">CWE.3 · coding system</text>
+<text x="636" y="114" font-size="11.5" fill="#145bb0" text-anchor="middle">HL7 + table number</text>
+<text x="636" y="204" font-size="11.5" fill="#855000" text-anchor="middle">99 + your own letters</text>
+</svg></div><figcaption>Figure 2 · The third component tells the receiver whose table the code comes from.</figcaption></figure>
+<div class="msg"><div class="cap">Rule c in PV1-10 and rule b in ZWB-3</div><pre><code><span class="s">MSH</span>|^~\&amp;|REG|CITYHOSP|EHR|CITYHOSP|20261230083000||ADT^A01^ADT_A01|<span class="m">REG-7020</span>|P|2.8
+<span class="s">EVN</span>||20261230083000
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">PV1</span>|1|I|W12^1204^A^CITYHOSP|||||||<span class="k">ONC^Oncology^99HSV</span>
+<span class="s">ZWB</span>|WB-778201^REG|20261230083100|<span class="k">ADULT^Adult band^99WBT</span></code></pre></div>
+<p><code>PV1-10</code> is an HL7 field of type <code>CWE</code>, so a local table is allowed. <code>ZWB-3</code> is a Z field, so a local table is always allowed.</p>
+
+<h2 id="cwe"><span class="n">5 · Why CWE?</span>CWE and CNE</h2>
+<div class="cards"><div class="card green"><h3>CWE · coded with exceptions</h3><p>Other tables, local extensions or text instead of a code are possible. Local tables may be assigned.</p></div>
+<div class="card red"><h3>CNE · coded with no exceptions</h3><p>No other table, no local extension, no text in place of the code. Rule c does not apply.</p></div></div>
+<p>That is why rule c names <b>CWE</b> and nothing else. The names of the two data types already contain the answer.</p>
+<div class="msg"><div class="cap">Local value in an HL7 table: extending Table 0003 with a Z event</div><pre><code><span class="s">MSH</span>|^~\&amp;|BEDSIDE|CITYHOSP|EHR|CITYHOSP|20261230091500||ADT^<span class="k">Z05</span>^ADT_Z05|<span class="m">BED-0412</span>|P|2.8</code></pre></div>
+<p>HL7 tables are not closed either. §2.C.1.2 allows adding local values and names Table 0003 as the main case, which is what makes <a href="2.11.2.html">Z trigger events</a> possible. Giving <code>A01</code> a new meaning is not allowed.</p>
+
+<h2 id="traps"><span class="n">6 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“Suggested values of a user-defined table must be used as published.”</strong> No — users may redefine them locally.</li>
+<li><strong>“HL7 table values may be redefined like user-defined ones.”</strong> No — values of an HL7 table may not be redefined locally. The table may only be extended.</li>
+<li><strong>“A local table may be assigned to any coded HL7 field.”</strong> Rule c names only fields with data type CWE.</li>
+<li><strong>“CNE and CWE differ only in length.”</strong> No — CNE allows no exceptions, CWE does.</li>
+<li><strong>“A user-defined table has no HL7 number.”</strong> It does. A <b>local</b> table is the one without an HL7-assigned identifier.</li></ul>
+
+<h2 id="quiz"><span class="n">7 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>What may a site do with suggested values in a user-defined table?</summary><p>Redefine them.</p></details>
+<details><summary>For which fields may local tables be defined or assigned?</summary><p>For Z fields, and for HL7 fields with data type CWE.</p></details>
+<details><summary>What is the difference between a user-defined table and a local table?</summary><p>A user-defined table has an HL7 table number and site-defined values. A local table has an identifier that HL7 did not assign.</p></details>
+<details><summary>Is ONC^Oncology^99HSV acceptable in PV1-10?</summary><p>Yes. PV1-10 has data type CWE, so a local table may be assigned to it.</p></details>
+<details><summary>May a site change the meaning of A01 in Table 0003?</summary><p>No. HL7 table values may not be redefined, but Z events may be added.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>User-defined table:</strong> suggested values may be redefined.</li><li><strong>Z fields:</strong> local tables may be defined.</li><li><strong>HL7 fields of type CWE:</strong> local tables may be assigned.</li><li><strong>HL7 tables:</strong> extend, never redefine.</li><li><strong>99zzz</strong> names a local coding system in CWE.3.</li><li><strong>CNE</strong> means no exceptions.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading95">HL7 v2.8 §2.11.6</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.11.5.html">Previous: 2.11.5</a><a class="button" href="2.11.7.html">Next: 2.11.7</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.11.6</div></footer>
+</body>
+</html>

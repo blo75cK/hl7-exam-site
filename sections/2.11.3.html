@@ -1,1 +1,201 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.11.3 · Segment groups · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.11">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.11.3</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.11.3</div><h1>Segment groups</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.11">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading90">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.11.3 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.11.3</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.11.3: Segment groups, with diagrams and examples.">
+<title>2.11.3 · Segment groups · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.11">Chapter 2 contents</a> / <a href="2.11.html">Local extension</a> / 2.11.3</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.11 pages"><strong>Local extension</strong><a href="2.11.html">2.11 · Local extension</a><a href="2.11.1.html">2.11.1 · Messages</a><a href="2.11.2.html">2.11.2 · Trigger events</a><a href="2.11.3.html" aria-current="page">2.11.3 · Segment groups</a><a href="2.11.4.html">2.11.4 · Segments</a><a href="2.11.4.0.html">2.11.4.0 · Local extension rules for segments</a><a href="2.11.4.1.html">2.11.4.1 · Caveats for locally extending segments</a><a href="2.11.5.html">2.11.5 · Data types</a><a href="2.11.6.html">2.11.6 · Tables</a><a href="2.11.7.html">2.11.7 · Fields</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.11.3 · Detailed explanation</div>
+<h1>Segment groups</h1>
+<p class="lead">Segment groups are part of the structure HL7 defines. You may repeat them and add to them, but not create or dissolve them.</p>
+<div class="summary">Turning one or more segments into a <b>segment group</b> locally <b>SHALL NOT be allowed</b> within an HL7 event, because it harms <b>XML</b> and other component-based encodings. HL7 itself may do it. An existing group may <b>not be ungrouped</b> locally, not even when its content is made mandatory. Two things are possible: a group <b>can repeat</b> locally, as long as the <b>first repetition</b> keeps its HL7 meaning, and a <b>Z segment</b> may be placed inside a group.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#rules">The four rules</a></li><li><a href="#why">Why a new group is not allowed</a></li><li><a href="#ungroup">Why a group may not be dissolved</a></li><li><a href="#repeat">Repeating a group</a></li><li><a href="#zin">A Z segment inside a group</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="rules"><span class="n">1 · Rules</span>The four rules</h2>
+<div class="table-scroll"><table><thead><tr><th>Rule</th><th>In plain words</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>a</td><td>Do not turn a segment, or several segments, into a group inside an HL7 event. HL7 can do this, you cannot.</td><td><span class="code rej">Not allowed</span></td></tr>
+<tr><td>b</td><td>Do not take a group apart.</td><td><span class="code rej">Not allowed</span></td></tr>
+<tr><td>c</td><td>A group can repeat locally. The first repetition must mean what it means in HL7.</td><td><span class="code ok">Allowed</span></td></tr>
+<tr><td>d</td><td>A Z segment may be put inside a group.</td><td><span class="code ok">Allowed</span></td></tr></tbody></table></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 306" role="img" aria-label="Four small before and after pictures for rules a to d: grouping no, ungrouping no, repeating yes, Z segment inside yes" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z3r0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a33241"/></marker><marker id="z3g1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker></defs>
+<rect x="14" y="14" width="360" height="134" rx="10" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/>
+<text x="28" y="38" font-size="13" fill="#a33241" font-weight="700">a · Create a group</text>
+<text x="360" y="38" font-size="11.5" fill="#a33241" font-weight="700" text-anchor="end">SHALL NOT be allowed</text>
+<rect x="386" y="14" width="360" height="134" rx="10" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/>
+<text x="400" y="38" font-size="13" fill="#a33241" font-weight="700">b · Ungroup a group</text>
+<text x="732" y="38" font-size="11.5" fill="#a33241" font-weight="700" text-anchor="end">not allowed</text>
+<rect x="14" y="162" width="360" height="134" rx="10" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/>
+<text x="28" y="186" font-size="13" fill="#146849" font-weight="700">c · Repeat a group</text>
+<text x="360" y="186" font-size="11.5" fill="#146849" font-weight="700" text-anchor="end">allowed</text>
+<rect x="386" y="162" width="360" height="134" rx="10" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/>
+<text x="400" y="186" font-size="13" fill="#146849" font-weight="700">d · Z segment in a group</text>
+<text x="732" y="186" font-size="11.5" fill="#146849" font-weight="700" text-anchor="end">allowed</text>
+<rect x="30" y="72" width="44" height="28" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="52.0" y="90.3" font-size="11.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">PV1</text>
+<rect x="80" y="72" width="44" height="28" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="102.0" y="90.3" font-size="11.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">PV2</text>
+<rect x="224" y="64" width="106" height="44" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<rect x="230" y="72" width="44" height="28" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="252.0" y="90.3" font-size="11.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">PV1</text>
+<rect x="280" y="72" width="44" height="28" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="302.0" y="90.3" font-size="11.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">PV2</text>
+<path d="M140,86 H216" fill="none" stroke="#a33241" stroke-width="1.8" marker-end="url(#z3r0)"/>
+<rect x="396" y="64" width="106" height="44" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<rect x="402" y="72" width="44" height="28" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="424.0" y="90.3" font-size="11.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">IN1</text>
+<rect x="452" y="72" width="44" height="28" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="474.0" y="90.3" font-size="11.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">IN2</text>
+<rect x="602" y="72" width="44" height="28" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="624.0" y="90.3" font-size="11.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">IN1</text>
+<rect x="652" y="72" width="44" height="28" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="674.0" y="90.3" font-size="11.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">IN2</text>
+<path d="M512,86 H594" fill="none" stroke="#a33241" stroke-width="1.8" marker-end="url(#z3r0)"/>
+<rect x="24" y="212" width="56" height="44" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<rect x="30" y="220" width="44" height="28" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="52.0" y="238.3" font-size="11.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">PV1</text>
+<rect x="184" y="212" width="56" height="44" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<rect x="190" y="220" width="44" height="28" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="212.0" y="238.3" font-size="11.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">PV1</text>
+<rect x="244" y="212" width="56" height="44" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<rect x="250" y="220" width="44" height="28" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="272.0" y="238.3" font-size="11.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">PV1</text>
+<path d="M88,234 H178" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z3g1)"/>
+<text x="212" y="276" font-size="11.5" fill="#146849" text-anchor="middle">1st: HL7 meaning</text>
+<text x="302" y="276" font-size="11.5" fill="#146849" text-anchor="middle">2nd: yours</text>
+<rect x="396" y="212" width="106" height="44" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<rect x="402" y="220" width="44" height="28" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="424.0" y="238.3" font-size="11.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">IN1</text>
+<rect x="452" y="220" width="44" height="28" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="474.0" y="238.3" font-size="11.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">IN2</text>
+<rect x="584" y="212" width="156" height="44" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<rect x="590" y="220" width="44" height="28" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="612.0" y="238.3" font-size="11.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">IN1</text>
+<rect x="640" y="220" width="44" height="28" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="662.0" y="238.3" font-size="11.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">IN2</text>
+<rect x="690" y="220" width="44" height="28" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="712.0" y="238.3" font-size="11.5" fill="#855000" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">ZIN</text>
+<path d="M512,234 H578" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z3g1)"/>
+</svg></div><figcaption>Figure 1 · The four rules at a glance. Purple frames are segment groups. The top row is not allowed locally, the bottom row is.</figcaption></figure>
+<p>A quick reminder from <a href="2.5.2.html">§2.5.2</a>: a segment group is two or more segments organized as a logical unit. In the notation, <code>[ ]</code> means optional and <code>{ }</code> means repeating.</p>
+
+<h2 id="why"><span class="n">2 · Rule a</span>Why a new group is not allowed</h2>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>Turning a single segment or segments into a segment group locally <b>SHALL NOT</b> be allowed within an HL7 event. It has a <b>negative impact on XML</b> and any component-based encoding scheme. HL7, on the other hand, can do this.</p></div>
+<p>In the pipe-delimited encoding a group is invisible: only its segments are sent. In XML the group is a real element around the segments. So a change that looks harmless in one encoding breaks the other.</p>
+<p>A real case: <code>ORU_R01</code> has a group called VISIT around <code>PV1</code> and <code>PV2</code>. <code>ADT_A01</code> lists the same two segments <b>without</b> a group. You may not add a VISIT group to <code>ADT_A01</code> yourself, however tidy it looks.</p>
+<div class="msg"><div class="cap">ADT_A01 as defined by HL7 (XML simplified)</div><pre><code>&lt;PV1/&gt;
+&lt;PV2/&gt;</code></pre></div>
+<div class="msg"><div class="cap">ADT_A01 with a local group: not allowed</div><pre><code><span class="k">&lt;VISIT&gt;</span>
+  &lt;PV1/&gt;
+  &lt;PV2/&gt;
+<span class="k">&lt;/VISIT&gt;</span></code></pre></div>
+<p>A receiver that looks for <code>PV1</code> directly under the message no longer finds it. In pipes, both versions would have been the same two lines.</p>
+
+<h2 id="ungroup"><span class="n">3 · Rule b</span>Why a group may not be dissolved</h2>
+<p>The standard gives two examples. The first removes the group completely:</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 330" role="img" aria-label="Example 1 of the standard: with the group each DEF belongs to its ABC; after ungrouping the ABC segments come first and it is unknown which ABC the DEF belongs to" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<text x="190" y="26" font-size="13" fill="#146849" font-weight="700" text-anchor="middle">HL7 definition: grouped</text>
+<text x="190" y="46" font-size="13" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">{ ABC [ DEF [ GHI ] ] }</text>
+<text x="570" y="26" font-size="13" fill="#a33241" font-weight="700" text-anchor="middle">Local change: ungrouped</text>
+<text x="570" y="46" font-size="13" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">{ [ ABC ] }  [ DEF ]  [ GHI ]</text>
+<path d="M380,16 V318" stroke="#d8e2ec" stroke-width="1.5"/>
+<rect x="70" y="62" width="240" height="118" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<text x="84" y="81" font-size="11.5" fill="#6940a5" font-weight="700">repetition 1</text>
+<rect x="70" y="190" width="240" height="86" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<text x="84" y="209" font-size="11.5" fill="#6940a5" font-weight="700">repetition 2</text>
+<rect x="84" y="90" width="66" height="24" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="117.0" y="106.3" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">ABC</text>
+<text x="162" y="106" font-size="11.5" fill="#12273e">first</text>
+<rect x="84" y="119" width="66" height="24" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="117.0" y="135.3" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">DEF</text>
+<text x="162" y="135" font-size="11.5" fill="#12273e">of the first ABC</text>
+<rect x="84" y="148" width="66" height="24" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="117.0" y="164.3" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">GHI</text>
+<text x="162" y="164" font-size="11.5" fill="#12273e">of that DEF</text>
+<rect x="84" y="218" width="66" height="24" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="117.0" y="234.3" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">ABC</text>
+<text x="162" y="234" font-size="11.5" fill="#12273e">second</text>
+<rect x="84" y="247" width="66" height="24" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="117.0" y="263.3" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">DEF</text>
+<text x="162" y="263" font-size="11.5" fill="#12273e">of the second ABC</text>
+<rect x="440" y="90" width="66" height="24" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="473.0" y="106.3" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">ABC</text>
+<text x="518" y="106" font-size="11.5" fill="#12273e">first</text>
+<rect x="440" y="119" width="66" height="24" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="473.0" y="135.3" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">ABC</text>
+<text x="518" y="135" font-size="11.5" fill="#12273e">second</text>
+<rect x="440" y="148" width="66" height="24" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/><text x="473.0" y="164.3" font-size="12" fill="#a33241" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">DEF</text>
+<text x="518" y="164" font-size="11.5" fill="#a33241" font-weight="700">of which ABC?</text>
+<rect x="440" y="177" width="66" height="24" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/><text x="473.0" y="193.3" font-size="12" fill="#a33241" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">GHI</text>
+<text x="518" y="193" font-size="11.5" fill="#a33241" font-weight="700">of which ABC?</text>
+<rect x="440" y="206" width="66" height="24" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/><text x="473.0" y="222.3" font-size="12" fill="#a33241" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">DEF</text>
+<text x="518" y="222" font-size="11.5" fill="#a33241" font-weight="700">does not fit: DEF cannot repeat</text>
+<text x="190" y="306" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">every DEF has a clear owner</text>
+<text x="570" y="306" font-size="12" fill="#a33241" font-weight="700" text-anchor="middle">the relationship is lost</text>
+</svg></div><figcaption>Figure 2 · Why ungrouping destroys meaning. In the group, position tells you which ABC a DEF belongs to. In the flat version that link is gone, and a second DEF no longer fits.</figcaption></figure>
+<p>Think of <code>ABC</code> as an insurance and <code>DEF</code> as its details. With two insurances, you must know which details belong to which one.</p>
+<h3>Example 2: making a group mandatory</h3>
+<p>Here somebody only wants to tighten the rules. The original definition is <code>GROUP1 ::= ABC, GROUP2?</code> and <code>GROUP2 ::= DEF, GHI?</code>, where <code>?</code> means optional. The site decides that <code>GROUP2</code> must always be present. That is a legitimate wish, but writing it as the flat list <code>ABC DEF [GHI]</code> would silently remove <code>GROUP2</code>:</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 326" role="img" aria-label="Example 2 of the standard: correct nested XML with GROUP2 inside GROUP1, and the wrong flat version without GROUP2" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="14" width="360" height="298" rx="12" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/>
+<rect x="386" y="14" width="360" height="298" rx="12" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/>
+<text x="194" y="40" font-size="13.5" fill="#146849" font-weight="700" text-anchor="middle">Correct: GROUP2 is kept</text>
+<text x="566" y="40" font-size="13.5" fill="#a33241" font-weight="700" text-anchor="middle">Error: GROUP2 was dropped</text>
+<rect x="32" y="58" width="324" height="206" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="48" y="84" font-size="14" fill="#145bb0" font-family="ui-monospace,Consolas,monospace">&lt;GROUP1&gt;</text>
+<text x="74" y="110" font-size="14" fill="#12273e" font-family="ui-monospace,Consolas,monospace">&lt;ABC/&gt;</text>
+<text x="74" y="136" font-size="14" fill="#6940a5" font-weight="700" font-family="ui-monospace,Consolas,monospace">&lt;GROUP2&gt;</text>
+<text x="100" y="162" font-size="14" fill="#12273e" font-family="ui-monospace,Consolas,monospace">&lt;DEF/&gt;</text>
+<text x="100" y="188" font-size="14" fill="#12273e" font-family="ui-monospace,Consolas,monospace">&lt;GHI/&gt;</text>
+<text x="74" y="214" font-size="14" fill="#6940a5" font-weight="700" font-family="ui-monospace,Consolas,monospace">&lt;/GROUP2&gt;</text>
+<text x="48" y="240" font-size="14" fill="#145bb0" font-family="ui-monospace,Consolas,monospace">&lt;/GROUP1&gt;</text>
+<rect x="404" y="58" width="324" height="206" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="420" y="84" font-size="14" fill="#145bb0" font-family="ui-monospace,Consolas,monospace">&lt;GROUP1&gt;</text>
+<text x="446" y="110" font-size="14" fill="#12273e" font-family="ui-monospace,Consolas,monospace">&lt;ABC/&gt;</text>
+<text x="446" y="136" font-size="14" fill="#12273e" font-family="ui-monospace,Consolas,monospace">&lt;DEF/&gt;</text>
+<text x="446" y="162" font-size="14" fill="#12273e" font-family="ui-monospace,Consolas,monospace">&lt;GHI/&gt;</text>
+<text x="420" y="188" font-size="14" fill="#145bb0" font-family="ui-monospace,Consolas,monospace">&lt;/GROUP1&gt;</text>
+<text x="194" y="290" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">DEF is found inside GROUP2, as defined</text>
+<text x="566" y="290" font-size="12" fill="#a33241" font-weight="700" text-anchor="middle">a parser looks for GROUP2 and finds none</text>
+</svg></div><figcaption>Figure 3 · Example 2. Making GROUP2 mandatory changes nothing about its existence. The group element must still be in the message.</figcaption></figure>
+<div class="callout green"><strong>The lesson of example 2</strong><p>Constraining a group is fine. Losing it is not. “Always present” does not mean “no longer a group”.</p></div>
+<div class="callout amber"><strong>A detail in the wording</strong><p>The text speaks of making the segments in GROUP2 mandatory, yet its own grammar keeps <code>[GHI]</code> optional. What becomes mandatory is the <b>group</b> and its first segment <code>DEF</code>. The point of the example is not affected.</p></div>
+
+<h2 id="repeat"><span class="n">4 · Rule c</span>Repeating a group</h2>
+<p>In <code>ORU_R01</code>, VISIT occurs at most once per patient. City Hospital’s laboratory wants to send a second visit for reference. That is allowed if the first VISIT keeps its HL7 meaning: the visit these results belong to.</p>
+<div class="msg"><div class="cap">ORU^R01 with a locally repeated VISIT group</div><pre><code><span class="s">MSH</span>|^~\&amp;|LAB|CITYHOSP|EHR|CITYHOSP|20261230101500||ORU^R01^ORU_R01|<span class="m">LAB-3301</span>|P|2.8
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="c">first VISIT: keeps its HL7 meaning</span>
+<span class="s">PV1</span>|1|I|W12^1204^A^CITYHOSP
+<span class="c">second VISIT: local repetition, an earlier outpatient visit</span>
+<span class="k">PV1|2|O|CLINIC3^^^CITYHOSP</span>
+<span class="s">OBR</span>|1||L-5521^LAB|HGB^Hemoglobin^99LAB
+<span class="s">OBX</span>|1|NM|HGB^Hemoglobin^99LAB||13.2|g/dL^^UCUM|||||F</code></pre></div>
+<p>The reason is the receiver that does not expect a repetition. It uses the first one and may lose the rest (<a href="2.8.2.html">§2.8.2</a> d says the same about HL7’s own changes). If the first one were the old visit, that receiver would file the result under the wrong visit.</p>
+<p class="small">The purple lines here and in the next example are explanations, not part of the message.</p>
+
+<h2 id="zin"><span class="n">5 · Rule d</span>A Z segment inside a group</h2>
+<p>City Hospital checks every insurance and wants to send the outcome. The check belongs to <b>one</b> insurance, so the Z segment must sit inside the INSURANCE group, right with its <code>IN1</code>.</p>
+<div class="msg"><div class="cap">ADT^A01 with ZIN inside the repeating INSURANCE group</div><pre><code><span class="s">MSH</span>|^~\&amp;|REG|CITYHOSP|EHR|CITYHOSP|20261230083000||ADT^A01^ADT_A01|<span class="m">REG-7010</span>|P|2.8
+<span class="s">EVN</span>||20261230083000
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">PV1</span>|1|I|W12^1204^A^CITYHOSP
+<span class="c">INSURANCE, repetition 1</span>
+<span class="s">IN1</span>|1|BASIC^Basic plan^99PLN|INS01^^^CITYHOSP
+<span class="k">ZIN|OK^Coverage confirmed^99CHK|20261230082810</span>
+<span class="c">INSURANCE, repetition 2</span>
+<span class="s">IN1</span>|2|DENTAL^Dental plan^99PLN|INS02^^^CITYHOSP
+<span class="k">ZIN|EXP^Coverage expired^99CHK|20261230082815</span></code></pre></div>
+<p>Placed at the end of the message, the two <code>ZIN</code> segments would lose their owner, just like <code>DEF</code> in example 1.</p>
+
+<h2 id="traps"><span class="n">6 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“A site may create a group if all partners agree.”</strong> No — within an HL7 event it SHALL NOT be allowed. Only HL7 can do it.</li>
+<li><strong>“Ungrouping is fine if the group is mandatory anyway.”</strong> No — that is exactly example 2. The group must still appear in the message instance.</li>
+<li><strong>“Groups never matter because they are not visible in the message.”</strong> Only the pipe-delimited encoding hides them. In XML they are elements.</li>
+<li><strong>“In a locally repeated group, the last repetition carries the HL7 meaning.”</strong> No — the <b>first</b> repetition must keep it.</li>
+<li><strong>“A Z segment must be placed at the end of the message.”</strong> No — it may be placed inside a segment group.</li></ul>
+
+<h2 id="quiz"><span class="n">7 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Who may turn existing segments into a segment group?</summary><p>Only HL7, not a local site.</p></details>
+<details><summary>Which encodings suffer when a group is created locally?</summary><p>XML and any component-based encoding scheme.</p></details>
+<details><summary>GROUP1 contains ABC and GROUP2 (DEF, GHI). A site makes GROUP2 mandatory. How must the XML look?</summary><p>GROUP2 must still be there: ABC, then GROUP2 containing DEF and GHI, all inside GROUP1.</p></details>
+<details><summary>What is the condition for repeating a group locally?</summary><p>The first repetition must mean what it does in HL7.</p></details>
+<details><summary>A Z segment describes one insurance out of three. Where does it go?</summary><p>Inside the INSURANCE group, in the repetition it describes. This is allowed.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>No grouping:</strong> segments may not be turned into a group locally.</li><li><strong>No ungrouping:</strong> a group stays a group, even when it is made mandatory.</li><li><strong>Repeating is allowed;</strong> the 1st repetition keeps the HL7 meaning.</li><li><strong>Z segments</strong> may be put inside a group.</li><li><strong>Reason to remember:</strong> negative impact on XML and component-based encodings.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading90">HL7 v2.8 §2.11.3</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.11.2.html">Previous: 2.11.2</a><a class="button" href="2.11.4.html">Next: 2.11.4</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.11.3</div></footer>
+</body>
+</html>

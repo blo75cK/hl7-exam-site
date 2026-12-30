@@ -1,1 +1,136 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.11.5 · Data types · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.11">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.11.5</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.11.5</div><h1>Data types</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.11">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading94">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.11.5 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.11.5</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.11.5: Data types, with diagrams and examples.">
+<title>2.11.5 · Data types · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.11">Chapter 2 contents</a> / <a href="2.11.html">Local extension</a> / 2.11.5</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.11 pages"><strong>Local extension</strong><a href="2.11.html">2.11 · Local extension</a><a href="2.11.1.html">2.11.1 · Messages</a><a href="2.11.2.html">2.11.2 · Trigger events</a><a href="2.11.3.html">2.11.3 · Segment groups</a><a href="2.11.4.html">2.11.4 · Segments</a><a href="2.11.4.0.html">2.11.4.0 · Local extension rules for segments</a><a href="2.11.4.1.html">2.11.4.1 · Caveats for locally extending segments</a><a href="2.11.5.html" aria-current="page">2.11.5 · Data types</a><a href="2.11.6.html">2.11.6 · Tables</a><a href="2.11.7.html">2.11.7 · Fields</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.11.5 · Detailed explanation</div>
+<h1>Data types</h1>
+<p class="lead">You may invent a data type for your own fields. You may not change the ones HL7 has defined.</p>
+<div class="summary">Local <b>data types</b> may be defined for fields in <b>Z segments</b>, although HL7-defined types are a <b>better choice</b> when available. <b>Redefining</b> an existing component, for example changing it from <b>NM to ST</b>, is <b>prohibited</b>. An HL7 data type may be extended by <b>adding new components at the end</b>, and doing so <b>creates a Z data type</b>. A note calls this <b>particularly ill-advised</b>, because it may cause conformance problems with the next release.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#rules">The three rules and the note</a></li><li><a href="#new">A data type of your own</a></li><li><a href="#redefine">Why redefining a component is prohibited</a></li><li><a href="#extend">Adding a component at the end</a></li><li><a href="#compare">Extending a segment and extending a data type</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="rules"><span class="n">1 · Rules</span>The three rules and the note</h2>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><ul><li><b>a)</b> Locally defined data types may be defined for locally defined segment fields, although HL7-defined data types are a better choice when available.</li><li><b>b)</b> Locally redefining existing data type components, e.g. changing a component from NM to ST, is <b>prohibited</b>.</li><li><b>c)</b> Data types may be locally extended by adding new components at the <b>end</b>. This creates a <b>Z data type</b>.</li><li><b>Note:</b> extending an HL7 data type with local components is “particularly ill-advised” and may cause conformance problems with the next release.</li></ul></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 330" role="img" aria-label="Three rows: a new local data type in a Z field is allowed, changing the first component of MO from NM to ST is prohibited, adding a twelfth component to PL is possible but particularly ill-advised" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="14" width="732" height="92" rx="10" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/>
+<text x="28" y="37" font-size="13" fill="#146849" font-weight="700">a · New local type for a field of a Z segment</text>
+<text x="732" y="37" font-size="12" fill="#146849" font-weight="700" text-anchor="end">allowed</text>
+<rect x="14" y="118" width="732" height="92" rx="10" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/>
+<text x="28" y="141" font-size="13" fill="#a33241" font-weight="700">b · Redefine an existing component</text>
+<text x="732" y="141" font-size="12" fill="#a33241" font-weight="700" text-anchor="end">prohibited</text>
+<rect x="14" y="222" width="732" height="94" rx="10" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/>
+<text x="28" y="245" font-size="13" fill="#855000" font-weight="700">c · Add a component at the end</text>
+<text x="732" y="245" font-size="12" fill="#855000" font-weight="700" text-anchor="end">creates a Z data type · particularly ill-advised</text>
+<text x="28" y="76" font-size="14" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">ZBC</text>
+<rect x="90" y="52" width="140" height="36" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="160.0" y="74.3" font-size="12" fill="#855000" font-weight="700" text-anchor="middle">1 · main colour</text>
+<rect x="234" y="52" width="140" height="36" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="304.0" y="74.3" font-size="12" fill="#855000" font-weight="700" text-anchor="middle">2 · stripe colour</text>
+<rect x="378" y="52" width="140" height="36" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="448.0" y="74.3" font-size="12" fill="#855000" font-weight="700" text-anchor="middle">3 · stripes</text>
+<text x="28" y="180" font-size="14" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">MO</text>
+<rect x="90" y="156" width="190" height="36" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/><text x="185.0" y="178.3" font-size="12" fill="#a33241" font-weight="700" text-anchor="middle">1 · Quantity: NM → ST</text>
+<rect x="284" y="156" width="190" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="379.0" y="178.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">2 · Denomination (ID)</text>
+<text x="28" y="287" font-size="14" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">PL</text>
+<rect x="90" y="264" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="109.0" y="286.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">1</text>
+<rect x="132" y="264" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="151.0" y="286.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">2</text>
+<rect x="174" y="264" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="193.0" y="286.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">3</text>
+<rect x="216" y="264" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="235.0" y="286.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">4</text>
+<rect x="258" y="264" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="277.0" y="286.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">5</text>
+<rect x="300" y="264" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="319.0" y="286.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">6</text>
+<rect x="342" y="264" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="361.0" y="286.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">7</text>
+<rect x="384" y="264" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="403.0" y="286.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">8</text>
+<rect x="426" y="264" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="445.0" y="286.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">9</text>
+<rect x="468" y="264" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="487.0" y="286.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">10</text>
+<rect x="510" y="264" width="38" height="36" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="529.0" y="286.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">11</text>
+<rect x="552" y="264" width="170" height="36" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="637.0" y="286.3" font-size="12" fill="#855000" font-weight="700" text-anchor="middle">12 · printer (local)</text>
+</svg></div><figcaption>Figure 1 · The three rules as pictures. Blue components are defined by HL7, orange ones are local, red is a redefinition.</figcaption></figure>
+
+<h2 id="new"><span class="n">2 · Rule a</span>A data type of your own</h2>
+<p>Look for an HL7 type first. Most needs are already covered:</p>
+<div class="table-scroll"><table><thead><tr><th>You want to send</th><th>HL7 type that fits</th><th>Local type needed?</th></tr></thead><tbody>
+<tr><td>A number with a unit, such as the band length 25 cm</td><td><code>CQ</code>, composite quantity with units</td><td>No</td></tr>
+<tr><td>A local code with its text</td><td><code>CWE</code></td><td>No</td></tr>
+<tr><td>An identifier with the system that issued it</td><td><code>EI</code></td><td>No</td></tr>
+<tr class="hl"><td>Main colour, stripe colour and number of stripes of a band</td><td>none</td><td>Yes: <code>ZBC</code></td></tr></tbody></table></div>
+<p>City Hospital defines <code>ZBC</code> with three components. The components themselves use HL7 types:</p>
+<div class="table-scroll"><table><thead><tr><th>SEQ</th><th>DT</th><th>Component name</th><th>Value in the example</th></tr></thead><tbody>
+<tr><td>1</td><td>ST</td><td>Main colour</td><td><code>RED</code></td></tr>
+<tr><td>2</td><td>ST</td><td>Stripe colour</td><td><code>WHITE</code></td></tr>
+<tr><td>3</td><td>NM</td><td>Number of stripes</td><td><code>2</code></td></tr></tbody></table></div>
+<div class="msg"><div class="cap">ZBC in the hospital’s own field ZWB-5</div><pre><code><span class="s">ZWB</span>|WB-778201^REG|20261230083200|ADULT^Adult band^99WBT|DMG^Damaged^99WBR|<span class="k">RED^WHITE^2</span></code></pre></div>
+<p>Rule a speaks of fields in <b>locally defined segments</b>. It does not permit using <code>ZBC</code> in a field that HL7 has defined.</p>
+
+<h2 id="redefine"><span class="n">3 · Rule b</span>Why redefining a component is prohibited</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 286" role="img" aria-label="The value about 100 in a numeric component: a receiver that stores numbers cannot use it, while 99.50 works" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z2g0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker><marker id="z2r1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a33241"/></marker></defs>
+<text x="120" y="38" font-size="11.5" fill="#56677b" text-anchor="middle">sender</text>
+<rect x="20" y="46" width="200" height="54" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="120.0" y="77.3" font-size="14" fill="#146849" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">99.50^USD</text>
+<rect x="290" y="46" width="160" height="54" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="370.0" y="68.8" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">MO-1 is NM</text><text x="370.0" y="85.8" font-size="11.5" fill="#12273e" text-anchor="middle">must be numeric</text>
+<rect x="520" y="46" width="220" height="54" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="630.0" y="68.8" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">reads the number 99.50</text><text x="630.0" y="85.8" font-size="11.5" fill="#146849" text-anchor="middle">adds it to the bill</text>
+<path d="M222,73 H286" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z2g0)"/>
+<path d="M452,73 H516" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z2g0)"/>
+<text x="120" y="166" font-size="11.5" fill="#56677b" text-anchor="middle">sender</text>
+<rect x="20" y="174" width="200" height="54" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/><text x="120.0" y="205.3" font-size="14" fill="#a33241" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">about 100^USD</text>
+<rect x="290" y="174" width="160" height="54" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="370.0" y="196.8" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">MO-1 is NM</text><text x="370.0" y="213.8" font-size="11.5" fill="#12273e" text-anchor="middle">must be numeric</text>
+<rect x="520" y="174" width="220" height="54" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/><text x="630.0" y="196.8" font-size="12" fill="#a33241" font-weight="700" text-anchor="middle">expects a number, finds text</text><text x="630.0" y="213.8" font-size="11.5" fill="#a33241" text-anchor="middle">rejects it or stores nothing</text>
+<path d="M222,201 H286" fill="none" stroke="#a33241" stroke-width="1.8" marker-end="url(#z2r1)"/>
+<path d="M452,201 H516" fill="none" stroke="#a33241" stroke-width="1.8" marker-end="url(#z2r1)"/>
+<text x="380" y="264" font-size="12" fill="#a33241" font-weight="700" text-anchor="middle">“Changing a component from NM to ST” is the standard’s own example of what is prohibited.</text>
+</svg></div><figcaption>Figure 2 · Why NM must stay NM. The receiver has built its database, sums and comparisons on the promise that this component is a number.</figcaption></figure>
+<p>The same limit applies to HL7 itself: <a href="2.8.2.html">§2.8.2</a> b says that an <code>NM</code> data type cannot be changed to <code>ST</code>. Structure and interpretation of an existing component must remain.</p>
+<div class="callout amber"><strong>Watch the direction</strong><p>Every valid number is also a valid string, so NM to ST looks harmless to the <b>sender</b>. The <b>receiver</b> is the one that breaks, because it suddenly gets values that are not numbers.</p></div>
+
+<h2 id="extend"><span class="n">4 · Rule c</span>Adding a component at the end</h2>
+<p><code>PV1-3</code> has the data type <code>PL</code> (person location), which has 11 components in v2.8. The hospital adds the printer of the ward as component 12:</p>
+<div class="msg"><div class="cap">Component 12 is local: possible, but particularly ill-advised</div><pre><code><span class="s">PV1</span>|1|I|W12^1204^A^CITYHOSP^^^^^^^^<span class="k">PRN-W12</span></code></pre></div>
+<p>The field is no longer a pure <code>PL</code>. It now has a <b>Z data type</b>: PL plus one local component. The message does not say so anywhere, so the interface specification has to.</p>
+<div class="table-scroll"><table><thead><tr><th>Time</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Today</td><td>A receiver that does not know component 12 ignores it (<a href="2.6.2.html">§2.6.2</a>). Everything works.</td></tr>
+<tr><td>Next release</td><td>HL7 may add its own component 12, also at the end (<a href="2.8.1.html">§2.8.1</a> h). Now two meanings share one position.</td></tr>
+<tr><td>Effect</td><td>PL is used in many fields. The collision appears in every field where the site extended it.</td></tr></tbody></table></div>
+<div class="msg"><div class="cap">Better: the same data in the hospital’s own segment</div><pre><code><span class="s">PV1</span>|1|I|W12^1204^A^CITYHOSP
+<span class="s">ZPQ</span>|<span class="k">PRN-W12</span></code></pre></div>
+<div class="callout red"><strong>Only at the end</strong><p>A new component in the middle would shift all components after it. Every receiver would then read the wrong values, so rule c allows the end only.</p></div>
+
+<h2 id="compare"><span class="n">5 · Comparison</span>Extending a segment and extending a data type</h2>
+<div class="table-scroll"><table><thead><tr><th></th><th>Local field in an HL7 segment</th><th>Local component in an HL7 data type</th></tr></thead><tbody>
+<tr><td>Section</td><td><a href="2.11.4.0.html">§2.11.4.0</a></td><td>§2.11.5 c</td></tr>
+<tr><td>Position</td><td>At the end</td><td>At the end</td></tr>
+<tr><td>Wording</td><td>“ill-advised”</td><td>“particularly ill-advised”</td></tr>
+<tr><td>Prohibited?</td><td>No</td><td>No</td></tr>
+<tr><td>Risk</td><td>Collision in one segment</td><td>Collision wherever the data type is extended</td></tr></tbody></table></div>
+
+<h2 id="traps"><span class="n">6 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“A component may be changed from NM to ST because text can hold numbers.”</strong> No — this is the standard’s own example of a prohibited change.</li>
+<li><strong>“Adding a component to an HL7 data type is prohibited.”</strong> No — rule c allows it at the end, but the note calls it particularly ill-advised.</li>
+<li><strong>“An extended HL7 data type is still the HL7 data type.”</strong> No — adding a component creates a Z data type.</li>
+<li><strong>“A new component may be inserted wherever it fits best.”</strong> No — only at the end.</li>
+<li><strong>“Local data types may be used in any field.”</strong> Rule a allows them for locally defined segment fields.</li></ul>
+
+<h2 id="quiz"><span class="n">7 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>For which fields may you define a local data type?</summary><p>For fields in locally defined segments.</p></details>
+<details><summary>What is a better choice than a local data type?</summary><p>An HL7-defined data type, when available.</p></details>
+<details><summary>Which example does the standard give for a prohibited change?</summary><p>Changing a component from NM to ST.</p></details>
+<details><summary>What do you create by adding a component at the end of an HL7 data type?</summary><p>A Z data type.</p></details>
+<details><summary>How does the standard rate such an extension?</summary><p>“Particularly ill-advised”; it may cause conformance problems with the next release.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Allowed:</strong> a local type for a field in a Z segment; HL7 types are better when available.</li><li><strong>Prohibited:</strong> redefining a component, e.g. NM to ST.</li><li><strong>Possible:</strong> new components at the end. This creates a Z data type.</li><li><strong>Particularly ill-advised:</strong> exactly that extension of an HL7 type.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading94">HL7 v2.8 §2.11.5</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.11.4.1.html">Previous: 2.11.4.1</a><a class="button" href="2.11.6.html">Next: 2.11.6</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.11.5</div></footer>
+</body>
+</html>

@@ -1,1 +1,141 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.11.4.1 · Caveats for locally extending segments · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.11">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.11.4.1</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.11.4.1</div><h1>Caveats for locally extending segments</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.11">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading93">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.11.4.1 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.11.4.1</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.11.4.1: Caveats for locally extending segments, with diagrams and examples.">
+<title>2.11.4.1 · Caveats for locally extending segments · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.11">Chapter 2 contents</a> / <a href="2.11.html">Local extension</a> / 2.11.4.1</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.11 pages"><strong>Local extension</strong><a href="2.11.html">2.11 · Local extension</a><a href="2.11.1.html">2.11.1 · Messages</a><a href="2.11.2.html">2.11.2 · Trigger events</a><a href="2.11.3.html">2.11.3 · Segment groups</a><a href="2.11.4.html">2.11.4 · Segments</a><a href="2.11.4.0.html">2.11.4.0 · Local extension rules for segments</a><a href="2.11.4.1.html" aria-current="page">2.11.4.1 · Caveats for locally extending segments</a><a href="2.11.5.html">2.11.5 · Data types</a><a href="2.11.6.html">2.11.6 · Tables</a><a href="2.11.7.html">2.11.7 · Fields</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.11.4.1 · Detailed explanation</div>
+<h1>Caveats for locally extending segments</h1>
+<p class="lead">A local field in an HL7 segment works today. This page is about the day the next release arrives.</p>
+<div class="summary">Extending an HL7 segment with local fields will <b>likely cause conformance problems</b> with the next release. HL7 itself has sometimes told members to add <b>Z fields as an interim measure</b> between versions for <b>regulatory requirements</b>; those are reserved for official introduction in the next release. If a site adds a <b>proposed field early</b>, it risks a <b>collision</b>. Some sites use a <b>high sequence number</b> and leave a gap. Local fields should be <b>deleted or deprecated</b> once HL7 approves or rejects the proposal, and the <b>local implementation must adjust</b> if a collision occurs and it wants to conform.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#problem">How two fields end up in one place</a></li><li><a href="#interim">When HL7 itself asks for Z fields</a></li><li><a href="#early">Using a proposed field early</a></li><li><a href="#gap">Leaving a gap with a high sequence number</a></li><li><a href="#adjust">Who has to adjust</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="problem"><span class="n">1 · Problem</span>How two fields end up in one place</h2>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>Locally extending an HL7 segment with locally defined fields will <b>likely</b> cause conformance problems with the next release of the HL7 standard.</p></div>
+<p>Fields have no names in a message. They are found only by <b>position</b>. HL7 adds its new fields at the end of a segment (<a href="2.8.1.html">§2.8.1</a>), and the end is also the only place where you can add yours.</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 346" role="img" aria-label="EVN has seven official fields; the site adds field 8; an imagined later release also defines field 8; with a high number such as 20 there is a gap instead" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z9r0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a33241"/></marker></defs>
+<text x="14" y="41" font-size="12.5" fill="#12273e" font-weight="700">HL7 v2.8</text>
+<text x="14" y="58" font-size="11.5" fill="#56677b">official definition</text>
+<rect x="196" y="24" width="52" height="40" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="222.0" y="48.3" font-size="13" fill="#fff" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">EVN</text>
+<rect x="252" y="24" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="272.0" y="48.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">1</text>
+<rect x="296" y="24" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="316.0" y="48.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">2</text>
+<rect x="340" y="24" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="360.0" y="48.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">3</text>
+<rect x="384" y="24" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="404.0" y="48.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">4</text>
+<rect x="428" y="24" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="448.0" y="48.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">5</text>
+<rect x="472" y="24" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="492.0" y="48.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">6</text>
+<rect x="516" y="24" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="536.0" y="48.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">7</text>
+<text x="14" y="111" font-size="12.5" fill="#12273e" font-weight="700">Your site</text>
+<text x="14" y="128" font-size="11.5" fill="#56677b">local field 8</text>
+<rect x="196" y="94" width="52" height="40" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="222.0" y="118.3" font-size="13" fill="#fff" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">EVN</text>
+<rect x="252" y="94" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="272.0" y="118.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">1</text>
+<rect x="296" y="94" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="316.0" y="118.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">2</text>
+<rect x="340" y="94" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="360.0" y="118.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">3</text>
+<rect x="384" y="94" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="404.0" y="118.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">4</text>
+<rect x="428" y="94" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="448.0" y="118.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">5</text>
+<rect x="472" y="94" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="492.0" y="118.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">6</text>
+<rect x="516" y="94" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="536.0" y="118.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">7</text>
+<rect x="560" y="94" width="110" height="40" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="615.0" y="110.8" font-size="12.5" fill="#855000" font-weight="700" text-anchor="middle">8</text><text x="615.0" y="125.8" font-size="11.5" fill="#855000" text-anchor="middle">shift (local)</text>
+<text x="14" y="181" font-size="12.5" fill="#12273e" font-weight="700">Later release</text>
+<text x="14" y="198" font-size="11.5" fill="#56677b">imagined</text>
+<rect x="196" y="164" width="52" height="40" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="222.0" y="188.3" font-size="13" fill="#fff" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">EVN</text>
+<rect x="252" y="164" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="272.0" y="188.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">1</text>
+<rect x="296" y="164" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="316.0" y="188.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">2</text>
+<rect x="340" y="164" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="360.0" y="188.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">3</text>
+<rect x="384" y="164" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="404.0" y="188.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">4</text>
+<rect x="428" y="164" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="448.0" y="188.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">5</text>
+<rect x="472" y="164" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="492.0" y="188.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">6</text>
+<rect x="516" y="164" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="536.0" y="188.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">7</text>
+<rect x="560" y="164" width="110" height="40" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/><text x="615.0" y="180.8" font-size="12.5" fill="#a33241" font-weight="700" text-anchor="middle">8</text><text x="615.0" y="195.8" font-size="11.5" fill="#a33241" text-anchor="middle">new HL7 field</text>
+<text x="14" y="285" font-size="12.5" fill="#12273e" font-weight="700">High number</text>
+<text x="14" y="302" font-size="11.5" fill="#56677b">gap, then field 20</text>
+<rect x="196" y="268" width="52" height="40" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="222.0" y="292.3" font-size="13" fill="#fff" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">EVN</text>
+<rect x="252" y="268" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="272.0" y="292.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">1</text>
+<rect x="296" y="268" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="316.0" y="292.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">2</text>
+<rect x="340" y="268" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="360.0" y="292.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">3</text>
+<rect x="384" y="268" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="404.0" y="292.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">4</text>
+<rect x="428" y="268" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="448.0" y="292.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">5</text>
+<rect x="472" y="268" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="492.0" y="292.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">6</text>
+<rect x="516" y="268" width="40" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="536.0" y="292.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">7</text>
+<rect x="560" y="268" width="62" height="40" rx="8" fill="#eef1f5" stroke="#9fb1c4" stroke-width="1.4" stroke-dasharray="5 3"/><text x="591.0" y="292.3" font-size="12.5" fill="#56677b" font-weight="700" text-anchor="middle">8 … 19</text>
+<rect x="626" y="268" width="62" height="40" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="657.0" y="284.8" font-size="12.5" fill="#855000" font-weight="700" text-anchor="middle">20</text><text x="657.0" y="299.8" font-size="11.5" fill="#855000" text-anchor="middle">shift</text>
+<path d="M615,136 V160" fill="none" stroke="#a33241" stroke-width="1.8" marker-end="url(#z9r0)"/>
+<text x="680" y="154" font-size="13" fill="#a33241" font-weight="700">collision</text>
+<rect x="14" y="222" width="732" height="30" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/>
+<text x="380" y="242" font-size="12" fill="#a33241" font-weight="700" text-anchor="middle">Old senders put a shift in EVN-8, new receivers read it as the new HL7 field.</text>
+</svg></div><figcaption>Figure 1 · A collision on position 8. The later release is imagined; no real EVN-8 is implied. The last row shows the practice of using a high sequence number.</figcaption></figure>
+<div class="msg"><div class="cap">What your sender puts into EVN-8</div><pre><code><span class="s">EVN</span>||20261230083000||||20261230082500|CITYHOSP|<span class="k">NIGHT^Night shift^99SHF</span></code></pre></div>
+<p>Imagine a later release that defines EVN-8 as something else. The receiver upgrades, reads <code>NIGHT</code> as the new field and gets a wrong value or an error. Nobody made a mistake on that day. The mistake was made when the field was added.</p>
+
+<h2 id="interim"><span class="n">2 · Exception</span>When HL7 itself asks for Z fields</h2>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>In certain circumstances HL7 has itself directed the membership to add Z fields as an <b>interim measure between versions</b>, to accommodate <b>regulatory agency requirements</b>. HL7 has <b>reserved</b> these fields for official introduction in the next release.</p></div>
+<p>The difference is coordination. A law does not wait for the next version of HL7, so HL7 announces the field in advance and keeps its place free.</p>
+<div class="table-scroll"><table><thead><tr><th></th><th>Field directed by HL7</th><th>Field added by a site</th></tr></thead><tbody>
+<tr><td>Who decides</td><td>HL7</td><td>The site</td></tr>
+<tr><td>Reason</td><td>Regulatory requirement between two versions</td><td>Local need or early proposal</td></tr>
+<tr><td>Position in the next release</td><td>Reserved</td><td>Not reserved</td></tr>
+<tr><td>Risk of collision</td><td>Avoided by the reservation</td><td>Real</td></tr></tbody></table></div>
+
+<h2 id="early"><span class="n">3 · Proposal</span>Using a proposed field early</h2>
+<p>You have proposed a field and do not want to wait. The text warns that it may collide with another field when HL7 approves <b>or</b> rejects the proposal. <a href="2.8.5.html">§2.8.5</a> adds that a change can pass and still be placed <b>at a different position</b>.</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 284" role="img" aria-label="Timeline: a local field is used, HL7 decides; if approved the site moves to the official field, if rejected it removes the local field or moves it to a Z segment" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z10m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker><marker id="z10g1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker><marker id="z10r2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a33241"/></marker></defs>
+<rect x="14" y="112" width="160" height="64" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="94.0" y="139.8" font-size="12" fill="#855000" font-weight="700" text-anchor="middle">Local field in use</text><text x="94.0" y="156.8" font-size="11.5" fill="#855000" text-anchor="middle">proposal sent to HL7</text>
+<rect x="236" y="112" width="150" height="64" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="311.0" y="139.8" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">HL7 decides</text><text x="311.0" y="156.8" font-size="11.5" fill="#a9cceb" text-anchor="middle">ballot</text>
+<rect x="448" y="28" width="292" height="86" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="594.0" y="49.8" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">Approved</text><text x="594.0" y="66.8" font-size="11.5" fill="#146849" text-anchor="middle">perhaps at another position or changed</text><text x="594.0" y="83.8" font-size="11.5" fill="#146849" text-anchor="middle">delete or deprecate the local field,</text><text x="594.0" y="100.8" font-size="11.5" fill="#146849" text-anchor="middle">use the official one</text>
+<rect x="448" y="172" width="292" height="86" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/><text x="594.0" y="193.8" font-size="12" fill="#a33241" font-weight="700" text-anchor="middle">Rejected</text><text x="594.0" y="210.8" font-size="11.5" fill="#a33241" text-anchor="middle">the position may be used for something else</text><text x="594.0" y="227.8" font-size="11.5" fill="#a33241" text-anchor="middle">delete or deprecate the local field;</text><text x="594.0" y="244.8" font-size="11.5" fill="#a33241" text-anchor="middle">still needed? use a Z segment</text>
+<path d="M176,144 H232" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z10m0)"/>
+<path d="M388,132 C416,132 416,71 444,71" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z10g1)"/>
+<path d="M388,156 C416,156 416,215 444,215" fill="none" stroke="#a33241" stroke-width="1.8" marker-end="url(#z10r2)"/>
+</svg></div><figcaption>Figure 2 · The life of a proposed field that was used early. In both cases the local field in the HL7 segment has to go.</figcaption></figure>
+
+<h2 id="gap"><span class="n">4 · Workaround</span>Leaving a gap with a high sequence number</h2>
+<p>Some sites give their field a high number, far beyond the last official field. The standard <b>reports</b> this practice. It does not require it.</p>
+<div class="msg"><div class="cap">The shift in EVN-20 instead of EVN-8</div><pre><code><span class="s">EVN</span>||20261230083000||||20261230082500|CITYHOSP|||||||||||||<span class="k">NIGHT^Night shift^99SHF</span></code></pre></div>
+<div class="cards"><div class="card green"><h3>What it gains</h3><p>HL7 can add several new fields before it reaches number 20. The collision becomes less likely.</p></div>
+<div class="card amber"><h3>What it does not solve</h3><p>The field is still a local field in an HL7 segment, still ill-advised, and still has to be removed after HL7’s decision.</p></div></div>
+<p>Compare this with a Z segment, which has no gap to manage and no collision with HL7 at all: <code>ZEV|NIGHT^Night shift^99SHF</code>.</p>
+
+<h2 id="adjust"><span class="n">5 · Responsibility</span>Who has to adjust</h2>
+<p>If a collision happens, HL7 will not move its field. The <b>local implementation</b> must adjust if it wants to conform. In practice that means sender, receiver and stored data all have to be changed together.</p>
+<div class="table-scroll"><table><thead><tr><th>Step</th><th>What to do</th></tr></thead><tbody>
+<tr><td>1</td><td>Keep a list of every local field in HL7 segments, with position and owner</td></tr>
+<tr><td>2</td><td>Compare the list with each new HL7 release and each ballot</td></tr>
+<tr><td>3</td><td>When HL7 approves or rejects the proposal, delete or deprecate the local field</td></tr>
+<tr><td>4</td><td>If the data is still needed locally, move it to a Z segment</td></tr></tbody></table></div>
+<p class="small">Steps 1, 2 and 4 are practical advice. Step 3 is what the standard asks for.</p>
+
+<h2 id="traps"><span class="n">6 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“A high sequence number makes a local field conformant.”</strong> No — it only leaves a gap. The practice is mentioned, not recommended as a solution.</li>
+<li><strong>“Local fields may stay if HL7 rejects the proposal.”</strong> No — they should be deleted or deprecated when HL7 approves <b>or rejects</b>.</li>
+<li><strong>“HL7 never uses Z fields.”</strong> It has directed members to add Z fields as an interim measure for regulatory requirements.</li>
+<li><strong>“If a collision occurs, HL7 changes the position of the official field.”</strong> No — the local implementation has to adjust if it wants to conform.</li>
+<li><strong>“An approved proposal always keeps the position you used.”</strong> No — it may be positioned differently (§2.8.5).</li></ul>
+
+<h2 id="quiz"><span class="n">7 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>What will locally defined fields in an HL7 segment likely cause?</summary><p>Conformance problems with the next release of the standard.</p></details>
+<details><summary>For what reason has HL7 told members to add Z fields between versions?</summary><p>To accommodate regulatory agency requirements.</p></details>
+<details><summary>Why do some sites assign a high sequence number?</summary><p>To leave a gap between the last official HL7 field and their own field, so that new official fields do not reach it soon.</p></details>
+<details><summary>When should user-defined fields be deleted or deprecated?</summary><p>When HL7 officially approves or rejects the proposed additions.</p></details>
+<details><summary>Who must adjust after a collision?</summary><p>The local implementation, if it wants to conform.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Likely result:</strong> conformance problems with the next release.</li><li><strong>Interim Z fields</strong> can be directed by HL7 itself for regulatory needs.</li><li><strong>Early use</strong> of a proposed field risks a collision.</li><li><strong>High sequence number:</strong> leaves a gap, lowers the risk, does not remove it.</li><li><strong>Approved or rejected:</strong> delete or deprecate the local field.</li><li><strong>After a collision</strong> the site adjusts, not HL7.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading93">HL7 v2.8 §2.11.4.1</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.11.4.0.html">Previous: 2.11.4.0</a><a class="button" href="2.11.5.html">Next: 2.11.5</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.11.4.1</div></footer>
+</body>
+</html>

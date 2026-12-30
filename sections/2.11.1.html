@@ -1,1 +1,169 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.11.1 · Messages · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.11">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.11.1</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.11.1</div><h1>Messages</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.11">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading88">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.11.1 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.11.1</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.11.1: Messages, with diagrams and examples.">
+<title>2.11.1 · Messages · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.11">Chapter 2 contents</a> / <a href="2.11.html">Local extension</a> / 2.11.1</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.11 pages"><strong>Local extension</strong><a href="2.11.html">2.11 · Local extension</a><a href="2.11.1.html" aria-current="page">2.11.1 · Messages</a><a href="2.11.2.html">2.11.2 · Trigger events</a><a href="2.11.3.html">2.11.3 · Segment groups</a><a href="2.11.4.html">2.11.4 · Segments</a><a href="2.11.4.0.html">2.11.4.0 · Local extension rules for segments</a><a href="2.11.4.1.html">2.11.4.1 · Caveats for locally extending segments</a><a href="2.11.5.html">2.11.5 · Data types</a><a href="2.11.6.html">2.11.6 · Tables</a><a href="2.11.7.html">2.11.7 · Fields</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.11.1 · Detailed explanation</div>
+<h1>Messages</h1>
+<p class="lead">Local messages and local segments are welcome, as long as they start with MSH and stay out of the way of HL7’s own segments.</p>
+<div class="summary">Users may develop <b>Z messages</b> for areas HL7 does not cover, composed of <b>HL7 segments where possible</b>. A Z message may consist entirely of Z segments, but it <b>must begin with MSH</b>. A local Z acknowledgment must begin with <b>MSH, then MSA</b>, followed by an optional <b>SFT</b> and a conditional <b>ERR</b>. Z segments may be added to Z messages and to HL7 messages, and the <b>trigger event may remain the same</b> if the intent of the message is unchanged. Adding extra <b>HL7 segments</b>, such as NTE, to an HL7 message is <b>ill-advised</b>, because a future release may move or change that segment and make the message unparsable.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#rules">The six rules</a></li><li><a href="#zmsg">Building a Z message</a></li><li><a href="#zack">A local Z acknowledgment</a></li><li><a href="#zseg">Adding a Z segment to an HL7 message</a></li><li><a href="#nte">Why adding NTE is ill-advised</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="rules"><span class="n">1 · Rules</span>The six rules</h2>
+<div class="table-scroll"><table><thead><tr><th>Rule</th><th>In plain words</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>a</td><td>You may create Z messages for areas not covered by existing HL7 messages. Build them from HL7 segments where possible.</td><td><span class="code ok">Allowed</span></td></tr>
+<tr><td>b</td><td>A Z message may contain only Z segments, except that it must begin with <code>MSH</code>.</td><td><span class="code ok">Allowed</span></td></tr>
+<tr><td>c</td><td>A Z acknowledgment must begin with <code>MSH</code>, followed by <code>MSA</code>, an optional <code>SFT</code> and a conditional <code>ERR</code>.</td><td>Required form</td></tr>
+<tr><td>d</td><td>You may create Z segments and add them to Z messages.</td><td><span class="code ok">Allowed</span></td></tr>
+<tr><td>e</td><td>You may create Z segments and add them to HL7 messages. The trigger event may stay the same if the intent has not changed.</td><td><span class="code ok">Allowed</span></td></tr>
+<tr class="hl"><td>f</td><td>Adding further <b>HL7</b> segments, like <code>NTE</code>, to an existing HL7 message.</td><td><span class="code err">Ill-advised</span></td></tr></tbody></table></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 262" role="img" aria-label="Three packet strips: a Z message with HL7 segments, a Z message made only of Z segments, and an HL7 message with a Z segment" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<text x="130.0" y="28" font-size="13" fill="#12273e" font-weight="700" text-anchor="middle">Z message, HL7 segments</text>
+<text x="130.0" y="46" font-size="11.5" fill="#56677b" text-anchor="middle">rule a · preferred for new messages</text>
+<rect x="20" y="58" width="220" height="30" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="130.0" y="77.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSH … ZPR^Z01</text>
+<rect x="20" y="94" width="220" height="30" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="130.0" y="113.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">PID</text>
+<rect x="20" y="130" width="220" height="30" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="130.0" y="149.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">PV1</text>
+<rect x="20" y="166" width="220" height="30" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="130.0" y="185.3" font-size="12.5" fill="#855000" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">ZWB</text>
+<text x="380.0" y="28" font-size="13" fill="#12273e" font-weight="700" text-anchor="middle">Z message, Z segments only</text>
+<text x="380.0" y="46" font-size="11.5" fill="#56677b" text-anchor="middle">rule b · allowed</text>
+<rect x="270" y="58" width="220" height="30" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="380.0" y="77.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSH … ZPR^Z03</text>
+<rect x="270" y="94" width="220" height="30" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="380.0" y="113.3" font-size="12.5" fill="#855000" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">ZPT</text>
+<rect x="270" y="130" width="220" height="30" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="380.0" y="149.3" font-size="12.5" fill="#855000" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">ZWB</text>
+<text x="630.0" y="28" font-size="13" fill="#12273e" font-weight="700" text-anchor="middle">HL7 message + Z segment</text>
+<text x="630.0" y="46" font-size="11.5" fill="#56677b" text-anchor="middle">rule e · same event if same intent</text>
+<rect x="520" y="58" width="220" height="30" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="630.0" y="77.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSH … ADT^A01</text>
+<rect x="520" y="94" width="220" height="30" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="630.0" y="113.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">EVN</text>
+<rect x="520" y="130" width="220" height="30" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="630.0" y="149.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">PID</text>
+<rect x="520" y="166" width="220" height="30" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="630.0" y="185.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">PV1</text>
+<rect x="520" y="202" width="220" height="30" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="630.0" y="221.3" font-size="12.5" fill="#855000" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">ZWB</text>
+</svg></div><figcaption>Figure 1 · Three ways to carry local data. Blue is defined by HL7, orange is local. Every one of them starts with MSH.</figcaption></figure>
+
+<h2 id="zmsg"><span class="n">2 · Rules a, b, d</span>Building a Z message</h2>
+<p>The hospital wants to ask the print service for a wristband without admitting anybody. No HL7 message covers that, so rule a applies. This version follows the advice to use HL7 segments where possible:</p>
+<div class="msg"><div class="cap">Z message built from HL7 segments plus one Z segment (rules a and d)</div><pre><code><span class="s">MSH</span>|^~\&amp;|REG|CITYHOSP|WBPRINT|CITYHOSP|20261230083200||<span class="k">ZPR^Z01^ZPR_Z01</span>|<span class="m">REG-7002</span>|P|2.8
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">PV1</span>|1|I|W12^1204^A^CITYHOSP
+<span class="s">ZWB</span>|WB-778201^REG|20261230083200|ADULT^Adult band^99WBT|DMG^Damaged^99WBR</code></pre></div>
+<p>MSH-9 has a local message type (<code>ZPR</code>), a local event (<code>Z01</code>) and a local message structure (<code>ZPR_Z01</code>). Any system that can read <code>PID</code> can already read half of this message.</p>
+<div class="msg"><div class="cap">The same request with Z segments only (rule b): allowed, but less reusable</div><pre><code><span class="s">MSH</span>|^~\&amp;|REG|CITYHOSP|WBPRINT|CITYHOSP|20261230083200||<span class="k">ZPR^Z03^ZPR_Z03</span>|<span class="m">REG-7003</span>|P|2.8
+<span class="s">ZPT</span>|123456|DOE|JANE|19800214
+<span class="s">ZWB</span>|WB-778201^REG|20261230083200|ADULT^Adult band^99WBT|DMG^Damaged^99WBR</code></pre></div>
+<p><code>ZPT</code> repeats what <code>PID</code> already does. The message is legal, yet every receiver now has to learn a private patient segment.</p>
+
+<h2 id="zack"><span class="n">3 · Rule c</span>A local Z acknowledgment</h2>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>A local Z acknowledgment message must begin with an <b>MSH</b> segment followed by an <b>MSA</b> segment, an optional <b>SFT</b> segment and a conditional <b>ERR</b> segment.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 258" role="img" aria-label="Order of segments in a local Z acknowledgment compared with the general ACK" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<text x="20" y="30" font-size="13" fill="#12273e" font-weight="700">Local Z acknowledgment · 2.11.1 c</text>
+<text x="20" y="152" font-size="13" fill="#12273e" font-weight="700">General acknowledgment (ACK) · 2.13.1</text>
+<rect x="20" y="44" width="134" height="64" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="87.0" y="72" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSH</text>
+<text x="87.0" y="93" font-size="11.5" fill="#12273e" text-anchor="middle">required, first</text>
+<rect x="166" y="44" width="134" height="64" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="233.0" y="72" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSA</text>
+<text x="233.0" y="93" font-size="11.5" fill="#12273e" text-anchor="middle">required, second</text>
+<rect x="312" y="44" width="134" height="64" rx="8" fill="#eef1f5" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="379.0" y="72" font-size="14" fill="#56677b" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">[ SFT ]</text>
+<text x="379.0" y="93" font-size="11.5" fill="#12273e" text-anchor="middle">optional</text>
+<rect x="458" y="44" width="134" height="64" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/>
+<text x="525.0" y="72" font-size="14" fill="#855000" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">ERR</text>
+<text x="525.0" y="93" font-size="11.5" fill="#12273e" text-anchor="middle">conditional</text>
+<rect x="604" y="44" width="136" height="64" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<text x="672.0" y="72" font-size="14" fill="#6940a5" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">Z …</text>
+<text x="672.0" y="93" font-size="11.5" fill="#12273e" text-anchor="middle">your own segments</text>
+<rect x="20" y="166" width="130" height="64" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="85.0" y="194" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSH</text>
+<text x="85.0" y="215" font-size="11.5" fill="#12273e" text-anchor="middle">required</text>
+<rect x="167" y="166" width="140" height="64" rx="8" fill="#eef1f5" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="237.0" y="194" font-size="14" fill="#56677b" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">[{ SFT }]</text>
+<text x="237.0" y="215" font-size="11.5" fill="#12273e" text-anchor="middle">optional, repeats</text>
+<rect x="324" y="166" width="110" height="64" rx="8" fill="#eef1f5" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="379.0" y="194" font-size="14" fill="#56677b" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">[ UAC ]</text>
+<text x="379.0" y="215" font-size="11.5" fill="#12273e" text-anchor="middle">optional</text>
+<rect x="451" y="166" width="130" height="64" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="516.0" y="194" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSA</text>
+<text x="516.0" y="215" font-size="11.5" fill="#12273e" text-anchor="middle">required</text>
+<rect x="598" y="166" width="140" height="64" rx="8" fill="#eef1f5" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="668.0" y="194" font-size="14" fill="#56677b" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">[{ ERR }]</text>
+<text x="668.0" y="215" font-size="11.5" fill="#12273e" text-anchor="middle">optional, repeats</text>
+</svg></div><figcaption>Figure 2 · The first two segments of a Z acknowledgment are fixed. Note that the general ACK of §2.13.1 lists its segments in a different order.</figcaption></figure>
+<div class="msg"><div class="cap">Z acknowledgment that accepts the print request and adds the printer queue</div><pre><code><span class="s">MSH</span>|^~\&amp;|WBPRINT|CITYHOSP|REG|CITYHOSP|20261230083201||ZPK^Z02^ZPK_Z02|<span class="m">WBP-551</span>|P|2.8
+<span class="k">MSA|AA|REG-7002</span>
+<span class="s">ZPQ</span>|PRN-W12|3</code></pre></div>
+<div class="msg"><div class="cap">Z acknowledgment that reports an error in another request, REG-7004</div><pre><code><span class="s">MSH</span>|^~\&amp;|WBPRINT|CITYHOSP|REG|CITYHOSP|20261230083201||ZPK^Z02^ZPK_Z02|<span class="m">WBP-552</span>|P|2.8
+<span class="k">MSA|AE|REG-7004</span>
+<span class="k">ERR||ZWB^1^3|103^Table value not found^HL70357|E</span></code></pre></div>
+<p><code>MSA-2</code> returns the control ID of the request. In the second example <code>ERR-2</code> points to the first <code>ZWB</code> segment, field 3: the print service does not know that band type. Error locations work for Z segments too. The reply has its own event, <code>Z02</code>, because §2.5.1 does not allow one trigger event code to belong to two message types.</p>
+<div class="callout green"><strong>Do you need a Z acknowledgment at all?</strong><p>Usually not. <a href="2.13.html">§2.13</a> says the general <code>ACK</code> SHALL be used where the application does not define a special message. Create a Z acknowledgment only when the answer has to carry extra data, like the queue position above.</p></div>
+<div class="callout amber"><strong>A small mismatch in the standard</strong><p>Rule c places <code>SFT</code> after <code>MSA</code>. The general ACK in <a href="2.13.1.html">§2.13.1</a> places <code>SFT</code> (and <code>UAC</code>) <b>before</b> <code>MSA</code>. Rule c also does not say what the condition for <code>ERR</code> is. For an exam question about a <b>Z</b> acknowledgment, answer with rule c: MSH, MSA, [SFT], ERR.</p></div>
+
+<h2 id="zseg"><span class="n">4 · Rule e</span>Adding a Z segment to an HL7 message</h2>
+<p>This is the most common local extension in practice. The question to ask is whether the message still <b>means</b> the same thing:</p>
+<div class="cards"><div class="card green"><h3>Intent unchanged</h3><p>The admission message now also carries a wristband number. It is still an admission, so keep <code>ADT^A01</code>.</p></div>
+<div class="card purple"><h3>Intent changed</h3><p>The message no longer says “admitted” but “wristband checked”. Use a Z event instead. See <a href="2.11.2.html">§2.11.2</a>.</p></div></div>
+<p>The full <code>ADT^A01</code> with <code>ZWB</code> is shown on the <a href="2.11.html">overview page</a>. If the Z segment belongs to a repeating group, for example one per insurance, it goes <b>inside</b> the group. See <a href="2.11.3.html">§2.11.3</a>, rule d.</p>
+
+<h2 id="nte"><span class="n">5 · Rule f</span>Why adding NTE is ill-advised</h2>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>Adding additional HL7 segments, like NTE, to existing HL7 messages locally is <b>ill-advised</b>. HL7 may <b>move or change</b> the segment in a future release, and this will render the message <b>unparsable</b>.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 306" role="img" aria-label="A site adds NTE after PID today; an imagined next release puts NTE elsewhere, and the parser can no longer tell which NTE is meant" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z6m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<text x="130.0" y="28" font-size="13" fill="#12273e" font-weight="700" text-anchor="middle">HL7 v2.8</text>
+<text x="130.0" y="46" font-size="11.5" fill="#56677b" text-anchor="middle">ADT_A01 has no NTE</text>
+<rect x="20" y="58" width="220" height="30" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="130.0" y="77.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">PID</text>
+<rect x="20" y="94" width="220" height="30" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="130.0" y="113.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">PV1</text>
+<rect x="20" y="130" width="220" height="30" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="130.0" y="149.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">AL1</text>
+<text x="380.0" y="28" font-size="13" fill="#12273e" font-weight="700" text-anchor="middle">Your site today</text>
+<text x="380.0" y="46" font-size="11.5" fill="#56677b" text-anchor="middle">NTE added locally</text>
+<rect x="270" y="58" width="220" height="30" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="380.0" y="77.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">PID</text>
+<rect x="270" y="94" width="220" height="30" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="380.0" y="113.3" font-size="12.5" fill="#855000" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">NTE  (yours)</text>
+<rect x="270" y="130" width="220" height="30" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="380.0" y="149.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">PV1</text>
+<rect x="270" y="166" width="220" height="30" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="380.0" y="185.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">AL1</text>
+<text x="630.0" y="28" font-size="13" fill="#12273e" font-weight="700" text-anchor="middle">A later release (imagined)</text>
+<text x="630.0" y="46" font-size="11.5" fill="#56677b" text-anchor="middle">HL7 adds its own NTE</text>
+<rect x="520" y="58" width="220" height="30" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="630.0" y="77.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">PID</text>
+<rect x="520" y="94" width="220" height="30" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/><text x="630.0" y="113.3" font-size="12.5" fill="#a33241" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">NTE  whose?</text>
+<rect x="520" y="130" width="220" height="30" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/><text x="630.0" y="149.3" font-size="12.5" fill="#a33241" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">NTE  whose?</text>
+<rect x="520" y="166" width="220" height="30" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="630.0" y="185.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">PV1</text>
+<rect x="520" y="202" width="220" height="30" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="630.0" y="221.3" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">AL1</text>
+<path d="M242,130 H266" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z6m0)"/>
+<path d="M492,130 H516" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z6m0)"/>
+<rect x="20" y="254" width="720" height="38" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/>
+<text x="380" y="278" font-size="12.5" fill="#a33241" font-weight="700" text-anchor="middle">HL7 may move or change the segment. Your message can then no longer be parsed.</text>
+</svg></div><figcaption>Figure 3 · Why adding an HL7 segment is ill-advised. The next release in this picture is imagined, to show the effect the standard warns about.</figcaption></figure>
+<p>A Z segment does not have this problem, because HL7 never defines Z segments. If you need a comment in <code>ADT^A01</code>, a <code>Z</code> segment with a text field is the safer choice.</p>
+
+<h2 id="traps"><span class="n">6 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“A Z message may begin with a Z segment.”</strong> No — it must begin with MSH, even when everything else is a Z segment.</li>
+<li><strong>“In a Z acknowledgment, ERR comes directly after MSH.”</strong> No — MSH is followed by MSA. SFT is optional and ERR is conditional.</li>
+<li><strong>“Adding a Z segment to ADT^A01 always requires a new trigger event.”</strong> No — the event may stay the same if the intent of the message is unchanged.</li>
+<li><strong>“Adding NTE is safer than adding a Z segment because NTE is standard.”</strong> The opposite. HL7 may move or change NTE in that message later, which would make your message unparsable.</li>
+<li><strong>“Adding an extra HL7 segment is prohibited.”</strong> No — rule f says ill-advised, not prohibited.</li></ul>
+
+<h2 id="quiz"><span class="n">7 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which segment must every local Z message begin with?</summary><p>MSH.</p></details>
+<details><summary>Give the order of segments at the start of a local Z acknowledgment.</summary><p>MSH, MSA, optional SFT, conditional ERR.</p></details>
+<details><summary>What should a Z message be composed of where possible?</summary><p>HL7 segments.</p></details>
+<details><summary>When may the trigger event stay the same after adding a Z segment to an HL7 message?</summary><p>When the intent of the message has remained unchanged.</p></details>
+<details><summary>Why is it risky to add an HL7 segment such as NTE locally?</summary><p>A future release may move or change the segment, and the message then becomes unparsable.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Z message:</strong> for areas HL7 does not cover; HL7 segments where possible; begins with MSH.</li><li><strong>Z acknowledgment:</strong> MSH, MSA, [SFT], ERR (conditional).</li><li><strong>Z segments</strong> may be added to Z messages and to HL7 messages.</li><li><strong>Same intent,</strong> same trigger event.</li><li><strong>Extra HL7 segments (NTE)</strong> are ill-advised: risk of an unparsable message.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading88">HL7 v2.8 §2.11.1</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.11.html">Previous: 2.11</a><a class="button" href="2.11.2.html">Next: 2.11.2</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.11.1</div></footer>
+</body>
+</html>

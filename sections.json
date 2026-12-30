@@ -489,61 +489,61 @@
     "number": "2.11",
     "title": "Local extension",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading87",
-    "available": false
+    "available": true
   },
   {
     "number": "2.11.1",
     "title": "Messages",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading88",
-    "available": false
+    "available": true
   },
   {
     "number": "2.11.2",
     "title": "Trigger events",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading89",
-    "available": false
+    "available": true
   },
   {
     "number": "2.11.3",
     "title": "Segment groups",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading90",
-    "available": false
+    "available": true
   },
   {
     "number": "2.11.4",
     "title": "Segments",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading91",
-    "available": false
+    "available": true
   },
   {
     "number": "2.11.4.0",
     "title": "Local extension rules for segments",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading92",
-    "available": false
+    "available": true
   },
   {
     "number": "2.11.4.1",
     "title": "Caveats for locally extending segments",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading93",
-    "available": false
+    "available": true
   },
   {
     "number": "2.11.5",
     "title": "Data types",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading94",
-    "available": false
+    "available": true
   },
   {
     "number": "2.11.6",
     "title": "Tables",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading95",
-    "available": false
+    "available": true
   },
   {
     "number": "2.11.7",
     "title": "Fields",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading96",
-    "available": false
+    "available": true
   },
   {
     "number": "2.12",

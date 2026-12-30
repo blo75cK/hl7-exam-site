@@ -1,1 +1,97 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.11.2 · Trigger events · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.11">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.11.2</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.11.2</div><h1>Trigger events</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.11">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading89">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.11.2 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.11.2</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.11.2: Trigger events, with diagrams and examples.">
+<title>2.11.2 · Trigger events · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.11">Chapter 2 contents</a> / <a href="2.11.html">Local extension</a> / 2.11.2</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.11 pages"><strong>Local extension</strong><a href="2.11.html">2.11 · Local extension</a><a href="2.11.1.html">2.11.1 · Messages</a><a href="2.11.2.html" aria-current="page">2.11.2 · Trigger events</a><a href="2.11.3.html">2.11.3 · Segment groups</a><a href="2.11.4.html">2.11.4 · Segments</a><a href="2.11.4.0.html">2.11.4.0 · Local extension rules for segments</a><a href="2.11.4.1.html">2.11.4.1 · Caveats for locally extending segments</a><a href="2.11.5.html">2.11.5 · Data types</a><a href="2.11.6.html">2.11.6 · Tables</a><a href="2.11.7.html">2.11.7 · Fields</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.11.2 · Detailed explanation</div>
+<h1>Trigger events</h1>
+<p class="lead">One sentence in the standard: you may define your own Z trigger events.</p>
+<div class="summary">“Users may develop local <b>Z trigger events</b> for messages.” That is the entire section. The rules around it come from <b>§2.5.1</b>: trigger event codes beginning with <b>Z</b> are reserved for local use and SHALL NOT be defined by HL7, and one event code may belong to <b>only one message type</b>. If you add a Z segment and the <b>intent</b> of the message has not changed, you do not need a Z event at all (§2.11.1).</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#idea">What a local trigger event is</a></li><li><a href="#choose">Do you need one?</a></li><li><a href="#msh">How a Z event appears in the message</a></li><li><a href="#unknown">What happens when a receiver does not know Z05</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="idea"><span class="n">1 · Meaning</span>What a local trigger event is</h2>
+<p>A <a href="2.3.1.html">trigger event</a> is the real-world event that starts an exchange of messages: a patient is admitted, a result is ready. HL7 lists its events in Table 0003. When something important happens at your site that is not on that list, you may give it your own code.</p>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>Users may develop local Z trigger events for messages.</p></div>
+<div class="table-scroll"><table><thead><tr><th>Rule</th><th>Where it comes from</th></tr></thead><tbody>
+<tr><td>Codes beginning with <b>Z</b> are reserved for local events. HL7 will never define one.</td><td><a href="2.5.1.html">§2.5.1</a></td></tr>
+<tr><td>A message type may have many trigger events, but one trigger event code may <b>not</b> belong to more than one message type.</td><td><a href="2.5.1.html">§2.5.1</a></td></tr>
+<tr><td>The values of an HL7 table may not be redefined locally, but the table may be <b>extended</b> with local values. Table 0003 is the example the standard gives.</td><td>Chapter 2C, §2.C.1.2</td></tr>
+<tr><td>The trigger event may <b>stay the same</b> when a Z segment is added and the intent is unchanged.</td><td><a href="2.11.1.html">§2.11.1</a> e</td></tr></tbody></table></div>
+
+<h2 id="choose"><span class="n">2 · Decision</span>Do you need one?</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 262" role="img" aria-label="Decision: if an HL7 event describes what happened use it and put extra local data in a Z segment, otherwise create a Z trigger event" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z1m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker><marker id="z1g1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker><marker id="z1p2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6940a5"/></marker></defs>
+<rect x="20" y="94" width="190" height="74" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="115.0" y="118.3" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">Something happened</text><text x="115.0" y="135.3" font-size="11.5" fill="#a9cceb" text-anchor="middle">in the real world and</text><text x="115.0" y="152.3" font-size="11.5" fill="#a9cceb" text-anchor="middle">another system must know</text>
+<rect x="270" y="94" width="200" height="74" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="370.0" y="126.8" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">Does an HL7 event</text><text x="370.0" y="143.8" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">describe it?</text>
+<rect x="530" y="18" width="210" height="100" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="635.0" y="46.8" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">Use the HL7 event</text><text x="635.0" y="63.8" font-size="11.5" fill="#146849" text-anchor="middle">for example ADT^A01</text><text x="635.0" y="80.8" font-size="11.5" fill="#146849" text-anchor="middle">extra local data? add a Z segment,</text><text x="635.0" y="97.8" font-size="11.5" fill="#146849" text-anchor="middle">the event stays the same</text>
+<rect x="530" y="144" width="210" height="100" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/><text x="635.0" y="172.8" font-size="12" fill="#6940a5" font-weight="700" text-anchor="middle">Create a Z trigger event</text><text x="635.0" y="189.8" font-size="11.5" fill="#6940a5" text-anchor="middle">for example ADT^Z05</text><text x="635.0" y="206.8" font-size="11.5" fill="#6940a5" text-anchor="middle">and agree on it with</text><text x="635.0" y="223.8" font-size="11.5" fill="#6940a5" text-anchor="middle">every receiver</text>
+<path d="M212,131 H266" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z1m0)"/>
+<path d="M472,120 C500,120 498,68 526,68" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z1g1)"/>
+<path d="M472,142 C500,142 498,194 526,194" fill="none" stroke="#6940a5" stroke-width="1.8" marker-end="url(#z1p2)"/>
+<text x="484" y="84" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">yes</text>
+<text x="484" y="188" font-size="12" fill="#6940a5" font-weight="700" text-anchor="middle">no</text>
+</svg></div><figcaption>Figure 1 · Choosing the trigger event. Extra local data alone is never a reason for a new event.</figcaption></figure>
+<div class="table-scroll"><table><thead><tr><th>Situation at City Hospital</th><th>Trigger event</th><th>Why</th></tr></thead><tbody>
+<tr><td>Patient is admitted, message also carries the wristband number</td><td><code>A01</code></td><td>Still an admission; only data was added</td></tr>
+<tr class="hl"><td>Nurse scans the wristband at the bedside and confirms the identity</td><td><code>Z05</code></td><td>No admission, no transfer, no update. A new event with its own meaning</td></tr>
+<tr><td>Patient moves to another bed</td><td><code>A02</code></td><td>HL7 already has this event: transfer a patient</td></tr></tbody></table></div>
+
+<h2 id="msh"><span class="n">3 · Structure</span>How a Z event appears in the message</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 238" role="img" aria-label="MSH-9 of a local event broken into message code ADT, trigger event Z05 and message structure ADT_Z05" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z2m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<text x="380" y="36" font-size="17" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSH-9 = ADT^Z05^ADT_Z05</text>
+<rect x="20" y="84" width="226" height="96" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="133.0" y="110.8" font-size="15" fill="#145bb0" font-weight="700" text-anchor="middle">ADT</text><text x="133.0" y="127.8" font-size="11.5" fill="#145bb0" text-anchor="middle">MSH-9.1 · message code</text><text x="133.0" y="144.8" font-size="11.5" fill="#145bb0" text-anchor="middle">HL7 Table 0076</text><text x="133.0" y="161.8" font-size="11.5" fill="#145bb0" text-anchor="middle">an existing HL7 type</text>
+<rect x="267" y="84" width="226" height="96" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="380.0" y="110.8" font-size="15" fill="#855000" font-weight="700" text-anchor="middle">Z05</text><text x="380.0" y="127.8" font-size="11.5" fill="#855000" text-anchor="middle">MSH-9.2 · trigger event</text><text x="380.0" y="144.8" font-size="11.5" fill="#855000" text-anchor="middle">HL7 Table 0003</text><text x="380.0" y="161.8" font-size="11.5" fill="#855000" text-anchor="middle">local: begins with Z</text>
+<rect x="514" y="84" width="226" height="96" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="627.0" y="110.8" font-size="15" fill="#855000" font-weight="700" text-anchor="middle">ADT_Z05</text><text x="627.0" y="127.8" font-size="11.5" fill="#855000" text-anchor="middle">MSH-9.3 · message structure</text><text x="627.0" y="144.8" font-size="11.5" fill="#855000" text-anchor="middle">HL7 Table 0354</text><text x="627.0" y="161.8" font-size="11.5" fill="#855000" text-anchor="middle">local structure</text>
+<path d="M330,46 L140,80" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z2m0)"/>
+<path d="M380,46 V80" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z2m0)"/>
+<path d="M440,46 L620,80" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z2m0)"/>
+<text x="380" y="212" font-size="12" fill="#56677b" text-anchor="middle">Z05 may now be used with ADT only: one event code belongs to one message type (§2.5.1).</text>
+</svg></div><figcaption>Figure 2 · MSH-9 of a message with a local trigger event. Orange parts are local names.</figcaption></figure>
+<p>The Z event can be used with an existing HL7 message type, as here, or with a local message type such as <code>ZPR^Z01^ZPR_Z01</code> on the <a href="2.11.1.html">previous page</a>.</p>
+<div class="msg"><div class="cap">Local event Z05: wristband checked at the bedside</div><pre><code><span class="s">MSH</span>|^~\&amp;|BEDSIDE|CITYHOSP|EHR|CITYHOSP|20261230091500||ADT^<span class="k">Z05</span>^ADT_Z05|<span class="m">BED-0412</span>|P|2.8
+<span class="s">EVN</span>||20261230091500|||N204^LEE^MORGAN|20261230091455
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">PV1</span>|1|I|W12^1204^A^CITYHOSP
+<span class="s">ZWB</span>|WB-778201^REG|20261230083100|ADULT^Adult band^99WBT</code></pre></div>
+
+<h2 id="unknown"><span class="n">4 · Receiver</span>What happens when a receiver does not know Z05</h2>
+<p>This is the price of a Z event. An unknown <b>segment</b> costs the receiver one segment. An unknown <b>event</b> costs it the whole message. <a href="2.8.1.html">§2.8.1</a> says a receiver must not fail because of a message it does not expect, though it may tell the sender. Table 0357 has a code for exactly this case:</p>
+<div class="msg"><div class="cap">A receiver that reports the unknown event</div><pre><code><span class="s">MSH</span>|^~\&amp;|EHR|CITYHOSP|BEDSIDE|CITYHOSP|20261230091501||ACK^Z05^ACK|<span class="m">EHR-9920</span>|P|2.8
+<span class="s">MSA</span>|AR|<span class="m">BED-0412</span>
+<span class="s">ERR</span>||MSH^1^9^1^2|<span class="k">201^Unsupported event code^HL70357</span>|E</code></pre></div>
+<div class="callout amber"><strong>Practical consequence</strong><p>Agree on a Z event with <b>every</b> receiver before you send it. This is study advice, not a sentence from the standard.</p></div>
+
+<h2 id="traps"><span class="n">5 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“HL7 publishes a list of official Z events.”</strong> No — Z codes SHALL NOT be defined within the HL7 Standard. Each site defines its own.</li>
+<li><strong>“Every message with a Z segment needs a Z trigger event.”</strong> No — the event may stay the same if the intent is unchanged.</li>
+<li><strong>“A Z event may only be used with a Z message type.”</strong> No — the text allows Z events “for messages” in general. <code>ADT^Z05</code> is possible.</li>
+<li><strong>“The same Z05 may be used with ADT and with ORU.”</strong> No — one trigger event code may not be associated with more than one message type.</li></ul>
+
+<h2 id="quiz"><span class="n">6 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>What does §2.11.2 allow?</summary><p>Users may develop local Z trigger events for messages.</p></details>
+<details><summary>Can Z05 ever clash with an official HL7 event?</summary><p>No. Codes beginning with Z are reserved for local use.</p></details>
+<details><summary>You add ZWB to ADT^A01 and the message still means “admitted”. New event?</summary><p>No. The trigger event may remain the same.</p></details>
+<details><summary>Which code in Table 0357 reports an event the receiver does not support?</summary><p>201, Unsupported event code.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Allowed:</strong> local Z trigger events.</li><li><strong>Reserved:</strong> every event code beginning with Z belongs to local use.</li><li><strong>One event code,</strong> one message type.</li><li><strong>Same intent?</strong> Keep the HL7 event.</li><li><strong>MSH-9.2</strong> carries the Z event.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading89">HL7 v2.8 §2.11.2</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.11.1.html">Previous: 2.11.1</a><a class="button" href="2.11.3.html">Next: 2.11.3</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.11.2</div></footer>
+</body>
+</html>

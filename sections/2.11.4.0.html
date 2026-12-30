@@ -1,1 +1,122 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.11.4.0 · Local extension rules for segments · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.11">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.11.4.0</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.11.4.0</div><h1>Local extension rules for segments</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.11">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading92">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.11.4.0 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.11.4.0</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.11.4.0: Local extension rules for segments, with diagrams and examples.">
+<title>2.11.4.0 · Local extension rules for segments · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.11">Chapter 2 contents</a> / <a href="2.11.html">Local extension</a> / 2.11.4.0</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.11 pages"><strong>Local extension</strong><a href="2.11.html">2.11 · Local extension</a><a href="2.11.1.html">2.11.1 · Messages</a><a href="2.11.2.html">2.11.2 · Trigger events</a><a href="2.11.3.html">2.11.3 · Segment groups</a><a href="2.11.4.html">2.11.4 · Segments</a><a href="2.11.4.0.html" aria-current="page">2.11.4.0 · Local extension rules for segments</a><a href="2.11.4.1.html">2.11.4.1 · Caveats for locally extending segments</a><a href="2.11.5.html">2.11.5 · Data types</a><a href="2.11.6.html">2.11.6 · Tables</a><a href="2.11.7.html">2.11.7 · Fields</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.11.4.0 · Detailed explanation</div>
+<h1>Local extension rules for segments</h1>
+<p class="lead">Leave existing segments alone, put local fields into your own segments, and offer good ideas to HL7.</p>
+<div class="summary">Users <b>SHALL NOT modify an existing segment</b>, except as specified in <b>§2.8.2</b>. Locally defined fields may be used in <b>locally defined segments</b>, although <b>HL7-defined fields are a better choice</b> when available. Extending an HL7 segment with local fields is <b>not prohibited, but ill-advised</b>. HL7 also recognizes that a site may use a local field while <b>proposing it to HL7</b> for the whole community.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#rules">What the section says</a></li><li><a href="#modify">What “modify an existing segment” means</a></li><li><a href="#define">Defining your own segment</a></li><li><a href="#proposal">When your field is useful to everyone</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="rules"><span class="n">1 · Rules</span>What the section says</h2>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><ul><li>Users <b>SHALL NOT</b> modify an existing segment, except as specified in section 2.8.2, “Changing messages or message constituents”.</li><li>Locally defined fields may be defined for use in locally defined segments, although HL7-defined fields are a <b>better choice</b> when available.</li><li>Extending an HL7 segment with locally defined fields, while <b>not prohibited</b>, is <b>ill-advised</b>.</li><li>HL7 recognizes that sites may have local fields that could interest the HL7 community, and that they are moving forward with a <b>proposal to HL7</b>.</li></ul></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 318" role="img" aria-label="Decision path for new local data: reuse an HL7 field, else put it in a Z segment, and if others need it propose it to HL7" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z7m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker><marker id="z7g1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker><marker id="z7a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#855000"/></marker><marker id="z7b3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker></defs>
+<rect x="20" y="30" width="190" height="58" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="115.0" y="54.8" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">You have new data</text><text x="115.0" y="71.8" font-size="11.5" fill="#a9cceb" text-anchor="middle">shift, wristband, check …</text>
+<rect x="270" y="30" width="220" height="58" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="380.0" y="54.8" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">Is there an HL7 field</text><text x="380.0" y="71.8" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">for it already?</text>
+<rect x="550" y="30" width="190" height="58" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="645.0" y="54.8" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">Use the HL7 field</text><text x="645.0" y="71.8" font-size="11.5" fill="#146849" text-anchor="middle">“a better choice”</text>
+<rect x="270" y="130" width="220" height="58" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/><text x="380.0" y="154.8" font-size="12" fill="#6940a5" font-weight="700" text-anchor="middle">Put it in a Z segment</text><text x="380.0" y="171.8" font-size="11.5" fill="#6940a5" text-anchor="middle">with fields of your own</text>
+<rect x="550" y="130" width="190" height="58" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="645.0" y="154.8" font-size="12" fill="#855000" font-weight="700" text-anchor="middle">HL7 segment + own field</text><text x="645.0" y="171.8" font-size="11.5" fill="#855000" text-anchor="middle">ill-advised</text>
+<rect x="270" y="232" width="220" height="58" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="380.0" y="256.8" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">Useful for the whole</text><text x="380.0" y="273.8" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">HL7 community?</text>
+<rect x="550" y="232" width="190" height="58" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="645.0" y="256.8" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">Send HL7 a proposal</text><text x="645.0" y="273.8" font-size="11.5" fill="#145bb0" text-anchor="middle">may become official</text>
+<path d="M212,59 H266" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z7m0)"/>
+<path d="M492,59 H546" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z7g1)"/>
+<path d="M380,90 V126" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z7m0)"/>
+<path d="M492,159 H546" fill="none" stroke="#855000" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#z7a2)"/>
+<path d="M380,190 V228" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z7m0)"/>
+<path d="M492,261 H546" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z7b3)"/>
+<text x="519" y="51" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">yes</text>
+<text x="392" y="113" font-size="12" fill="#56677b" font-weight="700">no</text>
+<text x="519" y="151" font-size="11.5" fill="#855000" font-weight="700" text-anchor="middle">avoid</text>
+<text x="519" y="253" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">yes</text>
+</svg></div><figcaption>Figure 1 · Where to put a new piece of data, following the preferences stated in the text.</figcaption></figure>
+
+<h2 id="modify"><span class="n">2 · First rule</span>What “modify an existing segment” means</h2>
+<p>Section 2.8.2 was written for changes between HL7 versions. Here it becomes the limit for local changes too. These are the parts that matter for segments and fields:</p>
+<div class="table-scroll"><table><thead><tr><th>Change</th><th>According to §2.8.2</th></tr></thead><tbody>
+<tr><td>Descriptive name of a segment or field</td><td>May change. Segment <b>group</b> names may not.</td></tr>
+<tr><td>Data type of a field</td><td>May change only if structure and meaning of the existing part stay the same. <code>IS</code> to <code>CE</code> is fine, <code>NM</code> to <code>ST</code> is not.</td></tr>
+<tr><td>Optional field</td><td>May become conditional or required</td></tr>
+<tr><td>Required field</td><td>May become conditional only together with a <b>new trigger event</b></td></tr>
+<tr><td>Non-repeating field or segment</td><td>May become repeating; the first repetition keeps its meaning</td></tr>
+<tr><td>Repeating field or segment</td><td>SHALL NOT become non-repeating</td></tr>
+<tr><td>Lengths and tables</td><td>May change</td></tr></tbody></table></div>
+<div class="callout amber"><strong>Where is “adding a field”?</strong><p>Adding is not in §2.8.2. New fields at the <b>end</b> of a segment are covered by <a href="2.8.1.html">§2.8.1</a> f, which describes what HL7 does in a new version. For local use, this page gives the verdict itself: not prohibited, but ill-advised.</p></div>
+<div class="msg"><div class="cap">Not allowed: reusing EVN-3 for a local purpose</div><pre><code><span class="c">EVN-3 is Date/Time Planned Event (DTM); here it was filled with a shift name</span>
+<span class="s">EVN</span>||20261230083000|<span class="k">NIGHT</span></code></pre></div>
+<p>Every receiver expects a date in that place. This is a changed meaning and a changed data type, not an extension.</p>
+
+<h2 id="define"><span class="n">3 · Second rule</span>Defining your own segment</h2>
+<p>This is the wristband segment used throughout section 2.11, written the way HL7 describes its own segments:</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 214" role="img" aria-label="The ZWB segment with five fields: wristband ID, issue time, band type, reprint reason and band colours, with their data types" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="94" y="30" width="122" height="80" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="155.0" y="63.3" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle">ZWB-1</text><text x="155.0" y="85.3" font-size="11.5" fill="#145bb0" text-anchor="middle">Wristband ID</text>
+<text x="155" y="138" font-size="15" fill="#146849" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">EI</text>
+<rect x="225" y="30" width="122" height="80" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="286.0" y="63.3" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle">ZWB-2</text><text x="286.0" y="85.3" font-size="11.5" fill="#145bb0" text-anchor="middle">Issued at</text>
+<text x="286" y="138" font-size="15" fill="#146849" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">DTM</text>
+<rect x="356" y="30" width="122" height="80" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="417.0" y="63.3" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle">ZWB-3</text><text x="417.0" y="85.3" font-size="11.5" fill="#145bb0" text-anchor="middle">Band type</text>
+<text x="417" y="138" font-size="15" fill="#146849" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">CWE</text>
+<rect x="487" y="30" width="122" height="80" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="548.0" y="63.3" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle">ZWB-4</text><text x="548.0" y="85.3" font-size="11.5" fill="#145bb0" text-anchor="middle">Reprint reason</text>
+<text x="548" y="138" font-size="15" fill="#146849" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">CWE</text>
+<rect x="618" y="30" width="122" height="80" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="679.0" y="63.3" font-size="14" fill="#855000" font-weight="700" text-anchor="middle">ZWB-5</text><text x="679.0" y="85.3" font-size="11.5" fill="#855000" text-anchor="middle">Band colours</text>
+<text x="679" y="138" font-size="15" fill="#855000" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">ZBC</text>
+<rect x="14" y="30" width="72" height="80" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="50.0" y="74.3" font-size="16" fill="#fff" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">ZWB</text>
+<text x="50" y="138" font-size="12" fill="#56677b" text-anchor="middle">type</text>
+<rect x="94" y="158" width="515" height="34" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/>
+<text x="351" y="180" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">HL7 data types: any HL7 developer can read them</text>
+<rect x="618" y="158" width="122" height="34" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/>
+<text x="679" y="180" font-size="12" fill="#855000" font-weight="700" text-anchor="middle">local type</text>
+</svg></div><figcaption>Figure 2 · A complete Z segment definition. Every field uses an HL7 data type except the last one, which is explained in 2.11.5.</figcaption></figure>
+<div class="table-scroll"><table><thead><tr><th>SEQ</th><th>DT</th><th>OPT</th><th>Table</th><th>Element name</th></tr></thead><tbody>
+<tr><td>1</td><td>EI</td><td>R</td><td></td><td>Wristband ID</td></tr>
+<tr><td>2</td><td>DTM</td><td>R</td><td></td><td>Issue Date/Time</td></tr>
+<tr><td>3</td><td>CWE</td><td>R</td><td>99WBT</td><td>Band Type</td></tr>
+<tr><td>4</td><td>CWE</td><td>O</td><td>99WBR</td><td>Reprint Reason</td></tr>
+<tr><td>5</td><td>ZBC</td><td>O</td><td></td><td>Band Colours</td></tr></tbody></table></div>
+<div class="msg"><div class="cap">ZWB in use</div><pre><code><span class="s">ZWB</span>|WB-778201^REG|20261230083200|ADULT^Adult band^99WBT|DMG^Damaged^99WBR|RED^WHITE^2</code></pre></div>
+<p><b>“HL7-defined fields are a better choice”</b> means: do not rebuild what exists. The wristband also shows the date of birth, but <code>ZWB</code> has no field for it, because <code>PID-7</code> already carries it.</p>
+<div class="table-scroll"><table><thead><tr><th>Data on the wristband</th><th>Take it from</th><th>New local field?</th></tr></thead><tbody>
+<tr><td>Patient number</td><td><code>PID-3</code></td><td>No</td></tr>
+<tr><td>Date of birth</td><td><code>PID-7</code></td><td>No</td></tr>
+<tr><td>Ward and bed</td><td><code>PV1-3</code></td><td>No</td></tr>
+<tr class="hl"><td>Number of the wristband itself</td><td><code>ZWB-1</code></td><td>Yes, HL7 has none</td></tr></tbody></table></div>
+
+<h2 id="proposal"><span class="n">4 · Third point</span>When your field is useful to everyone</h2>
+<p>If other sites could use the field, the text expects you to bring it to HL7 as a proposal. Until HL7 decides, your field remains local, with all the risks described on the <a href="2.11.4.1.html">next page</a>.</p>
+
+<h2 id="traps"><span class="n">5 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“Extending an HL7 segment with a local field is prohibited.”</strong> No — “while not prohibited, is ill-advised”.</li>
+<li><strong>“A site may never change anything about an existing segment.”</strong> There is an exception: the changes specified in §2.8.2.</li>
+<li><strong>“In a Z segment you should avoid HL7-defined fields.”</strong> No — HL7-defined fields are the better choice when available.</li>
+<li><strong>“A segment that repeats in HL7 may be limited to one by modifying the segment locally.”</strong> §2.8.2 says a repeating segment SHALL NOT be changed to non-repeating.</li>
+<li><strong>“A local field becomes official once HL7 receives the proposal.”</strong> No — HL7 may approve or reject it.</li></ul>
+
+<h2 id="quiz"><span class="n">6 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which section lists the exceptions to “SHALL NOT modify an existing segment”?</summary><p>§2.8.2, “Changing messages or message constituents”.</p></details>
+<details><summary>Where may locally defined fields be used without any warning?</summary><p>In locally defined segments (Z segments).</p></details>
+<details><summary>What is a better choice than a locally defined field?</summary><p>An HL7-defined field, when one is available.</p></details>
+<details><summary>May the data type of an existing field be changed from NM to ST?</summary><p>No. §2.8.2 names this as a change that cannot be made.</p></details>
+<details><summary>What should a site do with a local field that interests the whole community?</summary><p>Move forward with a proposal to HL7.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>SHALL NOT</strong> modify an existing segment, except as in §2.8.2.</li><li><strong>Local fields</strong> belong in local (Z) segments.</li><li><strong>HL7 fields first:</strong> a better choice when available.</li><li><strong>Local field in an HL7 segment:</strong> not prohibited, but ill-advised.</li><li><strong>Good idea?</strong> Propose it to HL7.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading92">HL7 v2.8 §2.11.4.0</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.11.4.html">Previous: 2.11.4</a><a class="button" href="2.11.4.1.html">Next: 2.11.4.1</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.11.4.0</div></footer>
+</body>
+</html>
