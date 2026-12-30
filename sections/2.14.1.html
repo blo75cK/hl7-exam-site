@@ -1,1 +1,122 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.1 · ADD - addendum segment · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.1</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.1</div><h1>ADD - addendum segment</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading103">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.1 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.1</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.1: ADD - addendum segment, with diagrams and examples.">
+<title>2.14.1 · ADD - addendum segment · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.1</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html" aria-current="page">2.14.1 · ADD - addendum segment</a><a href="2.14.1.0.html">2.14.1.0 · ADD field definition</a><a href="2.14.1.1.html">2.14.1.1 · ADD-1 Addendum Continuation Pointer (ST) 00066</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.1 · Detailed explanation</div>
+<h1>ADD - addendum segment</h1>
+<p class="lead">ADD is the continuation of the segment before it, used when one segment is too long to be sent in one piece.</p>
+<div class="summary">The <b>ADD</b> segment carries the rest of the <b>prior segment</b>. An <b>empty ADD</b>, without any field, directly before a <b>DSC</b> only marks that the segment above will be continued in a <b>later message</b>; that message then carries the rest in an <b>ADD with content</b>. Since v2.4, ADD can also split a long segment <b>within one message</b>. ADD has no meaning of its own: the receiver joins the characters and gets the original segment back.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#why">Why ADD exists</a></li><li><a href="#uses">The two uses</a></li><li><a href="#example">A report split over two messages</a></li><li><a href="#not">What ADD does not do</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="why"><span class="n">1 · Purpose</span>Why ADD exists</h2>
+<p>Some systems cannot handle very long segments, for example a pathology report in one <code>OBX</code>. ADD lets the sender cut the segment and send the rest separately. HL7 does not say what “too long” means; the partners agree on a limit.</p>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>ADD defines the continuation of the prior segment in a continuation message. The details are in <a href="2.10.2.html">§2.10.2</a>, continuation messages and segments.</p></div>
+<div class="table-scroll"><table><thead><tr><th>Too long is …</th><th>Tool</th><th>What is cut</th></tr></thead><tbody>
+<tr><td>one <b>segment</b></td><td><b>ADD</b></td><td>the segment, at any character</td></tr>
+<tr><td>the whole <b>message</b></td><td><b>DSC</b> and <code>MSH-14</code></td><td>the message, after any segment</td></tr>
+<tr><td>both</td><td><b>ADD</b> (empty) followed by <b>DSC</b></td><td>the message, in the middle of a segment</td></tr></tbody></table></div>
+
+<h2 id="uses"><span class="n">2 · Rules</span>The two uses</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 318" role="img" aria-label="Two uses of ADD: inside one message it carries the rest directly, across two messages an empty ADD announces that the rest comes in the next message" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z4m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<rect x="14" y="14" width="340" height="288" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<rect x="366" y="14" width="380" height="288" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="28" y="38" font-size="13" fill="#145bb0" font-weight="700">Inside one message (since v2.4)</text>
+<text x="380" y="38" font-size="13" fill="#6940a5" font-weight="700">Across two messages</text>
+<rect x="28" y="52" width="312" height="30" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="38" y="72" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">OBX</text>
+<text x="61.25" y="72" font-size="12.5" fill="#12273e" font-family="ui-monospace,Consolas,monospace">|1|FT|RPT||The biopsy sh</text>
+<rect x="28" y="88" width="312" height="30" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="38" y="108" font-size="12.5" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">ADD</text>
+<text x="61.25" y="108" font-size="12.5" fill="#12273e" font-family="ui-monospace,Consolas,monospace">|ows no sign of mali</text>
+<rect x="28" y="124" width="312" height="30" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="38" y="144" font-size="12.5" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">ADD</text>
+<text x="61.25" y="144" font-size="12.5" fill="#12273e" font-family="ui-monospace,Consolas,monospace">|gnancy.</text>
+<text x="184" y="180" font-size="12" fill="#56677b" text-anchor="middle">the receiver joins the characters</text>
+<path d="M184,188 V212" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z4m0)"/>
+<rect x="28" y="216" width="312" height="30" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="38" y="236" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">OBX</text>
+<text x="61.25" y="236" font-size="12.5" fill="#12273e" font-family="ui-monospace,Consolas,monospace">|1|FT|RPT||The biopsy shows n…</text>
+<text x="184" y="268" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">one segment again, one message</text>
+<text x="380" y="58" font-size="11.5" fill="#56677b">message 1</text>
+<rect x="380" y="64" width="352" height="30" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="390" y="84" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">OBX</text>
+<text x="413.25" y="84" font-size="12.5" fill="#12273e" font-family="ui-monospace,Consolas,monospace">|1|FT|RPT||The biopsy sh</text>
+<rect x="380" y="98" width="352" height="30" rx="5" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<text x="390" y="118" font-size="12.5" fill="#6940a5" font-weight="700" font-family="ui-monospace,Consolas,monospace">ADD</text>
+<text x="413.25" y="118" font-size="12.5" fill="#12273e" font-family="ui-monospace,Consolas,monospace"></text>
+<rect x="380" y="132" width="352" height="30" rx="5" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/>
+<text x="390" y="152" font-size="12.5" fill="#855000" font-weight="700" font-family="ui-monospace,Consolas,monospace">DSC</text>
+<text x="413.25" y="152" font-size="12.5" fill="#12273e" font-family="ui-monospace,Consolas,monospace">|LAB-20270104-01|F</text>
+<text x="424" y="118" font-size="11.5" fill="#6940a5" font-weight="700">empty: “the segment above goes on”</text>
+<text x="380" y="186" font-size="11.5" fill="#56677b">message 2</text>
+<rect x="380" y="192" width="352" height="30" rx="5" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/>
+<text x="390" y="212" font-size="12.5" fill="#855000" font-weight="700" font-family="ui-monospace,Consolas,monospace">MSH</text>
+<text x="413.25" y="212" font-size="12.5" fill="#12273e" font-family="ui-monospace,Consolas,monospace">|…|LAB-20270104-01</text>
+<rect x="380" y="226" width="352" height="30" rx="5" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<text x="390" y="246" font-size="12.5" fill="#6940a5" font-weight="700" font-family="ui-monospace,Consolas,monospace">ADD</text>
+<text x="413.25" y="246" font-size="12.5" fill="#12273e" font-family="ui-monospace,Consolas,monospace">|ows no sign of malignancy.</text>
+<text x="556" y="282" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">joined with the OBX of message 1</text>
+</svg></div><figcaption>Figure 1 · The two uses of ADD. Left, the rest follows at once. Right, an empty ADD says that the rest comes in another message.</figcaption></figure>
+<div class="table-scroll"><table><thead><tr><th></th><th>Inside one message</th><th>Across messages</th></tr></thead><tbody>
+<tr><td>Described in</td><td><a href="2.10.2.0.html">§2.10.2.0</a></td><td><a href="2.10.2.2.html">§2.10.2.2</a></td></tr>
+<tr><td>ADD after the cut segment</td><td>has content: the next characters</td><td>is empty: only the three letters</td></tr>
+<tr><td>Where the rest is</td><td>in the same message</td><td>in the ADD at the start of the next fragment</td></tr>
+<tr><td>Needs DSC?</td><td>No</td><td>Yes, right after the empty ADD</td></tr>
+<tr><td>Several ADD in a row?</td><td>Yes, all belong to the same segment</td><td>One closes this fragment, one opens the next</td></tr></tbody></table></div>
+<div class="callout amber"><strong>The two texts do not match completely</strong><p><a href="2.14.1.1.html">§2.14.1.1</a> says that ADD contains no fields when it follows the segment being continued. That describes only the use <b>across messages</b>. <a href="2.10.2.0.html">§2.10.2.0</a> adds the second use, where ADD follows the cut segment and does carry content.</p></div>
+
+<h2 id="example"><span class="n">3 · Example</span>A report split over two messages</h2>
+<p>The laboratory sends a pathology report. Its partner limits the size of a message, so the <code>OBX</code> is cut in the middle of a word.</p>
+<div class="msg"><div class="cap">Fragment 1: the cut OBX, the empty ADD, the DSC</div><pre><code><span class="s">MSH</span>|^~\&amp;#|LAB|CITYHOSP|EHR|CITYHOSP|20270104101000||ORU^R01^ORU_R01|LAB-5010|P|2.8
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">OBR</span>|1||L-7790^LAB|PATH^Pathology report^99LAB
+<span class="s">OBX</span>|1|FT|RPT^Report^99LAB||The biopsy shows no sign of mali
+<span class="k">ADD</span>
+<span class="s">DSC</span>|<span class="m">LAB-20270104-01</span>|F</code></pre></div>
+<div class="msg"><div class="cap">Fragment 2: ADD brings the rest of the OBX</div><pre><code><span class="s">MSH</span>|^~\&amp;#|LAB|CITYHOSP|EHR|CITYHOSP|20270104101001||ORU^R01^ORU_R01|LAB-5011|P|2.8||<span class="m">LAB-20270104-01</span>
+<span class="k">ADD</span>|gnancy.||||||F</code></pre></div>
+<div class="msg"><div class="cap">What the receiver rebuilds</div><pre><code><span class="s">OBX</span>|1|FT|RPT^Report^99LAB||The biopsy shows no sign of malignancy.||||||F</code></pre></div>
+<p><code>MSH-14</code> of fragment 2 equals <code>DSC-1</code> of fragment 1. That is how the receiver finds the right message to continue, even if other messages arrive in between.</p>
+
+<h2 id="not"><span class="n">4 · Limits</span>What ADD does not do</h2>
+<div class="cards"><div class="card amber"><h3>No meaning of its own</h3><p>The place where a segment is cut is arbitrary. Unless partners agree otherwise, a receiver should not read any meaning into the position of ADD.</p></div>
+<div class="card red"><h3>Not an extension</h3><p>ADD does not add new fields to a segment. It carries characters that were always part of it.</p></div>
+<div class="card blue"><h3>Not in the grammar</h3><p>Message definitions do not list ADD, because its presence depends on the context.</p></div></div>
+<div class="callout amber"><strong>ADD or ADD| ?</strong><p><a href="2.10.2.2.html">§2.10.2.2</a> says that the closing ADD contains no character other than <code>ADD</code>. The sample in <a href="2.17.4.html">§2.17.4</a> prints <code>ADD|</code>. For the exam follow the rule: an empty ADD has no field separator.</p></div>
+
+<h2 id="traps"><span class="n">5 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“ADD adds local fields to a segment.”</strong> No. It only continues the segment before it.</li>
+<li><strong>“An empty ADD is an error.”</strong> No. It marks that the segment before it continues in a later message.</li>
+<li><strong>“ADD can only be used together with DSC.”</strong> No. Since v2.4 it can also split a segment inside one message, without DSC.</li>
+<li><strong>“ADD continues the segment that follows it.”</strong> No, the <b>prior</b> segment.</li></ul>
+
+<h2 id="quiz"><span class="n">6 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>What does an ADD without a field separator tell the receiver?</summary><p>The segment before it will be continued in a subsequent message.</p></details>
+<details><summary>Which segment follows the empty ADD?</summary><p>DSC, with the continuation pointer.</p></details>
+<details><summary>Where does ADD stand in the next fragment?</summary><p>It is the first segment after the MSH.</p></details>
+<details><summary>Since which version can ADD split a segment inside one message?</summary><p>Version 2.4.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>ADD</strong> = the rest of the prior segment.</li><li><strong>Empty ADD + DSC:</strong> the segment goes on in another message.</li><li><strong>ADD with content:</strong> the next characters of the segment.</li><li><strong>Cut anywhere:</strong> even inside a word. No meaning in the position.</li><li><strong>Too long segment → ADD, too long message → DSC.</strong> </li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading103">HL7 v2.8 §2.14.1</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.html">Previous: 2.14</a><a class="button" href="2.14.1.0.html">Next: 2.14.1.0</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.1</div></footer>
+</body>
+</html>

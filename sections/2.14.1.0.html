@@ -1,1 +1,89 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.1.0 · ADD field definition · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.1.0</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.1.0</div><h1>ADD field definition</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading104">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.1.0 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.1.0</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.1.0: ADD field definition, with diagrams and examples.">
+<title>2.14.1.0 · ADD field definition · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.1.0</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.1.0.html" aria-current="page">2.14.1.0 · ADD field definition</a><a href="2.14.1.1.html">2.14.1.1 · ADD-1 Addendum Continuation Pointer (ST) 00066</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.1.0 · Detailed explanation</div>
+<h1>ADD field definition</h1>
+<p class="lead">The attribute table of ADD has a single row, numbered 1-n, because nobody can know in advance how many fields are left.</p>
+<div class="summary">Other segments have one table row per field. <b>ADD has one row for all of them</b>: sequence <b>1-n</b>, data type <b>ST</b>, <b>optional</b>, item number <b>00066</b>, name <b>Addendum Continuation Pointer</b>. The number n is the number of fields that remain in the segment being continued. An ADD without any field is allowed and has a special meaning.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#table">The attribute table</a></li><li><a href="#why">Why the row says 1-n</a></li><li><a href="#name">A misleading name</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="table"><span class="n">1 · Table</span>The attribute table</h2>
+<div class="table-scroll"><table><thead><tr><th>SEQ</th><th>LEN</th><th>C.LEN</th><th>DT</th><th>OPT</th><th>RP/#</th><th>TBL#</th><th>ITEM#</th><th>Element name</th></tr></thead><tbody>
+<tr><td><b>1-n</b></td><td></td><td></td><td>ST</td><td>O</td><td></td><td></td><td>00066</td><td>Addendum Continuation Pointer</td></tr></tbody></table></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 190" role="img" aria-label="The only row of the ADD attribute table explained: sequence 1 to n, data type ST, optional" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z5b0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="z5m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<rect x="20" y="18" width="110" height="26" rx="4" fill="#12273e" stroke="#12273e" stroke-width="1.4"/>
+<text x="75.0" y="36" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">SEQ</text>
+<rect x="20" y="46" width="110" height="34" rx="4" fill="#edf5ff" stroke="#145bb0" stroke-width="2"/>
+<text x="75.0" y="68" font-size="13" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">1-n</text>
+<rect x="135" y="18" width="90" height="26" rx="4" fill="#12273e" stroke="#12273e" stroke-width="1.4"/>
+<text x="180.0" y="36" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">DT</text>
+<rect x="135" y="46" width="90" height="34" rx="4" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="180.0" y="68" font-size="13" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">ST</text>
+<rect x="230" y="18" width="90" height="26" rx="4" fill="#12273e" stroke="#12273e" stroke-width="1.4"/>
+<text x="275.0" y="36" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">OPT</text>
+<rect x="230" y="46" width="90" height="34" rx="4" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="275.0" y="68" font-size="13" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">O</text>
+<rect x="325" y="18" width="110" height="26" rx="4" fill="#12273e" stroke="#12273e" stroke-width="1.4"/>
+<text x="380.0" y="36" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">ITEM#</text>
+<rect x="325" y="46" width="110" height="34" rx="4" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="380.0" y="68" font-size="13" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">00066</text>
+<rect x="440" y="18" width="300" height="26" rx="4" fill="#12273e" stroke="#12273e" stroke-width="1.4"/>
+<text x="590.0" y="36" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">ELEMENT NAME</text>
+<rect x="440" y="46" width="300" height="34" rx="4" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="590.0" y="68" font-size="13" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">Addendum Continuation Pointer</text>
+<rect x="20" y="112" width="210" height="60" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="125.0" y="137.8" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">as many fields as</text><text x="125.0" y="154.8" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">are left to send</text>
+<rect x="250" y="112" width="230" height="60" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="365.0" y="130.3" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">string data</text><text x="365.0" y="146.3" font-size="11.5" fill="#12273e" text-anchor="middle">the type of the original field</text><text x="365.0" y="162.3" font-size="11.5" fill="#12273e" text-anchor="middle">is known from the segment</text>
+<rect x="500" y="112" width="240" height="60" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="620.0" y="138.3" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">optional</text><text x="620.0" y="154.3" font-size="11.5" fill="#12273e" text-anchor="middle">an empty ADD has no field</text>
+<path d="M75,82 V108" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z5b0)"/>
+<path d="M180,82 V94 H365 V108" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z5m1)"/>
+<path d="M275,82 V90 H620 V108" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z5m1)"/>
+</svg></div><figcaption>Figure 1 · The single row of the ADD table. “1-n” replaces the usual list of numbered fields.</figcaption></figure>
+
+<h2 id="why"><span class="n">2 · Meaning</span>Why the row says 1-n</h2>
+<p>ADD continues <b>any</b> segment. What remains depends on the segment and on the place of the cut, so the table cannot list numbers and names.</p>
+<div class="table-scroll"><table><thead><tr><th>Segment cut</th><th>Rest</th><th>Fields in ADD</th></tr></thead><tbody>
+<tr><td><code>OBX</code> in field 5</td><td>end of field 5, then fields 6 to 11</td><td>ADD-1 to ADD-7</td></tr>
+<tr><td><code>NTE</code> in field 3</td><td>end of field 3, nothing more</td><td>ADD-1 only</td></tr>
+<tr><td><code>PID</code> in field 11</td><td>end of field 11, then fields 12 to 13</td><td>ADD-1 to ADD-3</td></tr>
+<tr><td>any, continued in a later message</td><td>nothing yet</td><td>none: the segment is just <code>ADD</code></td></tr></tbody></table></div>
+<p>The names in the first column stay valid: <code>ADD-1</code> holds the end of <code>OBX-5</code>, so it follows the data type of <code>OBX-5</code> once the pieces are joined.</p>
+<div class="msg"><div class="cap">ADD with seven fields, only the first and the last filled</div><pre><code><span class="s">ADD</span>|<span class="k">gnancy.</span>||||||<span class="k">F</span></code></pre></div>
+
+<h2 id="name"><span class="n">3 · Watch out</span>A misleading name</h2>
+<div class="callout amber"><strong>ADD-1 is not a pointer</strong><p>The element is called “Addendum Continuation <b>Pointer</b>”, but it holds <b>data</b>, the rest of the segment. The real pointers are <code>DSC-1</code> and <code>MSH-14</code>, both named “Continuation Pointer”, item <code>00014</code>.</p></div>
+
+<h2 id="traps"><span class="n">4 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“ADD always has exactly one field.”</strong> No. 1-n means as many fields as remain. It can also have none.</li>
+<li><strong>“ADD-1 holds the continuation pointer.”</strong> No. It holds the rest of the data. The pointer is in DSC-1 and MSH-14.</li>
+<li><strong>“ADD is required after every long segment.”</strong> No. Its field is optional and the segment is used only when something was cut.</li></ul>
+
+<h2 id="quiz"><span class="n">5 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>What does 1-n mean?</summary><p>The fields that remain in the segment being continued, however many there are.</p></details>
+<details><summary>Which data type does the table give?</summary><p>ST.</p></details>
+<details><summary>Can ADD have zero fields?</summary><p>Yes. Then it marks that the prior segment continues in a later message.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>One row:</strong> 1-n · ST · O · 00066.</li><li><strong>n</strong> depends on the segment that was cut.</li><li><strong>The name says pointer, the content is data.</strong> </li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading104">HL7 v2.8 §2.14.1.0</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.1.html">Previous: 2.14.1</a><a class="button" href="2.14.1.1.html">Next: 2.14.1.1</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.1.0</div></footer>
+</body>
+</html>

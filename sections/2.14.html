@@ -1,1 +1,268 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14 · Message control segments · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14</div><h1>Message control segments</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading102">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14: Message control segments, with diagrams and examples.">
+<title>2.14 · Message control segments · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html" aria-current="page">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14 · Detailed explanation</div>
+<h1>Message control segments</h1>
+<p class="lead">The fifteen segments that carry the messaging itself: headers, replies, batches, continuations, comments and overrides.</p>
+<div class="summary">Chapter 2 defines <b>15 segments</b>. <b>MSH</b> starts every message, <b>SFT</b> names the software and <b>UAC</b> proves who the user is. <b>MSA</b> and <b>ERR</b> answer a message. <b>FHS, BHS, BTS, FTS</b> pack messages into batches and files. <b>ADD</b> and <b>DSC</b> continue what was too long. <b>SGH</b> and <b>SGT</b> mark the borders of a segment group. <b>NTE</b> carries comments and <b>OVR</b> overrides a business rule. The standard files them under two categories: <b>Control</b> (ADD to MSH) and <b>General Purpose</b> (NTE to UAC).</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#map">Fifteen segments, six jobs</a></li><li><a href="#place">Where they stand</a></li><li><a href="#read">How to read an attribute table</a></li><li><a href="#required">The required fields of all 15 segments</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="map"><span class="n">1 · Overview</span>Fifteen segments, six jobs</h2>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>The segments are needed for the functions described in chapter 2. They are listed in <b>alphabetical order</b>, and a figure sorts them into two categories, <b>Control</b> and <b>General Purpose</b>. HL7 defines one standard set of encoding rules; other encodings are possible, but they are non-standard and need a site-specific agreement.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 372" role="img" aria-label="The fifteen control segments sorted by job: header, reply, batch and file, continuation, segment group markers, comments and overrides" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="14" width="732" height="50" rx="10" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="28" y="44" font-size="13" fill="#145bb0" font-weight="700">Say what the message is</text>
+<rect x="232" y="22" width="122" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="240" y="44" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">MSH</text>
+<text x="268" y="44" font-size="11" fill="#56677b">header</text>
+<rect x="360" y="22" width="122" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="368" y="44" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">SFT</text>
+<text x="396" y="44" font-size="11" fill="#56677b">software</text>
+<rect x="488" y="22" width="122" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="496" y="44" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">UAC</text>
+<text x="524" y="44" font-size="11" fill="#56677b">user login proof</text>
+<rect x="14" y="72" width="732" height="50" rx="10" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/>
+<text x="28" y="102" font-size="13" fill="#146849" font-weight="700">Answer a message</text>
+<rect x="232" y="80" width="122" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="240" y="102" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">MSA</text>
+<text x="268" y="102" font-size="11" fill="#56677b">result code</text>
+<rect x="360" y="80" width="122" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="368" y="102" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">ERR</text>
+<text x="396" y="102" font-size="11" fill="#56677b">error details</text>
+<rect x="14" y="130" width="732" height="50" rx="10" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<text x="28" y="160" font-size="13" fill="#6940a5" font-weight="700">Pack many messages</text>
+<rect x="232" y="138" width="122" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="240" y="160" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">FHS</text>
+<text x="268" y="160" font-size="11" fill="#56677b">file start</text>
+<rect x="360" y="138" width="122" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="368" y="160" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">BHS</text>
+<text x="396" y="160" font-size="11" fill="#56677b">batch start</text>
+<rect x="488" y="138" width="122" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="496" y="160" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">BTS</text>
+<text x="524" y="160" font-size="11" fill="#56677b">batch end</text>
+<rect x="616" y="138" width="122" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="624" y="160" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">FTS</text>
+<text x="652" y="160" font-size="11" fill="#56677b">file end</text>
+<rect x="14" y="188" width="732" height="50" rx="10" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/>
+<text x="28" y="218" font-size="13" fill="#855000" font-weight="700">Split something too long</text>
+<rect x="232" y="196" width="122" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="240" y="218" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">ADD</text>
+<text x="268" y="218" font-size="11" fill="#56677b">cut segment</text>
+<rect x="360" y="196" width="122" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="368" y="218" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">DSC</text>
+<text x="396" y="218" font-size="11" fill="#56677b">more will follow</text>
+<rect x="14" y="246" width="732" height="50" rx="10" fill="#eef1f5" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="28" y="276" font-size="13" fill="#12273e" font-weight="700">Mark a segment group</text>
+<rect x="232" y="254" width="122" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="240" y="276" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">SGH</text>
+<text x="268" y="276" font-size="11" fill="#56677b">group start</text>
+<rect x="360" y="254" width="122" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="368" y="276" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">SGT</text>
+<text x="396" y="276" font-size="11" fill="#56677b">group end</text>
+<rect x="14" y="304" width="732" height="50" rx="10" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/>
+<text x="28" y="334" font-size="13" fill="#a33241" font-weight="700">Add a remark or exception</text>
+<rect x="232" y="312" width="122" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="240" y="334" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">NTE</text>
+<text x="268" y="334" font-size="11" fill="#56677b">comment</text>
+<rect x="360" y="312" width="122" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="368" y="334" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">OVR</text>
+<text x="396" y="334" font-size="11" fill="#56677b">override a rule</text>
+</svg></div><figcaption>Figure 1 · The fifteen segments of §2.14 by job. The standard lists them alphabetically; this order is easier to remember.</figcaption></figure>
+<div class="table-scroll"><table><thead><tr><th>Segment</th><th>Name</th><th>Category</th><th>What it does</th><th>Pages</th></tr></thead><tbody>
+<tr><td><b>ADD</b></td><td>Addendum</td><td>Control</td><td>Holds the rest of a segment that was cut</td><td><a href="2.14.1.html">§2.14.1</a></td></tr>
+<tr><td><b>BHS</b></td><td>Batch header</td><td>Control</td><td>Starts a batch</td><td><a href="2.14.2.html">§2.14.2</a></td></tr>
+<tr><td><b>BTS</b></td><td>Batch trailer</td><td>Control</td><td>Ends a batch, with counts and totals</td><td><a href="2.14.3.html">§2.14.3</a></td></tr>
+<tr><td><b>DSC</b></td><td>Continuation pointer</td><td>Control</td><td>Says that more will follow, and under which pointer</td><td><a href="2.14.4.html">§2.14.4</a></td></tr>
+<tr><td><b>ERR</b></td><td>Error</td><td>Control</td><td>Describes an error, warning or information</td><td><a href="2.14.5.html">§2.14.5</a></td></tr>
+<tr><td><b>FHS</b></td><td>File header</td><td>Control</td><td>Starts a file of batches</td><td><a href="2.14.6.html">§2.14.6</a></td></tr>
+<tr><td><b>FTS</b></td><td>File trailer</td><td>Control</td><td>Ends the file</td><td><a href="2.14.7.html">§2.14.7</a></td></tr>
+<tr><td><b>MSA</b></td><td>Message acknowledgment</td><td>Control</td><td>Says which message is answered, and the result</td><td><a href="2.14.8.html">§2.14.8</a></td></tr>
+<tr><td><b>MSH</b></td><td>Message header</td><td>Control</td><td>Intent, source, destination and syntax of a message</td><td><a href="2.14.9.html">§2.14.9</a></td></tr>
+<tr><td><b>NTE</b></td><td>Notes and comments</td><td>General Purpose</td><td>Free text about the segment it follows</td><td><a href="2.14.10.html">§2.14.10</a></td></tr>
+<tr><td><b>OVR</b></td><td>Override</td><td>General Purpose</td><td>Asks to bypass a business rule, with the reason</td><td><a href="2.14.11.html">§2.14.11</a></td></tr>
+<tr><td><b>SFT</b></td><td>Software</td><td>General Purpose</td><td>Vendor, product and version of the sending software</td><td><a href="2.14.12.html">§2.14.12</a></td></tr>
+<tr><td><b>SGH</b></td><td>Segment group header</td><td>General Purpose</td><td>Start of a segment group</td><td><a href="2.14.13.html">§2.14.13</a></td></tr>
+<tr><td><b>SGT</b></td><td>Segment group trailer</td><td>General Purpose</td><td>End of a segment group</td><td><a href="2.14.14.html">§2.14.14</a></td></tr>
+<tr><td><b>UAC</b></td><td>User authentication credential</td><td>General Purpose</td><td>Kerberos ticket or SAML assertion of the user</td><td><a href="2.14.15.html">§2.14.15</a></td></tr></tbody></table></div>
+
+<h2 id="place"><span class="n">2 · In a message</span>Where they stand</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 330" role="img" aria-label="Where control segments stand in a result message and in its acknowledgment" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<text x="190" y="24" font-size="13" fill="#12273e" font-weight="700" text-anchor="middle">Message · ORU^R01</text>
+<text x="570" y="24" font-size="13" fill="#12273e" font-weight="700" text-anchor="middle">Reply · ACK^R01</text>
+<rect x="20" y="38" width="340" height="34" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="34" y="60" font-size="13" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">MSH</text>
+<text x="80" y="60" font-size="12" fill="#12273e">who, to whom, what, when</text>
+<rect x="20" y="78" width="340" height="34" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="34" y="100" font-size="13" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">SFT</text>
+<text x="80" y="100" font-size="12" fill="#12273e">which software sent it</text>
+<rect x="20" y="118" width="340" height="34" rx="8" fill="#eef1f5" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="34" y="140" font-size="13" fill="#56677b" font-weight="700" font-family="ui-monospace,Consolas,monospace">PID</text>
+<text x="80" y="140" font-size="12" fill="#12273e">the patient (chapter 3)</text>
+<rect x="20" y="158" width="340" height="34" rx="8" fill="#eef1f5" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="34" y="180" font-size="13" fill="#56677b" font-weight="700" font-family="ui-monospace,Consolas,monospace">OBR</text>
+<text x="80" y="180" font-size="12" fill="#12273e">the test (chapter 7)</text>
+<rect x="20" y="198" width="340" height="34" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/>
+<text x="34" y="220" font-size="13" fill="#a33241" font-weight="700" font-family="ui-monospace,Consolas,monospace">NTE</text>
+<text x="80" y="220" font-size="12" fill="#12273e">comment on the OBR above</text>
+<rect x="20" y="238" width="340" height="34" rx="8" fill="#eef1f5" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="34" y="260" font-size="13" fill="#56677b" font-weight="700" font-family="ui-monospace,Consolas,monospace">OBX</text>
+<text x="80" y="260" font-size="12" fill="#12273e">the result (chapter 7)</text>
+<rect x="20" y="278" width="340" height="34" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/>
+<text x="34" y="300" font-size="13" fill="#a33241" font-weight="700" font-family="ui-monospace,Consolas,monospace">NTE</text>
+<text x="80" y="300" font-size="12" fill="#12273e">comment on the OBX above</text>
+<rect x="420" y="38" width="320" height="34" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="434" y="60" font-size="13" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">MSH</text>
+<text x="480" y="60" font-size="12" fill="#12273e">a new header for the reply</text>
+<rect x="420" y="78" width="320" height="34" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/>
+<text x="434" y="100" font-size="13" fill="#146849" font-weight="700" font-family="ui-monospace,Consolas,monospace">MSA</text>
+<text x="480" y="100" font-size="12" fill="#12273e">code + ID of the message answered</text>
+<rect x="420" y="118" width="320" height="34" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="434" y="140" font-size="13" fill="#146849" font-weight="700" font-family="ui-monospace,Consolas,monospace">ERR</text>
+<text x="480" y="140" font-size="12" fill="#12273e">only if there is something to report</text>
+<rect x="420" y="196" width="320" height="102" rx="8" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="434" y="220" font-size="12.5" fill="#12273e" font-weight="700">Not shown here</text>
+<text x="434" y="240" font-size="11.5" fill="#12273e">UAC: after MSH and SFT, when the receiver</text>
+<text x="434" y="256" font-size="11.5" fill="#12273e">must know the user</text>
+<text x="434" y="276" font-size="11.5" fill="#12273e">FHS, BHS, BTS, FTS: outside the messages</text>
+<text x="434" y="292" font-size="11.5" fill="#12273e">ADD, DSC: only when something is split</text>
+</svg></div><figcaption>Figure 2 · Control segments (coloured) around the clinical content (grey) in a result message, and in the reply to it.</figcaption></figure>
+<p>The laboratory of City Hospital sends a glucose result. The control segments wrap the clinical content:</p>
+<div class="msg"><div class="cap">ORU^R01 with MSH, SFT and two NTE segments</div><pre><code><span class="k">MSH</span>|^~\&amp;#|LAB|CITYHOSP|EHR|CITYHOSP|20270104091500||ORU^R01^ORU_R01|<span class="m">LAB-5001</span>|P|2.8
+<span class="k">SFT</span>|City Lab Systems|8.2|LabLink|LL-82-4471
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">OBR</span>|1||L-7781^LAB|GLU^Glucose^99LAB
+<span class="k">NTE</span>|1|L|Sample slightly hemolyzed
+<span class="s">OBX</span>|1|NM|GLU^Glucose^99LAB||182|mg/dL|70-99|H|||F
+<span class="k">NTE</span>|1|L|Repeated and confirmed</code></pre></div>
+<div class="msg"><div class="cap">The reply: a new MSH and an MSA</div><pre><code><span class="k">MSH</span>|^~\&amp;#|EHR|CITYHOSP|LAB|CITYHOSP|20270104091501||ACK^R01^ACK|EHR-9001|P|2.8
+<span class="k">MSA</span>|AA|<span class="m">LAB-5001</span></code></pre></div>
+<p>The same segment <code>NTE</code> appears twice with different meanings: a comment belongs to the segment it follows. <code>MSA-2</code> repeats <code>MSH-10</code> of the result message, so the laboratory knows which message was accepted.</p>
+<div class="callout"><strong>ADD and DSC are missing from the grammars</strong><p>Message definitions in the other chapters do not show ADD and DSC, because their presence depends on the context (<a href="2.12.2.html">§2.12.2</a>). They can still turn up in any message that had to be split.</p></div>
+
+<h2 id="read"><span class="n">3 · Skill</span>How to read an attribute table</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 262" role="img" aria-label="One row of an attribute table, for the field ERR-6, with every column explained" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="20" width="47" height="28" rx="4" fill="#12273e" stroke="#12273e" stroke-width="1.4"/>
+<text x="37.5" y="39" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">SEQ</text>
+<rect x="14" y="50" width="47" height="32" rx="4" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="37.5" y="71" font-size="12.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">6</text>
+<rect x="64" y="20" width="47" height="28" rx="4" fill="#12273e" stroke="#12273e" stroke-width="1.4"/>
+<text x="87.5" y="39" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">LEN</text>
+<rect x="64" y="50" width="47" height="32" rx="4" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="87.5" y="71" font-size="12.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace"></text>
+<rect x="114" y="20" width="59" height="28" rx="4" fill="#12273e" stroke="#12273e" stroke-width="1.4"/>
+<text x="143.5" y="39" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">C.LEN</text>
+<rect x="114" y="50" width="59" height="32" rx="4" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="143.5" y="71" font-size="12.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">80#</text>
+<rect x="176" y="20" width="43" height="28" rx="4" fill="#12273e" stroke="#12273e" stroke-width="1.4"/>
+<text x="197.5" y="39" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">DT</text>
+<rect x="176" y="50" width="43" height="32" rx="4" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="197.5" y="71" font-size="12.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">ST</text>
+<rect x="222" y="20" width="47" height="28" rx="4" fill="#12273e" stroke="#12273e" stroke-width="1.4"/>
+<text x="245.5" y="39" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">OPT</text>
+<rect x="222" y="50" width="47" height="32" rx="4" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="245.5" y="71" font-size="12.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">O</text>
+<rect x="272" y="20" width="59" height="28" rx="4" fill="#12273e" stroke="#12273e" stroke-width="1.4"/>
+<text x="301.5" y="39" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">RP/#</text>
+<rect x="272" y="50" width="59" height="32" rx="4" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="301.5" y="71" font-size="12.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">Y/10</text>
+<rect x="334" y="20" width="53" height="28" rx="4" fill="#12273e" stroke="#12273e" stroke-width="1.4"/>
+<text x="360.5" y="39" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">TBL#</text>
+<rect x="334" y="50" width="53" height="32" rx="4" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="360.5" y="71" font-size="12.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace"></text>
+<rect x="390" y="20" width="67" height="28" rx="4" fill="#12273e" stroke="#12273e" stroke-width="1.4"/>
+<text x="423.5" y="39" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">ITEM#</text>
+<rect x="390" y="50" width="67" height="32" rx="4" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="423.5" y="71" font-size="12.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">01816</text>
+<rect x="460" y="20" width="259" height="28" rx="4" fill="#12273e" stroke="#12273e" stroke-width="1.4"/>
+<text x="589.5" y="39" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">ELEMENT NAME</text>
+<rect x="460" y="50" width="259" height="32" rx="4" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="589.5" y="71" font-size="12.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">Application Error Parameter</text>
+<rect x="20" y="105" width="58" height="24" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="49" y="122" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">SEQ</text>
+<text x="88" y="122" font-size="12" fill="#12273e">field number: ERR-6</text>
+<rect x="20" y="139" width="58" height="24" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="49" y="156" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">LEN</text>
+<text x="88" y="156" font-size="12" fill="#12273e">empty: no fixed length</text>
+<rect x="20" y="173" width="58" height="24" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="49" y="190" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">C.LEN</text>
+<text x="88" y="190" font-size="12" fill="#12273e">store at least 80 characters; # = truncation allowed</text>
+<rect x="20" y="207" width="58" height="24" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="49" y="224" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">DT</text>
+<text x="88" y="224" font-size="12" fill="#12273e">data type: string data</text>
+<rect x="400" y="105" width="58" height="24" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="429" y="122" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">OPT</text>
+<text x="468" y="122" font-size="12" fill="#12273e">optional</text>
+<rect x="400" y="139" width="58" height="24" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="429" y="156" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">RP/#</text>
+<text x="468" y="156" font-size="12" fill="#12273e">may repeat, at most 10 times</text>
+<rect x="400" y="173" width="58" height="24" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="429" y="190" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">TBL#</text>
+<text x="468" y="190" font-size="12" fill="#12273e">empty: no code table</text>
+<rect x="400" y="207" width="58" height="24" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="429" y="224" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">ITEM#</text>
+<text x="468" y="224" font-size="12" fill="#12273e">number in the data dictionary</text>
+</svg></div><figcaption>Figure 3 · Reading one row of an attribute table: ERR-6. Every segment page uses the same nine columns.</figcaption></figure>
+<div class="table-scroll"><table><thead><tr><th>Column</th><th>Question it answers</th><th>What you find there</th></tr></thead><tbody>
+<tr><td><b>SEQ</b></td><td>Which field?</td><td>The position, counted by field separators</td></tr>
+<tr><td><b>LEN</b></td><td>Is there a fixed limit?</td><td>Normative length, such as <code>2..2</code> or <code>1..199</code>; only for primitive data types</td></tr>
+<tr><td><b>C.LEN</b></td><td>How much must I be able to store?</td><td>Conformance length. <code>=</code> never truncate, <code>#</code> truncation as the data type defines</td></tr>
+<tr><td><b>DT</b></td><td>What kind of value?</td><td>Data type from chapter 2A</td></tr>
+<tr><td><b>OPT</b></td><td>Must it be there?</td><td>In these segments only <code>R</code>, <code>O</code> and <code>W</code> occur</td></tr>
+<tr><td><b>RP/#</b></td><td>May it repeat?</td><td>Empty = no, <code>Y</code> = yes, <code>Y/10</code> = at most 10 times</td></tr>
+<tr><td><b>TBL#</b></td><td>Which codes?</td><td>Number of the code table in chapter 2C</td></tr>
+<tr><td><b>ITEM#</b></td><td>Which data element?</td><td>Unique number of the element</td></tr></tbody></table></div>
+<p>The background is in <a href="2.5.3.html">§2.5.3</a> (fields) and <a href="2.5.5.html">§2.5.5</a> (lengths).</p>
+
+<h2 id="required"><span class="n">4 · For the exam</span>The required fields of all 15 segments</h2>
+<p>Few fields here are required, so they are worth learning. Every other field is optional or withdrawn.</p>
+<div class="table-scroll"><table><thead><tr><th>Segment</th><th>Required fields</th></tr></thead><tbody>
+<tr><td>MSH</td><td><b>1</b> separator, <b>2</b> encoding characters, <b>7</b> date/time, <b>9</b> message type, <b>10</b> control ID, <b>11</b> processing ID, <b>12</b> version</td></tr>
+<tr><td>MSA</td><td><b>1</b> acknowledgment code, <b>2</b> message control ID</td></tr>
+<tr><td>ERR</td><td><b>3</b> HL7 error code, <b>4</b> severity</td></tr>
+<tr><td>BHS and FHS</td><td><b>1</b> separator, <b>2</b> encoding characters</td></tr>
+<tr><td>SFT</td><td><b>1</b> vendor, <b>2</b> version, <b>3</b> product name, <b>4</b> binary ID</td></tr>
+<tr><td>SGH and SGT</td><td><b>1</b> set ID</td></tr>
+<tr><td>UAC</td><td><b>1</b> credential type, <b>2</b> credential</td></tr>
+<tr><td>ADD, BTS, DSC, FTS, NTE, OVR</td><td>none</td></tr></tbody></table></div>
+<p><b>Withdrawn</b> fields: <code>ERR-1</code>, <code>MSA-3</code>, <code>MSA-5</code> and <code>MSA-6</code>. Their positions stay, so the numbers of the other fields do not change.</p>
+<div class="callout amber"><strong>Two slips in this section</strong><p>The figure of segment categories points to section 2.14.10.5 for <b>OVR</b>. That is NTE-5; OVR is in <b>2.14.11</b>. The note about encoding rules still says “HL7 Version 2.3”, a leftover from an older edition.</p></div>
+
+<h2 id="traps"><span class="n">5 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“MSH is defined in chapter 3, because ADT messages use it.”</strong> No. MSH and the other control segments are defined in chapter 2, §2.14.</li>
+<li><strong>“NTE is a Control segment.”</strong> No. The figure lists NTE, OVR, SFT, SGH, SGT and UAC as <b>General Purpose</b>.</li>
+<li><strong>“ERR-1 and MSA-3 describe the error.”</strong> Not any more. Both are withdrawn. Use the other ERR fields.</li>
+<li><strong>“If a message definition does not show DSC, the message cannot contain it.”</strong> No. ADD and DSC are left out of the grammars because their presence is context sensitive.</li>
+<li><strong>“SFT is optional, so all its fields are optional.”</strong> No. The segment is optional in the messages shown here, but once it is sent, SFT-1 to SFT-4 are required.</li></ul>
+
+<h2 id="quiz"><span class="n">6 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which segments form a batch file, in order?</summary><p>FHS, BHS, the messages, BTS, FTS.</p></details>
+<details><summary>Which four fields of these segments are withdrawn?</summary><p>ERR-1, MSA-3, MSA-5 and MSA-6.</p></details>
+<details><summary>Which two categories does the standard use?</summary><p>Control and General Purpose.</p></details>
+<details><summary>What does Y/10 in the RP/# column mean?</summary><p>The field may repeat, at most 10 times.</p></details>
+<details><summary>Which MSH fields are required?</summary><p>1, 2, 7, 9, 10, 11 and 12.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>15 segments:</strong> 9 Control (ADD to MSH), 6 General Purpose (NTE to UAC).</li><li><strong>Reply:</strong> MSA says what happened, ERR says why.</li><li><strong>Batch:</strong> FHS and FTS around the file, BHS and BTS around each batch.</li><li><strong>Too long:</strong> ADD for a segment, DSC for a message.</li><li><strong>Required in MSH:</strong> 1, 2, 7, 9, 10, 11, 12.</li><li><strong>Withdrawn:</strong> ERR-1, MSA-3, MSA-5, MSA-6.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading102">HL7 v2.8 §2.14</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="button" href="2.14.1.html">Next: 2.14.1</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14</div></footer>
+</body>
+</html>

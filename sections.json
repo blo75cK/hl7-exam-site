@@ -579,25 +579,25 @@
     "number": "2.14",
     "title": "Message control segments",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading102",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.1",
     "title": "ADD - addendum segment",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading103",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.1.0",
     "title": "ADD field definition",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading104",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.1.1",
     "title": "ADD-1 Addendum Continuation Pointer (ST) 00066",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading105",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.2",

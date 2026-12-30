@@ -1,1 +1,120 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.1.1 · ADD-1 Addendum Continuation Pointer (ST) 00066 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.1.1</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.1.1</div><h1>ADD-1 Addendum Continuation Pointer (ST) 00066</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading105">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.1.1 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.1.1</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.1.1: ADD-1 Addendum Continuation Pointer (ST) 00066, with diagrams and examples.">
+<title>2.14.1.1 · ADD-1 Addendum Continuation Pointer (ST) 00066 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.1.1</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.1.0.html">2.14.1.0 · ADD field definition</a><a href="2.14.1.1.html" aria-current="page">2.14.1.1 · ADD-1 Addendum Continuation Pointer (ST) 00066</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.1.1 · Detailed explanation</div>
+<h1>ADD-1 Addendum Continuation Pointer (ST) 00066</h1>
+<p class="lead">ADD-1 to ADD-n hold the remaining characters of the segment that was cut, field by field.</p>
+<div class="summary">The content of ADD is the <b>remainder of the segment being continued</b>. When ADD closes a fragment, directly before DSC, it has <b>no fields</b> and is only a marker. When ADD opens the continuation message, its fields <b>1-n</b> hold the rest. <b>ADD-1 continues the field in which the cut was made</b>, and the following fields keep their order. The first <code>|</code> after ADD is not part of the value.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#facts">The field in the table</a></li><li><a href="#count">Which original field is ADD-n?</a></li><li><a href="#join">Join characters, not fields</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="facts"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>ADD-1 to ADD-n</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>ST</b> · string data</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No, but there can be many of these fields</td></tr>
+<tr><td>Item number</td><td><code>00066</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>The field defines the continuation of the prior segment in a continuation message. If ADD is sent <b>after the segment being continued</b>, it contains no fields and is only a marker that the segment goes on in a subsequent message. The numbers 1-N mean the remaining fields of that segment. They are present only when ADD is sent with a continuation message.</p></div>
+
+<h2 id="count"><span class="n">2 · Counting</span>Which original field is ADD-n?</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 300" role="img" aria-label="The fields of the cut OBX segment and the fields of ADD that continue them: ADD-1 continues OBX-5, ADD-2 is OBX-6, ADD-7 is OBX-11" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z6b0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker></defs>
+<text x="14" y="24" font-size="12" fill="#56677b" font-weight="700">Fragment 1</text>
+<rect x="14" y="50" width="39.2" height="34" rx="5" fill="#12273e" stroke="#12273e" stroke-width="1.2"/>
+<text x="33.6" y="71.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">OBX</text>
+<rect x="56.2" y="50" width="34" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="73.2" y="71.5" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">1</text>
+<text x="73.2" y="43" font-size="11" fill="#56677b" text-anchor="middle">1</text>
+<rect x="93.2" y="50" width="34" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="110.2" y="71.5" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">FT</text>
+<text x="110.2" y="43" font-size="11" fill="#56677b" text-anchor="middle">2</text>
+<rect x="130.2" y="50" width="39.2" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="149.9" y="71.5" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">RPT</text>
+<text x="149.9" y="43" font-size="11" fill="#56677b" text-anchor="middle">3</text>
+<rect x="172.5" y="50" width="34" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="189.5" y="71.5" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace"></text>
+<text x="189.5" y="43" font-size="11" fill="#56677b" text-anchor="middle">4</text>
+<rect x="209.5" y="50" width="264.0" height="34" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="2"/>
+<text x="341.5" y="71.5" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">The biopsy shows no sign of mali</text>
+<text x="341.5" y="43" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">5</text>
+<text x="14" y="138" font-size="12" fill="#56677b" font-weight="700">Fragment 2</text>
+<rect x="14" y="168" width="39.2" height="34" rx="5" fill="#12273e" stroke="#12273e" stroke-width="1.2"/>
+<text x="33.6" y="189.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">ADD</text>
+<rect x="56.2" y="168" width="70.2" height="34" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="2"/>
+<text x="91.4" y="189.5" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">gnancy.</text>
+<text x="91.4" y="161" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">ADD-1</text>
+<rect x="129.5" y="168" width="41.0" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="150.0" y="189.5" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace"></text>
+<text x="150.0" y="161" font-size="11" fill="#56677b" text-anchor="middle">ADD-2</text>
+<rect x="173.5" y="168" width="41.0" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="194.0" y="189.5" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace"></text>
+<text x="194.0" y="161" font-size="11" fill="#56677b" text-anchor="middle">ADD-3</text>
+<rect x="217.5" y="168" width="41.0" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="238.0" y="189.5" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace"></text>
+<text x="238.0" y="161" font-size="11" fill="#56677b" text-anchor="middle">ADD-4</text>
+<rect x="261.5" y="168" width="41.0" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="282.0" y="189.5" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace"></text>
+<text x="282.0" y="161" font-size="11" fill="#56677b" text-anchor="middle">ADD-5</text>
+<rect x="305.5" y="168" width="41.0" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="326.0" y="189.5" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace"></text>
+<text x="326.0" y="161" font-size="11" fill="#56677b" text-anchor="middle">ADD-6</text>
+<rect x="349.5" y="168" width="41.0" height="34" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="2"/>
+<text x="370.0" y="189.5" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">F</text>
+<text x="370.0" y="161" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">ADD-7</text>
+<path d="M341.5,88 V124 H91.4 V148" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z6b0)"/>
+<text x="91.4" y="222" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">OBX-5</text>
+<text x="150.0" y="222" font-size="11" fill="#56677b" text-anchor="middle">OBX-6</text>
+<text x="194.0" y="222" font-size="11" fill="#56677b" text-anchor="middle">OBX-7</text>
+<text x="238.0" y="222" font-size="11" fill="#56677b" text-anchor="middle">OBX-8</text>
+<text x="282.0" y="222" font-size="11" fill="#56677b" text-anchor="middle">OBX-9</text>
+<text x="326.0" y="222" font-size="11" fill="#56677b" text-anchor="middle">OBX-10</text>
+<text x="370.0" y="222" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">OBX-11</text>
+<rect x="14" y="242" width="732" height="42" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="34" y="268" font-size="12.5" fill="#145bb0" font-weight="700">original field = field that was cut + ADD number − 1</text>
+<text x="726" y="268" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="end">ADD-7:  5 + 7 − 1 = OBX-11</text>
+</svg></div><figcaption>Figure 1 · Which field is which. The cut was made inside OBX-5, so ADD-1 is the end of OBX-5 and every later number is shifted by 4.</figcaption></figure>
+<p>The sample in <a href="2.17.4.html">§2.17.4</a> uses the same arithmetic: if <code>OBX-5</code> is continued, its rest is in <code>ADD-1</code>, and <code>OBX-13</code> is in <code>ADD-9</code>, because 5 + 9 − 1 = 13.</p>
+
+<h2 id="join"><span class="n">3 · Joining</span>Join characters, not fields</h2>
+<p>The receiver drops <code>ADD|</code> and glues the remaining characters to the end of the cut segment.</p>
+<div class="table-scroll"><table><thead><tr><th>Cut segment ends with</th><th>ADD contains</th><th>Joined</th></tr></thead><tbody>
+<tr><td><code>…of mali</code></td><td><code>ADD|gnancy.||||||F</code></td><td><code>…of malignancy.||||||F</code></td></tr>
+<tr><td><code>C|34</code></td><td><code>ADD|5|678|</code></td><td><code>C|345|678|</code></td></tr>
+<tr><td><code>C|345|678|</code></td><td><code>ADD|90</code></td><td><code>C|345|678|90</code></td></tr></tbody></table></div>
+<p>Rows 2 and 3 are the example of <a href="2.10.2.0.html">§2.10.2.0</a>, one ADD after the other. The first <code>|</code> of every ADD is <b>not</b> part of the value. The last <code>|</code> in <code>ADD|5|678|</code> <b>is</b>.</p>
+<div class="callout amber"><strong>Do not add a trailing separator</strong><p>A <code>|</code> after the last field of ADD says that this field is complete. If the field continues in yet another message, leave the separator out.</p></div>
+
+<h2 id="traps"><span class="n">4 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“ADD-1 is always field 1 of the original segment.”</strong> No. It is the field in which the cut was made.</li>
+<li><strong>“The first | after ADD belongs to the data.”</strong> No. Only later separators do.</li>
+<li><strong>“ADD always contains the rest of the data.”</strong> No. An ADD that closes a fragment is empty.</li>
+<li><strong>“A trailing | in ADD does no harm.”</strong> It does. It ends the field that is being continued.</li></ul>
+
+<h2 id="quiz"><span class="n">5 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>An NTE is cut in NTE-3. Where is the rest?</summary><p>In ADD-1 of the continuation message.</p></details>
+<details><summary>OBX-5 was cut. Which ADD field is OBX-8?</summary><p>ADD-4, because 5 + 4 − 1 = 8.</p></details>
+<details><summary>Segment <code>Q|12</code> is followed by <code>ADD|3|4</code>. What is the result?</summary><p><code>Q|123|4</code></p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Closing ADD:</strong> no fields, only a marker.</li><li><strong>Opening ADD:</strong> ADD-1 = end of the cut field.</li><li><strong>Number:</strong> cut field + ADD number − 1.</li><li><strong>First |</strong> is not data, a trailing | is.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading105">HL7 v2.8 §2.14.1.1</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.1.0.html">Previous: 2.14.1.0</a><a class="button" href="2.14.2.html">Next: 2.14.2</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.1.1</div></footer>
+</body>
+</html>
