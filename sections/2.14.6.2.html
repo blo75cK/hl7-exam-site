@@ -1,1 +1,74 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.6.2 · FHS-2 File Encoding Characters (ST) 00068 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.6.2</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.6.2</div><h1>FHS-2 File Encoding Characters (ST) 00068</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading148">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.6.2 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.6.2</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.6.2: FHS-2 File Encoding Characters (ST) 00068, with diagrams and examples.">
+<title>2.14.6.2 · FHS-2 File Encoding Characters (ST) 00068 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.6.2</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.6.0.html">2.14.6.0 · FHS field definitions</a><a href="2.14.6.1.html">2.14.6.1 · FHS-1 File Field Separator (ST) 00067</a><a href="2.14.6.2.html" aria-current="page">2.14.6.2 · FHS-2 File Encoding Characters (ST) 00068</a><a href="2.14.6.3.html">2.14.6.3 · FHS-3 File Sending Application (HD) 00069</a><a href="2.14.6.4.html">2.14.6.4 · FHS-4 File Sending Facility (HD) 00070</a><a href="2.14.6.5.html">2.14.6.5 · FHS-5 File Receiving Application (HD) 00071</a><a href="2.14.6.6.html">2.14.6.6 · FHS-6 File Receiving Facility (HD) 00072</a><a href="2.14.6.7.html">2.14.6.7 · FHS-7 File Creation Date/Time (DTM) 00073</a><a href="2.14.6.8.html">2.14.6.8 · FHS-8 File Security (ST) 00074</a><a href="2.14.6.9.html">2.14.6.9 · FHS-9 File Name/ID (ST) 00075</a><a href="2.14.6.10.html">2.14.6.10 · FHS-10 File Header Comment (ST) 00076</a><a href="2.14.6.11.html">2.14.6.11 · FHS-11 File Control ID (ST) 00077</a><a href="2.14.6.12.html">2.14.6.12 · FHS-12 Reference File Control ID (ST) 00078</a><a href="2.14.6.13.html">2.14.6.13 · FHS-13 File Sending Network Address (HD) 02269</a><a href="2.14.6.14.html">2.14.6.14 · FHS-14 File Receiving Network Address (HD) 02270</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.6.2 · Detailed explanation</div>
+<h1>FHS-2 File Encoding Characters (ST) 00068</h1>
+<p class="lead">FHS-2 lists the other special characters, in the same fixed order as MSH-2.</p>
+<div class="summary"><b>FHS-2</b> has the <b>same definition as MSH-2</b>: <b>component</b>, <b>repetition</b>, <b>escape</b>, <b>subcomponent</b> and <b>truncation</b> character, recommended value <b><code>^~\&amp;#</code></b>. It is <b>required</b>, with <b>4 to 5</b> characters.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">What the characters do in FHS itself</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>FHS-2</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>ST</b> · string data</td></tr>
+<tr><td>Use</td><td><b>R</b> · required</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td><code>4..5</code>: 4 to 5 characters</td></tr>
+<tr><td>Item number</td><td><code>00068</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>This field has the same definition as the corresponding field in the MSH segment.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 178" role="img" aria-label="Field 2 in the message, the batch and the file header" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="12" width="732" height="38" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="30" y="37" font-size="13" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">MSH-2</text>
+<text x="110" y="37" font-size="12" fill="#56677b">message</text>
+<text x="190" y="37" font-size="12.5" fill="#12273e">Encoding Characters</text>
+<text x="728" y="37" font-size="12.5" fill="#12273e" font-weight="700" text-anchor="end" font-family="ui-monospace,Consolas,monospace">^~\&amp;#</text>
+<rect x="14" y="58" width="732" height="38" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="30" y="83" font-size="13" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">BHS-2</text>
+<text x="110" y="83" font-size="12" fill="#56677b">batch</text>
+<text x="190" y="83" font-size="12.5" fill="#12273e">Batch Encoding Characters</text>
+<text x="728" y="83" font-size="12.5" fill="#12273e" font-weight="700" text-anchor="end" font-family="ui-monospace,Consolas,monospace">^~\&amp;#</text>
+<rect x="14" y="104" width="732" height="38" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="2"/>
+<text x="30" y="129" font-size="13" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">FHS-2</text>
+<text x="110" y="129" font-size="12" fill="#56677b">file</text>
+<text x="190" y="129" font-size="12.5" fill="#12273e">File Encoding Characters</text>
+<text x="728" y="129" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="end" font-family="ui-monospace,Consolas,monospace">^~\&amp;#</text>
+<text x="14" y="168" font-size="12" fill="#56677b">component ^ · repetition ~ · escape \ · subcomponent &amp; · truncation #</text>
+</svg></div><figcaption>Figure 1 · The same field in all three header segments, with the same recommended value.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>What the characters do in FHS itself</h2>
+<p>In a file header they are rarely needed. The HD fields use the component separator:</p>
+<div class="msg"><div class="cap">The component separator ^ from FHS-2 at work in FHS-3</div><pre><code><span class="s">FHS</span>|<span class="k">^~\&amp;#</span>|LAB<span class="m">^</span>2.16.840.1.113883.19.4.7<span class="m">^</span>ISO|CITYLAB|BILLING|CITYHOSP|20261209010500||charges_20261208.hl7||F-20261208</code></pre></div>
+<p>If the comment in FHS-10 contains one of the special characters, it must be escaped, for example <code>\T\</code> for <code>&amp;</code>.</p>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“FHS-2 is optional, because each MSH repeats it.”</strong> No. It is required in FHS.</li>
+<li><strong>“FHS-2 starts with the field separator.”</strong> No. That one is FHS-1.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>What is the fourth character?</summary><p>The subcomponent separator, <code>&amp;</code>.</p></details>
+<details><summary>Which lengths are allowed?</summary><p>4 or 5 characters.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>FHS-2</strong> as MSH-2: <code>^~\&amp;#</code>.</li><li><strong>Required,</strong> 4..5.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading148">HL7 v2.8 §2.14.6.2</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.6.1.html">Previous: 2.14.6.1</a><a class="button" href="2.14.6.3.html">Next: 2.14.6.3</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.6.2</div></footer>
+</body>
+</html>

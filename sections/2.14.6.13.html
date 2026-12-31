@@ -1,1 +1,69 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.6.13 · FHS-13 File Sending Network Address (HD) 02269 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.6.13</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.6.13</div><h1>FHS-13 File Sending Network Address (HD) 02269</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading159">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.6.13 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.6.13</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.6.13: FHS-13 File Sending Network Address (HD) 02269, with diagrams and examples.">
+<title>2.14.6.13 · FHS-13 File Sending Network Address (HD) 02269 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.6.13</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.6.0.html">2.14.6.0 · FHS field definitions</a><a href="2.14.6.1.html">2.14.6.1 · FHS-1 File Field Separator (ST) 00067</a><a href="2.14.6.2.html">2.14.6.2 · FHS-2 File Encoding Characters (ST) 00068</a><a href="2.14.6.3.html">2.14.6.3 · FHS-3 File Sending Application (HD) 00069</a><a href="2.14.6.4.html">2.14.6.4 · FHS-4 File Sending Facility (HD) 00070</a><a href="2.14.6.5.html">2.14.6.5 · FHS-5 File Receiving Application (HD) 00071</a><a href="2.14.6.6.html">2.14.6.6 · FHS-6 File Receiving Facility (HD) 00072</a><a href="2.14.6.7.html">2.14.6.7 · FHS-7 File Creation Date/Time (DTM) 00073</a><a href="2.14.6.8.html">2.14.6.8 · FHS-8 File Security (ST) 00074</a><a href="2.14.6.9.html">2.14.6.9 · FHS-9 File Name/ID (ST) 00075</a><a href="2.14.6.10.html">2.14.6.10 · FHS-10 File Header Comment (ST) 00076</a><a href="2.14.6.11.html">2.14.6.11 · FHS-11 File Control ID (ST) 00077</a><a href="2.14.6.12.html">2.14.6.12 · FHS-12 Reference File Control ID (ST) 00078</a><a href="2.14.6.13.html" aria-current="page">2.14.6.13 · FHS-13 File Sending Network Address (HD) 02269</a><a href="2.14.6.14.html">2.14.6.14 · FHS-14 File Receiving Network Address (HD) 02270</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.6.13 · Detailed explanation</div>
+<h1>FHS-13 File Sending Network Address (HD) 02269</h1>
+<p class="lead">FHS-13 is the network address from which the file was sent.</p>
+<div class="summary"><b>FHS-13</b> is an <b>identifier of the network location</b> the file was transmitted <b>from</b>. It is identified by an <b>OID</b> or a <b>text string</b> such as a <b>URI</b>. Data type <b>HD</b>, <b>optional</b>. The text refers to a W3C/IETF report (RFC 3305) that explains the terms <b>URI, URL and URN</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">A file from a file server</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>FHS-13</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>HD</b> · hierarchic designator</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td>none stated in this table</td></tr>
+<tr><td>Item number</td><td><code>02269</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>Identifier of the network location the message was transmitted from. Identified by an OID or text string (e.g., URI). The reader is referred to the report of the Joint W3C/IETF URI Planning Interest Group on URIs, URLs and URNs (RFC 3305).</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 162" role="img" aria-label="The sending network address of a file is a host name in component 2 with the type DNS in component 3" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="170" y="42" width="34" height="42" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="187.0" y="67.5" font-size="14" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace"></text>
+<text x="187.0" y="35" font-size="11" fill="#56677b" text-anchor="middle">1</text>
+<rect x="207" y="42" width="198.3" height="42" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="2"/>
+<text x="306.1" y="67.5" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">sftp1.citylab.example</text>
+<text x="306.1" y="35" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">2 · Universal ID</text>
+<rect x="408.3" y="42" width="60.8" height="42" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="2"/>
+<text x="438.7" y="67.5" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">DNS</text>
+<text x="438.7" y="35" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">3 · Type</text>
+<text x="380" y="122" font-size="12.5" fill="#12273e" text-anchor="middle">an OID would have the type ISO, a URI the type URI</text>
+<text x="380" y="146" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">FHS-13 = where the file was sent from</text>
+</svg></div><figcaption>Figure 1 · The address in an HD: value in component 2, kind in component 3.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>A file from a file server</h2>
+<div class="msg"><div class="cap">The address of the server on which the file was made available</div><pre><code><span class="s">FHS</span>|^~\&amp;#|LAB|CITYLAB|BILLING|CITYHOSP|20261209010500||charges_20261208.hl7||F-20261208||<span class="k">^sftp1.citylab.example^DNS</span></code></pre></div>
+<div class="callout amber"><strong>A sentence is missing here</strong><p>MSH-24, BHS-13 and FHS-14 say that the address should be filled <b>only if the underlying communication protocol does not support</b> the identification of network locations. The text of FHS-13 does not contain this sentence. It is reasonable to treat FHS-13 like its three relatives.</p></div>
+<p>Files are often stored for a long time, and later nobody remembers the connection they came through. That is a good reason to agree on using this field for files.</p>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“FHS-13 is the folder path of the file.”</strong> It is an identifier of the network location. A URI can include a path, but the field is about the location in the network.</li>
+<li><strong>“URI and URL are two unrelated things.”</strong> No. A URL is a kind of URI. The cited report explains how the terms are used.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>In which two forms can the location be identified?</summary><p>By an OID or by a text string such as a URI.</p></details>
+<details><summary>Which field is the counterpart in BHS?</summary><p>BHS-13.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>FHS-13</strong> = from which network address, HD.</li><li><strong>OID or text string,</strong> for example a URI.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading159">HL7 v2.8 §2.14.6.13</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.6.12.html">Previous: 2.14.6.12</a><a class="button" href="2.14.6.14.html">Next: 2.14.6.14</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.6.13</div></footer>
+</body>
+</html>

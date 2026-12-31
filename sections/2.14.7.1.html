@@ -1,1 +1,77 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.7.1 · FTS-1 File Batch Count (NM) 00079 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.7.1</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.7.1</div><h1>FTS-1 File Batch Count (NM) 00079</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading163">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.7.1 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.7.1</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.7.1: FTS-1 File Batch Count (NM) 00079, with diagrams and examples.">
+<title>2.14.7.1 · FTS-1 File Batch Count (NM) 00079 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.7.1</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.7.0.html">2.14.7.0 · FTS field definitions</a><a href="2.14.7.1.html" aria-current="page">2.14.7.1 · FTS-1 File Batch Count (NM) 00079</a><a href="2.14.7.2.html">2.14.7.2 · FTS-2 File Trailer Comment (ST) 00080</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.7.1 · Detailed explanation</div>
+<h1>FTS-1 File Batch Count (NM) 00079</h1>
+<p class="lead">FTS-1 is the number of batches in the file.</p>
+<div class="summary"><b>FTS-1</b> contains the <b>number of batches</b> contained in this file. It is an <b>optional NM</b> with conformance length <b>10#</b>. Compare it with <b>BTS-1</b>, which counts the <b>messages</b> of one batch.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#check">Checking a file</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>FTS-1</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>NM</b> · numeric</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td><code>10#</code>: applications must store at least 10 characters; truncation follows the rules of the data type</td></tr>
+<tr><td>Item number</td><td><code>00079</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>This field contains the number of batches contained in this file.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 166" role="img" aria-label="Three BHS segments between FHS and FTS give the count 3" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="46" width="60" height="38" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/><text x="44.0" y="69.3" font-size="12" fill="#6940a5" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">FHS</text>
+<rect x="81" y="46" width="60" height="38" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="111.0" y="69.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">BHS</text>
+<text x="111" y="34" font-size="15" fill="#145bb0" font-weight="700" text-anchor="middle">1</text>
+<rect x="148" y="46" width="60" height="38" rx="8" fill="#eef1f5" stroke="#9fb1c4" stroke-width="1.4"/><text x="178.0" y="69.3" font-size="12" fill="#56677b" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">…</text>
+<rect x="215" y="46" width="60" height="38" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="245.0" y="69.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">BTS</text>
+<rect x="282" y="46" width="60" height="38" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="312.0" y="69.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">BHS</text>
+<text x="312" y="34" font-size="15" fill="#145bb0" font-weight="700" text-anchor="middle">2</text>
+<rect x="349" y="46" width="60" height="38" rx="8" fill="#eef1f5" stroke="#9fb1c4" stroke-width="1.4"/><text x="379.0" y="69.3" font-size="12" fill="#56677b" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">…</text>
+<rect x="416" y="46" width="60" height="38" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="446.0" y="69.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">BTS</text>
+<rect x="483" y="46" width="60" height="38" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="513.0" y="69.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">BHS</text>
+<text x="513" y="34" font-size="15" fill="#145bb0" font-weight="700" text-anchor="middle">3</text>
+<rect x="550" y="46" width="60" height="38" rx="8" fill="#eef1f5" stroke="#9fb1c4" stroke-width="1.4"/><text x="580.0" y="69.3" font-size="12" fill="#56677b" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">…</text>
+<rect x="617" y="46" width="60" height="38" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="647.0" y="69.3" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">BTS</text>
+<rect x="684" y="46" width="60" height="38" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/><text x="714.0" y="69.3" font-size="12" fill="#6940a5" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">FTS</text>
+<rect x="260" y="108" width="240" height="42" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<text x="380" y="135" font-size="15" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">FTS|<tspan fill="#6940a5" font-weight="700">3</tspan></text>
+</svg></div><figcaption>Figure 1 · Count the batches between FHS and FTS. The messages do not matter.</figcaption></figure>
+
+<h2 id="check"><span class="n">2 · Use</span>Checking a file</h2>
+<div class="msg"><div class="cap">Two batches were announced</div><pre><code><span class="s">FTS</span>|<span class="k">2</span></code></pre></div>
+<div class="table-scroll"><table><thead><tr><th>The receiver found</th><th>FTS-1</th><th>Conclusion</th></tr></thead><tbody>
+<tr><td>2 batches</td><td>2</td><td>complete</td></tr>
+<tr><td>1 batch</td><td>2</td><td>a batch is missing: do not process the file, ask the sender</td></tr>
+<tr><td>no FTS</td><td></td><td>the file was cut off, or the partner does not send FTS</td></tr></tbody></table></div>
+<p>The reaction is not prescribed. Partners should write it into their agreement.</p>
+<p>If a file has no BHS and BTS, all its messages together form one batch, since the braces in the structure mean “at least one batch”. If the sender fills FTS-1 anyway, <b>1</b> is the logical value.</p>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“FTS-1 = 2 means two messages.”</strong> No, two batches. They can contain any number of messages.</li>
+<li><strong>“FTS-1 is a string.”</strong> No. NM. BTS-1 is the string.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>A file has two batches, one with 5 messages and one empty. What are BTS-1, BTS-1 and FTS-1?</summary><p>5, 0 and 2.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>FTS-1</strong> = batches in the file, NM.</li><li><strong>BTS-1</strong> = messages in the batch, ST.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading163">HL7 v2.8 §2.14.7.1</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.7.0.html">Previous: 2.14.7.0</a><a class="button" href="2.14.7.2.html">Next: 2.14.7.2</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.7.1</div></footer>
+</body>
+</html>

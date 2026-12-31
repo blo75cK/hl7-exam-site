@@ -1,1 +1,84 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.7 · FTS - file trailer segment · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.7</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.7</div><h1>FTS - file trailer segment</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading161">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.7 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.7</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.7: FTS - file trailer segment, with diagrams and examples.">
+<title>2.14.7 · FTS - file trailer segment · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.7</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html" aria-current="page">2.14.7 · FTS - file trailer segment</a><a href="2.14.7.0.html">2.14.7.0 · FTS field definitions</a><a href="2.14.7.1.html">2.14.7.1 · FTS-1 File Batch Count (NM) 00079</a><a href="2.14.7.2.html">2.14.7.2 · FTS-2 File Trailer Comment (ST) 00080</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.7 · Detailed explanation</div>
+<h1>FTS - file trailer segment</h1>
+<p class="lead">FTS is the last segment of a file and says how many batches the file contains.</p>
+<div class="summary">The <b>FTS</b> segment defines the <b>end of a file</b>. It has only <b>two fields</b>, both <b>optional</b>: <b>FTS-1</b>, the <b>number of batches</b>, and <b>FTS-2</b>, a <b>comment</b>. There are no totals on the file level.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#what">What FTS is for</a></li><li><a href="#ex">The last lines of a file</a></li><li><a href="#four">The four segments of the batch protocol</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="what"><span class="n">1 · Purpose</span>What FTS is for</h2>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>The FTS segment defines the end of a file.</p></div>
+<p>A receiver that finds FTS knows that the file is complete. If the last segment is anything else, although the partners agreed on FTS, the transfer was probably interrupted.</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 270" role="img" aria-label="Checks from inside to outside: BTS-1 counts messages, FTS-1 counts batches" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z17b0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="z17p1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6940a5"/></marker></defs>
+<rect x="14" y="14" width="480" height="242" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="30" y="38" font-size="13" fill="#6940a5" font-weight="700" font-family="ui-monospace,Consolas,monospace">FHS</text>
+<rect x="30" y="50" width="448" height="78" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="44" y="72" font-size="12.5" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">BHS</text>
+<text x="44" y="116" font-size="12.5" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">BTS|3</text>
+<rect x="100" y="72" width="114" height="34" rx="8" fill="#eef1f5" stroke="#9fb1c4" stroke-width="1.4"/><text x="157.0" y="93.3" font-size="12" fill="#56677b" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSH …</text>
+<rect x="224" y="72" width="114" height="34" rx="8" fill="#eef1f5" stroke="#9fb1c4" stroke-width="1.4"/><text x="281.0" y="93.3" font-size="12" fill="#56677b" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSH …</text>
+<rect x="348" y="72" width="114" height="34" rx="8" fill="#eef1f5" stroke="#9fb1c4" stroke-width="1.4"/><text x="405.0" y="93.3" font-size="12" fill="#56677b" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSH …</text>
+<rect x="30" y="136" width="448" height="78" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="44" y="158" font-size="12.5" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">BHS</text>
+<text x="44" y="202" font-size="12.5" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">BTS|2</text>
+<rect x="100" y="158" width="114" height="34" rx="8" fill="#eef1f5" stroke="#9fb1c4" stroke-width="1.4"/><text x="157.0" y="179.3" font-size="12" fill="#56677b" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSH …</text>
+<rect x="224" y="158" width="114" height="34" rx="8" fill="#eef1f5" stroke="#9fb1c4" stroke-width="1.4"/><text x="281.0" y="179.3" font-size="12" fill="#56677b" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSH …</text>
+<text x="30" y="244" font-size="14" fill="#6940a5" font-weight="700" font-family="ui-monospace,Consolas,monospace">FTS|2</text>
+<rect x="560" y="62" width="186" height="50" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="653.0" y="82.8" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">3 messages, 2 messages</text><text x="653.0" y="99.8" font-size="11.5" fill="#145bb0" text-anchor="middle">checked with BTS-1</text>
+<rect x="560" y="206" width="186" height="50" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/><text x="653.0" y="226.8" font-size="12" fill="#6940a5" font-weight="700" text-anchor="middle">2 batches</text><text x="653.0" y="243.8" font-size="11.5" fill="#6940a5" text-anchor="middle">checked with FTS-1</text>
+<path d="M480,87 H556" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z17b0)"/>
+<path d="M496,240 H556" fill="none" stroke="#6940a5" stroke-width="1.8" marker-end="url(#z17p1)"/>
+</svg></div><figcaption>Figure 1 · Two checks. Each trailer counts only the level directly below it.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>The last lines of a file</h2>
+<div class="msg"><div class="cap">End of the second batch and end of the file (messages left out)</div><pre><code><span class="s">FHS</span>|^~\&amp;#|LAB|CITYLAB|BILLING|CITYHOSP|20261209010500||charges_20261208.hl7||F-20261208
+<span class="s">BHS</span>|^~\&amp;#|LAB|CITYLAB|BILLING|CITYHOSP|20261209010000||CHARGES||B-0412
+<span class="c">two messages</span>
+<span class="s">BTS</span>|2||42.50
+<span class="s">BHS</span>|^~\&amp;#|LAB|CITYLAB|BILLING|CITYHOSP|20261209010200||CORRECTIONS||B-0413
+<span class="c">one message</span>
+<span class="s">BTS</span>|1||7.00
+<span class="k">FTS|2|End of nightly file</span></code></pre></div>
+<p>FTS-1 is <b>2</b>, because there are two batches. The number of messages, 3, does not appear anywhere on the file level.</p>
+
+<h2 id="four"><span class="n">3 · Overview</span>The four segments of the batch protocol</h2>
+<div class="table-scroll"><table><thead><tr><th></th><th>Start</th><th>End</th><th>Counts</th></tr></thead><tbody>
+<tr><td>File</td><td><a href="2.14.6.html">FHS</a>, 14 fields</td><td><b>FTS</b>, 2 fields</td><td>batches</td></tr>
+<tr><td>Batch</td><td><a href="2.14.2.html">BHS</a>, 14 fields</td><td><a href="2.14.3.html">BTS</a>, 3 fields</td><td>messages, plus totals</td></tr></tbody></table></div>
+
+<h2 id="traps"><span class="n">4 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“FTS-1 counts all messages of the file.”</strong> No. It counts the <b>batches</b>.</li>
+<li><strong>“FTS repeats the file control ID.”</strong> No. It is only in FHS-11.</li>
+<li><strong>“FTS contains totals like BTS.”</strong> No. FTS has only a count and a comment.</li>
+<li><strong>“FTS is required if FHS is present.”</strong> The structure marks both as optional.</li></ul>
+
+<h2 id="quiz"><span class="n">5 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>How many fields does FTS have?</summary><p>Two.</p></details>
+<details><summary>A file has 3 batches with 10 messages each. What is FTS-1?</summary><p>3</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>FTS</strong> = end of a file.</li><li><strong>FTS-1</strong> batches, <b>FTS-2</b> comment.</li><li><strong>No totals</strong> on the file level.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading161">HL7 v2.8 §2.14.7</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.6.14.html">Previous: 2.14.6.14</a><a class="button" href="2.14.7.0.html">Next: 2.14.7.0</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.7</div></footer>
+</body>
+</html>

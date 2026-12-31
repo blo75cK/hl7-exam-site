@@ -1,1 +1,76 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.6.12 · FHS-12 Reference File Control ID (ST) 00078 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.6.12</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.6.12</div><h1>FHS-12 Reference File Control ID (ST) 00078</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading158">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.6.12 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.6.12</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.6.12: FHS-12 Reference File Control ID (ST) 00078, with diagrams and examples.">
+<title>2.14.6.12 · FHS-12 Reference File Control ID (ST) 00078 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.6.12</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.6.0.html">2.14.6.0 · FHS field definitions</a><a href="2.14.6.1.html">2.14.6.1 · FHS-1 File Field Separator (ST) 00067</a><a href="2.14.6.2.html">2.14.6.2 · FHS-2 File Encoding Characters (ST) 00068</a><a href="2.14.6.3.html">2.14.6.3 · FHS-3 File Sending Application (HD) 00069</a><a href="2.14.6.4.html">2.14.6.4 · FHS-4 File Sending Facility (HD) 00070</a><a href="2.14.6.5.html">2.14.6.5 · FHS-5 File Receiving Application (HD) 00071</a><a href="2.14.6.6.html">2.14.6.6 · FHS-6 File Receiving Facility (HD) 00072</a><a href="2.14.6.7.html">2.14.6.7 · FHS-7 File Creation Date/Time (DTM) 00073</a><a href="2.14.6.8.html">2.14.6.8 · FHS-8 File Security (ST) 00074</a><a href="2.14.6.9.html">2.14.6.9 · FHS-9 File Name/ID (ST) 00075</a><a href="2.14.6.10.html">2.14.6.10 · FHS-10 File Header Comment (ST) 00076</a><a href="2.14.6.11.html">2.14.6.11 · FHS-11 File Control ID (ST) 00077</a><a href="2.14.6.12.html" aria-current="page">2.14.6.12 · FHS-12 Reference File Control ID (ST) 00078</a><a href="2.14.6.13.html">2.14.6.13 · FHS-13 File Sending Network Address (HD) 02269</a><a href="2.14.6.14.html">2.14.6.14 · FHS-14 File Receiving Network Address (HD) 02270</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.6.12 · Detailed explanation</div>
+<h1>FHS-12 Reference File Control ID (ST) 00078</h1>
+<p class="lead">FHS-12 repeats the control ID of the original file when a file is sent again.</p>
+<div class="summary"><b>FHS-12</b> contains the value of <b>FHS-11</b> <b>when this file was originally transmitted</b>. It is <b>not present</b> if the file is transmitted for the <b>first time</b>. Data type <b>ST</b>, <b>optional</b>, conformance length <b>20=</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">A file sent again after a correction</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>FHS-12</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>ST</b> · string data</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td><code>20=</code>: applications must store at least 20 characters; the value may never be truncated</td></tr>
+<tr><td>Item number</td><td><code>00078</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>This field contains the value of FHS-11 File Control ID when this file was originally transmitted. Not present if this file is being transmitted for the first time.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 176" role="img" aria-label="First transmission without FHS-12 and a later transmission that refers to the first" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="14" width="732" height="66" rx="10" fill="#eef1f5" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="30" y="43" font-size="13" fill="#12273e" font-weight="700">First transmission</text>
+<text x="30" y="63" font-size="12" fill="#56677b">9 December, 01:05</text>
+<text x="220" y="52" font-size="12" fill="#12273e">FHS-11</text>
+<rect x="276" y="30" width="170" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="361" y="52" font-size="13" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">F-20261208</text>
+<text x="500" y="52" font-size="12" fill="#12273e">FHS-12</text>
+<rect x="556" y="30" width="170" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="641" y="52" font-size="13" fill="#56677b" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">(empty)</text>
+<rect x="14" y="92" width="732" height="66" rx="10" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/>
+<text x="30" y="121" font-size="13" fill="#855000" font-weight="700">Transmitted again</text>
+<text x="30" y="141" font-size="12" fill="#56677b">9 December, 10:00</text>
+<text x="220" y="130" font-size="12" fill="#12273e">FHS-11</text>
+<rect x="276" y="108" width="170" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="361" y="130" font-size="13" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">F-20261208-R</text>
+<text x="500" y="130" font-size="12" fill="#12273e">FHS-12</text>
+<rect x="556" y="108" width="170" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="641" y="130" font-size="13" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">F-20261208</text>
+</svg></div><figcaption>Figure 1 · Empty means: first time. Filled means: look at the earlier file.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>A file sent again after a correction</h2>
+<div class="msg"><div class="cap">New control ID in FHS-11, the original one in FHS-12</div><pre><code><span class="s">FHS</span>|^~\&amp;#|LAB|CITYLAB|BILLING|CITYHOSP|20261209100000||charges_20261208.hl7|Corrected|F-20261208-R|<span class="k">F-20261208</span></code></pre></div>
+<p>The definition does not say whether the second file must have a new value in <code>FHS-11</code>. Since FHS-11 identifies <b>one particular</b> file, a new value is the clean solution, and FHS-12 then connects the two.</p>
+<p>An <b>answering</b> file uses FHS-12 in the same way: FHS-11 “can be echoed back” there. The same pair on the batch level is explained in <a href="2.14.2.12.html">§2.14.2.12</a>.</p>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“FHS-12 refers to the file of the day before.”</strong> No. It refers to the original transmission of <b>this</b> file.</li>
+<li><strong>“FHS-12 is required for the first transmission.”</strong> No. It is not present then.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>A file has FHS-11 = F-9 and FHS-12 = F-7. What happened?</summary><p>The file was originally transmitted as F-7 and is now sent again (or it answers F-7).</p></details>
+<details><summary>What does an empty FHS-12 mean?</summary><p>The file is transmitted for the first time.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>FHS-12</strong> = original FHS-11.</li><li><strong>Empty</strong> = first time.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading158">HL7 v2.8 §2.14.6.12</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.6.11.html">Previous: 2.14.6.11</a><a class="button" href="2.14.6.13.html">Next: 2.14.6.13</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.6.12</div></footer>
+</body>
+</html>

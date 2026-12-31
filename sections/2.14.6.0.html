@@ -1,1 +1,103 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.6.0 · FHS field definitions · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.6.0</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.6.0</div><h1>FHS field definitions</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading146">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.6.0 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.6.0</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.6.0: FHS field definitions, with diagrams and examples.">
+<title>2.14.6.0 · FHS field definitions · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.6.0</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.6.0.html" aria-current="page">2.14.6.0 · FHS field definitions</a><a href="2.14.6.1.html">2.14.6.1 · FHS-1 File Field Separator (ST) 00067</a><a href="2.14.6.2.html">2.14.6.2 · FHS-2 File Encoding Characters (ST) 00068</a><a href="2.14.6.3.html">2.14.6.3 · FHS-3 File Sending Application (HD) 00069</a><a href="2.14.6.4.html">2.14.6.4 · FHS-4 File Sending Facility (HD) 00070</a><a href="2.14.6.5.html">2.14.6.5 · FHS-5 File Receiving Application (HD) 00071</a><a href="2.14.6.6.html">2.14.6.6 · FHS-6 File Receiving Facility (HD) 00072</a><a href="2.14.6.7.html">2.14.6.7 · FHS-7 File Creation Date/Time (DTM) 00073</a><a href="2.14.6.8.html">2.14.6.8 · FHS-8 File Security (ST) 00074</a><a href="2.14.6.9.html">2.14.6.9 · FHS-9 File Name/ID (ST) 00075</a><a href="2.14.6.10.html">2.14.6.10 · FHS-10 File Header Comment (ST) 00076</a><a href="2.14.6.11.html">2.14.6.11 · FHS-11 File Control ID (ST) 00077</a><a href="2.14.6.12.html">2.14.6.12 · FHS-12 Reference File Control ID (ST) 00078</a><a href="2.14.6.13.html">2.14.6.13 · FHS-13 File Sending Network Address (HD) 02269</a><a href="2.14.6.14.html">2.14.6.14 · FHS-14 File Receiving Network Address (HD) 02270</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.6.0 · Detailed explanation</div>
+<h1>FHS field definitions</h1>
+<p class="lead">The FHS attribute table with every field in plain words.</p>
+<div class="summary">FHS has <b>14 fields</b>, <b>2 required</b>, <b>none repeating</b> and <b>none with a code table</b>. Its item numbers run from <b>00067</b> to <b>00078</b>, plus 02269 and 02270 for the network addresses. The conformance lengths of fields 8 to 12 are <b>40=, 20=, 80#, 20=, 20=</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#table">The fourteen fields</a></li><li><a href="#diff">FHS and BHS are not completely equal</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="table"><span class="n">1 · Table</span>The fourteen fields</h2>
+<div class="table-scroll"><table><thead><tr><th>Field</th><th>Name</th><th>Type</th><th>Use</th><th>Repeats</th><th>Table</th><th>LEN / C.LEN</th><th>In plain words</th></tr></thead><tbody>
+<tr class="hl"><td><b>1</b></td><td>File Field Separator</td><td>ST</td><td>R</td><td>–</td><td>–</td><td><code>1..1</code></td><td>The field separator, normally <code>|</code></td></tr>
+<tr class="hl"><td><b>2</b></td><td>File Encoding Characters</td><td>ST</td><td>R</td><td>–</td><td>–</td><td><code>4..5</code></td><td>The other separators, normally <code>^~\&amp;#</code></td></tr>
+<tr><td><b>3</b></td><td>File Sending Application</td><td>HD</td><td>O</td><td>–</td><td>–</td><td>–</td><td>System that sends the file</td></tr>
+<tr><td><b>4</b></td><td>File Sending Facility</td><td>HD</td><td>O</td><td>–</td><td>–</td><td>–</td><td>Its facility</td></tr>
+<tr><td><b>5</b></td><td>File Receiving Application</td><td>HD</td><td>O</td><td>–</td><td>–</td><td>–</td><td>System that receives the file</td></tr>
+<tr><td><b>6</b></td><td>File Receiving Facility</td><td>HD</td><td>O</td><td>–</td><td>–</td><td>–</td><td>Its facility</td></tr>
+<tr><td><b>7</b></td><td>File Creation Date/Time</td><td>DTM</td><td>O</td><td>–</td><td>–</td><td>–</td><td>When the file was created</td></tr>
+<tr><td><b>8</b></td><td>File Security</td><td>ST</td><td>O</td><td>–</td><td>–</td><td><code>40=</code></td><td>Security information, not specified</td></tr>
+<tr><td><b>9</b></td><td>File Name/ID</td><td>ST</td><td>O</td><td>–</td><td>–</td><td><code>20=</code></td><td>Name or ID for the program that processes the file</td></tr>
+<tr><td><b>10</b></td><td>File Header Comment</td><td>ST</td><td>O</td><td>–</td><td>–</td><td><code>80#</code></td><td>Remark for people</td></tr>
+<tr><td><b>11</b></td><td>File Control ID</td><td>ST</td><td>O</td><td>–</td><td>–</td><td><code>20=</code></td><td>ID of this file</td></tr>
+<tr><td><b>12</b></td><td>Reference File Control ID</td><td>ST</td><td>O</td><td>–</td><td>–</td><td><code>20=</code></td><td>ID of the original file</td></tr>
+<tr><td><b>13</b></td><td>File Sending Network Address</td><td>HD</td><td>O</td><td>–</td><td>–</td><td>–</td><td>Network address it came from</td></tr>
+<tr><td><b>14</b></td><td>File Receiving Network Address</td><td>HD</td><td>O</td><td>–</td><td>–</td><td>–</td><td>Network address it went to</td></tr></tbody></table></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 186" role="img" aria-label="FHS fields 1 to 8 come from MSH, 9 to 14 correspond to BHS" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="14" width="410" height="70" rx="10" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<rect x="434" y="14" width="312" height="70" rx="10" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<rect x="24.0" y="28" width="43" height="42" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="45.5" y="54" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">1</text>
+<rect x="73.5" y="28" width="43" height="42" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="95.0" y="54" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">2</text>
+<rect x="123.0" y="28" width="43" height="42" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="144.5" y="54" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">3</text>
+<rect x="172.5" y="28" width="43" height="42" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="194.0" y="54" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">4</text>
+<rect x="222.0" y="28" width="43" height="42" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="243.5" y="54" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">5</text>
+<rect x="271.5" y="28" width="43" height="42" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="293.0" y="54" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">6</text>
+<rect x="321.0" y="28" width="43" height="42" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="342.5" y="54" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">7</text>
+<rect x="370.5" y="28" width="43" height="42" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="392.0" y="54" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">8</text>
+<rect x="440.0" y="28" width="43" height="42" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="461.5" y="54" font-size="14" fill="#6940a5" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">9</text>
+<rect x="489.5" y="28" width="43" height="42" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="511.0" y="54" font-size="14" fill="#6940a5" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">10</text>
+<rect x="539.0" y="28" width="43" height="42" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="560.5" y="54" font-size="14" fill="#6940a5" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">11</text>
+<rect x="588.5" y="28" width="43" height="42" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="610.0" y="54" font-size="14" fill="#6940a5" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">12</text>
+<rect x="638.0" y="28" width="43" height="42" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="659.5" y="54" font-size="14" fill="#6940a5" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">13</text>
+<rect x="687.5" y="28" width="43" height="42" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="709.0" y="54" font-size="14" fill="#6940a5" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">14</text>
+<text x="219" y="108" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">“same definition as in the MSH segment”</text>
+<text x="590" y="108" font-size="12.5" fill="#6940a5" font-weight="700" text-anchor="middle">own short definitions</text>
+<text x="219" y="130" font-size="12" fill="#12273e" text-anchor="middle">required: 1 and 2</text>
+<text x="590" y="130" font-size="12" fill="#12273e" text-anchor="middle">like BHS-9 to BHS-14</text>
+<text x="380" y="170" font-size="12" fill="#56677b" text-anchor="middle">None of the fields repeats, and none names a code table.</text>
+</svg></div><figcaption>Figure 1 · Two halves. The first eight fields are defined by a pointer to MSH.</figcaption></figure>
+
+<h2 id="diff"><span class="n">2 · Watch out</span>FHS and BHS are not completely equal</h2>
+<div class="table-scroll"><table><thead><tr><th>Field</th><th>BHS</th><th>FHS</th></tr></thead><tbody>
+<tr><td>9 name/ID</td><td><code>40=</code>, “Name/ID/<b>Type</b>”</td><td><code>20=</code>, “Name/ID”</td></tr>
+<tr><td>10 comment</td><td><code>80=</code>, never truncate</td><td><code>80#</code>, truncation allowed</td></tr>
+<tr><td>13 sending address</td><td>with a condition about the transport</td><td>no condition in the text</td></tr></tbody></table></div>
+<p>The trailers follow the same pattern as FHS: the comments <code>BTS-2</code> and <code>FTS-2</code> both have <code>80#</code>. So BHS-10 is the only one of the four comments that may not be truncated.</p>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“The FHS table is identical to the BHS table.”</strong> Nearly. The lengths of fields 9 and 10 differ.</li>
+<li><strong>“FHS-9 also holds the type.”</strong> No. That word is only in the name of BHS-9.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which field of FHS may be truncated?</summary><p>FHS-10, because of 80#.</p></details>
+<details><summary>How many fields of FHS are required?</summary><p>Two.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>14 fields,</strong> 2 required.</li><li><strong>Lengths 8 to 12:</strong> 40= · 20= · 80# · 20= · 20=</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading146">HL7 v2.8 §2.14.6.0</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.6.html">Previous: 2.14.6</a><a class="button" href="2.14.6.1.html">Next: 2.14.6.1</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.6.0</div></footer>
+</body>
+</html>

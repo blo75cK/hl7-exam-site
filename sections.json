@@ -837,121 +837,121 @@
     "number": "2.14.6",
     "title": "FHS - file header segment",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading145",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.6.0",
     "title": "FHS field definitions",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading146",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.6.1",
     "title": "FHS-1 File Field Separator (ST) 00067",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading147",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.6.2",
     "title": "FHS-2 File Encoding Characters (ST) 00068",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading148",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.6.3",
     "title": "FHS-3 File Sending Application (HD) 00069",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading149",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.6.4",
     "title": "FHS-4 File Sending Facility (HD) 00070",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading150",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.6.5",
     "title": "FHS-5 File Receiving Application (HD) 00071",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading151",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.6.6",
     "title": "FHS-6 File Receiving Facility (HD) 00072",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading152",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.6.7",
     "title": "FHS-7 File Creation Date/Time (DTM) 00073",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading153",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.6.8",
     "title": "FHS-8 File Security (ST) 00074",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading154",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.6.9",
     "title": "FHS-9 File Name/ID (ST) 00075",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading155",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.6.10",
     "title": "FHS-10 File Header Comment (ST) 00076",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading156",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.6.11",
     "title": "FHS-11 File Control ID (ST) 00077",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading157",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.6.12",
     "title": "FHS-12 Reference File Control ID (ST) 00078",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading158",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.6.13",
     "title": "FHS-13 File Sending Network Address (HD) 02269",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading159",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.6.14",
     "title": "FHS-14 File Receiving Network Address (HD) 02270",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading160",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.7",
     "title": "FTS - file trailer segment",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading161",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.7.0",
     "title": "FTS field definitions",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading162",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.7.1",
     "title": "FTS-1 File Batch Count (NM) 00079",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading163",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.7.2",
     "title": "FTS-2 File Trailer Comment (ST) 00080",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading164",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.8",

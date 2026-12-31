@@ -1,1 +1,82 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.6.11 · FHS-11 File Control ID (ST) 00077 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.6.11</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.6.11</div><h1>FHS-11 File Control ID (ST) 00077</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading157">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.6.11 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.6.11</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.6.11: FHS-11 File Control ID (ST) 00077, with diagrams and examples.">
+<title>2.14.6.11 · FHS-11 File Control ID (ST) 00077 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.6.11</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.6.0.html">2.14.6.0 · FHS field definitions</a><a href="2.14.6.1.html">2.14.6.1 · FHS-1 File Field Separator (ST) 00067</a><a href="2.14.6.2.html">2.14.6.2 · FHS-2 File Encoding Characters (ST) 00068</a><a href="2.14.6.3.html">2.14.6.3 · FHS-3 File Sending Application (HD) 00069</a><a href="2.14.6.4.html">2.14.6.4 · FHS-4 File Sending Facility (HD) 00070</a><a href="2.14.6.5.html">2.14.6.5 · FHS-5 File Receiving Application (HD) 00071</a><a href="2.14.6.6.html">2.14.6.6 · FHS-6 File Receiving Facility (HD) 00072</a><a href="2.14.6.7.html">2.14.6.7 · FHS-7 File Creation Date/Time (DTM) 00073</a><a href="2.14.6.8.html">2.14.6.8 · FHS-8 File Security (ST) 00074</a><a href="2.14.6.9.html">2.14.6.9 · FHS-9 File Name/ID (ST) 00075</a><a href="2.14.6.10.html">2.14.6.10 · FHS-10 File Header Comment (ST) 00076</a><a href="2.14.6.11.html" aria-current="page">2.14.6.11 · FHS-11 File Control ID (ST) 00077</a><a href="2.14.6.12.html">2.14.6.12 · FHS-12 Reference File Control ID (ST) 00078</a><a href="2.14.6.13.html">2.14.6.13 · FHS-13 File Sending Network Address (HD) 02269</a><a href="2.14.6.14.html">2.14.6.14 · FHS-14 File Receiving Network Address (HD) 02270</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.6.11 · Detailed explanation</div>
+<h1>FHS-11 File Control ID (ST) 00077</h1>
+<p class="lead">FHS-11 is the unique identifier of this file.</p>
+<div class="summary"><b>FHS-11</b> identifies a <b>particular file uniquely</b>. It can be <b>echoed back in FHS-12</b>, Reference File Control ID. The field is an <b>optional ST</b> with a conformance length of <b>20</b>, never truncated.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">Recognizing a file that comes twice</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>FHS-11</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>ST</b> · string data</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td><code>20=</code>: applications must store at least 20 characters; the value may never be truncated</td></tr>
+<tr><td>Item number</td><td><code>00077</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>This field is used to identify a particular file uniquely. It can be echoed back in FHS-12 Reference File Control ID.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 206" role="img" aria-label="Three levels of control IDs: message 10, batch 11, file 11, with their references" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z13m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<text x="300" y="26" font-size="12.5" fill="#56677b" font-weight="700" text-anchor="middle">own ID</text>
+<text x="610" y="26" font-size="12.5" fill="#56677b" font-weight="700" text-anchor="middle">repeated in</text>
+<text x="30" y="64" font-size="13.5" fill="#6940a5" font-weight="700">File</text>
+<rect x="150" y="36" width="300" height="44" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="2"/>
+<text x="166" y="63" font-size="13" fill="#6940a5" font-weight="700" font-family="ui-monospace,Consolas,monospace">FHS-11</text>
+<text x="436" y="63" font-size="13" fill="#12273e" text-anchor="end" font-family="ui-monospace,Consolas,monospace">F-20261208</text>
+<rect x="520" y="36" width="180" height="44" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="610" y="63" font-size="13" fill="#6940a5" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">FHS-12</text>
+<path d="M452,58 H516" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z13m0)"/>
+<text x="30" y="118" font-size="13.5" fill="#145bb0" font-weight="700">Batch</text>
+<rect x="150" y="90" width="300" height="44" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="166" y="117" font-size="13" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">BHS-11</text>
+<text x="436" y="117" font-size="13" fill="#12273e" text-anchor="end" font-family="ui-monospace,Consolas,monospace">B-0412</text>
+<rect x="520" y="90" width="180" height="44" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="610" y="117" font-size="13" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">BHS-12</text>
+<path d="M452,112 H516" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z13m0)"/>
+<text x="30" y="172" font-size="13.5" fill="#12273e" font-weight="700">Message</text>
+<rect x="150" y="144" width="300" height="44" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="166" y="171" font-size="13" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">MSH-10</text>
+<text x="436" y="171" font-size="13" fill="#12273e" text-anchor="end" font-family="ui-monospace,Consolas,monospace">LAB-C-1001</text>
+<rect x="520" y="144" width="180" height="44" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="610" y="171" font-size="13" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSA-2</text>
+<path d="M452,166 H516" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z13m0)"/>
+</svg></div><figcaption>Figure 1 · Each level has its own ID and its own place where the ID is repeated.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>Recognizing a file that comes twice</h2>
+<div class="msg"><div class="cap">The control ID of the nightly file</div><pre><code><span class="s">FHS</span>|^~\&amp;#|LAB|CITYLAB|BILLING|CITYHOSP|20261209010500||charges_20261208.hl7||<span class="k">F-20261208</span></code></pre></div>
+<p>After a network problem the same file is transferred again. The billing system stores the IDs of all processed files. It finds <code>F-20261208</code> from <code>LAB|CITYLAB</code> in its list and does not post the charges a second time.</p>
+<div class="callout green"><strong>Name or ID?</strong><p>A file name can be used again. The control ID must be unique, so test duplicates with <code>FHS-11</code>, not with <code>FHS-9</code>. This is advice, but it follows from the two definitions.</p></div>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“FHS-11 must be a number.”</strong> No. It is ST, any string.</li>
+<li><strong>“FHS-11 is echoed in FHS-9.”</strong> No. In FHS-12.</li>
+<li><strong>“FHS-11 is required.”</strong> No. Optional in the table.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which fields hold the control IDs of message, batch and file?</summary><p>MSH-10, BHS-11, FHS-11.</p></details>
+<details><summary>Where is FHS-11 repeated?</summary><p>In FHS-12.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>FHS-11</strong> = unique ID of the file, echo in FHS-12.</li><li><strong>10, 11, 11:</strong> message, batch, file.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading157">HL7 v2.8 §2.14.6.11</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.6.10.html">Previous: 2.14.6.10</a><a class="button" href="2.14.6.12.html">Next: 2.14.6.12</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.6.11</div></footer>
+</body>
+</html>

@@ -1,1 +1,101 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.6 · FHS - file header segment · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.6</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.6</div><h1>FHS - file header segment</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading145">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.6 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.6</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.6: FHS - file header segment, with diagrams and examples.">
+<title>2.14.6 · FHS - file header segment · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.6</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html" aria-current="page">2.14.6 · FHS - file header segment</a><a href="2.14.6.0.html">2.14.6.0 · FHS field definitions</a><a href="2.14.6.1.html">2.14.6.1 · FHS-1 File Field Separator (ST) 00067</a><a href="2.14.6.2.html">2.14.6.2 · FHS-2 File Encoding Characters (ST) 00068</a><a href="2.14.6.3.html">2.14.6.3 · FHS-3 File Sending Application (HD) 00069</a><a href="2.14.6.4.html">2.14.6.4 · FHS-4 File Sending Facility (HD) 00070</a><a href="2.14.6.5.html">2.14.6.5 · FHS-5 File Receiving Application (HD) 00071</a><a href="2.14.6.6.html">2.14.6.6 · FHS-6 File Receiving Facility (HD) 00072</a><a href="2.14.6.7.html">2.14.6.7 · FHS-7 File Creation Date/Time (DTM) 00073</a><a href="2.14.6.8.html">2.14.6.8 · FHS-8 File Security (ST) 00074</a><a href="2.14.6.9.html">2.14.6.9 · FHS-9 File Name/ID (ST) 00075</a><a href="2.14.6.10.html">2.14.6.10 · FHS-10 File Header Comment (ST) 00076</a><a href="2.14.6.11.html">2.14.6.11 · FHS-11 File Control ID (ST) 00077</a><a href="2.14.6.12.html">2.14.6.12 · FHS-12 Reference File Control ID (ST) 00078</a><a href="2.14.6.13.html">2.14.6.13 · FHS-13 File Sending Network Address (HD) 02269</a><a href="2.14.6.14.html">2.14.6.14 · FHS-14 File Receiving Network Address (HD) 02270</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.6 · Detailed explanation</div>
+<h1>FHS - file header segment</h1>
+<p class="lead">FHS is the first segment of a file: the label on a package that contains one or more batches.</p>
+<div class="summary">The <b>FHS</b> segment <b>heads a file</b>, that is, a <b>group of batches</b> as defined in the HL7 batch protocol. It has <b>14 fields</b>, built like those of <b>BHS</b>. Fields <b>1 to 8</b> have the <b>same definition as in MSH</b>. Then come <b>file name/ID</b> (9), <b>comment</b> (10), <b>file control ID</b> (11) and <b>reference file control ID</b> (12), and two <b>network addresses</b>. Only <b>FHS-1</b> and <b>FHS-2</b> are required. <b>FTS</b> closes the file.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#what">One level above the batch</a></li><li><a href="#ex">The nightly file</a></li><li><a href="#cmp">MSH, BHS and FHS</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="what"><span class="n">1 · Purpose</span>One level above the batch</h2>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>The FHS segment is used to head a file (group of batches) as defined in <a href="2.10.3.html">§2.10.3</a>, HL7 batch protocol.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 290" role="img" aria-label="A file with one FHS, two batches with their own BHS and BTS, and one FTS" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="14" width="732" height="262" rx="10" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<text x="30" y="40" font-size="14" fill="#6940a5" font-weight="700" font-family="ui-monospace,Consolas,monospace">FHS</text>
+<text x="74" y="40" font-size="12.5" fill="#12273e">“file F-20261208 from LAB to BILLING”</text>
+<rect x="34" y="54" width="342" height="180" rx="10" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="50" y="78" font-size="13" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">BHS</text>
+<text x="90" y="78" font-size="12.5" fill="#12273e">B-0412 · CHARGES</text>
+<rect x="50" y="90" width="310" height="36" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="205.0" y="112.3" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSH … LAB-C-1001</text>
+<rect x="50" y="132" width="310" height="36" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="205.0" y="154.3" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSH … LAB-C-1002</text>
+<text x="50" y="200" font-size="13" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">BTS</text>
+<text x="90" y="200" font-size="12.5" fill="#12273e">2 messages</text>
+<rect x="384" y="54" width="342" height="180" rx="10" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="400" y="78" font-size="13" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">BHS</text>
+<text x="440" y="78" font-size="12.5" fill="#12273e">B-0413 · CORRECTIONS</text>
+<rect x="400" y="90" width="310" height="36" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="555.0" y="112.3" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSH … LAB-C-1003</text>
+<rect x="400" y="132" width="310" height="36" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="555.0" y="154.3" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSH … LAB-C-1004</text>
+<text x="400" y="200" font-size="13" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">BTS</text>
+<text x="440" y="200" font-size="12.5" fill="#12273e">2 messages</text>
+<text x="30" y="262" font-size="14" fill="#6940a5" font-weight="700" font-family="ui-monospace,Consolas,monospace">FTS</text>
+<text x="74" y="262" font-size="12.5" fill="#12273e">2 batches</text>
+</svg></div><figcaption>Figure 1 · One file, two batches. FHS and FTS appear once, BHS and BTS once per batch.</figcaption></figure>
+<p>FHS is <b>optional</b>, like all the batch and file segments (<a href="2.10.3.0.html">§2.10.3.0</a>). Without it, the receiver only knows what the file system tells, such as the file name. With it, the file can be identified even after somebody has renamed it.</p>
+
+<h2 id="ex"><span class="n">2 · Example</span>The nightly file</h2>
+<div class="msg"><div class="cap">One file, one batch, two messages (messages shortened to their first segments)</div><pre><code><span class="k">FHS</span>|^~\&amp;#|LAB|CITYLAB|BILLING|CITYHOSP|20261209010500||charges_20261208.hl7||<span class="m">F-20261208</span>
+<span class="s">BHS</span>|^~\&amp;#|LAB|CITYLAB|BILLING|CITYHOSP|20261209010000||DAILY-CHARGES||B-0412
+<span class="s">MSH</span>|^~\&amp;#|LAB|CITYLAB|BILLING|CITYHOSP|20261209010000||DFT^P03^DFT_P03|LAB-C-1001|P|2.8
+<span class="s">EVN</span>||20261209010000
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">MSH</span>|^~\&amp;#|LAB|CITYLAB|BILLING|CITYHOSP|20261209010000||DFT^P03^DFT_P03|LAB-C-1002|P|2.8
+<span class="s">EVN</span>||20261209010000
+<span class="s">PID</span>|1||223344^^^CITYHOSP^MR||ROE^RICHARD||19720505|M
+<span class="s">BTS</span>|2||42.50
+<span class="k">FTS</span>|1</code></pre></div>
+<div class="table-scroll"><table><thead><tr><th>Fields</th><th>Content</th><th>Details</th></tr></thead><tbody>
+<tr><td>1, 2</td><td>separators</td><td><a href="2.14.6.1.html">FHS-1</a>, <a href="2.14.6.2.html">FHS-2</a></td></tr>
+<tr><td>3 to 6</td><td>sender and receiver</td><td><a href="2.14.6.3.html">FHS-3</a>, <a href="2.14.6.4.html">FHS-4</a>, <a href="2.14.6.5.html">FHS-5</a>, <a href="2.14.6.6.html">FHS-6</a></td></tr>
+<tr><td>7, 8</td><td>time and security</td><td><a href="2.14.6.7.html">FHS-7</a>, <a href="2.14.6.8.html">FHS-8</a></td></tr>
+<tr><td>9, 10</td><td>name/ID and comment</td><td><a href="2.14.6.9.html">FHS-9</a>, <a href="2.14.6.10.html">FHS-10</a></td></tr>
+<tr><td>11, 12</td><td>control ID and reference</td><td><a href="2.14.6.11.html">FHS-11</a>, <a href="2.14.6.12.html">FHS-12</a></td></tr>
+<tr><td>13, 14</td><td>network addresses</td><td><a href="2.14.6.13.html">FHS-13</a>, <a href="2.14.6.14.html">FHS-14</a></td></tr></tbody></table></div>
+
+<h2 id="cmp"><span class="n">3 · Compare</span>MSH, BHS and FHS</h2>
+<div class="table-scroll"><table><thead><tr><th></th><th>MSH</th><th>BHS</th><th>FHS</th></tr></thead><tbody>
+<tr><td>Heads</td><td>a message</td><td>a batch</td><td>a <b>file</b></td></tr>
+<tr><td>Required fields</td><td>1, 2, 7, 9, 10, 11, 12</td><td>1, 2</td><td><b>1, 2</b></td></tr>
+<tr><td>Name or type</td><td>MSH-9</td><td>BHS-9</td><td>FHS-9</td></tr>
+<tr><td>Comment</td><td>NTE segment</td><td>BHS-10</td><td>FHS-10</td></tr>
+<tr><td>Control ID</td><td>MSH-<b>10</b></td><td>BHS-<b>11</b></td><td>FHS-<b>11</b></td></tr>
+<tr><td>Reference</td><td>MSA-2 in the reply</td><td>BHS-12</td><td>FHS-12</td></tr>
+<tr><td>Network addresses</td><td>MSH-24, 25</td><td>BHS-13, 14</td><td>FHS-13, 14</td></tr>
+<tr><td>Closed by</td><td>the next MSH or the end</td><td>BTS</td><td>FTS</td></tr></tbody></table></div>
+<div class="callout green"><strong>BHS and FHS are twins</strong><p>All 14 field numbers have the same meaning in both segments. If you know BHS, you only have to remember two different lengths: field 9 has <code>40=</code> in BHS and <code>20=</code> in FHS, and field 10 has <code>80=</code> in BHS and <code>80#</code> in FHS.</p></div>
+
+<h2 id="traps"><span class="n">4 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“FHS heads a batch.”</strong> No. It heads a <b>file</b>, a group of batches. BHS heads a batch.</li>
+<li><strong>“A file may contain only one batch.”</strong> No. The batch part may repeat.</li>
+<li><strong>“FHS-10 is the file control ID.”</strong> No. FHS-10 is the comment. The control ID is <b>FHS-11</b>.</li>
+<li><strong>“Every HL7 file must start with FHS.”</strong> No. FHS is optional in the structure.</li></ul>
+
+<h2 id="quiz"><span class="n">5 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>How does the standard define “file” in one phrase?</summary><p>A group of batches.</p></details>
+<details><summary>Which segment is the counterpart of FHS at the end?</summary><p>FTS.</p></details>
+<details><summary>Which FHS fields have the same definition as in MSH?</summary><p>Fields 1 to 8.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>File</strong> = group of batches. FHS opens, FTS closes.</li><li><strong>Required:</strong> FHS-1 and FHS-2 only.</li><li><strong>1 to 8 as MSH,</strong> 9 to 14 as BHS.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading145">HL7 v2.8 §2.14.6</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.5.12.html">Previous: 2.14.5.12</a><a class="button" href="2.14.6.0.html">Next: 2.14.6.0</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.6</div></footer>
+</body>
+</html>
