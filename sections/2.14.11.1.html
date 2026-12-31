@@ -1,1 +1,84 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.11.1 · OVR-1 Business Rule Override Type (CWE) 01829 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.11.1</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.11.1</div><h1>OVR-1 Business Rule Override Type (CWE) 01829</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading216">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.11.1 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.11.1</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.11.1: OVR-1 Business Rule Override Type (CWE) 01829, with diagrams and examples.">
+<title>2.14.11.1 · OVR-1 Business Rule Override Type (CWE) 01829 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.11.1</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.11.0.html">2.14.11.0 · OVR field definitions</a><a href="2.14.11.1.html" aria-current="page">2.14.11.1 · OVR-1 Business Rule Override Type (CWE) 01829</a><a href="2.14.11.2.html">2.14.11.2 · OVR-2 Business Rule Override Code (CWE) 01830</a><a href="2.14.11.3.html">2.14.11.3 · OVR-3 Override Comments (TX) 01831</a><a href="2.14.11.4.html">2.14.11.4 · OVR-4 Override Entered By (XCN) 01832</a><a href="2.14.11.5.html">2.14.11.5 · OVR-5 Override Authorized By (XCN) 01833</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.11.1 · Detailed explanation</div>
+<h1>OVR-1 Business Rule Override Type (CWE) 01829</h1>
+<p class="lead">OVR-1 says which kind of business rule is overridden.</p>
+<div class="summary"><b>OVR-1</b> identifies <b>what type of business rule override</b> is being performed. If an application lets its users override rules, there must be a way to say <b>which rule</b> is meant. <b>User-defined Table 0518</b> suggests <b>EXTN</b> Extension, <b>INLV</b> Interval and <b>EQV</b> Equivalence Override. Data type <b>CWE</b>, <b>optional</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">A suggested code and a local code</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>OVR-1</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>CWE</b> · coded with exceptions</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td>none stated in this table</td></tr>
+<tr><td>Code table</td><td>User-defined Table <b>0518</b></td></tr>
+<tr><td>Item number</td><td><code>01829</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>Identifies what type of business rule override is being performed. Refer to User-defined Table 0518, Override Type. Given that an application provides end users with the ability to override business rules, there must be a way to communicate what business rule is being overridden.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 200" role="img" aria-label="Three timelines for extension, interval and equivalence override" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="12" width="732" height="52" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="30" y="44" font-size="15" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">EXTN</text>
+<text x="100" y="44" font-size="13" fill="#12273e" font-weight="700">Extension</text>
+<rect x="210" y="21" width="160" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="290" y="43" font-size="12.5" fill="#12273e" text-anchor="middle">ordered: 30 days</text>
+<rect x="382" y="21" width="150" height="34" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/>
+<text x="457" y="43" font-size="12.5" fill="#12273e" text-anchor="middle">given: 40 days</text>
+<text x="730" y="44" font-size="12.5" fill="#855000" font-weight="700" text-anchor="end">longer than ordered</text>
+<rect x="14" y="74" width="732" height="52" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="30" y="106" font-size="15" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">INLV</text>
+<text x="100" y="106" font-size="13" fill="#12273e" font-weight="700">Interval</text>
+<rect x="210" y="83" width="160" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="290" y="105" font-size="12.5" fill="#12273e" text-anchor="middle">ordered: every 30 days</text>
+<rect x="382" y="83" width="150" height="34" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/>
+<text x="457" y="105" font-size="12.5" fill="#12273e" text-anchor="middle">given after 20 days</text>
+<text x="730" y="106" font-size="12.5" fill="#855000" font-weight="700" text-anchor="end">sooner than ordered</text>
+<rect x="14" y="136" width="732" height="52" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="30" y="168" font-size="15" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">EQV</text>
+<text x="100" y="168" font-size="13" fill="#12273e" font-weight="700">Equivalence</text>
+<rect x="210" y="145" width="160" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="290" y="167" font-size="12.5" fill="#12273e" text-anchor="middle">ordered: product A</text>
+<rect x="382" y="145" width="150" height="34" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/>
+<text x="457" y="167" font-size="12.5" fill="#12273e" text-anchor="middle">given: product B</text>
+<text x="730" y="168" font-size="12.5" fill="#855000" font-weight="700" text-anchor="end">not recognized as equivalent</text>
+</svg></div><figcaption>Figure 1 · The three suggested types compare the service with the order.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>A suggested code and a local code</h2>
+<div class="msg"><div class="cap">A refill that comes too early, and the type from use case 1</div><pre><code><span class="s">OVR</span>|<span class="k">INLV^Interval Override^HL70518</span>|TRAVEL^Patient travels^99OVR
+<span class="s">OVR</span>|<span class="k">CREF^Compassionate Refill^99OVR</span>|SPOIL^Product spoiled^99OVR</code></pre></div>
+<p>“Compassionate Refill” is not in table 0518. The table is user-defined, so partners may add their own values.</p>
+<p>If the receiver offered a type in <code>ERR-10</code>, use exactly that value here. Both fields have the same table. See <a href="2.14.5.10.html">§2.14.5.10</a>.</p>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“OVR-1 is the reason for the override.”</strong> No. The reason is OVR-2. OVR-1 is the type.</li>
+<li><strong>“EQV means that the two products are equivalent.”</strong> It means the opposite for the system: it does <b>not recognize</b> the service as equivalent to the order.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>A service is repeated sooner than ordered. Which code?</summary><p>INLV</p></details>
+<details><summary>Which ERR field has the same table?</summary><p>ERR-10.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>OVR-1</strong> = which rule, table 0518.</li><li><strong>EXTN</strong> longer, <b>INLV</b> sooner, <b>EQV</b> not recognized as equivalent.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading216">HL7 v2.8 §2.14.11.1</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.11.0.html">Previous: 2.14.11.0</a><a class="button" href="2.14.11.2.html">Next: 2.14.11.2</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.11.1</div></footer>
+</body>
+</html>

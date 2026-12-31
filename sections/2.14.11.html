@@ -1,1 +1,90 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.11 · OVR - override segment · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.11</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.11</div><h1>OVR - override segment</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading214">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.11 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.11</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.11: OVR - override segment, with diagrams and examples.">
+<title>2.14.11 · OVR - override segment · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.11</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html" aria-current="page">2.14.11 · OVR - override segment</a><a href="2.14.11.0.html">2.14.11.0 · OVR field definitions</a><a href="2.14.11.1.html">2.14.11.1 · OVR-1 Business Rule Override Type (CWE) 01829</a><a href="2.14.11.2.html">2.14.11.2 · OVR-2 Business Rule Override Code (CWE) 01830</a><a href="2.14.11.3.html">2.14.11.3 · OVR-3 Override Comments (TX) 01831</a><a href="2.14.11.4.html">2.14.11.4 · OVR-4 Override Entered By (XCN) 01832</a><a href="2.14.11.5.html">2.14.11.5 · OVR-5 Override Authorized By (XCN) 01833</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.11 · Detailed explanation</div>
+<h1>OVR - override segment</h1>
+<p class="lead">OVR tells the receiver: I know that this breaks your rule, and here is why you should accept it.</p>
+<div class="summary">The <b>OVR</b> segment allows a sender to <b>override specific business rules of the receiving application</b>, so that a message is processed that would <b>normally be rejected or ignored</b>. It has <b>5 optional fields</b>: <b>type</b> of override, <b>code</b> (the reason), <b>comments</b>, the person who <b>entered</b> it, and the person who <b>authorized</b> it. It is linked to <b>ERR</b>, which can say that an override is possible.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#what">Why break a rule?</a></li><li><a href="#one">The spilled tablets</a></li><li><a href="#two">The late invoice</a></li><li><a href="#where">Where OVR stands</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="what"><span class="n">1 · Purpose</span>Why break a rule?</h2>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>This segment allows a sender to override specific receiving application’s business rules to allow for processing of a message that would normally be rejected or ignored.</p></div>
+<p>Business rules protect patients and processes: not more pills than prescribed, no invoice after 7 days. But sometimes the exception is right, and then the software must not stand in the way. OVR makes the exception possible <b>and</b> documents it.</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 322" role="img" aria-label="First attempt is refused with ERR, second attempt with OVR is accepted" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z11n0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#12273e"/></marker><marker id="z11r1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a33241"/></marker><marker id="z11b2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="z11g3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker></defs>
+<rect x="29" y="12" width="130" height="34" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="94.0" y="33.3" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">Pharmacy</text>
+<line x1="94" y1="46" x2="94" y2="312" stroke="#9fb1c4" stroke-width="2"/>
+<rect x="601" y="12" width="130" height="34" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="666.0" y="33.3" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">Drug history</text>
+<line x1="666" y1="46" x2="666" y2="312" stroke="#9fb1c4" stroke-width="2"/>
+<text x="380" y="74" font-size="12.5" fill="#12273e" font-weight="700" text-anchor="middle">1 · dispense: 18 tablets</text>
+<path d="M96,82 H662" fill="none" stroke="#12273e" stroke-width="1.8" marker-end="url(#z11n0)"/>
+<text x="380" y="122" font-size="12.5" fill="#a33241" font-weight="700" text-anchor="middle">2 · refused, ERR-10 and ERR-11 offer an override</text>
+<path d="M664,130 H98" fill="none" stroke="#a33241" stroke-width="1.8" marker-end="url(#z11r1)"/>
+<text x="380" y="242" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">3 · the same dispense with OVR</text>
+<path d="M96,250 H662" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z11b2)"/>
+<text x="380" y="290" font-size="12.5" fill="#146849" font-weight="700" text-anchor="middle">4 · accepted</text>
+<path d="M664,298 H98" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z11g3)"/>
+<rect x="14" y="152" width="330" height="62" rx="10" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/>
+<text x="179" y="177" font-size="12.5" fill="#12273e" text-anchor="middle">Pharmacist decides: the patient’s</text>
+<text x="179" y="197" font-size="12.5" fill="#12273e" text-anchor="middle">pills were spoiled, override the rule</text>
+</svg></div><figcaption>Figure 1 · The normal way to an override: a refusal, a human decision, a second attempt with a reason.</figcaption></figure>
+
+<h2 id="one"><span class="n">2 · Use case 1</span>The spilled tablets</h2>
+<p>A patient spoils a large part of the tablets at home. The rule says that no more than the prescribed amount may be dispensed. The pharmacist knows the patient and overrides the rule. The technician records it.</p>
+<div class="msg"><div class="cap">The second attempt</div><pre><code><span class="s">MSH</span>|^~\&amp;#|DISPENSE|CITYPHARM|DRUGHIST|REGION|20270105102210||RDS^O13^RDS_O13|DSP-7302|P|2.8
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">ORC</span>|RE|RX20417^DISPENSE
+<span class="s">RXD</span>|1|VER120^Verapamil 120 mg^99PH|202701051014|18|TAB^Tablet^99PH||RX20417
+<span class="s">RXR</span>|PO^Oral^HL70162
+<span class="k">OVR</span>|CREF^Compassionate Refill^99OVR|SPOIL^Product spoiled^99OVR|Patient spilled the container at home.|T4711^MILLER^TOM|P0815^KLEIN^ANNA</code></pre></div>
+<div class="table-scroll"><table><thead><tr><th>Field</th><th>In the story</th></tr></thead><tbody>
+<tr><td>OVR-1 type</td><td>“Compassionate Refill”</td></tr>
+<tr><td>OVR-2 code</td><td>“Spoilage”, the reason</td></tr>
+<tr><td>OVR-3 comments</td><td>explains the situation for later</td></tr>
+<tr><td>OVR-4 entered by</td><td>the technician; the program fills it in by itself</td></tr>
+<tr><td>OVR-5 authorized by</td><td>the pharmacist</td></tr></tbody></table></div>
+<div class="callout amber"><strong>Other names in the use case</strong><p>The story calls the last two fields “Override Recorded By” and “Override Responsible Provider”. In the table they are named <b>Override Entered By</b> (OVR-4) and <b>Override Authorized By</b> (OVR-5).</p></div>
+
+<h2 id="two"><span class="n">3 · Use case 2</span>The late invoice</h2>
+<p>A hospital sends an invoice to a second insurer more than a week after the service. The insurer normally rejects late invoices. The hospital includes the override type “late submission” and a code which says that the first payor caused the delay. The insurer examines the reason and accepts.</p>
+<p>Here the OVR comes <b>with the first message</b>. So an ERR before it is usual, but not necessary. And the receiver is not forced to accept: it examines the reason.</p>
+
+<h2 id="where"><span class="n">4 · Position</span>Where OVR stands</h2>
+<ul><li><b>Next to the segments</b> with the information that would trigger the business rule.</li><li>The segment should be <b>optional</b>, since overrides are exceptions.</li><li>It should be allowed to <b>repeat</b>, because more than one rule may be overridden at the same time.</li></ul>
+<p>The standard shows a dispense message (RDS_O13) with <code>&lt;OVR&gt;</code> at the end of each order. The signs <code>&lt; &gt;</code> are a shorthand of this example, not the usual message syntax. And the definition of RDS^O13 in chapter 4A does <b>not</b> list OVR. Partners who want to use it need an agreement, for example a message profile.</p>
+
+<h2 id="traps"><span class="n">5 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“With OVR the receiver must accept the message.”</strong> No. In use case 2 the insurer examines the reason and then accepts.</li>
+<li><strong>“OVR can only follow a rejected first attempt.”</strong> No. It may be sent at once, as with the late invoice.</li>
+<li><strong>“OVR is part of the acknowledgment.”</strong> No. ERR is in the answer. OVR is in the message of the sender.</li>
+<li><strong>“OVR switches off all rules of the receiver.”</strong> No. It overrides specific rules, one per OVR.</li></ul>
+
+<h2 id="quiz"><span class="n">6 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which segment tells the sender which overrides are possible?</summary><p>ERR, with ERR-10 and ERR-11.</p></details>
+<details><summary>Which segment uses such an override?</summary><p>OVR.</p></details>
+<details><summary>Two rules are broken at once. How many OVR segments?</summary><p>Two, if the message allows OVR to repeat.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>OVR</strong> = override a business rule of the receiver.</li><li><strong>Fields:</strong> type, reason, comment, entered by, authorized by.</li><li><strong>ERR offers,</strong> OVR uses.</li><li><strong>Position:</strong> next to the segment that breaks the rule.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading214">HL7 v2.8 §2.14.11</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.10.8.html">Previous: 2.14.10.8</a><a class="button" href="2.14.11.0.html">Next: 2.14.11.0</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.11</div></footer>
+</body>
+</html>

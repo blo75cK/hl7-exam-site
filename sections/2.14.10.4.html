@@ -1,1 +1,81 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.10.4 · NTE-4 Comment Type (CWE) 01318 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.10.4</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.10.4</div><h1>NTE-4 Comment Type (CWE) 01318</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading209">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.10.4 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.10.4</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.10.4: NTE-4 Comment Type (CWE) 01318, with diagrams and examples.">
+<title>2.14.10.4 · NTE-4 Comment Type (CWE) 01318 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.10.4</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.10.0.html">2.14.10.0 · NTE field definitions</a><a href="2.14.10.1.html">2.14.10.1 · NTE-1 Set ID - NTE (SI) 00096</a><a href="2.14.10.2.html">2.14.10.2 · NTE-2 Source of Comment (ID) 00097</a><a href="2.14.10.3.html">2.14.10.3 · NTE-3 Comment (FT) 00098</a><a href="2.14.10.4.html" aria-current="page">2.14.10.4 · NTE-4 Comment Type (CWE) 01318</a><a href="2.14.10.5.html">2.14.10.5 · NTE-5 Entered By (XCN) 00224</a><a href="2.14.10.6.html">2.14.10.6 · NTE-6 Entered Date/Time (DTM) 00661</a><a href="2.14.10.7.html">2.14.10.7 · NTE-7 Effective Start Date (DTM) 01004</a><a href="2.14.10.8.html">2.14.10.8 · NTE-8 Expiration Date (DTM) 02185</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.10.4 · Detailed explanation</div>
+<h1>NTE-4 Comment Type (CWE) 01318</h1>
+<p class="lead">NTE-4 says what kind of comment it is: an instruction, a reason or a remark.</p>
+<div class="summary"><b>NTE-4</b> identifies the <b>type of comment text</b> in this record. <b>User-defined Table 0364</b> suggests <b>PI, AI, GI</b> (instructions), <b>1R, 2R, GR</b> (reasons), <b>RE</b> (remark) and <b>DR</b> (duplicate/interaction reason). For <b>each type</b> a <b>separate NTE</b> segment can be used. Data type <b>CWE</b>, <b>optional</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">Two notes to a prescription</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>NTE-4</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>CWE</b> · coded with exceptions</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td>none stated in this table</td></tr>
+<tr><td>Code table</td><td>User-defined Table <b>0364</b></td></tr>
+<tr><td>Item number</td><td><code>01318</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>This field contains a value to identify the type of comment text being sent in the specific comment record. Refer to User-defined Table 0364, Comment Type. Note: a field already exists that identifies the sources of comment. However some applications need to support other types of comment text (e.g., instructions, reason, remarks). A separate NTE segment can be used for each type of comment.</p></div>
+<div class="table-scroll"><table><thead><tr><th>Group</th><th>Values</th></tr></thead><tbody>
+<tr><td>Instructions</td><td><b>PI</b> Patient Instructions, <b>AI</b> Ancillary Instructions, <b>GI</b> General Instructions</td></tr>
+<tr><td>Reasons</td><td><b>1R</b> Primary Reason, <b>2R</b> Secondary Reason, <b>GR</b> General Reason</td></tr>
+<tr><td>Other</td><td><b>RE</b> Remark, <b>DR</b> Duplicate/Interaction Reason</td></tr></tbody></table></div>
+
+<h2 id="ex"><span class="n">2 · Example</span>Two notes to a prescription</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 176" role="img" aria-label="One NTE per type: instructions in the first, a remark in the second" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="16" width="110" height="58" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/>
+<text x="69" y="52" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">NTE 1</text>
+<rect x="136" y="16" width="250" height="58" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="152" y="42" font-size="13.5" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">NTE-4 = PI</text>
+<text x="152" y="62" font-size="12.5" fill="#12273e">Patient Instructions</text>
+<rect x="398" y="16" width="348" height="58" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="414" y="52" font-size="13" fill="#12273e">NTE-3 = “Take with food.”</text>
+<rect x="14" y="92" width="110" height="58" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/>
+<text x="69" y="128" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">NTE 2</text>
+<rect x="136" y="92" width="250" height="58" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<text x="152" y="118" font-size="13.5" fill="#6940a5" font-weight="700" font-family="ui-monospace,Consolas,monospace">NTE-4 = RE</text>
+<text x="152" y="138" font-size="12.5" fill="#12273e">Remark</text>
+<rect x="398" y="92" width="348" height="58" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="414" y="128" font-size="13" fill="#12273e">NTE-3 = “Ordered by phone.”</text>
+</svg></div><figcaption>Figure 1 · Different types of comments go into different NTE segments.</figcaption></figure>
+<div class="msg"><div class="cap">Type in field 4, text in field 3</div><pre><code><span class="s">NTE</span>|1|P|Take with food.|<span class="k">PI^Patient Instructions^HL70364</span>
+<span class="s">NTE</span>|2|P|Ordered by phone.|<span class="k">RE^Remark^HL70364</span></code></pre></div>
+<div class="table-scroll"><table><thead><tr><th></th><th>NTE-2</th><th>NTE-4</th></tr></thead><tbody>
+<tr><td>Question</td><td><b>Who</b> is the source?</td><td><b>What kind</b> of comment?</td></tr>
+<tr><td>Table</td><td>0105, HL7</td><td>0364, user-defined</td></tr>
+<tr><td>Data type</td><td>ID</td><td>CWE</td></tr></tbody></table></div>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“NTE-4 = PI means that the patient wrote the comment.”</strong> No. PI are instructions <b>for</b> the patient.</li>
+<li><strong>“NTE-4 replaces NTE-2.”</strong> No. One is the type, the other the source.</li>
+<li><strong>“AI stands for “additional information”.”</strong> No. Ancillary Instructions.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which code is used for a remark?</summary><p>RE</p></details>
+<details><summary>A doctor sends an instruction for the laboratory. Which codes in NTE-2 and NTE-4?</summary><p>P and AI.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>NTE-4</strong> = type of comment, table 0364.</li><li><strong>One type</strong> per NTE.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading209">HL7 v2.8 §2.14.10.4</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.10.3.html">Previous: 2.14.10.3</a><a class="button" href="2.14.10.5.html">Next: 2.14.10.5</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.10.4</div></footer>
+</body>
+</html>

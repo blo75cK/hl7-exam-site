@@ -1,1 +1,71 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.10.6 · NTE-6 Entered Date/Time (DTM) 00661 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.10.6</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.10.6</div><h1>NTE-6 Entered Date/Time (DTM) 00661</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading211">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.10.6 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.10.6</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.10.6: NTE-6 Entered Date/Time (DTM) 00661, with diagrams and examples.">
+<title>2.14.10.6 · NTE-6 Entered Date/Time (DTM) 00661 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.10.6</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.10.0.html">2.14.10.0 · NTE field definitions</a><a href="2.14.10.1.html">2.14.10.1 · NTE-1 Set ID - NTE (SI) 00096</a><a href="2.14.10.2.html">2.14.10.2 · NTE-2 Source of Comment (ID) 00097</a><a href="2.14.10.3.html">2.14.10.3 · NTE-3 Comment (FT) 00098</a><a href="2.14.10.4.html">2.14.10.4 · NTE-4 Comment Type (CWE) 01318</a><a href="2.14.10.5.html">2.14.10.5 · NTE-5 Entered By (XCN) 00224</a><a href="2.14.10.6.html" aria-current="page">2.14.10.6 · NTE-6 Entered Date/Time (DTM) 00661</a><a href="2.14.10.7.html">2.14.10.7 · NTE-7 Effective Start Date (DTM) 01004</a><a href="2.14.10.8.html">2.14.10.8 · NTE-8 Expiration Date (DTM) 02185</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.10.6 · Detailed explanation</div>
+<h1>NTE-6 Entered Date/Time (DTM) 00661</h1>
+<p class="lead">NTE-6 is the moment when the comment was typed.</p>
+<div class="summary"><b>NTE-6</b> contains the <b>actual date the comment was keyed</b> into the application. Data type <b>DTM</b>, <b>optional</b>. Together with <b>NTE-5</b> it completes the audit trail: who and when.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">A comment with all its dates</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>NTE-6</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>DTM</b> · date/time</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td>none stated in this table</td></tr>
+<tr><td>Item number</td><td><code>00661</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>This field contains the actual date the comment was keyed into the application.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 170" role="img" aria-label="Timeline of a comment: typed on 9 December, valid from 10 December to 9 January" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="250" y="58" width="400" height="16" rx="4" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<line x1="30" y1="66" x2="730" y2="66" stroke="#9fb1c4" stroke-width="2"/>
+<circle cx="100" cy="66" r="10" fill="#145bb0"/>
+<text x="100" y="42" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">9 Dec 10:10</text>
+<text x="100" y="102" font-size="13.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">NTE-6</text>
+<text x="100" y="122" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">typed</text>
+<circle cx="250" cy="66" r="7" fill="#56677b"/>
+<text x="250" y="42" font-size="12.5" fill="#12273e" text-anchor="middle">10 Dec</text>
+<text x="250" y="102" font-size="13.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">NTE-7</text>
+<text x="250" y="122" font-size="12.5" fill="#56677b" text-anchor="middle">becomes effective</text>
+<circle cx="650" cy="66" r="7" fill="#56677b"/>
+<text x="650" y="42" font-size="12.5" fill="#12273e" text-anchor="middle">9 Jan</text>
+<text x="650" y="102" font-size="13.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">NTE-8</text>
+<text x="650" y="122" font-size="12.5" fill="#56677b" text-anchor="middle">no longer effective</text>
+<text x="450" y="152" font-size="12.5" fill="#146849" font-weight="700" text-anchor="middle">the comment is valid</text>
+</svg></div><figcaption>Figure 1 · NTE-6 is the time of typing. It says nothing about how long the comment is valid.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>A comment with all its dates</h2>
+<div class="msg"><div class="cap">Typed on 9 December at 10:10</div><pre><code><span class="s">NTE</span>|1|L|Analyzer in repair, results may take longer.|GI^General Instructions^HL70364|T4711^MILLER^TOM|<span class="k">202612091010</span>|20261210|20270109</code></pre></div>
+<p>The definition says “date”, the name of the field “Date/Time”. The type DTM allows both, a day or an exact time.</p>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“NTE-6 is the date from which the comment is valid.”</strong> No. That is NTE-7.</li>
+<li><strong>“NTE-6 is always equal to MSH-7.”</strong> No. The comment may have been typed long before the message was created.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which field tells who typed the comment at the time in NTE-6?</summary><p>NTE-5.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>NTE-6</strong> = when typed, DTM.</li><li><strong>5 + 6</strong> = audit trail.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading211">HL7 v2.8 §2.14.10.6</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.10.5.html">Previous: 2.14.10.5</a><a class="button" href="2.14.10.7.html">Next: 2.14.10.7</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.10.6</div></footer>
+</body>
+</html>

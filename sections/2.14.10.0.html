@@ -1,1 +1,86 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.10.0 · NTE field definitions · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.10.0</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.10.0</div><h1>NTE field definitions</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading205">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.10.0 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.10.0</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.10.0: NTE field definitions, with diagrams and examples.">
+<title>2.14.10.0 · NTE field definitions · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.10.0</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.10.0.html" aria-current="page">2.14.10.0 · NTE field definitions</a><a href="2.14.10.1.html">2.14.10.1 · NTE-1 Set ID - NTE (SI) 00096</a><a href="2.14.10.2.html">2.14.10.2 · NTE-2 Source of Comment (ID) 00097</a><a href="2.14.10.3.html">2.14.10.3 · NTE-3 Comment (FT) 00098</a><a href="2.14.10.4.html">2.14.10.4 · NTE-4 Comment Type (CWE) 01318</a><a href="2.14.10.5.html">2.14.10.5 · NTE-5 Entered By (XCN) 00224</a><a href="2.14.10.6.html">2.14.10.6 · NTE-6 Entered Date/Time (DTM) 00661</a><a href="2.14.10.7.html">2.14.10.7 · NTE-7 Effective Start Date (DTM) 01004</a><a href="2.14.10.8.html">2.14.10.8 · NTE-8 Expiration Date (DTM) 02185</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.10.0 · Detailed explanation</div>
+<h1>NTE field definitions</h1>
+<p class="lead">The NTE attribute table with every field in plain words.</p>
+<div class="summary">NTE has <b>8 optional fields</b>. Only <b>NTE-3</b> repeats. <b>NTE-2</b> uses <b>HL7 Table 0105</b> and has exactly one character, <b>NTE-4</b> uses <b>User-defined Table 0364</b>. Fields 6, 7 and 8 are <b>DTM</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#table">The eight fields</a></li><li><a href="#note">Old and new fields</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="table"><span class="n">1 · Table</span>The eight fields</h2>
+<div class="table-scroll"><table><thead><tr><th>Field</th><th>Name</th><th>Type</th><th>Use</th><th>Repeats</th><th>Table</th><th>LEN / C.LEN</th><th>In plain words</th></tr></thead><tbody>
+<tr><td><b>1</b></td><td>Set ID - NTE</td><td>SI</td><td>O</td><td>–</td><td>–</td><td>–</td><td>Number of the note</td></tr>
+<tr><td><b>2</b></td><td>Source of Comment</td><td>ID</td><td>O</td><td>–</td><td>0105</td><td><code>1..1</code></td><td>Source: laboratory, orderer or other</td></tr>
+<tr class="hl"><td><b>3</b></td><td>Comment</td><td>FT</td><td>O</td><td>Y</td><td>–</td><td>–</td><td>The text</td></tr>
+<tr><td><b>4</b></td><td>Comment Type</td><td>CWE</td><td>O</td><td>–</td><td>0364</td><td>–</td><td>Kind of comment</td></tr>
+<tr><td><b>5</b></td><td>Entered By</td><td>XCN</td><td>O</td><td>–</td><td>–</td><td>–</td><td>Person who typed it</td></tr>
+<tr><td><b>6</b></td><td>Entered Date/Time</td><td>DTM</td><td>O</td><td>–</td><td>–</td><td>–</td><td>When it was typed</td></tr>
+<tr><td><b>7</b></td><td>Effective Start Date</td><td>DTM</td><td>O</td><td>–</td><td>–</td><td>–</td><td>Valid from</td></tr>
+<tr><td><b>8</b></td><td>Expiration Date</td><td>DTM</td><td>O</td><td>–</td><td>–</td><td>–</td><td>Valid until</td></tr></tbody></table></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 150" role="img" aria-label="All eight NTE fields as cells" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="40" width="39.2" height="34" rx="5" fill="#12273e" stroke="#12273e" stroke-width="1.2"/>
+<text x="33.6" y="61.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">NTE</text>
+<rect x="56.2" y="40" width="34" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="73.2" y="61.5" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">1</text>
+<text x="73.2" y="33" font-size="11" fill="#56677b" text-anchor="middle">1</text>
+<rect x="93.2" y="40" width="34" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="110.2" y="61.5" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">L</text>
+<text x="110.2" y="33" font-size="11" fill="#56677b" text-anchor="middle">2</text>
+<rect x="130.2" y="40" width="116.8" height="34" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="2"/>
+<text x="188.6" y="61.5" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">Fasting value</text>
+<text x="188.6" y="33" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">3</text>
+<rect x="250.0" y="40" width="34" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="267.0" y="61.5" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">RE</text>
+<text x="267.0" y="33" font-size="11" fill="#56677b" text-anchor="middle">4</text>
+<rect x="287.0" y="40" width="109.0" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="341.5" y="61.5" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">T4711^MILLER</text>
+<text x="341.5" y="33" font-size="11" fill="#56677b" text-anchor="middle">5</text>
+<rect x="399.0" y="40" width="109.0" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="453.5" y="61.5" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">202612091010</text>
+<text x="453.5" y="33" font-size="11" fill="#56677b" text-anchor="middle">6</text>
+<rect x="511.0" y="40" width="78.0" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="550.0" y="61.5" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">20261209</text>
+<text x="550.0" y="33" font-size="11" fill="#56677b" text-anchor="middle">7</text>
+<rect x="592.0" y="40" width="78.0" height="34" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="631.0" y="61.5" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">20270109</text>
+<text x="631.0" y="33" font-size="11" fill="#56677b" text-anchor="middle">8</text>
+<text x="14" y="110" font-size="12.5" fill="#56677b">number, source, text, type, person, typed when, valid from, valid until</text>
+<text x="14" y="134" font-size="12.5" fill="#145bb0" font-weight="700">Everything is optional, only NTE-3 repeats.</text>
+</svg></div><figcaption>Figure 1 · A complete NTE. In daily life often only fields 1 to 3 are filled.</figcaption></figure>
+
+<h2 id="note"><span class="n">2 · Detail</span>Old and new fields</h2>
+<p>The item numbers tell the history. Fields 1 to 3 have 00096 to 00098 and belong to the old core. NTE-4 has 01318. NTE-8 has 02185, one of the youngest numbers in this group. Old systems often know only the first three fields.</p>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“NTE-2 and NTE-4 use the same table.”</strong> No. 0105 for the source, 0364 for the type.</li>
+<li><strong>“All text of a note must fit into one value.”</strong> No. NTE-3 repeats.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which field of NTE repeats?</summary><p>NTE-3.</p></details>
+<details><summary>How many fields are required?</summary><p>None.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>8 fields,</strong> all optional, only 3 repeats.</li><li><strong>Tables:</strong> 0105 source, 0364 type.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading205">HL7 v2.8 §2.14.10.0</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.10.html">Previous: 2.14.10</a><a class="button" href="2.14.10.1.html">Next: 2.14.10.1</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.10.0</div></footer>
+</body>
+</html>

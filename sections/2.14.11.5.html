@@ -1,1 +1,62 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.11.5 · OVR-5 Override Authorized By (XCN) 01833 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.11.5</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.11.5</div><h1>OVR-5 Override Authorized By (XCN) 01833</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading220">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.11.5 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.11.5</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.11.5: OVR-5 Override Authorized By (XCN) 01833, with diagrams and examples.">
+<title>2.14.11.5 · OVR-5 Override Authorized By (XCN) 01833 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.11.5</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.11.0.html">2.14.11.0 · OVR field definitions</a><a href="2.14.11.1.html">2.14.11.1 · OVR-1 Business Rule Override Type (CWE) 01829</a><a href="2.14.11.2.html">2.14.11.2 · OVR-2 Business Rule Override Code (CWE) 01830</a><a href="2.14.11.3.html">2.14.11.3 · OVR-3 Override Comments (TX) 01831</a><a href="2.14.11.4.html">2.14.11.4 · OVR-4 Override Entered By (XCN) 01832</a><a href="2.14.11.5.html" aria-current="page">2.14.11.5 · OVR-5 Override Authorized By (XCN) 01833</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.11.5 · Detailed explanation</div>
+<h1>OVR-5 Override Authorized By (XCN) 01833</h1>
+<p class="lead">OVR-5 is the provider who takes the professional responsibility for breaking the rule.</p>
+<div class="summary"><b>OVR-5</b> identifies the <b>health services provider who accepts professional responsibility</b> for overriding the business rule. The field should be <b>left empty</b> if this is the <b>same person</b> who entered the override (OVR-4). It is meant for cases in which a <b>data entry clerk</b> enters the override <b>on behalf of</b> a provider. Data type <b>XCN</b>, <b>optional</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">Two persons, one person</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>OVR-5</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>XCN</b> · extended composite ID number and name</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td>none stated in this table</td></tr>
+<tr><td>Item number</td><td><code>01833</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>Identifies the health services provider who accepts professional responsibility for overriding the business rule. This field should be left empty if the recording and responsible health care provider is the same as who entered the override. In some cases, a business rule override may be entered by a data entry clerk on behalf of a health service provider who carries professional responsibility for the decision to override the rule.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 176" role="img" aria-label="Decision: if the same person entered and authorized the override, OVR-5 stays empty" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z17g0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker><marker id="z17p1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6940a5"/></marker></defs>
+<rect x="14" y="52" width="256" height="64" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="142.0" y="79.8" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">Is the responsible provider</text><text x="142.0" y="96.8" font-size="11.5" fill="#a9cceb" text-anchor="middle">the person who entered it?</text>
+<rect x="350" y="14" width="396" height="58" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="548.0" y="38.8" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">yes: leave OVR-5 empty</text><text x="548.0" y="55.8" font-size="11.5" fill="#146849" text-anchor="middle">OVR-4 counts for both</text>
+<rect x="350" y="100" width="396" height="58" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/><text x="548.0" y="124.8" font-size="12" fill="#6940a5" font-weight="700" text-anchor="middle">no: fill OVR-5</text><text x="548.0" y="141.8" font-size="11.5" fill="#6940a5" text-anchor="middle">with the provider who takes the responsibility</text>
+<path d="M272,74 H310 V43 H346" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z17g0)"/>
+<path d="M272,96 H310 V129 H346" fill="none" stroke="#6940a5" stroke-width="1.8" marker-end="url(#z17p1)"/>
+</svg></div><figcaption>Figure 1 · When to fill OVR-5.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>Two persons, one person</h2>
+<div class="msg"><div class="cap">First: clerk and pharmacist. Second: the pharmacist does it alone</div><pre><code><span class="s">OVR</span>|CREF^Compassionate Refill^99OVR|SPOIL^Product spoiled^99OVR||T4711^MILLER^TOM|<span class="k">P0815^KLEIN^ANNA</span>
+<span class="s">OVR</span>|CREF^Compassionate Refill^99OVR|SPOIL^Product spoiled^99OVR||P0815^KLEIN^ANNA</code></pre></div>
+<p>In the second segment OVR-5 is empty. A receiver must read this as “the person in OVR-4 is responsible”, not as “nobody is responsible”.</p>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“OVR-5 must repeat OVR-4 if it is the same person.”</strong> No. Then it should be left empty.</li>
+<li><strong>“An empty OVR-5 means that nobody authorized the override.”</strong> No. It means that the person in OVR-4 is responsible.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>A clerk enters an override for Dr. Klein. Who is in OVR-4 and who in OVR-5?</summary><p>The clerk in OVR-4, Dr. Klein in OVR-5.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>OVR-5</strong> = professional responsibility, XCN.</li><li><strong>Empty</strong> = same person as OVR-4.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading220">HL7 v2.8 §2.14.11.5</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.11.4.html">Previous: 2.14.11.4</a><a class="button" href="2.14.12.html">Next: 2.14.12</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.11.5</div></footer>
+</body>
+</html>

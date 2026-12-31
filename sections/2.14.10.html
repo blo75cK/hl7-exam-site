@@ -1,1 +1,93 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.10 · NTE - notes and comments segment · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.10</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.10</div><h1>NTE - notes and comments segment</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading204">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.10 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.10</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.10: NTE - notes and comments segment, with diagrams and examples.">
+<title>2.14.10 · NTE - notes and comments segment · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.10</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html" aria-current="page">2.14.10 · NTE - notes and comments segment</a><a href="2.14.10.0.html">2.14.10.0 · NTE field definitions</a><a href="2.14.10.1.html">2.14.10.1 · NTE-1 Set ID - NTE (SI) 00096</a><a href="2.14.10.2.html">2.14.10.2 · NTE-2 Source of Comment (ID) 00097</a><a href="2.14.10.3.html">2.14.10.3 · NTE-3 Comment (FT) 00098</a><a href="2.14.10.4.html">2.14.10.4 · NTE-4 Comment Type (CWE) 01318</a><a href="2.14.10.5.html">2.14.10.5 · NTE-5 Entered By (XCN) 00224</a><a href="2.14.10.6.html">2.14.10.6 · NTE-6 Entered Date/Time (DTM) 00661</a><a href="2.14.10.7.html">2.14.10.7 · NTE-7 Effective Start Date (DTM) 01004</a><a href="2.14.10.8.html">2.14.10.8 · NTE-8 Expiration Date (DTM) 02185</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.10 · Detailed explanation</div>
+<h1>NTE - notes and comments segment</h1>
+<p class="lead">NTE carries notes and comments. It always belongs to the segment before it.</p>
+<div class="summary">The <b>NTE</b> segment is commonly used for <b>sending notes and comments</b>. It is defined in chapter 2 for use in the messages of other chapters. The <b>work groups</b> define its <b>meaning in the context</b> of their messages; the message table says to which segment an NTE belongs, for example “Notes and Comments (for PID)”. It has <b>8 fields</b>, <b>all optional</b>. The comment itself is in <b>NTE-3</b>, the only repeating field.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#what">One segment for all comments</a></li><li><a href="#ex">Comments at three levels of a result</a></li><li><a href="#fields">The eight fields</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="what"><span class="n">1 · Purpose</span>One segment for all comments</h2>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>The NTE segment is defined here for inclusion in messages defined in other chapters. It is commonly used for sending notes and comments. The work groups define the meaning of the NTE segments within the context of the messages in their chapters. For each NTE, the description in the message attribute table should include an indication of the segment associated with the NTE, for example “Notes and Comments for the PID”.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 300" role="img" aria-label="The same NTE segment means something else after PID, after OBR and after OBX" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z1b0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="z1g1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker><marker id="z1p2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6940a5"/></marker></defs>
+<rect x="14" y="12" width="470" height="38" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="30" y="37" font-size="14" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">PID</text>
+<text x="80" y="37" font-size="12.5" fill="#12273e">the patient DOE^JANE</text>
+<rect x="58" y="59" width="426" height="38" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="74" y="84" font-size="14" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">NTE</text>
+<text x="124" y="84" font-size="12.5" fill="#12273e">“Patient is hard of hearing.”</text>
+<text x="520" y="84" font-size="13" fill="#145bb0" font-weight="700">about the patient</text>
+<path d="M510,78 H490" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z1b0)"/>
+<rect x="14" y="106" width="470" height="38" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="30" y="131" font-size="14" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">OBR</text>
+<text x="80" y="131" font-size="12.5" fill="#12273e">the glucose test</text>
+<rect x="58" y="153" width="426" height="38" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/>
+<text x="74" y="178" font-size="14" fill="#146849" font-weight="700" font-family="ui-monospace,Consolas,monospace">NTE</text>
+<text x="124" y="178" font-size="12.5" fill="#12273e">“Sample taken after breakfast.”</text>
+<text x="520" y="178" font-size="13" fill="#146849" font-weight="700">about the test</text>
+<path d="M510,172 H490" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z1g1)"/>
+<rect x="14" y="200" width="470" height="38" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="30" y="225" font-size="14" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">OBX</text>
+<text x="80" y="225" font-size="12.5" fill="#12273e">the value 9.8 mmol/L</text>
+<rect x="58" y="247" width="426" height="38" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<text x="74" y="272" font-size="14" fill="#6940a5" font-weight="700" font-family="ui-monospace,Consolas,monospace">NTE</text>
+<text x="124" y="272" font-size="12.5" fill="#12273e">“Repeated twice, same value.”</text>
+<text x="520" y="272" font-size="13" fill="#6940a5" font-weight="700">about the value</text>
+<path d="M510,266 H490" fill="none" stroke="#6940a5" stroke-width="1.8" marker-end="url(#z1p2)"/>
+</svg></div><figcaption>Figure 1 · An NTE has no pointer. Its place in the message says what it comments on.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>Comments at three levels of a result</h2>
+<div class="msg"><div class="cap">Every NTE comments on the segment it follows</div><pre><code><span class="s">MSH</span>|^~\&amp;#|LAB|CITYLAB|EHR|CITYHOSP|20261209101500||ORU^R01^ORU_R01|LAB-5010|P|2.8
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="k">NTE</span>|1|P|Patient is hard of hearing.
+<span class="s">OBR</span>|1|ORD-889^EHR|S26-1201^LAB|GLU^Glucose^99LAB
+<span class="k">NTE</span>|1|P|Sample taken after breakfast.
+<span class="s">OBX</span>|1|NM|GLU^Glucose^99LAB||9.8|mmol/L|3.9-5.5|H|||F
+<span class="k">NTE</span>|1|L|Repeated twice, same value.</code></pre></div>
+<p><code>NTE-2</code> shows the source: <code>P</code>, the orderer, wrote the first two comments. <code>L</code>, the laboratory, wrote the last one.</p>
+<div class="callout amber"><strong>Advice: data or comment?</strong><p>What a program must use belongs into a proper field. “Allergic to penicillin” in an NTE is not found by any allergy check. NTE is for people.</p></div>
+
+<h2 id="fields"><span class="n">3 · Structure</span>The eight fields</h2>
+<div class="table-scroll"><table><thead><tr><th>Fields</th><th>Question</th><th>Details</th></tr></thead><tbody>
+<tr><td>1</td><td>Which number has this note?</td><td><a href="2.14.10.1.html">NTE-1</a></td></tr>
+<tr><td>2, 4</td><td>Who is the source, and what kind of comment is it?</td><td><a href="2.14.10.2.html">NTE-2</a>, <a href="2.14.10.4.html">NTE-4</a></td></tr>
+<tr><td>3</td><td>What does it say?</td><td><a href="2.14.10.3.html">NTE-3</a></td></tr>
+<tr><td>5, 6</td><td>Who typed it, and when?</td><td><a href="2.14.10.5.html">NTE-5</a>, <a href="2.14.10.6.html">NTE-6</a></td></tr>
+<tr><td>7, 8</td><td>From when to when is it valid?</td><td><a href="2.14.10.7.html">NTE-7</a>, <a href="2.14.10.8.html">NTE-8</a></td></tr></tbody></table></div>
+
+<h2 id="traps"><span class="n">4 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“NTE-1 tells to which segment the note belongs.”</strong> No. The position does. NTE-1 is only a number.</li>
+<li><strong>“NTE-3 is required, since a note without text makes no sense.”</strong> All fields of NTE are optional in the table.</li>
+<li><strong>“An NTE can stand anywhere in a message.”</strong> Only where the message structure lists it.</li>
+<li><strong>“Chapter 2 defines what the notes mean.”</strong> No. The work groups do, in their chapters.</li></ul>
+
+<h2 id="quiz"><span class="n">5 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>An NTE stands after the third OBX. What does it comment on?</summary><p>That third OBX.</p></details>
+<details><summary>Which field holds the text?</summary><p>NTE-3.</p></details>
+<details><summary>Who defines the meaning of an NTE in a message?</summary><p>The work group responsible for the chapter of that message.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>NTE</strong> = notes and comments, 8 optional fields.</li><li><strong>Position</strong> decides: it belongs to the segment before it.</li><li><strong>Text</strong> in NTE-3 (FT, repeats).</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading204">HL7 v2.8 §2.14.10</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.9.25.html">Previous: 2.14.9.25</a><a class="button" href="2.14.10.0.html">Next: 2.14.10.0</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.10</div></footer>
+</body>
+</html>

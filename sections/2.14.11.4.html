@@ -1,1 +1,67 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.11.4 · OVR-4 Override Entered By (XCN) 01832 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.11.4</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.11.4</div><h1>OVR-4 Override Entered By (XCN) 01832</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading219">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.11.4 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.11.4</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.11.4: OVR-4 Override Entered By (XCN) 01832, with diagrams and examples.">
+<title>2.14.11.4 · OVR-4 Override Entered By (XCN) 01832 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.11.4</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.11.0.html">2.14.11.0 · OVR field definitions</a><a href="2.14.11.1.html">2.14.11.1 · OVR-1 Business Rule Override Type (CWE) 01829</a><a href="2.14.11.2.html">2.14.11.2 · OVR-2 Business Rule Override Code (CWE) 01830</a><a href="2.14.11.3.html">2.14.11.3 · OVR-3 Override Comments (TX) 01831</a><a href="2.14.11.4.html" aria-current="page">2.14.11.4 · OVR-4 Override Entered By (XCN) 01832</a><a href="2.14.11.5.html">2.14.11.5 · OVR-5 Override Authorized By (XCN) 01833</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.11.4 · Detailed explanation</div>
+<h1>OVR-4 Override Entered By (XCN) 01832</h1>
+<p class="lead">OVR-4 is the user who entered the override in the system.</p>
+<div class="summary"><b>OVR-4</b> identifies the <b>user entering the override</b>. An application must be able to <b>link the override with the user</b> who made it, for a <b>complete audit history</b>, above all if the override carries a <b>risk</b>. If the original message came by <b>batch</b>, this user may be different from its author. Data type <b>XCN</b>, <b>optional</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">The technician</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>OVR-4</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>XCN</b> · extended composite ID number and name</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td>none stated in this table</td></tr>
+<tr><td>Item number</td><td><code>01832</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>Identifies the user entering the override in the system. When a business rule is overridden, an application must be able to link the override with the user who made it in order to provide a complete audit history of the transaction, especially when there may be a risk associated with the override. In situations where the original message was submitted by batch, the overriding user may be different than the original author of the message.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 190" role="img" aria-label="The technician enters the override, the pharmacist authorizes it" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z16b0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="z16p1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6940a5"/></marker></defs>
+<rect x="14" y="20" width="230" height="64" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="129.0" y="47.8" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">OVR-4 · entered by</text><text x="129.0" y="64.8" font-size="11.5" fill="#145bb0" text-anchor="middle">technician T. Miller</text>
+<rect x="14" y="106" width="230" height="64" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/><text x="129.0" y="133.8" font-size="12" fill="#6940a5" font-weight="700" text-anchor="middle">OVR-5 · authorized by</text><text x="129.0" y="150.8" font-size="11.5" fill="#6940a5" text-anchor="middle">pharmacist A. Klein</text>
+<rect x="330" y="20" width="416" height="64" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="346" y="47" font-size="13" fill="#12273e" font-weight="700">typed it into the system</text>
+<text x="346" y="69" font-size="12.5" fill="#56677b">often filled automatically from the login</text>
+<rect x="330" y="106" width="416" height="64" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="346" y="133" font-size="13" fill="#12273e" font-weight="700">took the decision</text>
+<text x="346" y="155" font-size="12.5" fill="#56677b">accepts the professional responsibility</text>
+<path d="M246,52 H326" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z16b0)"/>
+<path d="M246,138 H326" fill="none" stroke="#6940a5" stroke-width="1.8" marker-end="url(#z16p1)"/>
+</svg></div><figcaption>Figure 1 · Two roles. If one person does both, OVR-5 stays empty.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>The technician</h2>
+<div class="msg"><div class="cap">ID, family name, given name</div><pre><code><span class="s">OVR</span>|CREF^Compassionate Refill^99OVR|SPOIL^Product spoiled^99OVR||<span class="k">T4711^MILLER^TOM</span>|P0815^KLEIN^ANNA</code></pre></div>
+<p><b>The batch case:</b> at night a program sends 200 dispenses. One is refused. In the morning somebody looks at it, enters the override and sends it again. This person is OVR-4, although another colleague did the dispense.</p>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“OVR-4 is the person with the professional responsibility.”</strong> That is OVR-5. OVR-4 is the person who entered it (it can be the same person).</li>
+<li><strong>“OVR-4 is always the author of the original message.”</strong> No. With batches it may be somebody else.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Why does the standard want this field?</summary><p>For a complete audit history of the transaction.</p></details>
+<details><summary>How does the value usually get into the message?</summary><p>Automatically, from the user ID of the login, as in use case 1.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>OVR-4</strong> = who typed the override, XCN.</li><li><strong>Keyword:</strong> audit history.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading219">HL7 v2.8 §2.14.11.4</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.11.3.html">Previous: 2.14.11.3</a><a class="button" href="2.14.11.5.html">Next: 2.14.11.5</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.11.4</div></footer>
+</body>
+</html>

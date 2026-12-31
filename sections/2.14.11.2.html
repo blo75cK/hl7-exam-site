@@ -1,1 +1,74 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.11.2 · OVR-2 Business Rule Override Code (CWE) 01830 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.11.2</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.11.2</div><h1>OVR-2 Business Rule Override Code (CWE) 01830</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading217">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.11.2 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.11.2</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.11.2: OVR-2 Business Rule Override Code (CWE) 01830, with diagrams and examples.">
+<title>2.14.11.2 · OVR-2 Business Rule Override Code (CWE) 01830 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.11.2</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.11.0.html">2.14.11.0 · OVR field definitions</a><a href="2.14.11.1.html">2.14.11.1 · OVR-1 Business Rule Override Type (CWE) 01829</a><a href="2.14.11.2.html" aria-current="page">2.14.11.2 · OVR-2 Business Rule Override Code (CWE) 01830</a><a href="2.14.11.3.html">2.14.11.3 · OVR-3 Override Comments (TX) 01831</a><a href="2.14.11.4.html">2.14.11.4 · OVR-4 Override Entered By (XCN) 01832</a><a href="2.14.11.5.html">2.14.11.5 · OVR-5 Override Authorized By (XCN) 01833</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.11.2 · Detailed explanation</div>
+<h1>OVR-2 Business Rule Override Code (CWE) 01830</h1>
+<p class="lead">OVR-2 is the coded reason for the override.</p>
+<div class="summary"><b>OVR-2</b> indicates the <b>reason for the business rule override</b> as a <b>code</b>. Users who override a rule typically have to give a reason, and this field transmits it. Data type <b>CWE</b>, <b>optional</b>. <b>User-defined Table 0521</b> has <b>no suggested values</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">The reason from the offered list</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>OVR-2</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>CWE</b> · coded with exceptions</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td>none stated in this table</td></tr>
+<tr><td>Code table</td><td>User-defined Table <b>0521</b></td></tr>
+<tr><td>Item number</td><td><code>01830</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>Indicates the reason for the business rule override. Refer to User-defined Table 0521, Override Code. If users are allowed to override business rules in an application, the user will typically need to provide a reason why the rule is being overridden. The Override Code field in this segment will provide the mechanism to transmit a coded reason.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 146" role="img" aria-label="OVR-1 is what rule, OVR-2 is why, OVR-3 the details" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z14m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<rect x="14" y="16" width="224" height="96" rx="10" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="126" y="44" font-size="14" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">OVR-1</text>
+<text x="126" y="68" font-size="12.5" fill="#12273e" text-anchor="middle">Which rule?</text>
+<text x="126" y="94" font-size="13" fill="#12273e" font-weight="700" text-anchor="middle">Compassionate Refill</text>
+<path d="M240,64 H264" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z14m0)"/>
+<rect x="268" y="16" width="224" height="96" rx="10" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="380" y="44" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">OVR-2</text>
+<text x="380" y="68" font-size="12.5" fill="#12273e" text-anchor="middle">Why?</text>
+<text x="380" y="94" font-size="13" fill="#145bb0" font-weight="700" text-anchor="middle">Product spoiled</text>
+<path d="M494,64 H518" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z14m0)"/>
+<rect x="522" y="16" width="224" height="96" rx="10" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="634" y="44" font-size="14" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">OVR-3</text>
+<text x="634" y="68" font-size="12.5" fill="#12273e" text-anchor="middle">What happened?</text>
+<text x="634" y="94" font-size="13" fill="#12273e" font-weight="700" text-anchor="middle">“Patient spilled …”</text>
+</svg></div><figcaption>Figure 1 · From coarse to fine: rule, reason, story.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>The reason from the offered list</h2>
+<div class="msg"><div class="cap">ERR-11 offers two reasons, OVR-2 takes one</div><pre><code><span class="s">ERR</span>||RXD^1^4|207^Application internal error^HL70357|E||||||CREF^Compassionate Refill^99OVR|LOST^Product lost^99OVR~SPOIL^Product spoiled^99OVR
+<span class="c">in the second attempt</span>
+<span class="s">OVR</span>|CREF^Compassionate Refill^99OVR|<span class="k">SPOIL^Product spoiled^99OVR</span></code></pre></div>
+<p>A code can be counted and checked: how often are products lost, how often spoiled? With free text alone this would not work. That <code>ERR-11</code> has table 0519 and <code>OVR-2</code> table 0521 is explained in <a href="2.14.5.11.html">§2.14.5.11</a>.</p>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“The name “Override Code” means the password for the override.”</strong> No. It is the coded reason.</li>
+<li><strong>“OVR-2 uses table 0519.”</strong> No. 0521. Table 0519 belongs to ERR-11.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which question does OVR-2 answer?</summary><p>Why the rule is overridden.</p></details>
+<details><summary>Which values does HL7 suggest?</summary><p>None.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>OVR-2</strong> = reason, CWE, table 0521 (empty).</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading217">HL7 v2.8 §2.14.11.2</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.11.1.html">Previous: 2.14.11.1</a><a class="button" href="2.14.11.3.html">Next: 2.14.11.3</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.11.2</div></footer>
+</body>
+</html>

@@ -1,1 +1,65 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.10.5 · NTE-5 Entered By (XCN) 00224 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.10.5</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.10.5</div><h1>NTE-5 Entered By (XCN) 00224</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading210">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.10.5 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.10.5</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.10.5: NTE-5 Entered By (XCN) 00224, with diagrams and examples.">
+<title>2.14.10.5 · NTE-5 Entered By (XCN) 00224 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.10.5</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.10.0.html">2.14.10.0 · NTE field definitions</a><a href="2.14.10.1.html">2.14.10.1 · NTE-1 Set ID - NTE (SI) 00096</a><a href="2.14.10.2.html">2.14.10.2 · NTE-2 Source of Comment (ID) 00097</a><a href="2.14.10.3.html">2.14.10.3 · NTE-3 Comment (FT) 00098</a><a href="2.14.10.4.html">2.14.10.4 · NTE-4 Comment Type (CWE) 01318</a><a href="2.14.10.5.html" aria-current="page">2.14.10.5 · NTE-5 Entered By (XCN) 00224</a><a href="2.14.10.6.html">2.14.10.6 · NTE-6 Entered Date/Time (DTM) 00661</a><a href="2.14.10.7.html">2.14.10.7 · NTE-7 Effective Start Date (DTM) 01004</a><a href="2.14.10.8.html">2.14.10.8 · NTE-8 Expiration Date (DTM) 02185</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.10.5 · Detailed explanation</div>
+<h1>NTE-5 Entered By (XCN) 00224</h1>
+<p class="lead">NTE-5 is the person who typed the comment into the application.</p>
+<div class="summary"><b>NTE-5</b> contains the <b>identity of the person who actually keyed the comment</b> into the application. It provides an <b>audit trail</b> in case the comment was entered incorrectly and must be clarified. <b>By local agreement</b>, either the <b>ID</b> or the <b>name</b> may be omitted. Data type <b>XCN</b>, <b>optional</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">ID and name, or only one of them</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>NTE-5</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>XCN</b> · extended composite ID number and name</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td>none stated in this table</td></tr>
+<tr><td>Item number</td><td><code>00224</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>This field contains the identity of the person who actually keyed the comment into the application. It provides an audit trail in case the comment is entered incorrectly and the ancillary department needs to clarify the comment. By local agreement, either the ID number or name component may be omitted.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 150" role="img" aria-label="The doctor dictates, the clerk types; NTE-5 is the clerk" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z7m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker><marker id="z7b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker></defs>
+<rect x="14" y="40" width="200" height="64" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="114.0" y="67.8" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">Dr. Klein</text><text x="114.0" y="84.8" font-size="11.5" fill="#12273e" text-anchor="middle">says the comment</text>
+<rect x="280" y="40" width="200" height="64" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="380.0" y="67.8" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">Tom Miller</text><text x="380.0" y="84.8" font-size="11.5" fill="#145bb0" text-anchor="middle">types the comment</text>
+<rect x="546" y="40" width="200" height="64" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="646.0" y="67.8" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">Application</text><text x="646.0" y="84.8" font-size="11.5" fill="#a9cceb" text-anchor="middle">stores it</text>
+<path d="M216,72 H276" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z7m0)"/>
+<path d="M482,72 H542" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z7b1)"/>
+<text x="380" y="134" font-size="13" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">NTE-5 = T4711^MILLER^TOM</text>
+</svg></div><figcaption>Figure 1 · NTE-5 is the person at the keyboard, not the author of the thought.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>ID and name, or only one of them</h2>
+<div class="msg"><div class="cap">Three possible forms</div><pre><code><span class="s">NTE</span>|1|L|Sample hemolyzed.|RE^Remark^HL70364|<span class="k">T4711^MILLER^TOM</span>
+<span class="s">NTE</span>|1|L|Sample hemolyzed.|RE^Remark^HL70364|<span class="k">T4711</span>
+<span class="s">NTE</span>|1|L|Sample hemolyzed.|RE^Remark^HL70364|<span class="k">^MILLER^TOM</span></code></pre></div>
+<p>In an XCN component 1 is the ID, component 2 the family name, component 3 the given name. Without an ID the first component stays empty.</p>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“NTE-5 is the doctor responsible for the comment.”</strong> No. It is the person who typed it.</li>
+<li><strong>“ID and name are both required.”</strong> No. By agreement one may be omitted.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>What is the purpose of the field?</summary><p>An audit trail, to clarify a wrong comment.</p></details>
+<details><summary>Which data type does it have?</summary><p>XCN</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>NTE-5</strong> = who keyed it, XCN.</li><li><strong>ID or name</strong> may be left out by agreement.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading210">HL7 v2.8 §2.14.10.5</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.10.4.html">Previous: 2.14.10.4</a><a class="button" href="2.14.10.6.html">Next: 2.14.10.6</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.10.5</div></footer>
+</body>
+</html>

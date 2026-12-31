@@ -1,1 +1,68 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.10.2 · NTE-2 Source of Comment (ID) 00097 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.10.2</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.10.2</div><h1>NTE-2 Source of Comment (ID) 00097</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading207">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.10.2 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.10.2</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.10.2: NTE-2 Source of Comment (ID) 00097, with diagrams and examples.">
+<title>2.14.10.2 · NTE-2 Source of Comment (ID) 00097 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.10.2</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.10.0.html">2.14.10.0 · NTE field definitions</a><a href="2.14.10.1.html">2.14.10.1 · NTE-1 Set ID - NTE (SI) 00096</a><a href="2.14.10.2.html" aria-current="page">2.14.10.2 · NTE-2 Source of Comment (ID) 00097</a><a href="2.14.10.3.html">2.14.10.3 · NTE-3 Comment (FT) 00098</a><a href="2.14.10.4.html">2.14.10.4 · NTE-4 Comment Type (CWE) 01318</a><a href="2.14.10.5.html">2.14.10.5 · NTE-5 Entered By (XCN) 00224</a><a href="2.14.10.6.html">2.14.10.6 · NTE-6 Entered Date/Time (DTM) 00661</a><a href="2.14.10.7.html">2.14.10.7 · NTE-7 Effective Start Date (DTM) 01004</a><a href="2.14.10.8.html">2.14.10.8 · NTE-8 Expiration Date (DTM) 02185</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.10.2 · Detailed explanation</div>
+<h1>NTE-2 Source of Comment (ID) 00097</h1>
+<p class="lead">NTE-2 tells who the comment comes from: the orderer, the ancillary department, or another system.</p>
+<div class="summary"><b>NTE-2</b> is used when the <b>source of the comment</b> must be identified. Values from <b>HL7 Table 0105</b>: <b>L</b> ancillary (filler) department, <b>P</b> orderer (placer), <b>O</b> other system. The table <b>may be extended locally</b>. Data type <b>ID</b>, exactly one character, <b>optional</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">A question and an answer</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>NTE-2</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>ID</b> · coded value, HL7-defined table</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td><code>1..1</code>: exactly 1 character</td></tr>
+<tr><td>Code table</td><td>HL7 Table <b>0105</b></td></tr>
+<tr><td>Item number</td><td><code>00097</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>This field is used when source of comment must be identified. This table may be extended locally during implementation. Refer to HL7 Table 0105, Source of Comment, for valid values.</p></div>
+<div class="table-scroll"><table><thead><tr><th>Value</th><th>Description</th></tr></thead><tbody>
+<tr><td><b>L</b></td><td>Ancillary (filler) department is source of comment</td></tr>
+<tr><td><b>P</b></td><td>Orderer (placer) is source of comment</td></tr>
+<tr><td><b>O</b></td><td>Other system is source of comment</td></tr></tbody></table></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 154" role="img" aria-label="P is the orderer, L the laboratory or filler, O another system" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="40" width="220" height="70" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="124.0" y="70.8" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">P · orderer (placer)</text><text x="124.0" y="87.8" font-size="11.5" fill="#145bb0" text-anchor="middle">“please call me”</text>
+<rect x="270" y="40" width="220" height="70" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="380.0" y="70.8" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">L · ancillary (filler)</text><text x="380.0" y="87.8" font-size="11.5" fill="#146849" text-anchor="middle">“sample hemolyzed”</text>
+<rect x="526" y="40" width="220" height="70" rx="8" fill="#eef1f5" stroke="#9fb1c4" stroke-width="1.4"/><text x="636.0" y="70.8" font-size="12" fill="#56677b" font-weight="700" text-anchor="middle">O · other system</text><text x="636.0" y="87.8" font-size="11.5" fill="#56677b" text-anchor="middle">neither of the two</text>
+<text x="380" y="138" font-size="12" fill="#56677b" text-anchor="middle">Memory aid: L like laboratory. The table itself says “ancillary (filler) department”.</text>
+</svg></div><figcaption>Figure 1 · Three sources. Think of the order: who placed it, who fills it, who else?</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>A question and an answer</h2>
+<div class="msg"><div class="cap">Two notes from two sides</div><pre><code><span class="s">NTE</span>|1|<span class="k">P</span>|Was the patient fasting?
+<span class="s">NTE</span>|2|<span class="k">L</span>|Yes, sample taken at 07:10.</code></pre></div>
+<div class="callout amber"><strong>An HL7 table that may be extended</strong><p>Values of HL7 tables normally cannot be extended by a site. Here the definition itself allows local additions. A partner must still know the new value, so it has to be agreed.</p></div>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“L stands for “local comment”.”</strong> No. It means that the ancillary (filler) department is the source.</li>
+<li><strong>“P means patient.”</strong> No. P is the placer, the orderer.</li>
+<li><strong>“NTE-2 contains the name of the person.”</strong> No. The person is in NTE-5.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>The laboratory writes a comment on a result. Which value?</summary><p>L</p></details>
+<details><summary>May a site add a value to table 0105?</summary><p>Yes, the definition allows local extension.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>L</strong> filler, <b>P</b> placer, <b>O</b> other (0105).</li><li><strong>One character,</strong> extendable by agreement.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading207">HL7 v2.8 §2.14.10.2</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.10.1.html">Previous: 2.14.10.1</a><a class="button" href="2.14.10.3.html">Next: 2.14.10.3</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.10.2</div></footer>
+</body>
+</html>

@@ -1191,103 +1191,103 @@
     "number": "2.14.10",
     "title": "NTE - notes and comments segment",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading204",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.10.0",
     "title": "NTE field definitions",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading205",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.10.1",
     "title": "NTE-1 Set ID - NTE (SI) 00096",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading206",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.10.2",
     "title": "NTE-2 Source of Comment (ID) 00097",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading207",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.10.3",
     "title": "NTE-3 Comment (FT) 00098",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading208",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.10.4",
     "title": "NTE-4 Comment Type (CWE) 01318",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading209",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.10.5",
     "title": "NTE-5 Entered By (XCN) 00224",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading210",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.10.6",
     "title": "NTE-6 Entered Date/Time (DTM) 00661",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading211",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.10.7",
     "title": "NTE-7 Effective Start Date (DTM) 01004",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading212",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.10.8",
     "title": "NTE-8 Expiration Date (DTM) 02185",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading213",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.11",
     "title": "OVR - override segment",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading214",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.11.0",
     "title": "OVR field definitions",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading215",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.11.1",
     "title": "OVR-1 Business Rule Override Type (CWE) 01829",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading216",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.11.2",
     "title": "OVR-2 Business Rule Override Code (CWE) 01830",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading217",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.11.3",
     "title": "OVR-3 Override Comments (TX) 01831",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading218",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.11.4",
     "title": "OVR-4 Override Entered By (XCN) 01832",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading219",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.11.5",
     "title": "OVR-5 Override Authorized By (XCN) 01833",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading220",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.12",
