@@ -1,1 +1,62 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.14.0 · SGT field definitions · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.14.0</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.14.0</div><h1>SGT field definitions</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading234">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.14.0 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.14.0</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.14.0: SGT field definitions, with diagrams and examples.">
+<title>2.14.14.0 · SGT field definitions · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.14.0</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.14.0.html" aria-current="page">2.14.14.0 · SGT field definitions</a><a href="2.14.14.1.html">2.14.14.1 · SGT-1 Set ID - SGT (SI) 03394</a><a href="2.14.14.2.html">2.14.14.2 · SGT-2 Segement Group Name (ST) 03395</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.14.0 · Detailed explanation</div>
+<h1>SGT field definitions</h1>
+<p class="lead">The SGT attribute table: the same two fields as SGH.</p>
+<div class="summary">SGT has <b>2 fields</b>: <b>SGT-1</b> Set ID (<b>SI</b>, <b>required</b>, length <b>4</b>) and <b>SGT-2</b> Segment Group Name (<b>ST</b>, <b>optional</b>, <b>60#</b>).</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#table">The two fields</a></li><li><a href="#trailers">Three trailers, three first fields</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="table"><span class="n">1 · Table</span>The two fields</h2>
+<div class="table-scroll"><table><thead><tr><th>Field</th><th>Name</th><th>Type</th><th>Use</th><th>Repeats</th><th>Table</th><th>LEN / C.LEN</th><th>In plain words</th></tr></thead><tbody>
+<tr class="hl"><td><b>1</b></td><td>Set ID - SGT</td><td>SI</td><td>R</td><td>–</td><td>–</td><td><code>4</code></td><td>Number of the group that ends</td></tr>
+<tr><td><b>2</b></td><td>Segment Group Name</td><td>ST</td><td>O</td><td>–</td><td>–</td><td><code>60#</code></td><td>Name of the group that ends</td></tr></tbody></table></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 118" role="img" aria-label="The two SGT fields as cells" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="36" width="40.2" height="40" rx="5" fill="#12273e" stroke="#12273e" stroke-width="1.2"/>
+<text x="34.1" y="60.5" font-size="13" fill="#fff" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">SGT</text>
+<rect x="57.2" y="36" width="74.0" height="40" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="2"/>
+<text x="94.2" y="60.5" font-size="13" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">1</text>
+<text x="94.2" y="29" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">1 · number</text>
+<rect x="134.2" y="36" width="146.6" height="40" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="207.5" y="60.5" font-size="13" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">WIDGET</text>
+<text x="207.5" y="29" font-size="11" fill="#56677b" text-anchor="middle">2 · name of the group</text>
+</svg></div><figcaption>Figure 1 · Number and name, the same as in the header.</figcaption></figure>
+
+<h2 id="trailers"><span class="n">2 · Comparison</span>Three trailers, three first fields</h2>
+<div class="table-scroll"><table><thead><tr><th>Trailer</th><th>Field 1</th><th>Required?</th></tr></thead><tbody>
+<tr><td>FTS</td><td>number of batches in the file</td><td>no</td></tr>
+<tr><td>BTS</td><td>number of messages in the batch</td><td>no</td></tr>
+<tr class="hl"><td><b>SGT</b></td><td><b>number of this group (Set ID)</b></td><td><b>yes</b></td></tr></tbody></table></div>
+<p>A favorite confusion: BTS-1 and FTS-1 are <b>totals</b>, SGT-1 is a <b>running number</b>.</p>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“SGT-1 is a count, like BTS-1.”</strong> No. It is a Set ID.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which field of SGT is optional?</summary><p>SGT-2, the name.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>SGT-1</strong> number, R. <b>SGT-2</b> name, O, 60#.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading234">HL7 v2.8 §2.14.14.0</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.14.html">Previous: 2.14.14</a><a class="button" href="2.14.14.1.html">Next: 2.14.14.1</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.14.0</div></footer>
+</body>
+</html>

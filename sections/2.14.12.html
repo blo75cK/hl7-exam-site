@@ -1,1 +1,98 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.12 · SFT - software segment · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.12</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.12</div><h1>SFT - software segment</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading221">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.12 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.12</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.12: SFT - software segment, with diagrams and examples.">
+<title>2.14.12 · SFT - software segment · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.12</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html" aria-current="page">2.14.12 · SFT - software segment</a><a href="2.14.12.0.html">2.14.12.0 · SFT field definitions</a><a href="2.14.12.1.html">2.14.12.1 · SFT-1 Software Vendor Organization (XON) 01834</a><a href="2.14.12.2.html">2.14.12.2 · SFT-2 Software Certified Version or Release Number (ST) 01835</a><a href="2.14.12.3.html">2.14.12.3 · SFT-3 Software Product Name (ST) 01836</a><a href="2.14.12.4.html">2.14.12.4 · SFT-4 Software Binary ID (ST) 01837</a><a href="2.14.12.5.html">2.14.12.5 · SFT-5 Software Product Information (TX) 01838</a><a href="2.14.12.6.html">2.14.12.6 · SFT-6 Software Install Date (DTM) 01839</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.12 · Detailed explanation</div>
+<h1>SFT - software segment</h1>
+<p class="lead">SFT tells which software made the message. It is there for the search for errors.</p>
+<div class="summary">The <b>SFT</b> segment gives additional information about the <b>software product(s) used as sending application</b>. Its <b>primary purpose is diagnostic</b>. Required are <b>vendor, version, product name and binary ID</b> (fields 1 to 4), optional are <b>product information</b> and <b>install date</b>. The segment <b>may repeat</b>: each system that <b>modifies</b> the message may add its own SFT. To <b>control the behavior</b> of the receiver, use <b>MSH-21</b> (message profile), not SFT.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#what">Who made this message?</a></li><li><a href="#case">The program that was not updated</a></li><li><a href="#repeat">Several systems, several SFT segments</a></li><li><a href="#control">MSH-21 for behavior, SFT for diagnosis</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="what"><span class="n">1 · Purpose</span>Who made this message?</h2>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>This segment provides additional information about the software product(s) used as a Sending Application. The primary purpose of this segment is for diagnostic use. There may be additional uses per site-specific agreements.</p></div>
+<p><code>MSH-3</code> names the application, for example <code>LAB</code>. If something goes wrong, that is not enough. The help desk wants to know: which product, which version, exactly which program file, installed when?</p>
+<div class="msg"><div class="cap">SFT follows directly after MSH</div><pre><code><span class="s">MSH</span>|^~\&amp;#|LAB|CITYLAB|EHR|CITYHOSP|20261209101500||ORU^R01^ORU_R01|LAB-5001|P|2.8
+<span class="k">SFT</span>|Acme Health IT Ltd^L^^^^VENDORREG^XX^^^4711|10.1|AcmeLIS|9F3A77C2||20261115
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F</code></pre></div>
+
+<h2 id="case"><span class="n">2 · Use case</span>The program that was not updated</h2>
+<p>Pharmacies send messages to a central drug history. One message causes an error. The help desk looks at the <b>install date</b> and the <b>configuration</b> in the SFT segment and sees at once: this pharmacy has not installed the latest change. Without SFT somebody would have to call the pharmacy and ask.</p>
+<div class="table-scroll"><table><thead><tr><th>Question of the help desk</th><th>Field</th></tr></thead><tbody>
+<tr><td>Who maintains this program?</td><td><a href="2.14.12.1.html">SFT-1</a></td></tr>
+<tr><td>Which certified version?</td><td><a href="2.14.12.2.html">SFT-2</a></td></tr>
+<tr><td>Which product?</td><td><a href="2.14.12.3.html">SFT-3</a></td></tr>
+<tr><td>Exactly the same program file?</td><td><a href="2.14.12.4.html">SFT-4</a></td></tr>
+<tr><td>How is it configured?</td><td><a href="2.14.12.5.html">SFT-5</a></td></tr>
+<tr><td>Installed when?</td><td><a href="2.14.12.6.html">SFT-6</a></td></tr></tbody></table></div>
+
+<h2 id="repeat"><span class="n">3 · Repetition</span>Several systems, several SFT segments</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 236" role="img" aria-label="The laboratory system adds the first SFT, the interface engine changes the message and adds a second SFT" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z1m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<rect x="14" y="20" width="170" height="62" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="99.0" y="46.8" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">AcmeLIS</text><text x="99.0" y="63.8" font-size="11.5" fill="#a9cceb" text-anchor="middle">creates the message</text>
+<rect x="295" y="20" width="170" height="62" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="380.0" y="46.8" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">LinkEngine</text><text x="380.0" y="63.8" font-size="11.5" fill="#a9cceb" text-anchor="middle">changes the message</text>
+<rect x="576" y="20" width="170" height="62" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="661.0" y="46.8" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">EHR</text><text x="661.0" y="63.8" font-size="11.5" fill="#a9cceb" text-anchor="middle">receives it</text>
+<path d="M186,51 H291" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z1m0)"/>
+<path d="M467,51 H572" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z1m0)"/>
+<rect x="130" y="112" width="220" height="104" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="240" y="136" font-size="13.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSH</text>
+<rect x="144" y="146" width="192" height="28" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="240" y="165" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">SFT · AcmeLIS</text>
+<text x="240" y="202" font-size="14" fill="#56677b" text-anchor="middle">…</text>
+<rect x="410" y="112" width="220" height="104" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="520" y="136" font-size="13.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSH</text>
+<rect x="424" y="146" width="192" height="28" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="520" y="165" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">SFT · AcmeLIS</text>
+<rect x="424" y="180" width="192" height="28" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<text x="520" y="199" font-size="12.5" fill="#6940a5" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">SFT · LinkEngine</text>
+</svg></div><figcaption>Figure 1 · Every system that changes the message may add its own SFT. The receiver sees the whole chain.</figcaption></figure>
+<p>In the message structures the segment is written as <code>[{ SFT }]</code>: optional and repeating. If a message is manipulated or modified by several systems, each of them may append a repetition.</p>
+<div class="msg"><div class="cap">The chain of two programs</div><pre><code><span class="s">MSH</span>|^~\&amp;#|LAB|CITYLAB|EHR|CITYHOSP|20261209101500||ORU^R01^ORU_R01|LAB-5001|P|2.8
+<span class="k">SFT</span>|Acme Health IT Ltd^L^^^^VENDORREG^XX^^^4711|10.1|AcmeLIS|9F3A77C2
+<span class="k">SFT</span>|Link Systems Inc^L^^^^VENDORREG^XX^^^5120|4.0|LinkEngine|77B0E1D4</code></pre></div>
+
+<h2 id="control"><span class="n">4 · Rule</span>MSH-21 for behavior, SFT for diagnosis</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 178" role="img" aria-label="MSH-21 controls behaviour, SFT helps in the search for errors" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z2g0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker><marker id="z2b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker></defs>
+<rect x="14" y="16" width="250" height="58" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="139.0" y="40.8" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">MSH-21 · message profile</text><text x="139.0" y="57.8" font-size="11.5" fill="#146849" text-anchor="middle">what the message looks like</text>
+<rect x="14" y="100" width="250" height="58" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="139.0" y="124.8" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">SFT · software</text><text x="139.0" y="141.8" font-size="11.5" fill="#145bb0" text-anchor="middle">which program made it</text>
+<rect x="420" y="16" width="326" height="58" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="583.0" y="40.8" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">control how the receiver reacts</text><text x="583.0" y="57.8" font-size="11.5" fill="#146849" text-anchor="middle">recommended</text>
+<rect x="420" y="100" width="326" height="58" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="583.0" y="124.8" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">find errors, help desk</text><text x="583.0" y="141.8" font-size="11.5" fill="#145bb0" text-anchor="middle">the primary purpose</text>
+<path d="M266,45 H416" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z2g0)"/>
+<path d="M266,129 H416" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z2b1)"/>
+</svg></div><figcaption>Figure 2 · Two different jobs. The standard asks implementers not to mix them.</figcaption></figure>
+<p><b>The example of the standard:</b> product A runs in version 9 in one place and in version 10 in another. They use different segments and fields. This difference belongs into the <b>message profile</b>. An upgrade from 10 to 10.1 is visible in <b>SFT</b>. Only if it also changes the content of the messages does the profile change too.</p>
+<div class="callout amber"><strong>The standard does not follow its own advice everywhere</strong><p>The first use case describes a central system that recognizes the software by its SFT fields and changes its behavior, and SFT-2 mentions the same. So it is possible and done. But the recommendation is clear: implementers are <b>encouraged</b> to use the profile identifier instead.</p></div>
+
+<h2 id="traps"><span class="n">5 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“SFT is meant to control how the receiver processes the message.”</strong> No. The primary purpose is diagnostic. For control use MSH-21.</li>
+<li><strong>“Only the first system may write an SFT.”</strong> No. Every system that modifies the message may add one.</li>
+<li><strong>“SFT is required in every message.”</strong> No. In the structures it is optional. But if it is sent, fields 1 to 4 are required.</li>
+<li><strong>“SFT describes the receiving software.”</strong> No. The software used as sending application.</li></ul>
+
+<h2 id="quiz"><span class="n">6 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>What is the primary purpose of SFT?</summary><p>Diagnostic use.</p></details>
+<details><summary>A vendor upgrades from 10 to 10.1 without changing the messages. Where is this visible?</summary><p>Only in SFT. The message profile stays the same.</p></details>
+<details><summary>Which fields of SFT are required?</summary><p>1 to 4: vendor, version, product name, binary ID.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>SFT</strong> = software of the sender, for diagnosis.</li><li><strong>Repeats</strong> one per system that modified the message.</li><li><strong>Behavior</strong> is controlled by MSH-21, not by SFT.</li><li><strong>Required:</strong> fields 1 to 4.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading221">HL7 v2.8 §2.14.12</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.11.5.html">Previous: 2.14.11.5</a><a class="button" href="2.14.12.0.html">Next: 2.14.12.0</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.12</div></footer>
+</body>
+</html>

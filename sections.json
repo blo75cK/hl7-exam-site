@@ -1293,121 +1293,121 @@
     "number": "2.14.12",
     "title": "SFT - software segment",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading221",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.12.0",
     "title": "SFT field definitions",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading222",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.12.1",
     "title": "SFT-1 Software Vendor Organization (XON) 01834",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading223",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.12.2",
     "title": "SFT-2 Software Certified Version or Release Number (ST) 01835",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading224",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.12.3",
     "title": "SFT-3 Software Product Name (ST) 01836",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading225",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.12.4",
     "title": "SFT-4 Software Binary ID (ST) 01837",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading226",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.12.5",
     "title": "SFT-5 Software Product Information (TX) 01838",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading227",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.12.6",
     "title": "SFT-6 Software Install Date (DTM) 01839",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading228",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.13",
     "title": "SGH - Segment Group Header",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading229",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.13.0",
     "title": "SGH field definitions",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading230",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.13.1",
     "title": "SGH-1 Set ID - SGH (SI) 03389",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading231",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.13.2",
     "title": "SGH-2 Segment Group Name (ST) 03390",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading232",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.14",
     "title": "SGT - Segment Group Trailer",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading233",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.14.0",
     "title": "SGT field definitions",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading234",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.14.1",
     "title": "SGT-1 Set ID - SGT (SI) 03394",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading235",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.14.2",
     "title": "SGT-2 Segement Group Name (ST) 03395",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading236",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.15",
     "title": "UAC - User Authentication Credential Segment",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading237",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.15.0",
     "title": "UAC Field Definitions",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading238",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.15.1",
     "title": "UAC-1 User Authentication Credential Type Code (CWE) 02267",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading239",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.15.2",
     "title": "UAC-2 User Authentication Credential (ED) 02268",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading240",
-    "available": false
+    "available": true
   },
   {
     "number": "2.15",

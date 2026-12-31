@@ -1,1 +1,73 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.12.2 · SFT-2 Software Certified Version or Release Number (ST) 01835 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.12.2</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.12.2</div><h1>SFT-2 Software Certified Version or Release Number (ST) 01835</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading224">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.12.2 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.12.2</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.12.2: SFT-2 Software Certified Version or Release Number (ST) 01835, with diagrams and examples.">
+<title>2.14.12.2 · SFT-2 Software Certified Version or Release Number (ST) 01835 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.12.2</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.12.0.html">2.14.12.0 · SFT field definitions</a><a href="2.14.12.1.html">2.14.12.1 · SFT-1 Software Vendor Organization (XON) 01834</a><a href="2.14.12.2.html" aria-current="page">2.14.12.2 · SFT-2 Software Certified Version or Release Number (ST) 01835</a><a href="2.14.12.3.html">2.14.12.3 · SFT-3 Software Product Name (ST) 01836</a><a href="2.14.12.4.html">2.14.12.4 · SFT-4 Software Binary ID (ST) 01837</a><a href="2.14.12.5.html">2.14.12.5 · SFT-5 Software Product Information (TX) 01838</a><a href="2.14.12.6.html">2.14.12.6 · SFT-6 Software Install Date (DTM) 01839</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.12.2 · Detailed explanation</div>
+<h1>SFT-2 Software Certified Version or Release Number (ST) 01835</h1>
+<p class="lead">SFT-2 is the version that has been tested and accepted.</p>
+<div class="summary"><b>SFT-2</b> contains the <b>latest software version number</b> of the sending system that has been <b>compliance tested and accepted</b>. A receiver may <b>validate</b> it against a list of <b>certified versions</b>, or process messages differently for each version. Data type <b>ST</b>, <b>required</b>, <b>15#</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">Certified and installed</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>SFT-2</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>ST</b> · string data</td></tr>
+<tr><td>Use</td><td><b>R</b> · required</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td><code>15#</code>: applications must store at least 15 characters; truncation follows the rules of the data type</td></tr>
+<tr><td>Item number</td><td><code>01835</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>Latest software version number of the sending system that has been compliance tested and accepted. Versions are important in identifying a specific “release” of an application. In some situations, the receiving application validates the Software Certified Version or Release Number against a list of “certified” versions/releases to determine if the sending application adheres to specific business rules required by the receiving application. Alternatively, the software may perform different processing depending on the version of the sending software.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 184" role="img" aria-label="The receiver compares version 10.1 with its list of certified versions 9.4, 10.0, 10.1" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z5b0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="z5g1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker></defs>
+<rect x="14" y="54" width="200" height="62" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="114.0" y="80.8" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">SFT-2 = 10.1</text><text x="114.0" y="97.8" font-size="11.5" fill="#145bb0" text-anchor="middle">in the message</text>
+<rect x="282" y="16" width="196" height="140" rx="10" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="380" y="42" font-size="13" fill="#12273e" font-weight="700" text-anchor="middle">certified versions</text>
+<rect x="320" y="54" width="120" height="27" rx="8" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="380" y="72" font-size="13" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">9.4</text>
+<rect x="320" y="86" width="120" height="27" rx="8" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="380" y="104" font-size="13" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">10.0</text>
+<rect x="320" y="118" width="120" height="27" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/>
+<text x="380" y="136" font-size="13" fill="#146849" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">10.1</text>
+<rect x="546" y="54" width="200" height="62" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="646.0" y="80.8" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">accepted</text><text x="646.0" y="97.8" font-size="11.5" fill="#146849" text-anchor="middle">the version is on the list</text>
+<path d="M216,85 H278" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z5b0)"/>
+<path d="M480,85 H542" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z5g1)"/>
+</svg></div><figcaption>Figure 1 · The receiver can check the version against its list.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>Certified and installed</h2>
+<div class="msg"><div class="cap">The certified version</div><pre><code><span class="s">SFT</span>|Acme Health IT Ltd^L^^^^VENDORREG^XX^^^4711|<span class="k">10.1</span>|AcmeLIS|9F3A77C2</code></pre></div>
+<p>By the definition SFT-2 is the <b>certified</b> version. If a small patch 10.1.2 was installed but not tested again, it is a good idea to show the difference in <code>SFT-4</code>, which changes with every program file. This is an interpretation. The standard does not discuss the case.</p>
+<div class="table-scroll"><table><thead><tr><th>Version of …</th><th>Field</th></tr></thead><tbody>
+<tr><td>the HL7 standard</td><td>MSH-12, for example 2.8</td></tr>
+<tr><td>the software</td><td>SFT-2, for example 10.1</td></tr>
+<tr><td>the message rules</td><td>MSH-21, the profile</td></tr></tbody></table></div>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“SFT-2 is the HL7 version.”</strong> No. That is MSH-12.</li>
+<li><strong>“SFT-2 must be a number.”</strong> No. ST, so letters are allowed.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which list may the receiver use for a check?</summary><p>A list of certified versions or releases.</p></details>
+<details><summary>Conformance length of SFT-2?</summary><p>15#</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>SFT-2</strong> = certified version, ST, 15#, required.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading224">HL7 v2.8 §2.14.12.2</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.12.1.html">Previous: 2.14.12.1</a><a class="button" href="2.14.12.3.html">Next: 2.14.12.3</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.12.2</div></footer>
+</body>
+</html>

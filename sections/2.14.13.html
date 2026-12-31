@@ -1,1 +1,113 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.13 · SGH - Segment Group Header · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.13</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.13</div><h1>SGH - Segment Group Header</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading229">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.13 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.13</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.13: SGH - Segment Group Header, with diagrams and examples.">
+<title>2.14.13 · SGH - Segment Group Header · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.13</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html" aria-current="page">2.14.13 · SGH - Segment Group Header</a><a href="2.14.13.0.html">2.14.13.0 · SGH field definitions</a><a href="2.14.13.1.html">2.14.13.1 · SGH-1 Set ID - SGH (SI) 03389</a><a href="2.14.13.2.html">2.14.13.2 · SGH-2 Segment Group Name (ST) 03390</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.13 · Detailed explanation</div>
+<h1>SGH - Segment Group Header</h1>
+<p class="lead">SGH says to the parser: here a new segment group begins.</p>
+<div class="summary">The <b>SGH</b> segment only provides information about the <b>message structure</b>. It indicates that a <b>new segment group begins</b> and that the following segments should be interpreted accordingly. It contains <b>no patient related data</b>. Each SGH is expected to be accompanied by an <b>SGT</b>, the trailer. Two fields: a <b>number</b> (required) and the <b>name of the group</b> (optional).</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#what">A bracket inside the message</a></li><li><a href="#struct">The example of the standard</a></li><li><a href="#cmp">SGH and other “headers”</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="what"><span class="n">1 · Purpose</span>A bracket inside the message</h2>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>The SGH segment is only used to provide information about the instantiated message structure to indicate that a new segment group begins and subsequent segments should be interpreted accordingly. It does not contain any patient related data. It is expected that each SGH will be accompanied by an SGT.</p></div>
+<p>In the abstract syntax of a message the braces <code>{ }</code> and brackets <code>[ ]</code> show the groups. In the message that is really sent (“instantiated”) these signs do not exist. The parser has to find out from the order of the segments where a group begins. SGH and SGT make the invisible brackets visible.</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 292" role="img" aria-label="Two groups, each between an SGH and an SGT with the same number" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="200" y="10" width="360" height="128" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<rect x="214" y="19" width="332" height="25" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="228" y="36" font-size="12.5" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">SGH</text>
+<text x="276" y="36" font-size="12.5" fill="#12273e">1 · WIDGET</text>
+<rect x="214" y="47" width="332" height="25" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="228" y="64" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">WDN</text>
+<text x="276" y="64" font-size="12.5" fill="#12273e">description of the widget</text>
+<rect x="214" y="75" width="332" height="25" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="228" y="92" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">WPN</text>
+<text x="276" y="92" font-size="12.5" fill="#12273e">part of the widget</text>
+<rect x="214" y="103" width="332" height="25" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<text x="228" y="120" font-size="12.5" fill="#6940a5" font-weight="700" font-family="ui-monospace,Consolas,monospace">SGT</text>
+<text x="276" y="120" font-size="12.5" fill="#12273e">1 · WIDGET</text>
+<text x="580" y="36" font-size="12.5" fill="#145bb0" font-weight="700">group 1 begins</text>
+<text x="580" y="120" font-size="12.5" fill="#56677b">group 1 ends</text>
+<rect x="200" y="150" width="360" height="128" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<rect x="214" y="159" width="332" height="25" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="228" y="176" font-size="12.5" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">SGH</text>
+<text x="276" y="176" font-size="12.5" fill="#12273e">2 · WIDGET</text>
+<rect x="214" y="187" width="332" height="25" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="228" y="204" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">WDN</text>
+<text x="276" y="204" font-size="12.5" fill="#12273e">description of the widget</text>
+<rect x="214" y="215" width="332" height="25" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="228" y="232" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">WPN</text>
+<text x="276" y="232" font-size="12.5" fill="#12273e">part of the widget</text>
+<rect x="214" y="243" width="332" height="25" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<text x="228" y="260" font-size="12.5" fill="#6940a5" font-weight="700" font-family="ui-monospace,Consolas,monospace">SGT</text>
+<text x="276" y="260" font-size="12.5" fill="#12273e">2 · WIDGET</text>
+<text x="580" y="176" font-size="12.5" fill="#145bb0" font-weight="700">group 2 begins</text>
+<text x="580" y="260" font-size="12.5" fill="#56677b">group 2 ends</text>
+<text x="24" y="68" font-size="13" fill="#12273e" font-weight="700">first</text>
+<text x="24" y="88" font-size="12.5" fill="#56677b">widget</text>
+<text x="24" y="208" font-size="13" fill="#12273e" font-weight="700">second</text>
+<text x="24" y="228" font-size="12.5" fill="#56677b">widget</text>
+</svg></div><figcaption>Figure 1 · SGH and SGT enclose each group. The number tells which group it is.</figcaption></figure>
+
+<h2 id="struct"><span class="n">2 · Structure</span>The example of the standard</h2>
+<div class="table-scroll"><table><thead><tr><th>Segments</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>MSH</code></td><td>Message Header</td></tr>
+<tr><td><code>[{ SFT }]</code></td><td>Software Segment</td></tr>
+<tr><td><code>[ UAC ]</code></td><td>User Authentication Credential</td></tr>
+<tr><td><code>MSA</code></td><td>Message Acknowledgment</td></tr>
+<tr><td><code>[{ ERR }]</code></td><td>Error Segment</td></tr>
+<tr><td><code>{</code></td><td>--- Widget begin</td></tr>
+<tr class="hl"><td>&nbsp;&nbsp;<code>[ SGH ]</code></td><td><b>Segment Group Header</b></td></tr>
+<tr><td>&nbsp;&nbsp;<code>WDN</code></td><td>Widget Description</td></tr>
+<tr><td>&nbsp;&nbsp;<code>WPN</code></td><td>Widget Portion</td></tr>
+<tr class="hl"><td>&nbsp;&nbsp;<code>[ SGT ]</code></td><td><b>Segment Group Trailer</b></td></tr>
+<tr><td><code>}</code></td><td>--- Widget end</td></tr></tbody></table></div>
+<p>WRP “Widget Reports”, WDN and WPN are <b>invented</b> names, which chapter 2 uses for its examples. In the printed table the trailer is written <code>[SGT}</code>, with two different brackets. Correct is <code>[ SGT ]</code>.</p>
+<div class="msg"><div class="cap">Two widget groups (the segments WDN and WPN do not exist in reality)</div><pre><code><span class="k">SGH</span>|1|WIDGET
+<span class="s">WDN</span>|1|Pump
+<span class="s">WPN</span>|1|Motor
+<span class="s">SGT</span>|1|WIDGET
+<span class="k">SGH</span>|2|WIDGET
+<span class="s">WDN</span>|2|Valve
+<span class="s">WPN</span>|1|Spring
+<span class="s">SGT</span>|2|WIDGET</code></pre></div>
+
+<h2 id="cmp"><span class="n">3 · Comparison</span>SGH and other “headers”</h2>
+<div class="table-scroll"><table><thead><tr><th>Header</th><th>Trailer</th><th>Encloses</th></tr></thead><tbody>
+<tr><td>FHS</td><td>FTS</td><td>a file</td></tr>
+<tr><td>BHS</td><td>BTS</td><td>a batch</td></tr>
+<tr><td>MSH</td><td>(none)</td><td>begins a message</td></tr>
+<tr><td><b>SGH</b></td><td><b>SGT</b></td><td><b>a segment group inside a message</b></td></tr></tbody></table></div>
+
+<h2 id="traps"><span class="n">4 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“SGH begins a new message.”</strong> No. A new group inside a message. A message begins with MSH.</li>
+<li><strong>“SGH contains the patient of the group.”</strong> No. It does not contain any patient related data.</li>
+<li><strong>“Every group in every HL7 message needs an SGH.”</strong> No. In the example it is optional, and most messages do not use it.</li></ul>
+
+<h2 id="quiz"><span class="n">5 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which segment closes the group?</summary><p>SGT.</p></details>
+<details><summary>What kind of information does SGH contain?</summary><p>Only information about the message structure.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>SGH</strong> = a segment group begins.</li><li><strong>Together with</strong> SGT, the end.</li><li><strong>No</strong> patient data.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading229">HL7 v2.8 §2.14.13</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.12.6.html">Previous: 2.14.12.6</a><a class="button" href="2.14.13.0.html">Next: 2.14.13.0</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.13</div></footer>
+</body>
+</html>

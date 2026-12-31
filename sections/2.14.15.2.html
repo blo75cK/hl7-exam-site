@@ -1,1 +1,87 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.15.2 · UAC-2 User Authentication Credential (ED) 02268 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.15.2</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.15.2</div><h1>UAC-2 User Authentication Credential (ED) 02268</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading240">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.15.2 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.15.2</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.15.2: UAC-2 User Authentication Credential (ED) 02268, with diagrams and examples.">
+<title>2.14.15.2 · UAC-2 User Authentication Credential (ED) 02268 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.15.2</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a><a href="2.14.15.0.html">2.14.15.0 · UAC Field Definitions</a><a href="2.14.15.1.html">2.14.15.1 · UAC-1 User Authentication Credential Type Code (CWE) 02267</a><a href="2.14.15.2.html" aria-current="page">2.14.15.2 · UAC-2 User Authentication Credential (ED) 02268</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.15.2 · Detailed explanation</div>
+<h1>UAC-2 User Authentication Credential (ED) 02268</h1>
+<p class="lead">UAC-2 is the ticket or the assertion itself, packed as encapsulated data.</p>
+<div class="summary"><b>UAC-2</b> is the <b>user credential data</b> as supplied by the <b>sender’s operating platform</b>. Its content and structure are <b>defined by other standards</b>. It contains <b>no HL7-relevant data</b>. Data type <b>ED</b> (encapsulated data), <b>required</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ed">ED: a package with a label</a></li><li><a href="#b64">Why Base64?</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>UAC-2</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>ED</b> · encapsulated data</td></tr>
+<tr><td>Use</td><td><b>R</b> · required</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td>none stated in this table</td></tr>
+<tr><td>Item number</td><td><code>02268</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>This is user credential data as supplied by the sender’s operating platform. The content and structure of this is defined by other standards and contain no HL7-relevant data.</p></div>
+
+<h2 id="ed"><span class="n">2 · Data type</span>ED: a package with a label</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 170" role="img" aria-label="The five components of the ED data type with their values" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<text x="79.0" y="30" font-size="13" fill="#56677b" font-weight="700" text-anchor="middle">1</text>
+<rect x="14" y="40" width="130" height="46" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="79.0" y="69" font-size="12.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">(empty)</text>
+<text x="79.0" y="108" font-size="12.5" fill="#12273e" text-anchor="middle">source application</text>
+<text x="215.0" y="30" font-size="13" fill="#56677b" font-weight="700" text-anchor="middle">2</text>
+<rect x="150" y="40" width="130" height="46" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="215.0" y="69" font-size="12.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">application</text>
+<text x="215.0" y="108" font-size="12.5" fill="#12273e" text-anchor="middle">type of data</text>
+<text x="351.0" y="30" font-size="13" fill="#56677b" font-weight="700" text-anchor="middle">3</text>
+<rect x="286" y="40" width="130" height="46" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="351.0" y="69" font-size="12.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">octet-stream</text>
+<text x="351.0" y="108" font-size="12.5" fill="#12273e" text-anchor="middle">subtype</text>
+<text x="477.0" y="30" font-size="13" fill="#56677b" font-weight="700" text-anchor="middle">4</text>
+<rect x="422" y="40" width="110" height="46" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="477.0" y="69" font-size="12.5" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">Base64</text>
+<text x="477.0" y="108" font-size="12.5" fill="#12273e" text-anchor="middle">encoding</text>
+<text x="642.0" y="30" font-size="13" fill="#145bb0" font-weight="700" text-anchor="middle">5</text>
+<rect x="538" y="40" width="208" height="46" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="642.0" y="69" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">WU9VUi1U…</text>
+<text x="642.0" y="108" font-size="12.5" fill="#12273e" text-anchor="middle">data</text>
+<text x="380" y="146" font-size="12.5" fill="#56677b" text-anchor="middle">Components 2, 4 and 5 are required by the data type.</text>
+</svg></div><figcaption>Figure 1 · The five parts of an ED value.</figcaption></figure>
+<div class="msg"><div class="cap">A Kerberos ticket, coded in Base64</div><pre><code><span class="s">UAC</span>|KERB^Kerberos Service Ticket^HL70615|<span class="k">^application^octet-stream^Base64^WU9VUi1USUNLRVQtSEVSRQ==</span></code></pre></div>
+<div class="table-scroll"><table><thead><tr><th>Component</th><th>Table</th><th>Remark</th></tr></thead><tbody>
+<tr><td>1 Source Application</td><td></td><td>optional</td></tr>
+<tr><td>2 Type of Data</td><td>0834 MIME types</td><td>required: application, text, image …</td></tr>
+<tr><td>3 Data Subtype</td><td>0291</td><td>optional: the MIME subtype</td></tr>
+<tr><td>4 Encoding</td><td>0299</td><td>required: A, Hex, Base64</td></tr>
+<tr><td>5 Data</td><td></td><td>required: the content</td></tr></tbody></table></div>
+
+<h2 id="b64"><span class="n">3 · Encoding</span>Why Base64?</h2>
+<p>A ticket is binary data. It could contain a carriage return or a <code>|</code> and break the message. Base64 uses only letters, digits, <code>+</code>, <code>/</code> and <code>=</code>. None of the usual HL7 delimiters is among them. The receiver decodes the value and gives it unchanged to the program that checks it.</p>
+<div class="callout amber"><strong>Advice</strong><p>A valid ticket is as valuable as a key. Do not write UAC-2 into log files, and protect the connection. The section itself gives no rule about this.</p></div>
+
+<h2 id="traps"><span class="n">4 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“The HL7 parser must understand the content of UAC-2.”</strong> No. It has no HL7-relevant structure.</li>
+<li><strong>“UAC-2 is a TX with the user name.”</strong> No. ED with the encapsulated credential.</li></ul>
+
+<h2 id="quiz"><span class="n">5 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Who defines the structure of the content?</summary><p>Other standards, such as Kerberos and SAML.</p></details>
+<details><summary>Which three values does the encoding table 0299 have?</summary><p>A (none), Hex and Base64.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>UAC-2</strong> = the proof, ED, required.</li><li><strong>Content</strong> defined by other standards.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading240">HL7 v2.8 §2.14.15.2</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.15.1.html">Previous: 2.14.15.1</a><a class="button" href="2.14.html">Back to 2.14 overview</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.15.2</div></footer>
+</body>
+</html>

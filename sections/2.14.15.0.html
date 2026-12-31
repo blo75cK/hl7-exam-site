@@ -1,1 +1,59 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.15.0 · UAC Field Definitions · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.15.0</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.15.0</div><h1>UAC Field Definitions</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading238">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.15.0 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.15.0</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.15.0: UAC Field Definitions, with diagrams and examples.">
+<title>2.14.15.0 · UAC Field Definitions · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.15.0</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a><a href="2.14.15.0.html" aria-current="page">2.14.15.0 · UAC Field Definitions</a><a href="2.14.15.1.html">2.14.15.1 · UAC-1 User Authentication Credential Type Code (CWE) 02267</a><a href="2.14.15.2.html">2.14.15.2 · UAC-2 User Authentication Credential (ED) 02268</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.15.0 · Detailed explanation</div>
+<h1>UAC Field Definitions</h1>
+<p class="lead">The UAC attribute table: two required fields.</p>
+<div class="summary">UAC has <b>2 fields</b>, <b>both required</b>, <b>none repeating</b>: <b>UAC-1</b> the <b>type</b> of the credential (<b>CWE</b>, <b>HL7 Table 0615</b>) and <b>UAC-2</b> the <b>credential</b> itself (<b>ED</b>, encapsulated data).</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#table">The two fields</a></li><li><a href="#why">Why both are required</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="table"><span class="n">1 · Table</span>The two fields</h2>
+<div class="table-scroll"><table><thead><tr><th>Field</th><th>Name</th><th>Type</th><th>Use</th><th>Repeats</th><th>Table</th><th>LEN / C.LEN</th><th>In plain words</th></tr></thead><tbody>
+<tr class="hl"><td><b>1</b></td><td>User Authentication Credential Type Code</td><td>CWE</td><td>R</td><td>–</td><td>0615</td><td>–</td><td>Which kind of proof</td></tr>
+<tr class="hl"><td><b>2</b></td><td>User Authentication Credential</td><td>ED</td><td>R</td><td>–</td><td>–</td><td>–</td><td>The proof itself</td></tr></tbody></table></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 118" role="img" aria-label="The two UAC fields as cells" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="36" width="40.2" height="40" rx="5" fill="#12273e" stroke="#12273e" stroke-width="1.2"/>
+<text x="34.1" y="60.5" font-size="13" fill="#fff" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">UAC</text>
+<rect x="57.2" y="36" width="60.8" height="40" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="2"/>
+<text x="87.6" y="60.5" font-size="13" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">KERB</text>
+<text x="87.6" y="29" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">1 · type</text>
+<rect x="121.0" y="36" width="265.9" height="40" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="2"/>
+<text x="253.9" y="60.5" font-size="13" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">^application^…^Base64^WU9VUi1U…</text>
+<text x="253.9" y="29" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">2 · credential</text>
+</svg></div><figcaption>Figure 1 · Type and proof, both required.</figcaption></figure>
+
+<h2 id="why"><span class="n">2 · Reason</span>Why both are required</h2>
+<p>The proof is a block of data <b>without HL7-relevant structure</b>. HL7 programs cannot see what it is. The type tells them which program has to check it. A type without a proof, or a proof without a type, is useless.</p>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“UAC-2 is a CWE.”</strong> No. UAC-1 is a CWE, UAC-2 is an ED.</li>
+<li><strong>“A user with two credentials sends UAC-2 twice.”</strong> No. The field does not repeat.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Is there an optional field in UAC?</summary><p>No. Both fields are required.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>UAC-1</strong> type, CWE, 0615. <b>UAC-2</b> credential, ED. Both R.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading238">HL7 v2.8 §2.14.15.0</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.15.html">Previous: 2.14.15</a><a class="button" href="2.14.15.1.html">Next: 2.14.15.1</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.15.0</div></footer>
+</body>
+</html>

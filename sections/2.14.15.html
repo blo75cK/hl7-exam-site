@@ -1,1 +1,99 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.15 · UAC - User Authentication Credential Segment · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.15</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.15</div><h1>UAC - User Authentication Credential Segment</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading237">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.15 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.15</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.15: UAC - User Authentication Credential Segment, with diagrams and examples.">
+<title>2.14.15 · UAC - User Authentication Credential Segment · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.15</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html" aria-current="page">2.14.15 · UAC - User Authentication Credential Segment</a><a href="2.14.15.0.html">2.14.15.0 · UAC Field Definitions</a><a href="2.14.15.1.html">2.14.15.1 · UAC-1 User Authentication Credential Type Code (CWE) 02267</a><a href="2.14.15.2.html">2.14.15.2 · UAC-2 User Authentication Credential (ED) 02268</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.15 · Detailed explanation</div>
+<h1>UAC - User Authentication Credential Segment</h1>
+<p class="lead">UAC carries the proof of who the user is, so that the receiver can decide what this user may see.</p>
+<div class="summary">The optional <b>UAC</b> segment provides <b>user authentication credentials</b>: a <b>Kerberos service ticket</b> or a <b>SAML assertion</b>. The receiver uses it to obtain <b>user identification data</b>, for <b>accountability</b> or <b>access control</b> in <b>interactive applications</b>. It is meant for <b>simple protocols such as MLLP</b>, not for SOAP, and not for non-interactive applications. In case of an error the receiver answers with <b>MSA and ERR</b> (<b>ERR-3 = 207</b>, reason in <b>ERR-7</b>) and sends <b>no data</b>. Both fields are <b>required</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#what">The user behind the message</a></li><li><a href="#when">When to use it and when not</a></li><li><a href="#error">What happens if the proof is not accepted</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="what"><span class="n">1 · Purpose</span>The user behind the message</h2>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>This optional segment provides user authentication credentials, a Kerberos Service Ticket or SAML assertion, to be used by the receiving system to obtain user identification data. It is to be used when the receiving application system requires the sending system to provide end-user identification for accountability or access control in interactive applications.</p></div>
+<p>MSH tells which <b>system</b> is asking. UAC tells which <b>person</b> is sitting in front of it. The receiver does not get a password. It gets a proof from a login service that it trusts.</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 262" role="img" aria-label="User logs in, gets a ticket, the EHR sends it in UAC and the receiver checks it" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z19m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker><marker id="z19a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#855000"/></marker><marker id="z19b2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="z19g3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker></defs>
+<rect x="14" y="92" width="150" height="64" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="89.0" y="119.8" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">Dr. Klein</text><text x="89.0" y="136.8" font-size="11.5" fill="#12273e" text-anchor="middle">logs in at the EHR</text>
+<rect x="244" y="92" width="150" height="64" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="319.0" y="119.8" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">EHR</text><text x="319.0" y="136.8" font-size="11.5" fill="#a9cceb" text-anchor="middle">sending system</text>
+<rect x="596" y="92" width="150" height="64" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="671.0" y="119.8" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">MPI</text><text x="671.0" y="136.8" font-size="11.5" fill="#a9cceb" text-anchor="middle">receiving system</text>
+<rect x="244" y="8" width="150" height="48" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="319.0" y="27.8" font-size="12" fill="#855000" font-weight="700" text-anchor="middle">Login service</text><text x="319.0" y="44.8" font-size="11.5" fill="#855000" text-anchor="middle">issues the ticket</text>
+<path d="M166,124 H240" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z19m0)"/>
+<path d="M319,58 V88" fill="none" stroke="#855000" stroke-width="1.8" marker-end="url(#z19a1)"/>
+<text x="332" y="78" font-size="12.5" fill="#855000" font-weight="700">ticket</text>
+<path d="M396,124 H592" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z19b2)"/>
+<text x="494" y="114" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">query + UAC</text>
+<text x="494" y="146" font-size="12.5" fill="#56677b" text-anchor="middle">ticket of Dr. Klein</text>
+<rect x="436" y="186" width="310" height="62" rx="10" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/>
+<text x="591" y="212" font-size="12.5" fill="#12273e" text-anchor="middle">the MPI knows who is asking:</text>
+<text x="591" y="233" font-size="12.5" fill="#146849" font-weight="700" text-anchor="middle">access control and accountability</text>
+<path d="M671,158 V182" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z19g3)"/>
+</svg></div><figcaption>Figure 1 · The user logs in once. The proof travels with the message.</figcaption></figure>
+<div class="msg"><div class="cap">A query with the ticket of the user</div><pre><code><span class="s">MSH</span>|^~\&amp;#|EHR|CITYHOSP|MPI|REGION|20261209101500||QBP^Q22^QBP_Q21|EHR-Q771|P|2.8
+<span class="k">UAC</span>|KERB^Kerberos Service Ticket^HL70615|^application^octet-stream^Base64^WU9VUi1USUNLRVQtSEVSRQ==
+<span class="s">QPD</span>|Q22^Find Candidates^HL70471|Q-771|@PID.5.1^DOE~@PID.5.2^JANE
+<span class="s">RCP</span>|I</code></pre></div>
+<p>The ticket in this example is not real. The text behind <code>Base64</code> only means “YOUR-TICKET-HERE”. In the structures UAC stands after MSH and SFT: <code>MSH [{SFT}] [UAC] …</code></p>
+
+<h2 id="when"><span class="n">2 · Limits</span>When to use it and when not</h2>
+<div class="table-scroll"><table><thead><tr><th>Situation</th><th>UAC?</th><th>Reason</th></tr></thead><tbody>
+<tr><td>interactive application over MLLP</td><td><b>yes</b></td><td>MLLP has no place for a user</td></tr>
+<tr><td>HL7 inside SOAP (WSDL/SOAP)</td><td>no</td><td>use the user authentication of that protocol</td></tr>
+<tr><td>nightly batch, unattended interface</td><td>no</td><td>the credentials are valid only for a limited time</td></tr></tbody></table></div>
+<p>User authentication often limits the validity of the session credentials. A message that waits in a queue for hours would arrive with an expired ticket. So the segment is not intended for non-interactive applications.</p>
+
+<h2 id="error"><span class="n">3 · Errors</span>What happens if the proof is not accepted</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 236" role="img" aria-label="Credentials accepted: normal answer with data. Credentials not accepted: MSA and ERR, no data" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z20g0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker><marker id="z20r1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a33241"/></marker></defs>
+<rect x="14" y="84" width="180" height="60" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="104.0" y="109.8" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">UAC checked</text><text x="104.0" y="126.8" font-size="11.5" fill="#a9cceb" text-anchor="middle">by the receiver</text>
+<rect x="262" y="14" width="484" height="82" rx="10" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/>
+<text x="280" y="42" font-size="13.5" fill="#146849" font-weight="700">credentials accepted</text>
+<text x="280" y="64" font-size="12.5" fill="#12273e">no special acknowledgment is required;</text>
+<text x="280" y="83" font-size="12.5" fill="#12273e">the normal answer follows</text>
+<rect x="262" y="126" width="484" height="96" rx="10" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/>
+<text x="280" y="154" font-size="13.5" fill="#a33241" font-weight="700">error</text>
+<text x="280" y="176" font-size="13" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">MSA + ERR</text>
+<text x="372" y="176" font-size="12.5" fill="#12273e">ERR-3 = 207, ERR-7 = the specific error</text>
+<text x="280" y="202" font-size="12.5" fill="#a33241" font-weight="700">an application data response shall not occur</text>
+<path d="M196,104 H228 V55 H258" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z20g0)"/>
+<path d="M196,124 H228 V174 H258" fill="none" stroke="#a33241" stroke-width="1.8" marker-end="url(#z20r1)"/>
+</svg></div><figcaption>Figure 2 · Two ways. In the second one no data are returned.</figcaption></figure>
+<div class="msg"><div class="cap">The two segments of the refusal</div><pre><code><span class="s">MSA</span>|AE|EHR-Q771
+<span class="s">ERR</span>|||<span class="k">207</span>^Application internal error^HL70357|E|||<span class="k">User credentials expired</span>|Your session has ended. Please log in again.</code></pre></div>
+<p>The standard names these examples for <code>ERR-7</code>:</p><ul><li>User credentials expected but not provided</li><li>User credentials invalid</li><li>User credentials expired</li><li>User credentials from an unknown or untrusted source</li><li>User unknown</li><li>User not allowed to create or access data on the receiving system</li><li>User not allowed to initiate a processing function on the receiving system</li></ul>
+<p>The section does not name the code for MSA-1. <code>AE</code> is used here, because an error was found during processing. See <a href="2.14.8.1.html">MSA-1</a>. The text in <code>ERR-8</code> for the user is an addition of this example.</p>
+
+<h2 id="traps"><span class="n">4 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“UAC identifies the sending application.”</strong> No. The user. The application is in MSH-3.</li>
+<li><strong>“UAC should be used with SOAP.”</strong> No. SOAP and similar protocols have their own user authentication.</li>
+<li><strong>“The receiver must confirm accepted credentials with a special acknowledgment.”</strong> No. No specific acknowledgment is required.</li>
+<li><strong>“With invalid credentials the receiver returns an empty data response with a warning.”</strong> No. It returns MSA and ERR, and a data response shall not occur.</li>
+<li><strong>“UAC contains user name and password.”</strong> No. A Kerberos ticket or a SAML assertion.</li></ul>
+
+<h2 id="quiz"><span class="n">5 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which value does ERR-3 have for an error with UAC?</summary><p>207</p></details>
+<details><summary>Where is the exact reason?</summary><p>In ERR-7, diagnostic information.</p></details>
+<details><summary>Why is UAC not for nightly batches?</summary><p>Because the credentials are valid only for a limited time.</p></details>
+<details><summary>For which kind of protocol is UAC defined?</summary><p>For simple protocols such as MLLP, without user authentication semantics.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>UAC</strong> = proof of the user, Kerberos or SAML.</li><li><strong>Use:</strong> interactive, simple protocols (MLLP), not SOAP.</li><li><strong>Error:</strong> MSA + ERR, 207, reason in ERR-7, no data.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading237">HL7 v2.8 §2.14.15</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.14.2.html">Previous: 2.14.14.2</a><a class="button" href="2.14.15.0.html">Next: 2.14.15.0</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.15</div></footer>
+</body>
+</html>

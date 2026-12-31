@@ -1,1 +1,83 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.12.0 · SFT field definitions · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.12.0</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.12.0</div><h1>SFT field definitions</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading222">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.12.0 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.12.0</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.12.0: SFT field definitions, with diagrams and examples.">
+<title>2.14.12.0 · SFT field definitions · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.12.0</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.12.0.html" aria-current="page">2.14.12.0 · SFT field definitions</a><a href="2.14.12.1.html">2.14.12.1 · SFT-1 Software Vendor Organization (XON) 01834</a><a href="2.14.12.2.html">2.14.12.2 · SFT-2 Software Certified Version or Release Number (ST) 01835</a><a href="2.14.12.3.html">2.14.12.3 · SFT-3 Software Product Name (ST) 01836</a><a href="2.14.12.4.html">2.14.12.4 · SFT-4 Software Binary ID (ST) 01837</a><a href="2.14.12.5.html">2.14.12.5 · SFT-5 Software Product Information (TX) 01838</a><a href="2.14.12.6.html">2.14.12.6 · SFT-6 Software Install Date (DTM) 01839</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.12.0 · Detailed explanation</div>
+<h1>SFT field definitions</h1>
+<p class="lead">The SFT attribute table: four required and two optional fields.</p>
+<div class="summary">SFT has <b>6 fields</b>. <b>SFT-1 to SFT-4</b> are <b>required</b>, <b>SFT-5</b> and <b>SFT-6</b> are <b>optional</b>. <b>No field repeats</b>, and <b>no field has a code table</b>. If several programs are involved, the <b>segment</b> repeats. Conformance lengths: version <b>15#</b>, product name and binary ID <b>20#</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#table">The six fields</a></li><li><a href="#types">Which data type?</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="table"><span class="n">1 · Table</span>The six fields</h2>
+<div class="table-scroll"><table><thead><tr><th>Field</th><th>Name</th><th>Type</th><th>Use</th><th>Repeats</th><th>Table</th><th>LEN / C.LEN</th><th>In plain words</th></tr></thead><tbody>
+<tr class="hl"><td><b>1</b></td><td>Software Vendor Organization</td><td>XON</td><td>R</td><td>–</td><td>–</td><td>–</td><td>The company that maintains the program</td></tr>
+<tr class="hl"><td><b>2</b></td><td>Software Certified Version or Release Number</td><td>ST</td><td>R</td><td>–</td><td>–</td><td><code>15#</code></td><td>Certified version</td></tr>
+<tr class="hl"><td><b>3</b></td><td>Software Product Name</td><td>ST</td><td>R</td><td>–</td><td>–</td><td><code>20#</code></td><td>Name of the product</td></tr>
+<tr class="hl"><td><b>4</b></td><td>Software Binary ID</td><td>ST</td><td>R</td><td>–</td><td>–</td><td><code>20#</code></td><td>Exact program file, for example a checksum</td></tr>
+<tr><td><b>5</b></td><td>Software Product Information</td><td>TX</td><td>O</td><td>–</td><td>–</td><td>–</td><td>Configuration, only for diagnosis</td></tr>
+<tr><td><b>6</b></td><td>Software Install Date</td><td>DTM</td><td>O</td><td>–</td><td>–</td><td>–</td><td>Installed at the sender on</td></tr></tbody></table></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 150" role="img" aria-label="All six SFT fields as cells" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="40" width="39.2" height="40" rx="5" fill="#12273e" stroke="#12273e" stroke-width="1.2"/>
+<text x="33.6" y="64.5" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">SFT</text>
+<rect x="56.2" y="40" width="124.5" height="40" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="2"/>
+<text x="118.5" y="64.5" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">Acme Health IT</text>
+<text x="118.5" y="33" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">1 · vendor</text>
+<rect x="183.8" y="40" width="80.6" height="40" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="2"/>
+<text x="224.1" y="64.5" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">10.1</text>
+<text x="224.1" y="33" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">2 · version</text>
+<rect x="267.4" y="40" width="80.6" height="40" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="2"/>
+<text x="307.7" y="64.5" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">AcmeLIS</text>
+<text x="307.7" y="33" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">3 · product</text>
+<rect x="351.0" y="40" width="93.8" height="40" rx="5" fill="#edf5ff" stroke="#145bb0" stroke-width="2"/>
+<text x="397.9" y="64.5" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">9F3A77C2</text>
+<text x="397.9" y="33" font-size="11" fill="#145bb0" font-weight="700" text-anchor="middle">4 · binary ID</text>
+<rect x="447.8" y="40" width="70.2" height="40" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="482.9" y="64.5" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">(empty)</text>
+<text x="482.9" y="33" font-size="11" fill="#56677b" text-anchor="middle">5</text>
+<rect x="521.0" y="40" width="93.8" height="40" rx="5" fill="#fff" stroke="#9fb1c4" stroke-width="1.2"/>
+<text x="567.9" y="64.5" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">20261115</text>
+<text x="567.9" y="33" font-size="11" fill="#56677b" text-anchor="middle">6 · installed</text>
+<text x="14" y="122" font-size="12.5" fill="#145bb0" font-weight="700">blue = required</text>
+<text x="130" y="122" font-size="12.5" fill="#56677b">5 only during a diagnosis</text>
+</svg></div><figcaption>Figure 1 · Fields 1 to 4 are required, 5 and 6 are extras.</figcaption></figure>
+
+<h2 id="types"><span class="n">2 · Types</span>Which data type?</h2>
+<div class="table-scroll"><table><thead><tr><th>Data type</th><th>Fields</th></tr></thead><tbody>
+<tr><td>XON</td><td>1</td></tr>
+<tr><td>ST</td><td>2, 3, 4</td></tr>
+<tr><td>TX</td><td>5</td></tr>
+<tr><td>DTM</td><td>6</td></tr></tbody></table></div>
+<p>The version is an <b>ST</b>, not a number. Versions such as <code>10.1.3b</code> are allowed.</p>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“SFT-6 is required, since the install date is important.”</strong> No, optional.</li>
+<li><strong>“Several vendors are written as repetitions of SFT-1.”</strong> No. No field repeats. The whole segment repeats.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>How many required fields does SFT have?</summary><p>Four.</p></details>
+<details><summary>What does 20# mean?</summary><p>Conformance length 20; a longer value may be truncated, marked with #.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>6 fields:</strong> 1 to 4 R, 5 and 6 O.</li><li><strong>No tables,</strong> no repeating fields.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading222">HL7 v2.8 §2.14.12.0</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.12.html">Previous: 2.14.12</a><a class="button" href="2.14.12.1.html">Next: 2.14.12.1</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.12.0</div></footer>
+</body>
+</html>

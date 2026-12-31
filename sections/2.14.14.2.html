@@ -1,1 +1,63 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.14.2 · SGT-2 Segement Group Name (ST) 03395 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.14.2</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.14.2</div><h1>SGT-2 Segement Group Name (ST) 03395</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading236">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.14.2 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.14.2</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.14.2: SGT-2 Segement Group Name (ST) 03395, with diagrams and examples.">
+<title>2.14.14.2 · SGT-2 Segement Group Name (ST) 03395 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.14.2</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.14.0.html">2.14.14.0 · SGT field definitions</a><a href="2.14.14.1.html">2.14.14.1 · SGT-1 Set ID - SGT (SI) 03394</a><a href="2.14.14.2.html" aria-current="page">2.14.14.2 · SGT-2 Segement Group Name (ST) 03395</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.14.2 · Detailed explanation</div>
+<h1>SGT-2 Segement Group Name (ST) 03395</h1>
+<p class="lead">SGT-2 is the name of the group that ends here.</p>
+<div class="summary"><b>SGT-2</b> contains the <b>name of the segment group</b>, as in SGH-2. Data type <b>ST</b>, <b>optional</b>, conformance length <b>60#</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">The complete group</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>SGT-2</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>ST</b> · string data</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td><code>60#</code>: applications must store at least 60 characters; truncation follows the rules of the data type</td></tr>
+<tr><td>Item number</td><td><code>03395</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>This field contains the name of the segment group.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 116" role="img" aria-label="The name in SGT-2 matches the name in SGH-2" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="20" width="350" height="56" rx="10" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<text x="189" y="54" font-size="14.5" fill="#6940a5" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">SGH-2 = WIDGET</text>
+<rect x="396" y="20" width="350" height="56" rx="10" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="571" y="54" font-size="14.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">SGT-2 = WIDGET</text>
+<text x="380" y="102" font-size="12.5" fill="#56677b" text-anchor="middle">compare: &lt;WIDGET&gt; … &lt;/WIDGET&gt;</text>
+</svg></div><figcaption>Figure 1 · Same name, opening and closing, like a pair of tags in XML.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>The complete group</h2>
+<div class="msg"><div class="cap">Name at the end</div><pre><code><span class="s">SGH</span>|1|WIDGET
+<span class="s">WDN</span>|1|Pump
+<span class="s">WPN</span>|1|Motor
+<span class="s">SGT</span>|1|<span class="k">WIDGET</span></code></pre></div>
+<p>The title of this section in the standard is printed “Segement Group Name”. In the attribute table it is written correctly.</p>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“SGT-2 is the name of the next group.”</strong> No. The group that ends.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which conformance length does SGT-2 have?</summary><p>60#</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>SGT-2</strong> = name of the group, ST, 60#, optional.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading236">HL7 v2.8 §2.14.14.2</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.14.1.html">Previous: 2.14.14.1</a><a class="button" href="2.14.15.html">Next: 2.14.15</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.14.2</div></footer>
+</body>
+</html>

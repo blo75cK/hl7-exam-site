@@ -1,1 +1,69 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.12.1 · SFT-1 Software Vendor Organization (XON) 01834 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.12.1</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.12.1</div><h1>SFT-1 Software Vendor Organization (XON) 01834</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading223">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.12.1 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.12.1</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.12.1: SFT-1 Software Vendor Organization (XON) 01834, with diagrams and examples.">
+<title>2.14.12.1 · SFT-1 Software Vendor Organization (XON) 01834 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.12.1</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.12.0.html">2.14.12.0 · SFT field definitions</a><a href="2.14.12.1.html" aria-current="page">2.14.12.1 · SFT-1 Software Vendor Organization (XON) 01834</a><a href="2.14.12.2.html">2.14.12.2 · SFT-2 Software Certified Version or Release Number (ST) 01835</a><a href="2.14.12.3.html">2.14.12.3 · SFT-3 Software Product Name (ST) 01836</a><a href="2.14.12.4.html">2.14.12.4 · SFT-4 Software Binary ID (ST) 01837</a><a href="2.14.12.5.html">2.14.12.5 · SFT-5 Software Product Information (TX) 01838</a><a href="2.14.12.6.html">2.14.12.6 · SFT-6 Software Install Date (DTM) 01839</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.12.1 · Detailed explanation</div>
+<h1>SFT-1 Software Vendor Organization (XON) 01834</h1>
+<p class="lead">SFT-1 is the company that makes and maintains the software.</p>
+<div class="summary"><b>SFT-1</b> identifies the <b>software vendor</b> whose product created this transaction: the vendor who is <b>responsible for maintaining the application</b>. Together with the other fields it gives a more complete picture of the applications that send HL7 messages. Data type <b>XON</b>, <b>required</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">A vendor as XON</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>SFT-1</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>XON</b> · extended name and ID for organizations</td></tr>
+<tr><td>Use</td><td><b>R</b> · required</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td>none stated in this table</td></tr>
+<tr><td>Item number</td><td><code>01834</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>Organization identification information for the software vendor that created this transaction. The purpose of this field, along with the remaining fields in this segment, is to provide a more complete picture of applications that are sending HL7 messages. The Software Vendor Organization field would allow the identification of the vendor who is responsible for maintaining the application.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 158" role="img" aria-label="The vendor maintains the program, the hospital uses it; SFT-1 is the vendor and MSH-22 is the hospital" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z4b0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="z4m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<rect x="14" y="20" width="250" height="60" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="139.0" y="45.8" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">SFT-1 · Acme Health IT Ltd</text><text x="139.0" y="62.8" font-size="11.5" fill="#145bb0" text-anchor="middle">made and maintains the program</text>
+<rect x="496" y="20" width="250" height="60" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="621.0" y="45.8" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">MSH-22 · City Laboratories Ltd</text><text x="621.0" y="62.8" font-size="11.5" fill="#12273e" text-anchor="middle">responsible for the content</text>
+<rect x="300" y="20" width="160" height="60" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="380.0" y="45.8" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">AcmeLIS</text><text x="380.0" y="62.8" font-size="11.5" fill="#a9cceb" text-anchor="middle">the program</text>
+<path d="M266,50 H296" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z4b0)"/>
+<path d="M494,50 H464" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z4m1)"/>
+<text x="380" y="122" font-size="12.5" fill="#12273e" text-anchor="middle">A wrong value is a matter for the laboratory, a wrong format for the vendor.</text>
+</svg></div><figcaption>Figure 1 · Two organizations, two fields.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>A vendor as XON</h2>
+<div class="msg"><div class="cap">Name in component 1, ID in component 10</div><pre><code><span class="s">SFT</span>|<span class="k">Acme Health IT Ltd^L^^^^VENDORREG^XX^^^4711</span>|10.1|AcmeLIS|9F3A77C2</code></pre></div>
+<div class="table-scroll"><table><thead><tr><th>Component</th><th>Value</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>1</td><td>Acme Health IT Ltd</td><td>organization name</td></tr>
+<tr><td>2</td><td>L</td><td>legal name</td></tr>
+<tr><td>3 to 5</td><td></td><td>withdrawn</td></tr>
+<tr><td>6</td><td>VENDORREG</td><td>who issued the ID</td></tr>
+<tr><td>7</td><td>XX</td><td>type of the ID</td></tr>
+<tr><td>10</td><td>4711</td><td>the ID</td></tr></tbody></table></div>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“SFT-1 is the hospital that uses the program.”</strong> No. It is the vendor.</li>
+<li><strong>“SFT-1 is a simple text.”</strong> No. It is an XON with name and ID.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which data type does SFT-1 have?</summary><p>XON</p></details>
+<details><summary>Which field names the legally responsible sender of the content?</summary><p>MSH-22.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>SFT-1</strong> = vendor, XON, required.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading223">HL7 v2.8 §2.14.12.1</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.12.0.html">Previous: 2.14.12.0</a><a class="button" href="2.14.12.2.html">Next: 2.14.12.2</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.12.1</div></footer>
+</body>
+</html>

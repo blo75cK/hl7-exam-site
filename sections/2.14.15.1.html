@@ -1,1 +1,68 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.15.1 · UAC-1 User Authentication Credential Type Code (CWE) 02267 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.15.1</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.15.1</div><h1>UAC-1 User Authentication Credential Type Code (CWE) 02267</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading239">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.15.1 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.15.1</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.15.1: UAC-1 User Authentication Credential Type Code (CWE) 02267, with diagrams and examples.">
+<title>2.14.15.1 · UAC-1 User Authentication Credential Type Code (CWE) 02267 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.15.1</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a><a href="2.14.15.0.html">2.14.15.0 · UAC Field Definitions</a><a href="2.14.15.1.html" aria-current="page">2.14.15.1 · UAC-1 User Authentication Credential Type Code (CWE) 02267</a><a href="2.14.15.2.html">2.14.15.2 · UAC-2 User Authentication Credential (ED) 02268</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.15.1 · Detailed explanation</div>
+<h1>UAC-1 User Authentication Credential Type Code (CWE) 02267</h1>
+<p class="lead">UAC-1 says which kind of credential follows: Kerberos or SAML.</p>
+<div class="summary"><b>UAC-1</b> is an <b>identifier code for the type of user authentication credential</b>. Values from <b>HL7 Table 0615</b>: <b>KERB</b> Kerberos Service Ticket, <b>SAML</b> Authenticated User Identity Assertion. Data type <b>CWE</b>, <b>required</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">The same user, two kinds of proof</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>UAC-1</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>CWE</b> · coded with exceptions</td></tr>
+<tr><td>Use</td><td><b>R</b> · required</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td>none stated in this table</td></tr>
+<tr><td>Code table</td><td>HL7 Table <b>0615</b></td></tr>
+<tr><td>Item number</td><td><code>02267</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>This is an identifier code for the type of user authentication credential. Refer to HL7 Table 0615, User Authentication Credential Type Code, for valid values.</p></div>
+<div class="table-scroll"><table><thead><tr><th>Value</th><th>Description</th><th>Comment in the table</th></tr></thead><tbody>
+<tr><td><b>KERB</b></td><td>Kerberos Service Ticket</td><td>Structure defined by RFC 1510</td></tr>
+<tr><td><b>SAML</b></td><td>Authenticated User Identity Assertion</td><td>XML structure defined by the OASIS Security Assertion Markup Language specification</td></tr></tbody></table></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 166" role="img" aria-label="KERB leads to a Kerberos check, SAML to an assertion check" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z22b0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="z22p1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6940a5"/></marker></defs>
+<rect x="14" y="16" width="220" height="54" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="124.0" y="38.8" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">KERB</text><text x="124.0" y="55.8" font-size="11.5" fill="#145bb0" text-anchor="middle">Kerberos Service Ticket</text>
+<rect x="14" y="92" width="220" height="54" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/><text x="124.0" y="114.8" font-size="12" fill="#6940a5" font-weight="700" text-anchor="middle">SAML</text><text x="124.0" y="131.8" font-size="11.5" fill="#6940a5" text-anchor="middle">Authenticated User Identity Assertion</text>
+<rect x="420" y="16" width="326" height="54" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="583.0" y="38.8" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">binary ticket</text><text x="583.0" y="55.8" font-size="11.5" fill="#12273e" text-anchor="middle">structure defined by RFC 1510</text>
+<rect x="420" y="92" width="326" height="54" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="583.0" y="114.8" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">XML document</text><text x="583.0" y="131.8" font-size="11.5" fill="#12273e" text-anchor="middle">structure defined by OASIS (SAML)</text>
+<path d="M236,43 H416" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z22b0)"/>
+<path d="M236,119 H416" fill="none" stroke="#6940a5" stroke-width="1.8" marker-end="url(#z22p1)"/>
+</svg></div><figcaption>Figure 1 · UAC-1 decides which check is used.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>The same user, two kinds of proof</h2>
+<div class="msg"><div class="cap">Kerberos and SAML</div><pre><code><span class="s">UAC</span>|<span class="k">KERB^Kerberos Service Ticket^HL70615</span>|^application^octet-stream^Base64^WU9VUi1USUNLRVQtSEVSRQ==
+<span class="s">UAC</span>|<span class="k">SAML^Authenticated User Identity Assertion^HL70615</span>|^text^xml^Base64^PHNhbWw6QXNzZXJ0aW9u</code></pre></div>
+<p><b>Kerberos</b> is common inside one network, for example in a Windows domain. <b>SAML</b> is often used between organizations. This is background knowledge, not part of the section. RFC 1510 was later replaced by RFC 4120, but the table still names the old one.</p>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“SAML is a binary format.”</strong> No. XML.</li>
+<li><strong>“The table contains a value for user name and password.”</strong> No. Only KERB and SAML.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which table belongs to UAC-1?</summary><p>HL7 Table 0615.</p></details>
+<details><summary>What does KERB stand for?</summary><p>Kerberos Service Ticket.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>UAC-1</strong> = KERB or SAML, table 0615, CWE, required.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading239">HL7 v2.8 §2.14.15.1</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.15.0.html">Previous: 2.14.15.0</a><a class="button" href="2.14.15.2.html">Next: 2.14.15.2</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.15.1</div></footer>
+</body>
+</html>
