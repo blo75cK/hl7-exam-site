@@ -1,1 +1,80 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.8.2 · MSA-2 Message Control ID (ST) 00010 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.8.2</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.8.2</div><h1>MSA-2 Message Control ID (ST) 00010</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading168">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.8.2 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.8.2</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.8.2: MSA-2 Message Control ID (ST) 00010, with diagrams and examples.">
+<title>2.14.8.2 · MSA-2 Message Control ID (ST) 00010 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.8.2</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.8.0.html">2.14.8.0 · MSA field definitions</a><a href="2.14.8.1.html">2.14.8.1 · MSA-1 Acknowledgment Code (ID) 00018</a><a href="2.14.8.2.html" aria-current="page">2.14.8.2 · MSA-2 Message Control ID (ST) 00010</a><a href="2.14.8.3.html">2.14.8.3 · MSA-3 Text Message 00020</a><a href="2.14.8.4.html">2.14.8.4 · MSA-4 Expected Sequence Number (NM) 00021</a><a href="2.14.8.5.html">2.14.8.5 · MSA-5 Delayed Acknowledgment Type 00022</a><a href="2.14.8.6.html">2.14.8.6 · MSA-6 Error Condition 00023</a><a href="2.14.8.7.html">2.14.8.7 · MSA-7 Message Waiting Number (NM) 01827</a><a href="2.14.8.8.html">2.14.8.8 · MSA-8 Message Waiting Priority (ID) 01828</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.8.2 · Detailed explanation</div>
+<h1>MSA-2 Message Control ID (ST) 00010</h1>
+<p class="lead">MSA-2 is a copy of the control ID of the message that is being answered.</p>
+<div class="summary"><b>MSA-2</b> contains the <b>message control ID of the message sent by the sending system</b>. It allows that system to <b>associate the response with the message</b> for which it is intended. The field is <b>required</b>, <b>ST</b>, 1 to 199 characters, <b>never truncated</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">Answers in a different order</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>MSA-2</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>ST</b> · string data</td></tr>
+<tr><td>Use</td><td><b>R</b> · required</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td><code>1..199</code>: 1 to 199 characters; <code>199=</code>: applications must store at least 199 characters; the value may never be truncated</td></tr>
+<tr><td>Item number</td><td><code>00010</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>This field contains the message control ID of the message sent by the sending system. It allows the sending system to associate this response with the message for which it is intended.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 184" role="img" aria-label="Two different IDs in the answer: MSH-10 is new, MSA-2 is copied" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z6b0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker></defs>
+<rect x="14" y="14" width="300" height="150" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="164" y="38" font-size="13" fill="#12273e" font-weight="700" text-anchor="middle">Message from LAB</text>
+<rect x="28" y="56" width="272" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="44" y="82" font-size="12.5" fill="#145bb0" font-weight="700">MSH-10</text>
+<text x="286" y="82" font-size="14" fill="#145bb0" font-weight="700" text-anchor="end" font-family="ui-monospace,Consolas,monospace">LAB-5001</text>
+<text x="164" y="132" font-size="12" fill="#56677b" text-anchor="middle">created by LAB</text>
+<rect x="446" y="14" width="300" height="150" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="596" y="38" font-size="13" fill="#12273e" font-weight="700" text-anchor="middle">Answer from EHR</text>
+<rect x="460" y="56" width="272" height="40" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="476" y="82" font-size="12.5" fill="#12273e" font-weight="700">MSH-10</text>
+<text x="718" y="82" font-size="14" fill="#12273e" font-weight="700" text-anchor="end" font-family="ui-monospace,Consolas,monospace">EHR-9001</text>
+<rect x="460" y="108" width="272" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="476" y="134" font-size="12.5" fill="#145bb0" font-weight="700">MSA-2</text>
+<text x="718" y="134" font-size="14" fill="#145bb0" font-weight="700" text-anchor="end" font-family="ui-monospace,Consolas,monospace">LAB-5001</text>
+<path d="M302,76 H380 V128 H456" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z6b0)"/>
+<text x="388" y="108" font-size="12.5" fill="#145bb0" font-weight="700">copy</text>
+</svg></div><figcaption>Figure 1 · Two IDs in one answer. Mixing them up is the most frequent error with MSA.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>Answers in a different order</h2>
+<p>LAB has sent <code>LAB-5001</code> and <code>LAB-5002</code>. The application acknowledgments come back in the opposite order:</p>
+<div class="msg"><div class="cap">Only MSA-2 tells which is which (headers shortened to one message each)</div><pre><code><span class="s">MSH</span>|^~\&amp;#|EHR|CITYHOSP|LAB|CITYLAB|20261209101503||ACK^R01^ACK|EHR-9003|P|2.8
+<span class="s">MSA</span>|AA|<span class="k">LAB-5002</span>
+<span class="c">next message</span>
+<span class="s">MSH</span>|^~\&amp;#|EHR|CITYHOSP|LAB|CITYLAB|20261209101504||ACK^R01^ACK|EHR-9004|P|2.8
+<span class="s">MSA</span>|AE|<span class="k">LAB-5001</span></code></pre></div>
+<p>LAB marks 5002 as done and looks after 5001. If the sender used the order of arrival, it would do exactly the wrong thing.</p>
+<div class="callout green"><strong>Copy it exactly</strong><p>Do not trim it, do not change upper and lower case, do not remove leading zeros. The value belongs to the other system, and it will compare it character by character. The length <code>199=</code> says that it may not be shortened.</p></div>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“MSA-2 is a new, unique ID.”</strong> No. It is copied from MSH-10 of the message that is answered.</li>
+<li><strong>“In a second acknowledgment (AA after CA) MSA-2 is the ID of the first acknowledgment.”</strong> No. Both refer to the original message.</li>
+<li><strong>“MSA-2 is optional if messages are answered one by one.”</strong> No. It is always required.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Message M-7 is answered by message K-1. What are MSH-10 and MSA-2 of the answer?</summary><p>MSH-10 = K-1, MSA-2 = M-7.</p></details>
+<details><summary>What is the purpose of MSA-2 in the standard’s words?</summary><p>To let the sender associate the response with its message.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>MSA-2</strong> = MSH-10 of the message answered.</li><li><strong>Required,</strong> never truncated.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading168">HL7 v2.8 §2.14.8.2</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.8.1.html">Previous: 2.14.8.1</a><a class="button" href="2.14.8.3.html">Next: 2.14.8.3</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.8.2</div></footer>
+</body>
+</html>

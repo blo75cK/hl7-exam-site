@@ -1,1 +1,67 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.8.3 · MSA-3 Text Message 00020 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.8.3</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.8.3</div><h1>MSA-3 Text Message 00020</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading169">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.8.3 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.8.3</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.8.3: MSA-3 Text Message 00020, with diagrams and examples.">
+<title>2.14.8.3 · MSA-3 Text Message 00020 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.8.3</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.8.0.html">2.14.8.0 · MSA field definitions</a><a href="2.14.8.1.html">2.14.8.1 · MSA-1 Acknowledgment Code (ID) 00018</a><a href="2.14.8.2.html">2.14.8.2 · MSA-2 Message Control ID (ST) 00010</a><a href="2.14.8.3.html" aria-current="page">2.14.8.3 · MSA-3 Text Message 00020</a><a href="2.14.8.4.html">2.14.8.4 · MSA-4 Expected Sequence Number (NM) 00021</a><a href="2.14.8.5.html">2.14.8.5 · MSA-5 Delayed Acknowledgment Type 00022</a><a href="2.14.8.6.html">2.14.8.6 · MSA-6 Error Condition 00023</a><a href="2.14.8.7.html">2.14.8.7 · MSA-7 Message Waiting Number (NM) 01827</a><a href="2.14.8.8.html">2.14.8.8 · MSA-8 Message Waiting Priority (ID) 01828</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.8.3 · Detailed explanation</div>
+<h1>MSA-3 Text Message 00020</h1>
+<p class="lead">MSA-3 is gone. The text of an error now belongs into the ERR segment.</p>
+<div class="summary"><b>MSA-3</b> Text Message was <b>deprecated in v2.4</b> and <b>withdrawn and removed in v2.7</b>. The standard points to the <b>ERR segment</b>, which allows <b>richer descriptions</b> of erroneous conditions. In a v2.8 message the field stays empty.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#ex">Then and now</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>MSA-3</th></tr></thead><tbody>
+<tr><td>Data type</td><td>none (removed)</td></tr>
+<tr><td>Use</td><td><b>W</b> · withdrawn</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td>none stated in this table</td></tr>
+<tr><td>Item number</td><td><code>00020</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>The MSA-3 was deprecated as of v2.4 and the detail was withdrawn and removed from the standard as of v2.7. The reader is referred to the ERR segment. The ERR segment allows for richer descriptions of the erroneous conditions.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 178" role="img" aria-label="The text of MSA-3 is now split over ERR-3, ERR-7 and ERR-8" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z7b0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="z7g1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker><marker id="z7a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#855000"/></marker></defs>
+<rect x="14" y="58" width="220" height="62" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4" stroke-dasharray="5 3"/><text x="124.0" y="84.8" font-size="12" fill="#a33241" font-weight="700" text-anchor="middle">MSA-3 Text Message</text><text x="124.0" y="101.8" font-size="11.5" fill="#a33241" text-anchor="middle">one free text</text>
+<rect x="430" y="12" width="316" height="44" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/><text x="588.0" y="29.8" font-size="12" fill="#145bb0" font-weight="700" text-anchor="middle">ERR-3</text><text x="588.0" y="46.8" font-size="11.5" fill="#145bb0" text-anchor="middle">what is wrong, as a code</text>
+<rect x="430" y="66" width="316" height="44" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="588.0" y="83.8" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">ERR-8</text><text x="588.0" y="100.8" font-size="11.5" fill="#146849" text-anchor="middle">the text for the user</text>
+<rect x="430" y="120" width="316" height="44" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/><text x="588.0" y="137.8" font-size="12" fill="#855000" font-weight="700" text-anchor="middle">ERR-7</text><text x="588.0" y="154.8" font-size="11.5" fill="#855000" text-anchor="middle">the details for the help desk</text>
+<path d="M236,76 H330 V34 H426" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z7b0)"/>
+<path d="M236,88 H426" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z7g1)"/>
+<path d="M236,102 H330 V142 H426" fill="none" stroke="#855000" stroke-width="1.8" marker-end="url(#z7a2)"/>
+</svg></div><figcaption>Figure 1 · One free text became several precise fields.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>Then and now</h2>
+<div class="msg"><div class="cap">How older interfaces do it: a text in MSA-3</div><pre><code><span class="s">MSA</span>|AE|LAB-5001|<span class="k">Patient 123456 not found</span></code></pre></div>
+<div class="msg"><div class="cap">The v2.8 way: MSA for the result, ERR for the reason</div><pre><code><span class="s">MSA</span>|AE|LAB-5001
+<span class="s">ERR</span>||PID^1^3|204^Unknown key identifier^HL70357|E||||<span class="k">Patient 123456 not found</span></code></pre></div>
+<p>The second form tells a program <b>where</b> (PID-3) and <b>what</b> (204), and the user still gets the text in <code>ERR-8</code>.</p>
+<div class="callout amber"><strong>Still named in chapter 2</strong><p><a href="2.9.3.3.html">§2.9.3.3</a> lists MSA-3 among the fields of the application acknowledgment. That line was not updated when the field was withdrawn.</p></div>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“MSA-3 was withdrawn in v2.4.”</strong> No. Deprecated in 2.4, withdrawn in 2.7.</li>
+<li><strong>“In v2.8 the reason of an error is written into MSA-3.”</strong> No. Into ERR, for a user into ERR-8.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which segment replaces MSA-3?</summary><p>ERR</p></details>
+<details><summary>Which ERR field takes a text for the user?</summary><p>ERR-8.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>MSA-3:</strong> deprecated 2.4, withdrawn 2.7.</li><li><strong>Now</strong> ERR.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading169">HL7 v2.8 §2.14.8.3</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.8.2.html">Previous: 2.14.8.2</a><a class="button" href="2.14.8.4.html">Next: 2.14.8.4</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.8.3</div></footer>
+</body>
+</html>

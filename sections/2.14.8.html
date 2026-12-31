@@ -1,1 +1,123 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.8 · MSA - message acknowledgment segment · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.8</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.8</div><h1>MSA - message acknowledgment segment</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading165">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.8 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.8</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.8: MSA - message acknowledgment segment, with diagrams and examples.">
+<title>2.14.8 · MSA - message acknowledgment segment · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.8</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html" aria-current="page">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.8.0.html">2.14.8.0 · MSA field definitions</a><a href="2.14.8.1.html">2.14.8.1 · MSA-1 Acknowledgment Code (ID) 00018</a><a href="2.14.8.2.html">2.14.8.2 · MSA-2 Message Control ID (ST) 00010</a><a href="2.14.8.3.html">2.14.8.3 · MSA-3 Text Message 00020</a><a href="2.14.8.4.html">2.14.8.4 · MSA-4 Expected Sequence Number (NM) 00021</a><a href="2.14.8.5.html">2.14.8.5 · MSA-5 Delayed Acknowledgment Type 00022</a><a href="2.14.8.6.html">2.14.8.6 · MSA-6 Error Condition 00023</a><a href="2.14.8.7.html">2.14.8.7 · MSA-7 Message Waiting Number (NM) 01827</a><a href="2.14.8.8.html">2.14.8.8 · MSA-8 Message Waiting Priority (ID) 01828</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.8 · Detailed explanation</div>
+<h1>MSA - message acknowledgment segment</h1>
+<p class="lead">MSA answers two questions about an earlier message: which message, and how did it go?</p>
+<div class="summary">The <b>MSA</b> segment contains information sent while <b>acknowledging another message</b>. Two fields are <b>required</b>: <b>MSA-1</b>, the acknowledgment code (table <b>0008</b>), and <b>MSA-2</b>, the <b>control ID of the message being answered</b>. <b>MSA-3, 5 and 6</b> are <b>withdrawn</b>; details of errors now go into <b>ERR</b>. <b>MSA-4</b> belongs to the sequence number protocol. <b>MSA-7 and MSA-8</b> tell a polling system that messages are waiting.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#what">What MSA is for</a></li><li><a href="#fields">Two required, three optional, three withdrawn</a></li><li><a href="#ex">A message, a good answer and a bad one</a></li><li><a href="#where">Where MSA appears</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="what"><span class="n">1 · Purpose</span>What MSA is for</h2>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>The MSA segment contains information sent while acknowledging another message.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 214" role="img" aria-label="The EHR answers message LAB-5001 with a message whose MSA-2 is LAB-5001" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z1b0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="z1g1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker></defs>
+<rect x="14" y="14" width="130" height="34" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="79.0" y="35.3" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">LAB</text>
+<line x1="79" y1="48" x2="79" y2="204" stroke="#9fb1c4" stroke-width="2"/>
+<rect x="616" y="14" width="130" height="34" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="681.0" y="35.3" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">EHR</text>
+<line x1="681" y1="48" x2="681" y2="204" stroke="#9fb1c4" stroke-width="2"/>
+<path d="M81,100 H677" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z1b0)"/>
+<path d="M679,170 H83" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z1g1)"/>
+<text x="380" y="72" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">result message</text>
+<text x="380" y="92" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSH-10 = <tspan fill="#145bb0" font-weight="700">LAB-5001</tspan></text>
+<text x="380" y="142" font-size="12.5" fill="#146849" font-weight="700" text-anchor="middle">acknowledgment</text>
+<text x="380" y="162" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSH-10 = EHR-9001 · MSA-1 = AA · MSA-2 = <tspan fill="#145bb0" font-weight="700">LAB-5001</tspan></text>
+</svg></div><figcaption>Figure 1 · The key idea of MSA: the answer has its own ID, and MSA-2 says which message it answers.</figcaption></figure>
+<p>Between question and answer other messages may travel on the same connection. That is why the answer must say to which message it belongs. The order of arrival is not enough.</p>
+
+<h2 id="fields"><span class="n">2 · Structure</span>Two required, three optional, three withdrawn</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 206" role="img" aria-label="Of the eight fields two are required, three are withdrawn and three are optional" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14.0" y="24" width="85" height="96" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="56.5" y="54" font-size="18" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">1</text>
+<text x="56.5" y="80" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">Code</text>
+<text x="56.5" y="102" font-size="11.5" fill="#56677b" text-anchor="middle">result</text>
+<rect x="106.5" y="24" width="85" height="96" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="149.0" y="54" font-size="18" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">2</text>
+<text x="149.0" y="80" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">Control ID</text>
+<text x="149.0" y="102" font-size="11.5" fill="#56677b" text-anchor="middle">which message</text>
+<rect x="199.0" y="24" width="85" height="96" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="241.5" y="54" font-size="18" fill="#a33241" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">3</text>
+<text x="241.5" y="80" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">Text</text>
+<text x="241.5" y="102" font-size="11.5" fill="#a33241" text-anchor="middle">withdrawn</text>
+<rect x="291.5" y="24" width="85" height="96" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="334.0" y="54" font-size="18" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">4</text>
+<text x="334.0" y="80" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">Sequence</text>
+<text x="334.0" y="102" font-size="11.5" fill="#56677b" text-anchor="middle">next number</text>
+<rect x="384.0" y="24" width="85" height="96" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="426.5" y="54" font-size="18" fill="#a33241" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">5</text>
+<text x="426.5" y="80" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">Delayed</text>
+<text x="426.5" y="102" font-size="11.5" fill="#a33241" text-anchor="middle">withdrawn</text>
+<rect x="476.5" y="24" width="85" height="96" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="519.0" y="54" font-size="18" fill="#a33241" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">6</text>
+<text x="519.0" y="80" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">Error</text>
+<text x="519.0" y="102" font-size="11.5" fill="#a33241" text-anchor="middle">withdrawn</text>
+<rect x="569.0" y="24" width="85" height="96" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="611.5" y="54" font-size="18" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">7</text>
+<text x="611.5" y="80" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">Waiting</text>
+<text x="611.5" y="102" font-size="11.5" fill="#56677b" text-anchor="middle">how many</text>
+<rect x="661.5" y="24" width="85" height="96" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="704.0" y="54" font-size="18" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">8</text>
+<text x="704.0" y="80" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">Priority</text>
+<text x="704.0" y="102" font-size="11.5" fill="#56677b" text-anchor="middle">how urgent</text>
+<text x="103" y="148" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">required</text>
+<text x="430" y="148" font-size="12.5" fill="#a33241" font-weight="700" text-anchor="middle">3 and 6: use the ERR segment instead</text>
+<text x="690" y="148" font-size="12.5" fill="#12273e" font-weight="700" text-anchor="middle">for polling</text>
+<text x="380" y="190" font-size="15" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSA|AA|LAB-5001</text>
+</svg></div><figcaption>Figure 2 · Eight numbers, but only five fields are still alive.</figcaption></figure>
+<div class="table-scroll"><table><thead><tr><th>Field</th><th>Purpose</th><th>Page</th></tr></thead><tbody>
+<tr><td>MSA-1</td><td>the result, one of six codes</td><td><a href="2.14.8.1.html">§2.14.8.1</a></td></tr>
+<tr><td>MSA-2</td><td>the control ID of the message that is answered</td><td><a href="2.14.8.2.html">§2.14.8.2</a></td></tr>
+<tr><td>MSA-4</td><td>the expected sequence number</td><td><a href="2.14.8.4.html">§2.14.8.4</a></td></tr>
+<tr><td>MSA-7</td><td>number of messages waiting</td><td><a href="2.14.8.7.html">§2.14.8.7</a></td></tr>
+<tr><td>MSA-8</td><td>highest priority among them</td><td><a href="2.14.8.8.html">§2.14.8.8</a></td></tr>
+<tr><td>MSA-3, 5, 6</td><td>withdrawn</td><td><a href="2.14.8.3.html">§2.14.8.3</a>, <a href="2.14.8.5.html">§2.14.8.5</a>, <a href="2.14.8.6.html">§2.14.8.6</a></td></tr></tbody></table></div>
+
+<h2 id="ex"><span class="n">3 · Example</span>A message, a good answer and a bad one</h2>
+<div class="msg"><div class="cap">A laboratory result</div><pre><code><span class="s">MSH</span>|^~\&amp;#|LAB|CITYLAB|EHR|CITYHOSP|20261209101500||ORU^R01^ORU_R01|<span class="m">LAB-5001</span>|P|2.8
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">OBR</span>|1|ORD-889^EHR|S26-1201^LAB|GLU^Glucose^99LAB
+<span class="s">OBX</span>|1|NM|GLU^Glucose^99LAB||5.4|mmol/L|3.9-5.5|N|||F</code></pre></div>
+<div class="msg"><div class="cap">Everything is fine</div><pre><code><span class="s">MSH</span>|^~\&amp;#|EHR|CITYHOSP|LAB|CITYLAB|20261209101502||ACK^R01^ACK|EHR-9001|P|2.8
+<span class="k">MSA|AA</span>|<span class="m">LAB-5001</span></code></pre></div>
+<div class="msg"><div class="cap">The patient is unknown: the code in MSA, the reason in ERR</div><pre><code><span class="s">MSH</span>|^~\&amp;#|EHR|CITYHOSP|LAB|CITYLAB|20261209101502||ACK^R01^ACK|EHR-9001|P|2.8
+<span class="k">MSA|AE</span>|<span class="m">LAB-5001</span>
+<span class="s">ERR</span>||PID^1^3|204^Unknown key identifier^HL70357|E||||Patient 123456 is not known.</code></pre></div>
+
+<h2 id="where"><span class="n">4 · Context</span>Where MSA appears</h2>
+<ul><li>In the <b>general acknowledgment</b> (ACK), with MSH and, if needed, ERR.</li><li>In <b>application responses</b>, such as the answer to an order or a query. MSA then stands near the beginning, followed by the data.</li></ul>
+<p>In every case <code>MSA</code> stands after <code>MSH</code>. The header of the answer is written anew: its own time, its own control ID, sender and receiver exchanged (<a href="2.9.2.html">§2.9.2</a>).</p>
+
+<h2 id="traps"><span class="n">5 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“MSA-2 is the control ID of the acknowledgment itself.”</strong> No. That one is in MSH-10. MSA-2 repeats MSH-10 of the message that is <b>answered</b>.</li>
+<li><strong>“MSA contains the error description.”</strong> Not any more. MSA-3 and MSA-6 are withdrawn. Use ERR.</li>
+<li><strong>“MSA appears only in ACK messages.”</strong> No. It is also in application response messages, for example answers to queries.</li>
+<li><strong>“MSA-4 must be filled.”</strong> Only if the sequence number protocol is used.</li></ul>
+
+<h2 id="quiz"><span class="n">6 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which fields of MSA are required?</summary><p>MSA-1 and MSA-2.</p></details>
+<details><summary>Which fields are withdrawn?</summary><p>MSA-3, MSA-5 and MSA-6.</p></details>
+<details><summary>A message with MSH-10 = X77 is accepted in original mode. What does the MSA look like?</summary><p><code>MSA|AA|X77</code></p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>MSA-1</strong> = how did it go, table 0008.</li><li><strong>MSA-2</strong> = MSH-10 of the message answered.</li><li><strong>3, 5, 6</strong> are withdrawn, ERR has the details.</li><li><strong>7, 8</strong> for polling.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading165">HL7 v2.8 §2.14.8</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.7.2.html">Previous: 2.14.7.2</a><a class="button" href="2.14.8.0.html">Next: 2.14.8.0</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.8</div></footer>
+</body>
+</html>

@@ -1,1 +1,84 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.8.4 · MSA-4 Expected Sequence Number (NM) 00021 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.8.4</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.8.4</div><h1>MSA-4 Expected Sequence Number (NM) 00021</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading170">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.8.4 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.8.4</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.8.4: MSA-4 Expected Sequence Number (NM) 00021, with diagrams and examples.">
+<title>2.14.8.4 · MSA-4 Expected Sequence Number (NM) 00021 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.8.4</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.8.0.html">2.14.8.0 · MSA field definitions</a><a href="2.14.8.1.html">2.14.8.1 · MSA-1 Acknowledgment Code (ID) 00018</a><a href="2.14.8.2.html">2.14.8.2 · MSA-2 Message Control ID (ST) 00010</a><a href="2.14.8.3.html">2.14.8.3 · MSA-3 Text Message 00020</a><a href="2.14.8.4.html" aria-current="page">2.14.8.4 · MSA-4 Expected Sequence Number (NM) 00021</a><a href="2.14.8.5.html">2.14.8.5 · MSA-5 Delayed Acknowledgment Type 00022</a><a href="2.14.8.6.html">2.14.8.6 · MSA-6 Error Condition 00023</a><a href="2.14.8.7.html">2.14.8.7 · MSA-7 Message Waiting Number (NM) 01827</a><a href="2.14.8.8.html">2.14.8.8 · MSA-8 Message Waiting Priority (ID) 01828</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.8.4 · Detailed explanation</div>
+<h1>MSA-4 Expected Sequence Number (NM) 00021</h1>
+<p class="lead">MSA-4 is used only in the sequence number protocol: it tells the sender which number the receiver expects or has just accepted.</p>
+<div class="summary"><b>MSA-4</b> is an <b>optional numeric</b> field that is used in the <b>sequence number protocol</b>. In normal operation the receiver <b>echoes the sequence number</b> of <b>MSH-13</b>. After a start value of <b>0</b> it answers with the number <b>one greater</b> than the last accepted one, or <b>−1</b> if there is none.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#values">What to put into it</a></li><li><a href="#sender">How the sender reads the number</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>MSA-4</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>NM</b> · numeric</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td>none stated in this table</td></tr>
+<tr><td>Item number</td><td><code>00021</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>This optional numeric field is used in the sequence number protocol.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 250" role="img" aria-label="Messages with sequence numbers 37 and 38 are answered with the same number in MSA-4; the start value 0 is answered with the next number" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z8b0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="z8g1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker></defs>
+<rect x="14" y="14" width="130" height="34" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="79.0" y="35.3" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">LAB</text>
+<line x1="79" y1="48" x2="79" y2="240" stroke="#9fb1c4" stroke-width="2"/>
+<rect x="616" y="14" width="130" height="34" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="681.0" y="35.3" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">EHR</text>
+<line x1="681" y1="48" x2="681" y2="240" stroke="#9fb1c4" stroke-width="2"/>
+<path d="M81,92 H677" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z8b0)"/>
+<path d="M679,128 H83" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z8g1)"/>
+<text x="380" y="84" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSH-13 = <tspan fill="#145bb0" font-weight="700">37</tspan> · result</text>
+<text x="380" y="120" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSA-4 = <tspan fill="#146849" font-weight="700">37</tspan> · accepted, stored</text>
+<path d="M81,166 H677" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z8b0)"/>
+<path d="M679,202 H83" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z8g1)"/>
+<text x="380" y="158" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSH-13 = <tspan fill="#145bb0" font-weight="700">0</tspan> · restart, where are we?</text>
+<text x="380" y="194" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSA-4 = <tspan fill="#146849" font-weight="700">38</tspan> · last accepted plus one</text>
+</svg></div><figcaption>Figure 1 · MSH-13 on the way there, MSA-4 on the way back.</figcaption></figure>
+
+<h2 id="values"><span class="n">2 · Values</span>What to put into it</h2>
+<p>The rules are in <a href="2.10.1.html">§2.10.1</a>. A short version:</p>
+<div class="table-scroll"><table><thead><tr><th>The message has MSH-13 =</th><th>The receiver answers MSA-4 =</th></tr></thead><tbody>
+<tr><td>the expected number, e.g. 37</td><td>the same number, 37</td></tr>
+<tr><td>0 (start or restart of the link)</td><td>last accepted number + 1, e.g. 38</td></tr>
+<tr><td>0, and nothing was ever accepted</td><td>−1: “I take the first positive number you send”</td></tr>
+<tr><td>−1 (resynchronization)</td><td>−1, and then the next positive number is taken</td></tr></tbody></table></div>
+<div class="msg"><div class="cap">The normal case</div><pre><code><span class="s">MSH</span>|^~\&amp;#|LAB|CITYLAB|EHR|CITYHOSP|20261209101500||ORU^R01^ORU_R01|LAB-5001|P|2.8|<span class="m">37</span>
+<span class="c">the answer</span>
+<span class="s">MSH</span>|^~\&amp;#|EHR|CITYHOSP|LAB|CITYLAB|20261209101502||ACK^R01^ACK|EHR-9001|P|2.8
+<span class="s">MSA</span>|AA|LAB-5001||<span class="m">37</span></code></pre></div>
+
+<h2 id="sender"><span class="n">3 · Sender</span>How the sender reads the number</h2>
+<div class="table-scroll"><table><thead><tr><th>MSA-4 compared with the number just sent</th><th>Meaning</th><th>Reaction</th></tr></thead><tbody>
+<tr><td>equal</td><td>accepted</td><td>send the next one</td></tr>
+<tr><td>one greater</td><td>the last acknowledgment was lost, the message had already been accepted</td><td>send the next one</td></tr>
+<tr><td>smaller</td><td>the receiver misses something</td><td>start again with 0, or stop the link for an operator</td></tr></tbody></table></div>
+
+<h2 id="traps"><span class="n">4 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“MSA-4 counts the messages waiting.”</strong> No. That is MSA-7.</li>
+<li><strong>“MSA-4 replaces MSA-2.”</strong> No. MSA-2 is always required. MSA-4 is additional.</li>
+<li><strong>“In normal operation MSA-4 is the next number.”</strong> No. It echoes the accepted number. The next number is given after a 0.</li></ul>
+
+<h2 id="quiz"><span class="n">5 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>The receiver last accepted 57 and gets a message with MSH-13 = 0. What is MSA-4?</summary><p>58</p></details>
+<details><summary>Which MSH field belongs to MSA-4?</summary><p>MSH-13, Sequence Number.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>MSA-4</strong> ↔ MSH-13, sequence number protocol.</li><li><strong>Normal:</strong> echo. <b>After 0:</b> last + 1 or −1.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading170">HL7 v2.8 §2.14.8.4</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.8.3.html">Previous: 2.14.8.3</a><a class="button" href="2.14.8.5.html">Next: 2.14.8.5</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.8.4</div></footer>
+</body>
+</html>

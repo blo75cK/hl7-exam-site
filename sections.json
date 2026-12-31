@@ -957,61 +957,61 @@
     "number": "2.14.8",
     "title": "MSA - message acknowledgment segment",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading165",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.8.0",
     "title": "MSA field definitions",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading166",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.8.1",
     "title": "MSA-1 Acknowledgment Code (ID) 00018",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading167",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.8.2",
     "title": "MSA-2 Message Control ID (ST) 00010",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading168",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.8.3",
     "title": "MSA-3 Text Message 00020",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading169",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.8.4",
     "title": "MSA-4 Expected Sequence Number (NM) 00021",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading170",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.8.5",
     "title": "MSA-5 Delayed Acknowledgment Type 00022",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading171",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.8.6",
     "title": "MSA-6 Error Condition 00023",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading172",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.8.7",
     "title": "MSA-7 Message Waiting Number (NM) 01827",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading173",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.8.8",
     "title": "MSA-8 Message Waiting Priority (ID) 01828",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading174",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.9",

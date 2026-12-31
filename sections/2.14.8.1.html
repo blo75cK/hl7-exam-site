@@ -1,1 +1,123 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.8.1 · MSA-1 Acknowledgment Code (ID) 00018 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.8.1</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.8.1</div><h1>MSA-1 Acknowledgment Code (ID) 00018</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading167">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.8.1 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.8.1</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.8.1: MSA-1 Acknowledgment Code (ID) 00018, with diagrams and examples.">
+<title>2.14.8.1 · MSA-1 Acknowledgment Code (ID) 00018 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.8.1</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.8.0.html">2.14.8.0 · MSA field definitions</a><a href="2.14.8.1.html" aria-current="page">2.14.8.1 · MSA-1 Acknowledgment Code (ID) 00018</a><a href="2.14.8.2.html">2.14.8.2 · MSA-2 Message Control ID (ST) 00010</a><a href="2.14.8.3.html">2.14.8.3 · MSA-3 Text Message 00020</a><a href="2.14.8.4.html">2.14.8.4 · MSA-4 Expected Sequence Number (NM) 00021</a><a href="2.14.8.5.html">2.14.8.5 · MSA-5 Delayed Acknowledgment Type 00022</a><a href="2.14.8.6.html">2.14.8.6 · MSA-6 Error Condition 00023</a><a href="2.14.8.7.html">2.14.8.7 · MSA-7 Message Waiting Number (NM) 01827</a><a href="2.14.8.8.html">2.14.8.8 · MSA-8 Message Waiting Priority (ID) 01828</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.8.1 · Detailed explanation</div>
+<h1>MSA-1 Acknowledgment Code (ID) 00018</h1>
+<p class="lead">MSA-1 is the result code. Its first letter tells which system level speaks, its second letter what happened.</p>
+<div class="summary"><b>MSA-1</b> contains the <b>acknowledgment code</b>. It is <b>required</b>, has exactly two characters and comes from <b>HL7 Table 0008</b>. <b>AA, AE, AR</b> are <b>application</b> acknowledgments and are used in <b>original and enhanced mode</b>. <b>CA, CE, CR</b> are <b>accept</b> (commit) acknowledgments and exist <b>only in enhanced mode</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#when">When to send which code</a></li><li><a href="#two">Two answers to one message</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>MSA-1</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>ID</b> · coded value, HL7-defined table</td></tr>
+<tr><td>Use</td><td><b>R</b> · required</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td><code>2..2</code>: exactly 2 characters</td></tr>
+<tr><td>Code table</td><td>HL7 Table <b>0008</b></td></tr>
+<tr><td>Item number</td><td><code>00018</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>This field contains an acknowledgment code, see the message processing rules. Refer to HL7 Table 0008, Acknowledgment Code, for valid values.</p></div>
+<div class="table-scroll"><table><thead><tr><th>Code</th><th>Original mode</th><th>Enhanced mode</th></tr></thead><tbody>
+<tr><td><span class="code ok">AA</span></td><td>Application Accept</td><td>Application acknowledgment: Accept</td></tr>
+<tr><td><span class="code err">AE</span></td><td>Application Error</td><td>Application acknowledgment: Error</td></tr>
+<tr><td><span class="code rej">AR</span></td><td>Application Reject</td><td>Application acknowledgment: Reject</td></tr>
+<tr><td><span class="code ok">CA</span></td><td></td><td>Accept acknowledgment: Commit Accept</td></tr>
+<tr><td><span class="code err">CE</span></td><td></td><td>Accept acknowledgment: Commit Error</td></tr>
+<tr><td><span class="code rej">CR</span></td><td></td><td>Accept acknowledgment: Commit Reject</td></tr></tbody></table></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 230" role="img" aria-label="Six codes in two rows: application level AA, AE, AR and accept level CA, CE, CR" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<text x="330" y="24" font-size="12.5" fill="#146849" font-weight="700" text-anchor="middle">A = accept</text>
+<text x="494" y="24" font-size="12.5" fill="#855000" font-weight="700" text-anchor="middle">E = error</text>
+<text x="658" y="24" font-size="12.5" fill="#a33241" font-weight="700" text-anchor="middle">R = reject</text>
+<rect x="14" y="36" width="732" height="82" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="30" y="74" font-size="13.5" fill="#12273e" font-weight="700">A = application</text>
+<text x="30" y="94" font-size="12" fill="#56677b">processed the content</text>
+<rect x="256" y="46" width="150" height="62" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/>
+<text x="331" y="74" font-size="20" fill="#146849" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">AA</text>
+<text x="331" y="96" font-size="11.5" fill="#12273e" text-anchor="middle">processed</text>
+<rect x="420" y="46" width="150" height="62" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/>
+<text x="495" y="74" font-size="20" fill="#855000" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">AE</text>
+<text x="495" y="96" font-size="11.5" fill="#12273e" text-anchor="middle">content problem</text>
+<rect x="584" y="46" width="150" height="62" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/>
+<text x="659" y="74" font-size="20" fill="#a33241" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">AR</text>
+<text x="659" y="96" font-size="11.5" fill="#12273e" text-anchor="middle">not accepted</text>
+<rect x="14" y="128" width="732" height="82" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="30" y="166" font-size="13.5" fill="#12273e" font-weight="700">C = commit</text>
+<text x="30" y="186" font-size="12" fill="#56677b">only received and stored it</text>
+<rect x="256" y="138" width="150" height="62" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/>
+<text x="331" y="166" font-size="20" fill="#146849" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">CA</text>
+<text x="331" y="188" font-size="11.5" fill="#12273e" text-anchor="middle">stored</text>
+<rect x="420" y="138" width="150" height="62" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/>
+<text x="495" y="166" font-size="20" fill="#855000" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">CE</text>
+<text x="495" y="188" font-size="11.5" fill="#12273e" text-anchor="middle">other reason</text>
+<rect x="584" y="138" width="150" height="62" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/>
+<text x="659" y="166" font-size="20" fill="#a33241" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">CR</text>
+<text x="659" y="188" font-size="11.5" fill="#12273e" text-anchor="middle">type, version, ID</text>
+</svg></div><figcaption>Figure 1 · First letter: who speaks. Second letter: what happened.</figcaption></figure>
+
+<h2 id="when"><span class="n">2 · Rules</span>When to send which code</h2>
+<p>The conditions are in the processing rules, <a href="2.9.2.html">§2.9.2</a> and <a href="2.9.3.html">§2.9.3</a>:</p>
+<div class="table-scroll"><table><thead><tr><th>Code</th><th>Condition</th></tr></thead><tbody>
+<tr><td>AA</td><td>the message was processed successfully</td></tr>
+<tr><td>AE</td><td>the application found an error in the content; ERR explains it</td></tr>
+<tr><td>AR</td><td>message type, version or processing ID is not acceptable, <b>or</b> a reason unrelated to content and format, such as “system down”</td></tr>
+<tr><td>CA</td><td>the message can be accepted for processing</td></tr>
+<tr><td>CR</td><td>message type, version or processing ID is not acceptable</td></tr>
+<tr><td>CE</td><td>the message cannot be accepted for any other reason, e.g. a sequence number error</td></tr></tbody></table></div>
+<div class="callout amber"><strong>E and R are not “small” and “big”</strong><p><b>R</b> stands for a message the receiver does not take at all: it cannot handle this type, version or processing ID. AR also covers a system that is down. <b>E</b> stands for a problem with this particular message. After AR because of a system failure, the same message may succeed later.</p></div>
+
+<h2 id="two"><span class="n">3 · Example</span>Two answers to one message</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 236" role="img" aria-label="Enhanced mode with two answers: first CA, later AA" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z5b0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="z5g1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker></defs>
+<rect x="14" y="14" width="130" height="34" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="79.0" y="35.3" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">LAB</text>
+<line x1="79" y1="48" x2="79" y2="226" stroke="#9fb1c4" stroke-width="2"/>
+<rect x="616" y="14" width="130" height="34" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="681.0" y="35.3" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">EHR</text>
+<line x1="681" y1="48" x2="681" y2="226" stroke="#9fb1c4" stroke-width="2"/>
+<path d="M81,88 H677" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z5b0)"/>
+<path d="M679,132 H83" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z5g1)"/>
+<path d="M679,196 H83" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z5g1)"/>
+<text x="380" y="80" font-size="12.5" fill="#145bb0" font-weight="700" text-anchor="middle">result message, MSH-10 = LAB-5001</text>
+<text x="380" y="124" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSA|<tspan fill="#146849" font-weight="700">CA</tspan>|LAB-5001 · stored safely</text>
+<text x="380" y="188" font-size="12.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">MSA|<tspan fill="#146849" font-weight="700">AA</tspan>|LAB-5001 · processed</text>
+<text x="691" y="166" font-size="12" fill="#56677b">works …</text>
+</svg></div><figcaption>Figure 2 · Enhanced mode: two separate answers. The first says “stored”, the second says “processed”.</figcaption></figure>
+<div class="msg"><div class="cap">First the accept acknowledgment, later the application acknowledgment</div><pre><code><span class="s">MSH</span>|^~\&amp;#|EHR|CITYHOSP|LAB|CITYLAB|20261209101501||ACK^R01^ACK|EHR-9001|P|2.8
+<span class="s">MSA</span>|<span class="k">CA</span>|LAB-5001
+<span class="c">some time later, a new message</span>
+<span class="s">MSH</span>|^~\&amp;#|EHR|CITYHOSP|LAB|CITYLAB|20261209101630||ACK^R01^ACK|EHR-9002|P|2.8
+<span class="s">MSA</span>|<span class="k">AA</span>|LAB-5001</code></pre></div>
+<p>Which of the two the sender receives is decided by <code>MSH-15</code> (accept) and <code>MSH-16</code> (application) of its message.</p>
+
+<h2 id="traps"><span class="n">4 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“CA means that the message was processed.”</strong> No. It means that it can be accepted for processing, usually that it was stored safely.</li>
+<li><strong>“In original mode the receiver answers with CA.”</strong> No. C codes exist only in enhanced mode.</li>
+<li><strong>“A sequence number error is reported with CR.”</strong> No. With CE. CR is only for type, version and processing ID.</li>
+<li><strong>“AR always means that the content is wrong.”</strong> No. It is also used for reasons unrelated to content, like a system that is down.</li></ul>
+
+<h2 id="quiz"><span class="n">5 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>The receiver does not support version 2.8. Which code in enhanced mode at the accept level?</summary><p>CR</p></details>
+<details><summary>A required field is empty, original mode. Which code?</summary><p>AE</p></details>
+<details><summary>Which table lists the codes?</summary><p>HL7 Table 0008.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>A… = application, C… = commit.</strong> </li><li><strong>…A accept, …E error, …R reject.</strong> </li><li><strong>Original mode:</strong> only AA, AE, AR.</li><li><strong>CR:</strong> type, version, processing ID. <b>CE:</b> anything else.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading167">HL7 v2.8 §2.14.8.1</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.8.0.html">Previous: 2.14.8.0</a><a class="button" href="2.14.8.2.html">Next: 2.14.8.2</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.8.1</div></footer>
+</body>
+</html>
