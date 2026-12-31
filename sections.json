@@ -1101,91 +1101,91 @@
     "number": "2.14.9.13",
     "title": "MSH-13 Sequence Number (NM) 00013",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading189",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.9.14",
     "title": "MSH-14 Continuation Pointer (ST) 00014",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading190",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.9.15",
     "title": "MSH-15 Accept Acknowledgment Type (ID) 00015",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading191",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.9.16",
     "title": "MSH-16 Application Acknowledgment Type (ID) 00016",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading192",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.9.17",
     "title": "MSH-17 Country Code (ID) 00017",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading193",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.9.18",
     "title": "MSH-18 Character Set (ID) 00692",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading194",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.9.18.1",
     "title": "Alphabetic Languages Other Than English",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading195",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.9.18.2",
     "title": "Non-Alphabetic Languages",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading196",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.9.19",
     "title": "MSH-19 Principal Language of Message (CWE) 00693",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading197",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.9.20",
     "title": "MSH-20 Alternate Character Set Handling Scheme (ID) 01317",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading198",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.9.21",
     "title": "MSH-21 Message Profile Identifier (EI) 01598",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading199",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.9.22",
     "title": "MSH-22 Sending Responsible Organization (XON) 01823",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading200",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.9.23",
     "title": "MSH-23 Receiving Responsible Organization (XON) 01824",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading201",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.9.24",
     "title": "MSH-24 Sending Network Address (HD) 01825",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading202",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.9.25",
     "title": "MSH-25 Receiving Network Address (HD) 01826",
     "source": "https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading203",
-    "available": false
+    "available": true
   },
   {
     "number": "2.14.10",

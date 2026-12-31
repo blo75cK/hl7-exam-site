@@ -1,1 +1,90 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.9.24 · MSH-24 Sending Network Address (HD) 01825 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.9.24</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.9.24</div><h1>MSH-24 Sending Network Address (HD) 01825</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading202">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.9.24 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.9.24</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.9.24: MSH-24 Sending Network Address (HD) 01825, with diagrams and examples.">
+<title>2.14.9.24 · MSH-24 Sending Network Address (HD) 01825 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.9.24</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.9.0.html">2.14.9.0 · MSH field definitions</a><a href="2.14.9.1.html">2.14.9.1 · MSH-1 Field Separator (ST) 00001</a><a href="2.14.9.2.html">2.14.9.2 · MSH-2 Encoding Characters (ST) 00002</a><a href="2.14.9.3.html">2.14.9.3 · MSH-3 Sending Application (HD) 00003</a><a href="2.14.9.4.html">2.14.9.4 · MSH-4 Sending Facility (HD) 00004</a><a href="2.14.9.5.html">2.14.9.5 · MSH-5 Receiving Application (HD) 00005</a><a href="2.14.9.6.html">2.14.9.6 · MSH-6 Receiving Facility (HD) 00006</a><a href="2.14.9.7.html">2.14.9.7 · MSH-7 Date/Time of Message (DTM) 00007</a><a href="2.14.9.8.html">2.14.9.8 · MSH-8 Security (ST) 00008</a><a href="2.14.9.9.html">2.14.9.9 · MSH-9 Message Type (MSG) 00009</a><a href="2.14.9.10.html">2.14.9.10 · MSH-10 Message Control ID (ST) 00010</a><a href="2.14.9.11.html">2.14.9.11 · MSH-11 Processing ID (PT) 00011</a><a href="2.14.9.12.html">2.14.9.12 · MSH-12 Version ID (VID) 00012</a><a href="2.14.9.13.html">2.14.9.13 · MSH-13 Sequence Number (NM) 00013</a><a href="2.14.9.14.html">2.14.9.14 · MSH-14 Continuation Pointer (ST) 00014</a><a href="2.14.9.15.html">2.14.9.15 · MSH-15 Accept Acknowledgment Type (ID) 00015</a><a href="2.14.9.16.html">2.14.9.16 · MSH-16 Application Acknowledgment Type (ID) 00016</a><a href="2.14.9.17.html">2.14.9.17 · MSH-17 Country Code (ID) 00017</a><a href="2.14.9.18.html">2.14.9.18 · MSH-18 Character Set (ID) 00692</a><a href="2.14.9.19.html">2.14.9.19 · MSH-19 Principal Language of Message (CWE) 00693</a><a href="2.14.9.20.html">2.14.9.20 · MSH-20 Alternate Character Set Handling Scheme (ID) 01317</a><a href="2.14.9.21.html">2.14.9.21 · MSH-21 Message Profile Identifier (EI) 01598</a><a href="2.14.9.22.html">2.14.9.22 · MSH-22 Sending Responsible Organization (XON) 01823</a><a href="2.14.9.23.html">2.14.9.23 · MSH-23 Receiving Responsible Organization (XON) 01824</a><a href="2.14.9.24.html" aria-current="page">2.14.9.24 · MSH-24 Sending Network Address (HD) 01825</a><a href="2.14.9.25.html">2.14.9.25 · MSH-25 Receiving Network Address (HD) 01826</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.9.24 · Detailed explanation</div>
+<h1>MSH-24 Sending Network Address (HD) 01825</h1>
+<p class="lead">MSH-24 is the network address the message was sent from. It is used if the connection itself cannot tell it.</p>
+<div class="summary"><b>MSH-24</b> identifies the <b>network location the message was transmitted from</b>, by an <b>OID</b> or a <b>text string</b> such as a <b>URI</b>. The information is <b>lower than the application layer</b> but useful for <b>routing and identification</b>. The field should be populated <b>only when the underlying communication protocol does not support</b> the identification of sending network locations. The partners must <b>agree</b> on values and usage. Data type <b>HD</b>, <b>optional</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#case">Dr. Hippocrates dials in</a></li><li><a href="#ex">Four kinds of addresses</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>MSH-24</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>HD</b> · hierarchic designator</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td>none stated in this table</td></tr>
+<tr><td>Item number</td><td><code>01825</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>Identifier of the network location the message was transmitted from. Identified by an OID or text string (e.g., URI). As with the Sending/Receiving Responsible Organization, the Sending Network Address provides a more detailed picture of the source of the message. This information is lower than the application layer, but is often useful or necessary for routing and identification purposes. This field should only be populated when the underlying communication protocol does not support identification of sending network locations. An agreement about the specific values and usage must exist among messaging partners.</p></div>
+
+<h2 id="case"><span class="n">2 · Use case</span>Dr. Hippocrates dials in</h2>
+<p>Dr. Hippocrates works for the Good Health Clinic with a laptop that runs application XYZ. The laptop dials in and gets a network address. Then it sends a message to the pharmacy system of the province, and the answer has to find its way back to exactly this laptop.</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 214" role="img" aria-label="Two laptops with the same application and facility have different network addresses, which change with every connection" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z16m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker></defs>
+<rect x="14" y="20" width="190" height="70" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="109.0" y="50.8" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">Dr. Hippocrates</text><text x="109.0" y="67.8" font-size="11.5" fill="#a9cceb" text-anchor="middle">laptop with application XYZ</text>
+<rect x="262" y="34" width="236" height="42" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="380" y="60" font-size="13" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">XYZ · GHC · 05782</text>
+<path d="M206,55 H258" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z16m0)"/>
+<path d="M500,55 H546 V94 H572" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z16m0)"/>
+<rect x="14" y="120" width="190" height="70" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="109.0" y="150.8" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">Dr. Galen</text><text x="109.0" y="167.8" font-size="11.5" fill="#a9cceb" text-anchor="middle">laptop with application XYZ</text>
+<rect x="262" y="134" width="236" height="42" rx="8" fill="#eef1f5" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="380" y="160" font-size="13" fill="#12273e" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">XYZ · GHC · 05791</text>
+<path d="M206,155 H258" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z16m0)"/>
+<path d="M500,155 H546 V116 H572" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z16m0)"/>
+<rect x="576" y="70" width="170" height="70" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="661.0" y="100.8" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">Pharmacy system</text><text x="661.0" y="117.8" font-size="11.5" fill="#a9cceb" text-anchor="middle">of the province</text>
+</svg></div><figcaption>Figure 1 · Same application, same clinic, different addresses. Only MSH-24 leads back to the right laptop.</figcaption></figure>
+<p>Many doctors run application XYZ, and the address may change with each connection. So there is <b>no 1 to 1 relation</b> between the application or facility and the network address. Because the protocol below has no place for the addresses, they must be at a known position in the message.</p>
+
+<h2 id="ex"><span class="n">3 · Examples</span>Four kinds of addresses</h2>
+<p>The standard gives four more examples. In each one a satellite clinic registers a patient and reports it to its parent organization. Here are the values, placed in field 24:</p>
+<div class="table-scroll"><table><thead><tr><th>Clinic</th><th>Kind of address</th><th>Value</th></tr></thead><tbody>
+<tr><td>Lone Tree Island</td><td>network ID of the enterprise</td><td><code>HNO2588</code></td></tr>
+<tr><td>Stone Mountain</td><td>URI</td><td><code>^ftp://www.goodhealth.org/somearea/someapp^URI</code></td></tr>
+<tr><td>Three Rivers</td><td>IPv4 address and port</td><td><code>5123^25.152.27.69^DNS</code></td></tr>
+<tr><td>Bayview</td><td>IPv6 address</td><td><code>^4086::132:2A57:3C28^IPv6</code></td></tr></tbody></table></div>
+<div class="msg"><div class="cap">Example 1 with the correct number of separators</div><pre><code><span class="s">MSH</span>|^~\&amp;#|Reg|Lone|||20261209101500||ADT^A04^ADT_A01|REG-31|P|2.8||||||||||||<span class="k">HNO2588</span></code></pre></div>
+<div class="callout amber"><strong>Several slips in the printed examples</strong><p><b>1.</b> All five example headers have one separator too many, so the address stands in field <b>25</b>, the receiving address. <b>2.</b> The text says <code>HNO2588</code> with the letter O, the example <code>HN02588</code> with a zero. <b>3.</b> <code>ADT_A04</code> is used as message structure; chapter 3 uses <code>ADT_A01</code> for A04. <b>4.</b> The type <code>IPv6</code> is not in table 0301, where <code>DNS</code> covers IP addresses. The examples also leave required fields empty.</p></div>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 156" role="img" aria-label="Counting separators after the message type: 15 lead to field 24, 16 lead to field 25" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="14" width="732" height="54" rx="10" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/>
+<text x="30" y="47" font-size="13" fill="#12273e" font-weight="700">right</text>
+<text x="120" y="47" font-size="14" fill="#12273e" font-family="ui-monospace,Consolas,monospace">ADT^A04^ADT_A04<tspan fill="#145bb0" font-weight="700">|||||||||||||||</tspan>HNO2588</text>
+<text x="730" y="47" font-size="13" fill="#146849" font-weight="700" text-anchor="end">15 separators: MSH-24</text>
+<rect x="14" y="84" width="732" height="54" rx="10" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/>
+<text x="30" y="117" font-size="13" fill="#12273e" font-weight="700">printed</text>
+<text x="120" y="117" font-size="14" fill="#12273e" font-family="ui-monospace,Consolas,monospace">ADT^A04^ADT_A04<tspan fill="#855000" font-weight="700">||||||||||||||||</tspan>HN02588</text>
+<text x="730" y="117" font-size="13" fill="#855000" font-weight="700" text-anchor="end">16 separators: MSH-25</text>
+</svg></div><figcaption>Figure 2 · Count: MSH-9 is followed by 15 separators up to field 24. The printed examples have 16.</figcaption></figure>
+
+<h2 id="traps"><span class="n">4 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“MSH-24 should be filled in every message.”</strong> No. Only if the underlying protocol cannot identify the sending location.</li>
+<li><strong>“MSH-24 can be derived from MSH-3 and MSH-4.”</strong> No. There is no 1 to 1 relation.</li>
+<li><strong>“MSH-24 must be an IP address.”</strong> No. An OID or a text string, for example a URI.</li></ul>
+
+<h2 id="quiz"><span class="n">5 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>On which layer is the information of MSH-24?</summary><p>Lower than the application layer.</p></details>
+<details><summary>How many separators are between the end of MSH-9 and the start of MSH-24?</summary><p>15.</p></details>
+<details><summary>In which component of the HD does the URI stand in example 2?</summary><p>In component 2, Universal ID.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>MSH-24</strong> = from which network address, HD.</li><li><strong>Only</strong> if the protocol cannot tell it.</li><li><strong>Dr. Hippocrates:</strong> no 1 to 1 relation between application and address.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading202">HL7 v2.8 §2.14.9.24</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.9.23.html">Previous: 2.14.9.23</a><a class="button" href="2.14.9.25.html">Next: 2.14.9.25</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.9.24</div></footer>
+</body>
+</html>

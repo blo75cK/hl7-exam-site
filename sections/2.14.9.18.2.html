@@ -1,1 +1,95 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.9.18.2 · Non-Alphabetic Languages · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.9.18.2</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.9.18.2</div><h1>Non-Alphabetic Languages</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading196">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.9.18.2 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.9.18.2</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.9.18.2: Non-Alphabetic Languages, with diagrams and examples.">
+<title>2.14.9.18.2 · Non-Alphabetic Languages · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.9.18.2</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.9.0.html">2.14.9.0 · MSH field definitions</a><a href="2.14.9.1.html">2.14.9.1 · MSH-1 Field Separator (ST) 00001</a><a href="2.14.9.2.html">2.14.9.2 · MSH-2 Encoding Characters (ST) 00002</a><a href="2.14.9.3.html">2.14.9.3 · MSH-3 Sending Application (HD) 00003</a><a href="2.14.9.4.html">2.14.9.4 · MSH-4 Sending Facility (HD) 00004</a><a href="2.14.9.5.html">2.14.9.5 · MSH-5 Receiving Application (HD) 00005</a><a href="2.14.9.6.html">2.14.9.6 · MSH-6 Receiving Facility (HD) 00006</a><a href="2.14.9.7.html">2.14.9.7 · MSH-7 Date/Time of Message (DTM) 00007</a><a href="2.14.9.8.html">2.14.9.8 · MSH-8 Security (ST) 00008</a><a href="2.14.9.9.html">2.14.9.9 · MSH-9 Message Type (MSG) 00009</a><a href="2.14.9.10.html">2.14.9.10 · MSH-10 Message Control ID (ST) 00010</a><a href="2.14.9.11.html">2.14.9.11 · MSH-11 Processing ID (PT) 00011</a><a href="2.14.9.12.html">2.14.9.12 · MSH-12 Version ID (VID) 00012</a><a href="2.14.9.13.html">2.14.9.13 · MSH-13 Sequence Number (NM) 00013</a><a href="2.14.9.14.html">2.14.9.14 · MSH-14 Continuation Pointer (ST) 00014</a><a href="2.14.9.15.html">2.14.9.15 · MSH-15 Accept Acknowledgment Type (ID) 00015</a><a href="2.14.9.16.html">2.14.9.16 · MSH-16 Application Acknowledgment Type (ID) 00016</a><a href="2.14.9.17.html">2.14.9.17 · MSH-17 Country Code (ID) 00017</a><a href="2.14.9.18.html">2.14.9.18 · MSH-18 Character Set (ID) 00692</a><a href="2.14.9.18.1.html">2.14.9.18.1 · Alphabetic Languages Other Than English</a><a href="2.14.9.18.2.html" aria-current="page">2.14.9.18.2 · Non-Alphabetic Languages</a><a href="2.14.9.19.html">2.14.9.19 · MSH-19 Principal Language of Message (CWE) 00693</a><a href="2.14.9.20.html">2.14.9.20 · MSH-20 Alternate Character Set Handling Scheme (ID) 01317</a><a href="2.14.9.21.html">2.14.9.21 · MSH-21 Message Profile Identifier (EI) 01598</a><a href="2.14.9.22.html">2.14.9.22 · MSH-22 Sending Responsible Organization (XON) 01823</a><a href="2.14.9.23.html">2.14.9.23 · MSH-23 Receiving Responsible Organization (XON) 01824</a><a href="2.14.9.24.html">2.14.9.24 · MSH-24 Sending Network Address (HD) 01825</a><a href="2.14.9.25.html">2.14.9.25 · MSH-25 Receiving Network Address (HD) 01826</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.9.18.2 · Detailed explanation</div>
+<h1>Non-Alphabetic Languages</h1>
+<p class="lead">Languages with thousands of characters need more than one byte. Unicode with UTF-8 covers them all.</p>
+<div class="summary"><b>Table 0211</b> also has values for languages that <b>do not use alphabets</b>, such as the Japanese set <b>ISO IR87</b>. Unicode covers a much <b>larger range</b> of characters, including Chinese, Japanese and Korean <b>ideographs</b>. The most flexible Unicode form is <b>UTF-8</b>, which uses a <b>variable number of bytes</b> per character. <b>7-bit ASCII is a part of UTF-8</b>, so an ASCII message is also a valid UTF-8 message.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#sets">National sets or Unicode</a></li><li><a href="#utf8">How many bytes?</a></li><li><a href="#cns">The Traditional Chinese set</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="sets"><span class="n">1 · Sets</span>National sets or Unicode</h2>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>HL7 Table 0211 includes values for languages that do not use alphabets, such as the Japanese Graphic Character Set, ISO IR87. The Unicode Standard permits the specification of multiple-byte characters in a much larger range. This is particularly valuable to implementers who need to encode messages in more than one character set. The most flexible Unicode encoding form is UTF-8. UTF-8 incorporates the 7-bit ASCII character set as single-byte codes.</p></div>
+<div class="table-scroll"><table><thead><tr><th></th><th>National set (e.g. ISO IR87)</th><th>UNICODE UTF-8</th></tr></thead><tbody>
+<tr><td>Covers</td><td>one language and its neighbours</td><td>nearly all languages</td></tr>
+<tr><td>Mixed languages in one message</td><td>with a second set and escape sequences</td><td>without any switching</td></tr>
+<tr><td>Bytes per character</td><td>fixed by the set</td><td>variable</td></tr>
+<tr><td>ASCII text</td><td>depends on the set</td><td>unchanged</td></tr></tbody></table></div>
+
+<h2 id="utf8"><span class="n">2 · UTF-8</span>How many bytes?</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 236" role="img" aria-label="The characters A, é, Greek alpha and a Japanese character need one, two, two and three bytes in UTF-8" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="12" width="50" height="40" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="39" y="39" font-size="18" fill="#12273e" font-weight="700" text-anchor="middle">A</text>
+<text x="80" y="37" font-size="12.5" fill="#12273e">Latin letter</text>
+<rect x="260" y="12" width="78" height="40" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/>
+<text x="299" y="38" font-size="14" fill="#146849" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">41</text>
+<text x="740" y="37" font-size="13" fill="#146849" font-weight="700" text-anchor="end">1 byte</text>
+<rect x="14" y="60" width="50" height="40" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="39" y="87" font-size="18" fill="#12273e" font-weight="700" text-anchor="middle">é</text>
+<text x="80" y="85" font-size="12.5" fill="#12273e">accented letter</text>
+<rect x="260" y="60" width="78" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="299" y="86" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">C3</text>
+<rect x="344" y="60" width="78" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="383" y="86" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">A9</text>
+<text x="740" y="85" font-size="13" fill="#145bb0" font-weight="700" text-anchor="end">2 bytes</text>
+<rect x="14" y="108" width="50" height="40" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="39" y="135" font-size="18" fill="#12273e" font-weight="700" text-anchor="middle">α</text>
+<text x="80" y="133" font-size="12.5" fill="#12273e">Greek letter</text>
+<rect x="260" y="108" width="78" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="299" y="134" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">CE</text>
+<rect x="344" y="108" width="78" height="40" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="383" y="134" font-size="14" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">B1</text>
+<text x="740" y="133" font-size="13" fill="#145bb0" font-weight="700" text-anchor="end">2 bytes</text>
+<rect x="14" y="156" width="50" height="40" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="39" y="183" font-size="18" fill="#12273e" font-weight="700" text-anchor="middle">日</text>
+<text x="80" y="181" font-size="12.5" fill="#12273e">Japanese character</text>
+<rect x="260" y="156" width="78" height="40" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<text x="299" y="182" font-size="14" fill="#6940a5" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">E6</text>
+<rect x="344" y="156" width="78" height="40" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<text x="383" y="182" font-size="14" fill="#6940a5" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">97</text>
+<rect x="428" y="156" width="78" height="40" rx="8" fill="#f4effc" stroke="#6940a5" stroke-width="1.4"/>
+<text x="467" y="182" font-size="14" fill="#6940a5" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">A5</text>
+<text x="740" y="181" font-size="13" fill="#6940a5" font-weight="700" text-anchor="end">3 bytes</text>
+<text x="380" y="224" font-size="12.5" fill="#146849" font-weight="700" text-anchor="middle">A message in pure ASCII is already valid UTF-8.</text>
+</svg></div><figcaption>Figure 1 · UTF-8 has a variable length. ASCII characters stay one byte.</figcaption></figure>
+<p>The standard gives different numbers. The text of this section says one to <b>six</b> bytes, table 0211 says 1, 2 or <b>3</b>. The current definition of UTF-8 (RFC 3629) uses one to <b>four</b>. Four bytes are needed for rare ideographs and emoji. A modern program should be able to read four.</p>
+<div class="msg"><div class="cap">Latin and Japanese in one message, without switching</div><pre><code><span class="s">MSH</span>|^~\&amp;#|LAB|CITYLAB|EHR|CITYHOSP|20261209101500||ORU^R01^ORU_R01|LAB-5001|P|2.8||||||<span class="k">UNICODE UTF-8</span>
+<span class="s">PID</span>|1||445566^^^CITYHOSP^MR||YAMADA^TARO~山田^太郎||19680311|M</code></pre></div>
+
+<h2 id="cns"><span class="n">3 · Detail</span>The Traditional Chinese set</h2>
+<p>The text says that the Taiwanese set <b>CNS 11643</b> has no entry in table 0211 and should be encoded with Unicode. In version 2.8 the table does contain <code>CNS 11643-1992</code>, and also <code>BIG-5</code>. The table was extended, and the sentence was not updated.</p>
+
+<h2 id="traps"><span class="n">4 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“In UTF-8 every character has two bytes.”</strong> No. The length is variable, one byte for ASCII.</li>
+<li><strong>“An ASCII message must be converted before a UTF-8 receiver can read it.”</strong> No. It can be submitted with no modification.</li>
+<li><strong>“The value for UTF-8 in MSH-18 is “UTF-8”.”</strong> No. In table 0211 it is <code>UNICODE UTF-8</code>.</li></ul>
+
+<h2 id="quiz"><span class="n">5 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>What is ISO IR87?</summary><p>The Japanese Graphic Character Set.</p></details>
+<details><summary>Why is UTF-8 practical for messages with several languages?</summary><p>One encoding covers all characters, so no switching is needed.</p></details>
+<details><summary>Which plain value is deprecated?</summary><p><code>UNICODE</code>, replaced by the specific encoding codes.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>UTF-8:</strong> variable length, ASCII unchanged.</li><li><strong>Value:</strong> <code>UNICODE UTF-8</code>.</li><li><strong>ISO IR87</strong> = Japanese.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading196">HL7 v2.8 §2.14.9.18.2</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.9.18.1.html">Previous: 2.14.9.18.1</a><a class="button" href="2.14.9.19.html">Next: 2.14.9.19</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.9.18.2</div></footer>
+</body>
+</html>
