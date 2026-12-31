@@ -1,1 +1,98 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.9.2 · MSH-2 Encoding Characters (ST) 00002 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.9.2</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.9.2</div><h1>MSH-2 Encoding Characters (ST) 00002</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading178">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.9.2 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.9.2</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.9.2: MSH-2 Encoding Characters (ST) 00002, with diagrams and examples.">
+<title>2.14.9.2 · MSH-2 Encoding Characters (ST) 00002 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.9.2</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.9.0.html">2.14.9.0 · MSH field definitions</a><a href="2.14.9.1.html">2.14.9.1 · MSH-1 Field Separator (ST) 00001</a><a href="2.14.9.2.html" aria-current="page">2.14.9.2 · MSH-2 Encoding Characters (ST) 00002</a><a href="2.14.9.3.html">2.14.9.3 · MSH-3 Sending Application (HD) 00003</a><a href="2.14.9.4.html">2.14.9.4 · MSH-4 Sending Facility (HD) 00004</a><a href="2.14.9.5.html">2.14.9.5 · MSH-5 Receiving Application (HD) 00005</a><a href="2.14.9.6.html">2.14.9.6 · MSH-6 Receiving Facility (HD) 00006</a><a href="2.14.9.7.html">2.14.9.7 · MSH-7 Date/Time of Message (DTM) 00007</a><a href="2.14.9.8.html">2.14.9.8 · MSH-8 Security (ST) 00008</a><a href="2.14.9.9.html">2.14.9.9 · MSH-9 Message Type (MSG) 00009</a><a href="2.14.9.10.html">2.14.9.10 · MSH-10 Message Control ID (ST) 00010</a><a href="2.14.9.11.html">2.14.9.11 · MSH-11 Processing ID (PT) 00011</a><a href="2.14.9.12.html">2.14.9.12 · MSH-12 Version ID (VID) 00012</a><a href="2.14.9.13.html">2.14.9.13 · MSH-13 Sequence Number (NM) 00013</a><a href="2.14.9.14.html">2.14.9.14 · MSH-14 Continuation Pointer (ST) 00014</a><a href="2.14.9.15.html">2.14.9.15 · MSH-15 Accept Acknowledgment Type (ID) 00015</a><a href="2.14.9.16.html">2.14.9.16 · MSH-16 Application Acknowledgment Type (ID) 00016</a><a href="2.14.9.17.html">2.14.9.17 · MSH-17 Country Code (ID) 00017</a><a href="2.14.9.18.html">2.14.9.18 · MSH-18 Character Set (ID) 00692</a><a href="2.14.9.19.html">2.14.9.19 · MSH-19 Principal Language of Message (CWE) 00693</a><a href="2.14.9.20.html">2.14.9.20 · MSH-20 Alternate Character Set Handling Scheme (ID) 01317</a><a href="2.14.9.21.html">2.14.9.21 · MSH-21 Message Profile Identifier (EI) 01598</a><a href="2.14.9.22.html">2.14.9.22 · MSH-22 Sending Responsible Organization (XON) 01823</a><a href="2.14.9.23.html">2.14.9.23 · MSH-23 Receiving Responsible Organization (XON) 01824</a><a href="2.14.9.24.html">2.14.9.24 · MSH-24 Sending Network Address (HD) 01825</a><a href="2.14.9.25.html">2.14.9.25 · MSH-25 Receiving Network Address (HD) 01826</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.9.2 · Detailed explanation</div>
+<h1>MSH-2 Encoding Characters (ST) 00002</h1>
+<p class="lead">MSH-2 lists the special characters of the message in a fixed order.</p>
+<div class="summary"><b>MSH-2</b> contains <b>five characters</b> in this order: <b>component</b> separator, <b>repetition</b> separator, <b>escape</b> character, <b>subcomponent</b> separator, <b>truncation</b> character. Recommended values: <b><code>^~\&amp;#</code></b>, ASCII <b>94, 126, 92, 38, 35</b>. The field is <b>required</b>, its length is <b>4 to 5</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#do">What the five characters do</a></li><li><a href="#four">Why the length is 4..5</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>MSH-2</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>ST</b> · string data</td></tr>
+<tr><td>Use</td><td><b>R</b> · required</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td><code>4..5</code>: 4 to 5 characters</td></tr>
+<tr><td>Item number</td><td><code>00002</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>This field contains five characters in the following order: the component separator, repetition separator, escape character, subcomponent separator, and truncation character. Recommended values are <code>^~\&amp;#</code> (ASCII 94, 126, 92, 38, and 35). See <a href="2.5.4.html">§2.5.4</a>, message delimiters.</p></div>
+
+<h2 id="do"><span class="n">2 · Meaning</span>What the five characters do</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 262" role="img" aria-label="What each encoding character does, with an example from a message" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="12" width="732" height="42" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<rect x="20" y="17" width="46" height="32" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="43" y="40" font-size="18" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">^</text>
+<text x="82" y="38" font-size="12.5" fill="#12273e" font-weight="700">1 · component</text>
+<text x="240" y="38" font-size="13" fill="#12273e" font-family="ui-monospace,Consolas,monospace">DOE<tspan fill="#145bb0" font-weight="700">^</tspan>JANE</text>
+<text x="730" y="38" font-size="12" fill="#56677b" text-anchor="end">family name and given name</text>
+<rect x="14" y="61" width="732" height="42" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<rect x="20" y="66" width="46" height="32" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="43" y="89" font-size="18" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">~</text>
+<text x="82" y="87" font-size="12.5" fill="#12273e" font-weight="700">2 · repetition</text>
+<text x="240" y="87" font-size="13" fill="#12273e" font-family="ui-monospace,Consolas,monospace">123456…<tspan fill="#145bb0" font-weight="700">~</tspan>778899…</text>
+<text x="730" y="87" font-size="12" fill="#56677b" text-anchor="end">two patient identifiers in one field</text>
+<rect x="14" y="110" width="732" height="42" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<rect x="20" y="115" width="46" height="32" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="43" y="138" font-size="18" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">\</text>
+<text x="82" y="136" font-size="12.5" fill="#12273e" font-weight="700">3 · escape</text>
+<text x="240" y="136" font-size="13" fill="#12273e" font-family="ui-monospace,Consolas,monospace">Smith <tspan fill="#145bb0" font-weight="700">\</tspan>T<tspan fill="#145bb0" font-weight="700">\</tspan> Sons</text>
+<text x="730" y="136" font-size="12" fill="#56677b" text-anchor="end">stands for “Smith &amp; Sons”</text>
+<rect x="14" y="159" width="732" height="42" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<rect x="20" y="164" width="46" height="32" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="43" y="187" font-size="18" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">&amp;</text>
+<text x="82" y="185" font-size="12.5" fill="#12273e" font-weight="700">4 · subcomponent</text>
+<text x="240" y="185" font-size="13" fill="#12273e" font-family="ui-monospace,Consolas,monospace">LAB<tspan fill="#145bb0" font-weight="700">&amp;</tspan>2.16.840…<tspan fill="#145bb0" font-weight="700">&amp;</tspan>ISO</text>
+<text x="730" y="185" font-size="12" fill="#56677b" text-anchor="end">parts inside a component</text>
+<rect x="14" y="208" width="732" height="42" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<rect x="20" y="213" width="46" height="32" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="43" y="236" font-size="18" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">#</text>
+<text x="82" y="234" font-size="12.5" fill="#12273e" font-weight="700">5 · truncation</text>
+<text x="240" y="234" font-size="13" fill="#12273e" font-family="ui-monospace,Consolas,monospace">ends with <tspan fill="#145bb0" font-weight="700">#</tspan></text>
+<text x="730" y="234" font-size="12" fill="#56677b" text-anchor="end">the value was cut, more text existed</text>
+</svg></div><figcaption>Figure 1 · Five characters and what each one does. The order in MSH-2 is fixed.</figcaption></figure>
+<div class="msg"><div class="cap">All of them in one message</div><pre><code><span class="s">MSH</span>|<span class="k">^~\&amp;#</span>|LAB|CITYLAB|EHR|CITYHOSP|20261209101500||ORU^R01^ORU_R01|LAB-5001|P|2.8
+<span class="s">PID</span>|1||123456<span class="m">^</span>^^CITYHOSP^MR<span class="m">~</span>778899^^^CITYLAB^MR||DOE<span class="m">^</span>JANE||19800214|F
+<span class="s">NTE</span>|1|L|Sent by Smith <span class="m">\</span>T<span class="m">\</span> Sons</code></pre></div>
+
+<h2 id="four"><span class="n">3 · Detail</span>Why the length is 4..5</h2>
+<p>The truncation character is the youngest of the five. A message without it has only four characters and is still valid. The receiver then knows that no truncation character is defined.</p>
+<div class="table-scroll"><table><thead><tr><th>MSH-2</th><th>ASCII</th><th>Judgement</th></tr></thead><tbody>
+<tr><td><code>^~\&amp;#</code></td><td>94 126 92 38 35</td><td>recommended, all five</td></tr>
+<tr><td><code>^~\&amp;</code></td><td>94 126 92 38</td><td>valid, no truncation character</td></tr>
+<tr><td><code>~^\&amp;#</code></td><td>126 94 92 38 35</td><td>legal, but now <code>~</code> separates components: very confusing</td></tr></tbody></table></div>
+<p>The order decides. A receiver should read the characters from the field and not assume the usual ones.</p>
+
+<h2 id="traps"><span class="n">4 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“The second character is the escape character.”</strong> No. The order is component, repetition, <b>escape</b>, subcomponent, truncation.</li>
+<li><strong>“The characters in MSH-2 must be escaped.”</strong> No. They are written as they are.</li>
+<li><strong>“MSH-2 has exactly five characters.”</strong> 4..5. The fifth may be missing.</li></ul>
+
+<h2 id="quiz"><span class="n">5 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Which ASCII code has the repetition separator?</summary><p>126, <code>~</code></p></details>
+<details><summary>What is <code>#</code> used for?</summary><p>It marks a truncated value.</p></details>
+<details><summary>Which character separates subcomponents?</summary><p><code>&amp;</code></p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Order:</strong> component, repetition, escape, subcomponent, truncation.</li><li><strong>ASCII:</strong> 94, 126, 92, 38, 35.</li><li><strong>Length</strong> 4..5, required.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading178">HL7 v2.8 §2.14.9.2</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.9.1.html">Previous: 2.14.9.1</a><a class="button" href="2.14.9.3.html">Next: 2.14.9.3</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.9.2</div></footer>
+</body>
+</html>

@@ -1,1 +1,206 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.9 · MSH - message header segment · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.9</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.9</div><h1>MSH - message header segment</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading175">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.9 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.9</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.9: MSH - message header segment, with diagrams and examples.">
+<title>2.14.9 · MSH - message header segment · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.9</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html" aria-current="page">2.14.9 · MSH - message header segment</a><a href="2.14.9.0.html">2.14.9.0 · MSH field definitions</a><a href="2.14.9.1.html">2.14.9.1 · MSH-1 Field Separator (ST) 00001</a><a href="2.14.9.2.html">2.14.9.2 · MSH-2 Encoding Characters (ST) 00002</a><a href="2.14.9.3.html">2.14.9.3 · MSH-3 Sending Application (HD) 00003</a><a href="2.14.9.4.html">2.14.9.4 · MSH-4 Sending Facility (HD) 00004</a><a href="2.14.9.5.html">2.14.9.5 · MSH-5 Receiving Application (HD) 00005</a><a href="2.14.9.6.html">2.14.9.6 · MSH-6 Receiving Facility (HD) 00006</a><a href="2.14.9.7.html">2.14.9.7 · MSH-7 Date/Time of Message (DTM) 00007</a><a href="2.14.9.8.html">2.14.9.8 · MSH-8 Security (ST) 00008</a><a href="2.14.9.9.html">2.14.9.9 · MSH-9 Message Type (MSG) 00009</a><a href="2.14.9.10.html">2.14.9.10 · MSH-10 Message Control ID (ST) 00010</a><a href="2.14.9.11.html">2.14.9.11 · MSH-11 Processing ID (PT) 00011</a><a href="2.14.9.12.html">2.14.9.12 · MSH-12 Version ID (VID) 00012</a><a href="2.14.9.13.html">2.14.9.13 · MSH-13 Sequence Number (NM) 00013</a><a href="2.14.9.14.html">2.14.9.14 · MSH-14 Continuation Pointer (ST) 00014</a><a href="2.14.9.15.html">2.14.9.15 · MSH-15 Accept Acknowledgment Type (ID) 00015</a><a href="2.14.9.16.html">2.14.9.16 · MSH-16 Application Acknowledgment Type (ID) 00016</a><a href="2.14.9.17.html">2.14.9.17 · MSH-17 Country Code (ID) 00017</a><a href="2.14.9.18.html">2.14.9.18 · MSH-18 Character Set (ID) 00692</a><a href="2.14.9.19.html">2.14.9.19 · MSH-19 Principal Language of Message (CWE) 00693</a><a href="2.14.9.20.html">2.14.9.20 · MSH-20 Alternate Character Set Handling Scheme (ID) 01317</a><a href="2.14.9.21.html">2.14.9.21 · MSH-21 Message Profile Identifier (EI) 01598</a><a href="2.14.9.22.html">2.14.9.22 · MSH-22 Sending Responsible Organization (XON) 01823</a><a href="2.14.9.23.html">2.14.9.23 · MSH-23 Receiving Responsible Organization (XON) 01824</a><a href="2.14.9.24.html">2.14.9.24 · MSH-24 Sending Network Address (HD) 01825</a><a href="2.14.9.25.html">2.14.9.25 · MSH-25 Receiving Network Address (HD) 01826</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.9 · Detailed explanation</div>
+<h1>MSH - message header segment</h1>
+<p class="lead">MSH is the first segment of every message. It says who sends what to whom, and how the message must be read and answered.</p>
+<div class="summary">The <b>MSH</b> segment defines the <b>intent, source, destination</b> and some specifics of the <b>syntax</b> of a message. It has <b>25 fields</b>, and <b>seven are required</b>: <b>1</b> field separator, <b>2</b> encoding characters, <b>7</b> date/time, <b>9</b> message type, <b>10</b> control ID, <b>11</b> processing ID, <b>12</b> version ID. Two fields repeat: <b>18</b> character set and <b>21</b> message profile identifier. In MSH the <b>first separator is itself field 1</b>.</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#what">The header of every message</a></li><li><a href="#ex">Reading a header field by field</a></li><li><a href="#count">Why counting is different in MSH</a></li><li><a href="#reply">The header of the answer</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="what"><span class="n">1 · Purpose</span>The header of every message</h2>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>The MSH segment defines the intent, source, destination, and some specifics of the syntax of a message.</p></div>
+<p>Think of the envelope of a letter. The receiver reads it before opening the letter: is it for me, who sent it, what kind of letter is it, does the sender want an answer? MSH answers the same questions for a program.</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 318" role="img" aria-label="The 25 fields of MSH in nine groups; fields 1, 2, 7, 9, 10, 11 and 12 are required" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<rect x="14" y="12" width="236" height="90" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="28" y="35" font-size="13" fill="#12273e" font-weight="700">How to read it</text>
+<text x="28" y="52" font-size="11.5" fill="#56677b">separators</text>
+<rect x="28" y="62" width="46" height="30" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="51" y="82" font-size="13.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">1</text>
+<rect x="80" y="62" width="46" height="30" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="103" y="82" font-size="13.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">2</text>
+<rect x="262" y="12" width="236" height="90" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="276" y="35" font-size="13" fill="#12273e" font-weight="700">Who</text>
+<text x="276" y="52" font-size="11.5" fill="#56677b">sender, receiver</text>
+<rect x="276" y="62" width="46" height="30" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="299" y="82" font-size="13.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">3</text>
+<rect x="328" y="62" width="46" height="30" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="351" y="82" font-size="13.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">4</text>
+<rect x="380" y="62" width="46" height="30" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="403" y="82" font-size="13.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">5</text>
+<rect x="432" y="62" width="46" height="30" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="455" y="82" font-size="13.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">6</text>
+<rect x="510" y="12" width="236" height="90" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="524" y="35" font-size="13" fill="#12273e" font-weight="700">When, security</text>
+<text x="524" y="52" font-size="11.5" fill="#56677b"></text>
+<rect x="524" y="62" width="46" height="30" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="547" y="82" font-size="13.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">7</text>
+<rect x="576" y="62" width="46" height="30" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="599" y="82" font-size="13.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">8</text>
+<rect x="14" y="112" width="236" height="90" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="28" y="135" font-size="13" fill="#12273e" font-weight="700">What and which</text>
+<text x="28" y="152" font-size="11.5" fill="#56677b">type and ID</text>
+<rect x="28" y="162" width="46" height="30" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="51" y="182" font-size="13.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">9</text>
+<rect x="80" y="162" width="46" height="30" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="103" y="182" font-size="13.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">10</text>
+<rect x="262" y="112" width="236" height="90" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="276" y="135" font-size="13" fill="#12273e" font-weight="700">How to treat it</text>
+<text x="276" y="152" font-size="11.5" fill="#56677b">processing, version</text>
+<rect x="276" y="162" width="46" height="30" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="299" y="182" font-size="13.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">11</text>
+<rect x="328" y="162" width="46" height="30" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="351" y="182" font-size="13.5" fill="#145bb0" font-weight="700" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">12</text>
+<rect x="510" y="112" width="236" height="90" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="524" y="135" font-size="13" fill="#12273e" font-weight="700">Dialog</text>
+<text x="524" y="152" font-size="11.5" fill="#56677b">sequence, answers</text>
+<rect x="524" y="162" width="46" height="30" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="547" y="182" font-size="13.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">13</text>
+<rect x="576" y="162" width="46" height="30" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="599" y="182" font-size="13.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">14</text>
+<rect x="628" y="162" width="46" height="30" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="651" y="182" font-size="13.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">15</text>
+<rect x="680" y="162" width="46" height="30" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="703" y="182" font-size="13.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">16</text>
+<rect x="14" y="212" width="236" height="90" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="28" y="235" font-size="13" fill="#12273e" font-weight="700">Language</text>
+<text x="28" y="252" font-size="11.5" fill="#56677b">country, characters</text>
+<rect x="28" y="262" width="46" height="30" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="51" y="282" font-size="13.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">17</text>
+<rect x="80" y="262" width="46" height="30" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="103" y="282" font-size="13.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">18</text>
+<rect x="132" y="262" width="46" height="30" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="155" y="282" font-size="13.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">19</text>
+<rect x="184" y="262" width="46" height="30" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="207" y="282" font-size="13.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">20</text>
+<rect x="262" y="212" width="236" height="90" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="276" y="235" font-size="13" fill="#12273e" font-weight="700">Agreement</text>
+<text x="276" y="252" font-size="11.5" fill="#56677b">message profile</text>
+<rect x="276" y="262" width="46" height="30" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="299" y="282" font-size="13.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">21</text>
+<rect x="510" y="212" width="236" height="90" rx="10" fill="#f8fafc" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="524" y="235" font-size="13" fill="#12273e" font-weight="700">Responsibility</text>
+<text x="524" y="252" font-size="11.5" fill="#56677b">organization, address</text>
+<rect x="524" y="262" width="46" height="30" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="547" y="282" font-size="13.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">22</text>
+<rect x="576" y="262" width="46" height="30" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="599" y="282" font-size="13.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">23</text>
+<rect x="628" y="262" width="46" height="30" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="651" y="282" font-size="13.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">24</text>
+<rect x="680" y="262" width="46" height="30" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="703" y="282" font-size="13.5" fill="#12273e" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">25</text>
+</svg></div><figcaption>Figure 1 · 25 fields in nine groups. Blue fields are required.</figcaption></figure>
+
+<h2 id="ex"><span class="n">2 · Example</span>Reading a header field by field</h2>
+<div class="msg"><div class="cap">A laboratory result: the header and the first segments</div><pre><code><span class="k">MSH</span>|^~\&amp;#|LAB|CITYLAB|EHR|CITYHOSP|20261209101500||ORU^R01^ORU_R01|LAB-5001|P|2.8|||AL|AL|USA|UNICODE UTF-8|EN^English^ISO639
+<span class="s">PID</span>|1||123456^^^CITYHOSP^MR||DOE^JANE||19800214|F
+<span class="s">OBR</span>|1|ORD-889^EHR|S26-1201^LAB|GLU^Glucose^99LAB
+<span class="s">OBX</span>|1|NM|GLU^Glucose^99LAB||5.4|mmol/L|3.9-5.5|N|||F</code></pre></div>
+<div class="table-scroll"><table><thead><tr><th>Field</th><th>Value</th><th>In words</th></tr></thead><tbody>
+<tr class="hl"><td><a href="2.14.9.1.html">MSH-1</a></td><td><code>|</code></td><td>fields are separated by a vertical bar</td></tr>
+<tr class="hl"><td><a href="2.14.9.2.html">MSH-2</a></td><td><code>^~\&amp;#</code></td><td>the other special characters</td></tr>
+<tr><td><a href="2.14.9.3.html">MSH-3</a>, <a href="2.14.9.4.html">4</a></td><td>LAB, CITYLAB</td><td>the laboratory system at City Lab sends</td></tr>
+<tr><td><a href="2.14.9.5.html">MSH-5</a>, <a href="2.14.9.6.html">6</a></td><td>EHR, CITYHOSP</td><td>the record system of City Hospital receives</td></tr>
+<tr class="hl"><td><a href="2.14.9.7.html">MSH-7</a></td><td>20261209101500</td><td>created on 9 December 2026 at 10:15:00</td></tr>
+<tr><td><a href="2.14.9.8.html">MSH-8</a></td><td></td><td>empty</td></tr>
+<tr class="hl"><td><a href="2.14.9.9.html">MSH-9</a></td><td>ORU^R01^ORU_R01</td><td>an unsolicited result</td></tr>
+<tr class="hl"><td><a href="2.14.9.10.html">MSH-10</a></td><td>LAB-5001</td><td>the ID of this message</td></tr>
+<tr class="hl"><td><a href="2.14.9.11.html">MSH-11</a></td><td>P</td><td>production, not a test</td></tr>
+<tr class="hl"><td><a href="2.14.9.12.html">MSH-12</a></td><td>2.8</td><td>HL7 version 2.8</td></tr>
+<tr><td><a href="2.14.9.13.html">MSH-13</a>, <a href="2.14.9.14.html">14</a></td><td></td><td>no sequence number, not a continuation</td></tr>
+<tr><td><a href="2.14.9.15.html">MSH-15</a>, <a href="2.14.9.16.html">16</a></td><td>AL, AL</td><td>both kinds of acknowledgment, always</td></tr>
+<tr><td><a href="2.14.9.17.html">MSH-17</a></td><td>USA</td><td>country of origin</td></tr>
+<tr><td><a href="2.14.9.18.html">MSH-18</a></td><td>UNICODE UTF-8</td><td>character set</td></tr>
+<tr><td><a href="2.14.9.19.html">MSH-19</a></td><td>EN^English^ISO639</td><td>principal language</td></tr></tbody></table></div>
+<p>The remaining fields are rare: <a href="2.14.9.20.html">MSH-20 character set handling</a>, <a href="2.14.9.21.html">MSH-21 message profile</a>, <a href="2.14.9.22.html">MSH-22 sending organization</a>, <a href="2.14.9.23.html">MSH-23 receiving organization</a>, <a href="2.14.9.24.html">MSH-24 sending address</a>, <a href="2.14.9.25.html">MSH-25 receiving address</a>.</p>
+
+<h2 id="count"><span class="n">3 · Counting</span>Why counting is different in MSH</h2>
+<p>In a normal segment the text after the first separator is field 1. In MSH the first separator <b>is</b> field 1, so the text after it is field <b>2</b>.</p>
+<div class="table-scroll"><table><thead><tr><th>Segment</th><th>After the 1st separator</th><th>After the 2nd</th><th>After the 8th</th></tr></thead><tbody>
+<tr><td><code>PID|1||123456…</code></td><td>PID-1</td><td>PID-2</td><td>PID-8</td></tr>
+<tr><td><code>MSH|^~\&amp;#|LAB|…</code></td><td>MSH-<b>2</b></td><td>MSH-<b>3</b></td><td>MSH-<b>9</b></td></tr></tbody></table></div>
+<div class="callout green"><strong>Rule for the exam</strong><p>In MSH, count the separators and add one. The message type is after the 8th separator, so it is <code>MSH-9</code>. The same is true for BHS and FHS.</p></div>
+
+<h2 id="reply"><span class="n">4 · Answer</span>The header of the answer</h2>
+<p>The answer gets a completely new MSH. <a href="2.9.2.html">§2.9.2</a> says which values are copied and which are new:</p>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 256" role="img" aria-label="The header of the answer: sender and receiver change places, the processing ID is copied, time and control ID are new" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z2b0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#145bb0"/></marker><marker id="z2g1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker></defs>
+<text x="170" y="24" font-size="13.5" fill="#12273e" font-weight="700" text-anchor="middle">Message</text>
+<text x="590" y="24" font-size="13.5" fill="#12273e" font-weight="700" text-anchor="middle">Answer</text>
+<rect x="14" y="36" width="312" height="34" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="28" y="58" font-size="12.5" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">MSH-3</text>
+<text x="312" y="58" font-size="13" fill="#145bb0" font-weight="700" text-anchor="end" font-family="ui-monospace,Consolas,monospace">LAB</text>
+<rect x="434" y="36" width="312" height="34" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="448" y="58" font-size="12.5" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">MSH-5</text>
+<text x="732" y="58" font-size="13" fill="#145bb0" font-weight="700" text-anchor="end" font-family="ui-monospace,Consolas,monospace">LAB</text>
+<path d="M328,53 H430" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z2b0)"/>
+<rect x="14" y="78" width="312" height="34" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="28" y="100" font-size="12.5" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">MSH-4</text>
+<text x="312" y="100" font-size="13" fill="#145bb0" font-weight="700" text-anchor="end" font-family="ui-monospace,Consolas,monospace">CITYLAB</text>
+<rect x="434" y="78" width="312" height="34" rx="8" fill="#edf5ff" stroke="#145bb0" stroke-width="1.4"/>
+<text x="448" y="100" font-size="12.5" fill="#145bb0" font-weight="700" font-family="ui-monospace,Consolas,monospace">MSH-6</text>
+<text x="732" y="100" font-size="13" fill="#145bb0" font-weight="700" text-anchor="end" font-family="ui-monospace,Consolas,monospace">CITYLAB</text>
+<path d="M328,95 H430" fill="none" stroke="#145bb0" stroke-width="1.8" marker-end="url(#z2b0)"/>
+<rect x="14" y="120" width="312" height="34" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/>
+<text x="28" y="142" font-size="12.5" fill="#146849" font-weight="700" font-family="ui-monospace,Consolas,monospace">MSH-11</text>
+<text x="312" y="142" font-size="13" fill="#146849" font-weight="700" text-anchor="end" font-family="ui-monospace,Consolas,monospace">P</text>
+<rect x="434" y="120" width="312" height="34" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/>
+<text x="448" y="142" font-size="12.5" fill="#146849" font-weight="700" font-family="ui-monospace,Consolas,monospace">MSH-11</text>
+<text x="732" y="142" font-size="13" fill="#146849" font-weight="700" text-anchor="end" font-family="ui-monospace,Consolas,monospace">P</text>
+<path d="M328,137 H430" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z2g1)"/>
+<rect x="14" y="162" width="312" height="34" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/>
+<text x="28" y="184" font-size="12.5" fill="#146849" font-weight="700" font-family="ui-monospace,Consolas,monospace">MSH-10</text>
+<text x="312" y="184" font-size="13" fill="#146849" font-weight="700" text-anchor="end" font-family="ui-monospace,Consolas,monospace">LAB-5001</text>
+<rect x="434" y="162" width="312" height="34" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/>
+<text x="448" y="184" font-size="12.5" fill="#146849" font-weight="700" font-family="ui-monospace,Consolas,monospace">MSA-2</text>
+<text x="732" y="184" font-size="13" fill="#146849" font-weight="700" text-anchor="end" font-family="ui-monospace,Consolas,monospace">LAB-5001</text>
+<path d="M328,179 H430" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z2g1)"/>
+<rect x="14" y="204" width="312" height="34" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/>
+<text x="28" y="226" font-size="12.5" fill="#12273e" font-weight="700" font-family="ui-monospace,Consolas,monospace">MSH-7</text>
+<text x="312" y="226" font-size="13" fill="#12273e" font-weight="700" text-anchor="end" font-family="ui-monospace,Consolas,monospace">…101500</text>
+<rect x="434" y="204" width="312" height="34" rx="8" fill="#fff6df" stroke="#c98400" stroke-width="1.4"/>
+<text x="448" y="226" font-size="12.5" fill="#855000" font-weight="700" font-family="ui-monospace,Consolas,monospace">MSH-7</text>
+<text x="732" y="226" font-size="13" fill="#855000" font-weight="700" text-anchor="end" font-family="ui-monospace,Consolas,monospace">…101502</text>
+<text x="380" y="251" font-size="12" fill="#56677b"></text>
+</svg></div><figcaption>Figure 2 · Building the header of an answer. Blue values change sides, green ones are copied, amber ones are new.</figcaption></figure>
+<div class="msg"><div class="cap">The acknowledgment of LAB-5001</div><pre><code><span class="s">MSH</span>|^~\&amp;#|EHR|CITYHOSP|LAB|CITYLAB|20261209101502||ACK^R01^ACK|EHR-9001|P|2.8
+<span class="s">MSA</span>|AA|LAB-5001</code></pre></div>
+<p><code>MSH-7</code> and <code>MSH-10</code> of the answer describe the answer. They are not echoes. The old control ID travels in <code>MSA-2</code>.</p>
+
+<h2 id="traps"><span class="n">5 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“In MSH|^~\&amp;#|LAB|… LAB is MSH-2.”</strong> No. LAB is MSH-3. The first separator is MSH-1.</li>
+<li><strong>“MSH-3 and MSH-5 are required, or nobody could deliver the message.”</strong> No. Sender and receiver (3 to 6) are optional in the table.</li>
+<li><strong>“MSH-10 of the answer repeats MSH-10 of the message.”</strong> No. The answer has its own ID. The echo is in MSA-2.</li>
+<li><strong>“MSH-15 and MSH-16 are required.”</strong> They are optional in the table. If both are empty, original mode applies.</li>
+<li><strong>“All header fields can repeat.”</strong> No. Only MSH-18 and MSH-21.</li></ul>
+
+<h2 id="quiz"><span class="n">6 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>Name the seven required fields of MSH.</summary><p>1, 2, 7, 9, 10, 11, 12.</p></details>
+<details><summary>Which fields repeat?</summary><p>MSH-18 and MSH-21.</p></details>
+<details><summary>Which field tells whether a message is a test?</summary><p>MSH-11, Processing ID.</p></details>
+<details><summary>Which value of the message goes into MSH-6 of the answer?</summary><p>MSH-4, the sending facility.</p></details>
+<details><summary>How many separators stand before the control ID?</summary><p>Nine. Count them and add one: field 10.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>Required:</strong> 1, 2, 7, 9, 10, 11, 12.</li><li><strong>Repeat:</strong> 18 and 21.</li><li><strong>First separator</strong> = field 1.</li><li><strong>Answer:</strong> swap 3/4 with 5/6, copy 11, new 7 and 10, old 10 → MSA-2.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading175">HL7 v2.8 §2.14.9</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.8.8.html">Previous: 2.14.8.8</a><a class="button" href="2.14.9.0.html">Next: 2.14.9.0</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.9</div></footer>
+</body>
+</html>

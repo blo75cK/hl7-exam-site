@@ -1,1 +1,68 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.14.9.5 · MSH-5 Receiving Application (HD) 00005 · HL7 v2.8</title><link rel="stylesheet" href="../catalog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">← Chapter 2 contents</a> &nbsp;/&nbsp; 2.14.9.5</nav><main class="placeholder" id="main"><div class="eyebrow">Section 2.14.9.5</div><h1>MSH-5 Receiving Application (HD) 00005</h1><div class="state"><strong>Explanation not added yet</strong><p>This page is reserved for your future section explanation.</p></div><div class="links"><a class="button" href="../index.html#group-2.14">Back to contents</a><a class="source-link" href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading181">View section in the HL7 standard ↗</a></div><p class="placeholder-note">When you’re ready, request an explanation of section 2.14.9.5 in your chat.</p></main></div><footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.9.5</div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Detailed study explanation of HL7 v2.8 Chapter 2 section 2.14.9.5: MSH-5 Receiving Application (HD) 00005, with diagrams and examples.">
+<title>2.14.9.5 · MSH-5 Receiving Application (HD) 00005 · HL7 v2.8</title>
+<link rel="stylesheet" href="../catalog.css">
+<link rel="stylesheet" href="../processing.css">
+<link rel="stylesheet" href="../section29.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap"><div class="topline"><a class="wordmark" href="../index.html">HL7 / STUDY LIBRARY</a><span>Version 2.8 · Chapter 2</span></div></div></header>
+<div class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#group-2.14">Chapter 2 contents</a> / <a href="2.14.html">Message control segments</a> / 2.14.9.5</nav>
+<div class="lesson-layout">
+<aside class="lesson-nav"><nav aria-label="Section 2.14 pages"><strong>Message control segments</strong><a href="2.14.html">2.14 · Message control segments</a><a href="2.14.1.html">2.14.1 · ADD - addendum segment</a><a href="2.14.2.html">2.14.2 · BHS - batch header segment</a><a href="2.14.3.html">2.14.3 · BTS - batch trailer segment</a><a href="2.14.4.html">2.14.4 · DSC - continuation pointer segment</a><a href="2.14.5.html">2.14.5 · ERR - error segment</a><a href="2.14.6.html">2.14.6 · FHS - file header segment</a><a href="2.14.7.html">2.14.7 · FTS - file trailer segment</a><a href="2.14.8.html">2.14.8 · MSA - message acknowledgment segment</a><a href="2.14.9.html">2.14.9 · MSH - message header segment</a><a href="2.14.9.0.html">2.14.9.0 · MSH field definitions</a><a href="2.14.9.1.html">2.14.9.1 · MSH-1 Field Separator (ST) 00001</a><a href="2.14.9.2.html">2.14.9.2 · MSH-2 Encoding Characters (ST) 00002</a><a href="2.14.9.3.html">2.14.9.3 · MSH-3 Sending Application (HD) 00003</a><a href="2.14.9.4.html">2.14.9.4 · MSH-4 Sending Facility (HD) 00004</a><a href="2.14.9.5.html" aria-current="page">2.14.9.5 · MSH-5 Receiving Application (HD) 00005</a><a href="2.14.9.6.html">2.14.9.6 · MSH-6 Receiving Facility (HD) 00006</a><a href="2.14.9.7.html">2.14.9.7 · MSH-7 Date/Time of Message (DTM) 00007</a><a href="2.14.9.8.html">2.14.9.8 · MSH-8 Security (ST) 00008</a><a href="2.14.9.9.html">2.14.9.9 · MSH-9 Message Type (MSG) 00009</a><a href="2.14.9.10.html">2.14.9.10 · MSH-10 Message Control ID (ST) 00010</a><a href="2.14.9.11.html">2.14.9.11 · MSH-11 Processing ID (PT) 00011</a><a href="2.14.9.12.html">2.14.9.12 · MSH-12 Version ID (VID) 00012</a><a href="2.14.9.13.html">2.14.9.13 · MSH-13 Sequence Number (NM) 00013</a><a href="2.14.9.14.html">2.14.9.14 · MSH-14 Continuation Pointer (ST) 00014</a><a href="2.14.9.15.html">2.14.9.15 · MSH-15 Accept Acknowledgment Type (ID) 00015</a><a href="2.14.9.16.html">2.14.9.16 · MSH-16 Application Acknowledgment Type (ID) 00016</a><a href="2.14.9.17.html">2.14.9.17 · MSH-17 Country Code (ID) 00017</a><a href="2.14.9.18.html">2.14.9.18 · MSH-18 Character Set (ID) 00692</a><a href="2.14.9.19.html">2.14.9.19 · MSH-19 Principal Language of Message (CWE) 00693</a><a href="2.14.9.20.html">2.14.9.20 · MSH-20 Alternate Character Set Handling Scheme (ID) 01317</a><a href="2.14.9.21.html">2.14.9.21 · MSH-21 Message Profile Identifier (EI) 01598</a><a href="2.14.9.22.html">2.14.9.22 · MSH-22 Sending Responsible Organization (XON) 01823</a><a href="2.14.9.23.html">2.14.9.23 · MSH-23 Receiving Responsible Organization (XON) 01824</a><a href="2.14.9.24.html">2.14.9.24 · MSH-24 Sending Network Address (HD) 01825</a><a href="2.14.9.25.html">2.14.9.25 · MSH-25 Receiving Network Address (HD) 01826</a><a href="2.14.10.html">2.14.10 · NTE - notes and comments segment</a><a href="2.14.11.html">2.14.11 · OVR - override segment</a><a href="2.14.12.html">2.14.12 · SFT - software segment</a><a href="2.14.13.html">2.14.13 · SGH - Segment Group Header</a><a href="2.14.14.html">2.14.14 · SGT - Segment Group Trailer</a><a href="2.14.15.html">2.14.15 · UAC - User Authentication Credential Segment</a></nav></aside>
+<main id="main" class="lesson">
+<div class="eyebrow">Section 2.14.9.5 · Detailed explanation</div>
+<h1>MSH-5 Receiving Application (HD) 00005</h1>
+<p class="lead">MSH-5 names the application that should receive the message.</p>
+<div class="summary"><b>MSH-5</b> <b>uniquely identifies the receiving application</b> among all other applications within the <b>network enterprise</b>. It mirrors MSH-3: <b>HD</b>, <b>optional</b>, <b>entirely site-defined</b>, <b>User-defined Table 0361</b> (or 0300 by agreement).</div>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#glance">The field in the table</a></li><li><a href="#use">Delivery and checking</a></li><li><a href="#traps">Common exam traps</a></li><li><a href="#quiz">Check yourself</a></li></ol></nav>
+
+<h2 id="glance"><span class="n">1 · At a glance</span>The field in the table</h2>
+<div class="table-scroll"><table><thead><tr><th>Property</th><th>MSH-5</th></tr></thead><tbody>
+<tr><td>Data type</td><td><b>HD</b> · hierarchic designator</td></tr>
+<tr><td>Use</td><td><b>O</b> · optional</td></tr>
+<tr><td>Repeats</td><td>No</td></tr>
+<tr><td>Length</td><td>none stated in this table</td></tr>
+<tr><td>Code table</td><td>User-defined Table <b>0361</b></td></tr>
+<tr><td>Item number</td><td><code>00005</code></td></tr></tbody></table></div>
+<div class="std"><span class="label">What the standard says (paraphrased)</span><p>This field uniquely identifies the receiving application among all other applications within the network enterprise. The network enterprise consists of all those applications that participate in the exchange of HL7 messages within the enterprise. Entirely site-defined. User-defined Table 0361, Application, is used for the first component; by site agreement table 0300.</p></div>
+
+<h2 id="use"><span class="n">2 · Use</span>Delivery and checking</h2>
+<figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 158" role="img" aria-label="The receiver compares MSH-5 with its own name: equal means process, different means reject" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Arial,sans-serif"><defs><marker id="z8m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56677b"/></marker><marker id="z8g1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#146849"/></marker><marker id="z8r2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a33241"/></marker></defs>
+<rect x="14" y="46" width="190" height="56" rx="8" fill="#fff" stroke="#9fb1c4" stroke-width="1.4"/><text x="109.0" y="69.8" font-size="12" fill="#12273e" font-weight="700" text-anchor="middle">MSH-5 = EHR</text><text x="109.0" y="86.8" font-size="11.5" fill="#12273e" text-anchor="middle">in the message</text>
+<rect x="286" y="46" width="190" height="56" rx="8" fill="#12273e" stroke="#12273e" stroke-width="1.4"/><text x="381.0" y="78.3" font-size="12" fill="#fff" font-weight="700" text-anchor="middle">Am I “EHR”?</text>
+<rect x="560" y="14" width="186" height="50" rx="8" fill="#eaf7ef" stroke="#26855e" stroke-width="1.4"/><text x="653.0" y="43.3" font-size="12" fill="#146849" font-weight="700" text-anchor="middle">yes: process it</text>
+<rect x="560" y="88" width="186" height="50" rx="8" fill="#fceef0" stroke="#a33241" stroke-width="1.4"/><text x="653.0" y="108.8" font-size="12" fill="#a33241" font-weight="700" text-anchor="middle">no: do not process</text><text x="653.0" y="125.8" font-size="11.5" fill="#a33241" text-anchor="middle">wrong delivery</text>
+<path d="M206,74 H282" fill="none" stroke="#56677b" stroke-width="1.8" marker-end="url(#z8m0)"/>
+<path d="M478,62 H520 V39 H556" fill="none" stroke="#146849" stroke-width="1.8" marker-end="url(#z8g1)"/>
+<path d="M478,86 H520 V113 H556" fill="none" stroke="#a33241" stroke-width="1.8" marker-end="url(#z8r2)"/>
+</svg></div><figcaption>Figure 1 · A simple check that prevents many errors: is this message for me?</figcaption></figure>
+<div class="msg"><div class="cap">The receiver EHR</div><pre><code><span class="s">MSH</span>|^~\&amp;#|LAB|CITYLAB|<span class="k">EHR</span>|CITYHOSP|20261209101500||ORU^R01^ORU_R01|LAB-5001|P|2.8
+<span class="c">the answer: EHR is now the sender</span>
+<span class="s">MSH</span>|^~\&amp;#|<span class="k">EHR</span>|CITYHOSP|LAB|CITYLAB|20261209101502||ACK^R01^ACK|EHR-9001|P|2.8
+<span class="s">MSA</span>|AA|LAB-5001</code></pre></div>
+<p>The check in the picture is good practice, not a rule of this section. An interface engine often uses <code>MSH-5</code> together with <code>MSH-9</code> to decide where a message goes.</p>
+
+<h2 id="traps"><span class="n">3 · Watch out</span>Common exam traps</h2>
+<ul class="traps"><li><strong>“MSH-5 may repeat for several receivers.”</strong> No. The field does not repeat. Each receiver gets its own message.</li>
+<li><strong>“MSH-5 is the facility.”</strong> No. The facility is MSH-6.</li></ul>
+
+<h2 id="quiz"><span class="n">4 · Practice</span>Check yourself</h2>
+<div class="quiz"><details><summary>What is the counterpart of MSH-5 for the sender?</summary><p>MSH-3.</p></details>
+<details><summary>Which MSH field of the answer contains the value of MSH-5?</summary><p>MSH-3.</p></details></div>
+
+<section class="recap"><h2>Remember for the exam</h2><ul><li><strong>MSH-5</strong> = receiving application, HD, 0361.</li><li><strong>In the answer</strong> 3 ↔ 5 and 4 ↔ 6.</li></ul></section>
+<div class="source-note"><p>Based on <a href="https://hl7.eu/HL7v2x/v28/std28/ch02.html#Heading181">HL7 v2.8 §2.14.9.5</a> (Chapter 2: Control, Final Standard, February 2014), paraphrased. Systems, message IDs and patients in the examples are fictional teaching illustrations; the applicable message definitions and your interface specification take precedence for implementation.</p></div>
+<nav class="lesson-pager" aria-label="Reading sequence"><a class="button" href="2.14.9.4.html">Previous: 2.14.9.4</a><a class="button" href="2.14.9.6.html">Next: 2.14.9.6</a></nav>
+</main>
+</div>
+</div>
+<footer><div class="wrap">HL7 v2.8 / Control · Section 2.14.9.5</div></footer>
+</body>
+</html>
